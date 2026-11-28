@@ -343,6 +343,87 @@ def main() -> int:
     validate_xml(exact_schema, valid_new, True, "candidate CurrentTariffStop response")
     validate_xml(exact_schema, invalid_old, False, "stale CurrentStopPoint response")
 
+    # TVS003-rename: full payload controls, exact scope and test-only
+    # counterfactual name substitution; NEVER modify the normative input/result.
+    old_root = "TicketValidationService.GetCurrentStopPointResponse"
+    new_root = "TicketValidationService.GetCurrentTariffStopResponse"
+    old_data, new_data = "CurrentStopPointData", "CurrentTariffStopData"
+    old_stop, new_stop = "CurrentStopPoint", "CurrentTariffStop"
+    stop_body = (
+        "<StopIndex><Value>1</Value></StopIndex><StopRef><Value>stop1</Value></StopRef>"
+        "<StopName><Value>Test stop</Value><Language>en</Language></StopName>"
+        "<DisplayContent><LineInformation><LineRef><Value>line1</Value></LineRef></LineInformation>"
+        "<Destination><DestinationRef><Value>dest1</Value></DestinationRef></Destination></DisplayContent>"
+    )
+    timestamp = "<TimeStamp><Value>2026-11-28T12:00:00Z</Value></TimeStamp>"
+    error_body = "<OperationErrorMessage><Value>test</Value></OperationErrorMessage>"
+    for version, cv, ev, sb, cb, eb, _ in families:
+        label = f"TVS003-rename {version}"
+        service = ROOT / f"IBIS-IP_TicketValidationService_V{version}.xsd"
+        common = ROOT / f"IBIS-IP_common_V{cv}.xsd"
+        enums = ROOT / f"IBIS-IP_Enumerations_V{ev}.xsd"
+        for file, pin in ((service, sb), (common, cb), (enums, eb)):
+            require(git_blob_sha(file.read_bytes()) == pin, f"{label} exact blob {file.name}")
+        st = etree.parse(str(service))
+        schema = etree.XMLSchema(st)
+        historical = version == "2.1"
+        eligible = version in ("2.2", "2.4") # official 2.3 uses exact 2.2; named candidate excluded
+        good_root, bad_root = (old_root, new_root) if historical else (new_root, old_root)
+        good_data, bad_data = (old_data, new_data) if historical else (new_data, old_data)
+        good_stop, bad_stop = (old_stop, new_stop) if historical else (new_stop, old_stop)
+        names = set(st.xpath("/xs:schema/xs:element/@name", namespaces=NS))
+        types = set(st.xpath("/xs:schema/xs:complexType/@name", namespaces=NS))
+        require(good_root in names and bad_root not in names, f"{label} exact root boundary")
+        require(good_root + "Structure" in types and bad_root + "Structure" not in types,
+                f"{label} exact response type boundary")
+        require("TicketValidationService." + good_data + "Structure" in types and
+                "TicketValidationService." + bad_data + "Structure" not in types,
+                f"{label} exact data type boundary")
+        group = st.xpath("/xs:schema/xs:group[@name='TicketValidationServiceOperations']/xs:sequence/xs:element/@name", namespaces=NS)
+        require(good_root in group and bad_root not in group, f"{label} exact group name boundary")
+
+        def response(root=good_root, data=good_data, stop=good_stop, content=stop_body, stamp=timestamp):
+            return f"<{root}><{data}>{stamp}<{stop}>{content}</{stop}></{data}></{root}>"
+        def err(root):
+            return f"<{root}>{error_body}</{root}>"
+
+        def check_rename(xml, valid, advisory, case):
+            doc = etree.fromstring(xml.encode())
+            actual = schema.validate(doc)
+            errors = list(schema.error_log)
+            # Counterfactual is only a test oracle for a specific stale name;
+            # never a validator repair or accepted alias.
+            match = False
+            if eligible and not actual and len(errors) == 1:
+                error = errors[0]
+                probe = etree.fromstring(xml.encode())
+                if (doc.tag == old_root and error.type_name == "SCHEMAV_CVC_ELT_1"
+                        and error.path == "/" + old_root):
+                    probe.tag = new_root
+                    match = schema.validate(probe)
+                elif (doc.tag == new_root and len(doc) == 1 and doc[0].tag == old_data
+                      and error.type_name == "SCHEMAV_ELEMENT_CONTENT"
+                      and error.path == f"/{new_root}/{old_data}"
+                      and new_data in error.message):
+                    probe[0].tag = new_data
+                    match = schema.validate(probe)
+            require(actual is valid, f"{label} {case} normative {'valid' if valid else 'invalid'}")
+            require(match is advisory, f"{label} {case} diagnostic model {'match' if advisory else 'no match'}")
+
+        check_rename(response(), True, False, "correct full data response")
+        check_rename(err(good_root), True, False, "correct error response")
+        check_rename(err(bad_root), False, eligible, "stale or future root error response")
+        check_rename(response(root=bad_root), False, eligible, "stale or future root only")
+        check_rename(response(data=bad_data), False, eligible, "stale or future data wrapper only")
+        check_rename(response(stop=bad_stop), False, False, "wrong nested stop name")
+        check_rename(response(root=bad_root, data=bad_data), False, False, "two wrong names")
+        check_rename(response(root=bad_root, content=""), False, False, "wrong root malformed stop")
+        check_rename(response(data=bad_data, stamp=""), False, False, "wrong data missing timestamp")
+        check_rename(response(content=""), False, False, "correct names malformed stop")
+        check_rename(response(root="TicketValidationService.GetCurrentLineResponse"), False, False, "unrelated root")
+        check_rename(f"<{bad_root}/>", False, False, "empty wrong root")
+        check_rename(f"<{good_root}/>", False, False, "empty correct root")
+
     print("PASSED: EV-115 candidate/integration TVS V2.4 structure and behavior confirmed")
     print("GUARD: do not report this PASS as official-release V2.4 XSD conformance")
     return 0
