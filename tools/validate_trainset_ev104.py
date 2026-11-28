@@ -250,6 +250,73 @@ def run_tsd003() -> int:
     finally:
         tmp.cleanup()
 
+
+    # TSD-003 locator/boundary hardening: complete positive event controls
+    # and exercise the real local group, not just a synthetic type alias.
+    def wrap(name: str, content: str) -> str:
+        return f"<{name}>{content}</{name}>"
+
+    def value(name: str, content: str) -> str:
+        return wrap(name, wrap("Value", content))
+
+    def stop(index: int) -> str:
+        return wrap("StopPoint", value("StopIndex", str(index)) +
+                    value("StopRef", f"stop-{index}") +
+                    wrap("StopName", wrap("Value", f"Stop {index}") + wrap("Language", "en")) +
+                    wrap("DisplayContent", wrap("LineInformation", value("LineRef", "line-1")) +
+                         wrap("Destination", value("DestinationRef", "dest-1"))))
+
+    trip_ref = value("TripRef", "trip-1")
+    trip_info = wrap("TripInformation", trip_ref + wrap("StopSequence", stop(1) + stop(2)))
+    ack = value("Active", "true")
+    prefix = "TrainSetDataService."
+    for data, event in (("TripRef", trip_ref), ("TripInformation", trip_info)):
+        if not validate(schema, wrap(prefix + "Subscribe" + data + "Response", event),
+                        True, f"global Subscribe{data}Response accepts exact data event"):
+            failures += 1
+        if not validate(schema, wrap(prefix + "Retrieve" + data + "Response", event),
+                        True, f"matching Retrieve{data}Response accepts identical data body"):
+            failures += 1
+    if not validate(schema, wrap("SubscribeResponse", ack), True,
+                    "separate generic global SubscribeResponse accepts acknowledgement"):
+        failures += 1
+    if not validate(schema, wrap("SubscribeResponse", trip_ref), False,
+                    "generic global SubscribeResponse rejects data event"):
+        failures += 1
+    if not validate(schema, wrap(prefix + "SubscribeTripInformationResponse", trip_ref),
+                    False, "global TripInformation event rejects TripRef-only body (TSD-004 control)"):
+        failures += 1
+
+    tmp, harness_path = temp_harness(
+        filename,
+        """<xs:element name="TestTrainSetDataOperations">
+  <xs:complexType><xs:group ref="TrainSetDataServiceOperations"/></xs:complexType>
+</xs:element>""",
+    )
+    try:
+        group_schema = etree.XMLSchema(etree.parse(str(harness_path)))
+        def group_payload(ref_response: str, info_response: str) -> str:
+            coach = value("CoachNumber", "2")
+            subscription = value("Client-IP-Address", "192.0.2.1") + coach
+            members = [
+                ("RetrieveTripRefRequest", coach), ("RetrieveTripRefResponse", trip_ref),
+                ("RetrieveTripInformationRequest", coach), ("RetrieveTripInformationResponse", trip_info),
+                ("SubscribeTripRefRequest", subscription), ("SubscribeTripRefResponse", ref_response),
+                ("SubscribeTripInformationRequest", subscription), ("SubscribeTripInformationResponse", info_response),
+                ("UnsubscribeTripRefRequest", subscription), ("UnsubscribeTripRefResponse", ack),
+                ("UnsubscribeTripInformationRequest", subscription), ("UnsubscribeTripInformationResponse", ack),
+            ]
+            return wrap("TestTrainSetDataOperations", "".join(wrap(prefix + name, content) for name, content in members))
+        for ref_response, info_response, expected_valid, label in (
+            (ack, ack, True, "actual TSD group accepts both immediate acknowledgements"),
+            (trip_ref, ack, False, "actual TSD group rejects TripRef event in local ack slot"),
+            (ack, trip_info, False, "actual TSD group rejects TripInformation event in local ack slot"),
+        ):
+            if not validate(group_schema, group_payload(ref_response, info_response), expected_valid, label):
+                failures += 1
+    finally:
+        tmp.cleanup()
+
     if failures == 0:
         print("PASSED: TSD-003 dual response typing by context confirmed")
         print("NOTE: evidence supports contextual modelling / resolver requirement, not an automatic XSD defect classification")
