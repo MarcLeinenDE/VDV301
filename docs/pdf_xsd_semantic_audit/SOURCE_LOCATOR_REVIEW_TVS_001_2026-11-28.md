@@ -1,4 +1,4 @@
-# Source locator review — TVS-001 (in progress)
+# Source locator review — TVS-001
 
 Date: 2026-11-28. Parent 41a3156b0f9b46c550f03ee58cb1c8b24f4c0c1f. Existing frozen finding ID; no new credit. Preliminary evidence, not terminal review.
 
@@ -55,3 +55,7 @@ Source locator, body verification and boundary registers updated to 166 entries;
 
 ## Full gate coverage correction
 Substantive register commit e311bfb84cae6e67167e88bfb43c3200952f01a1: schema gate 46197061003 SUCCESS, handoff 46197061033 SUCCESS. Artifact 15284172162 SHA256 70c65faf67e098b9d711febee6600f610cccec013e04547d5c312be5f72948a4, 64512 bytes, independent ZIP SHA/CRC verified; 24 CSV exit codes 0. Archive inspection disclosed EV115 not part of original gate; do not treat new tests as executed. Extend existing schema workflow with permanent EV115 check, path trigger, log, CSV row, status file and failure propagation. New 25-check run and final handoff required. No runtime or XSD changes.
+
+## Executable evidence and substantive gate closure
+TVS-001 likely_xsd_defect/high; no strict official V2.4 profile, selected complete candidate standalone valid. V2.1–V2.3 nonaffected, V2.4 group omission confirmed upstream master and candidate. 19 PNG hashes, 14 visible pages. Original 24-check gate 46197061003 passed but EV115 absent; permanently added as 25th fail-closed check. Substantive expanded schema gate 46197197038 and handoff 46197197009 SUCCESS on 693df688e436ead216500e22d7e09f3366eb7519; artifact 15283983139 ZIP SHA256 b1bee13d11b2d18ac3ef6e3057810a6945ffc6b0b95f4bf43f976b1b80420a5e independently verified, 25/25 CSV and status files zero, 28 new TVS001-inventory and 59 total EV115 OK. Synthetic group not wire protocol; no runtime matcher or XSD changes.
+Candidate data and error branches valid standalone, empty invalid; complete six-member synthetic group valid, ShortHaul insertion at all seven positions invalid with decisive element-specific diagnostics. Exact older selected schemas reject unknown standalone root (V2.3 official tag uses exact V2.2; V2.3-named candidate separate). Existing semantic classification/runtime non-applicability retained. All canonical counts 166/192, 26 remaining. Final schema and handoff gates and reviewed ai-mem milestone to be checked before TVS-002.
