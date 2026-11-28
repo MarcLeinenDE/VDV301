@@ -20,8 +20,8 @@
     "baseline_locator_count": 70
   },
   "counts": {
-    "tracked_findings": 165,
-    "verified": 165,
+    "tracked_findings": 166,
+    "verified": 166,
     "pending_revalidation": 0
   },
   "next_pending_finding": null,
@@ -9064,6 +9064,56 @@
           "language_status": "Shared EN body p31 stale diagram; pp24–25 correct shared type; p51 DE/EN correction; identical 2.3 closure, no later dedicated correction verified.",
           "source_ids": [
             "TRAINSET_V2.2"
+          ]
+        }
+      ]
+    },
+    {
+      "finding_id": "TVS-001",
+      "state": "verified",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TVS_001_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_TVS_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/TICKET_VALIDATION_SERVICE_FINDINGS_REGISTER_ADDENDUM.md",
+        "tools/validate_tvs_v24_ev115.py",
+        "V2.1 render 46196177937 artifact 15283871674",
+        "V2.2 render 46196186495 artifact 15283831341",
+        "V2.3 render 46196195171 artifact 15283757726",
+        "V2.4 render 46195966982 artifact 15284090445"
+      ],
+      "note": "TVS-001 likely_xsd_defect/high; structural omission confirmed. Unsupported strict official V2.4 profile only; complete candidate is valid selectable authority. No payload advisory or runtime matcher; no inference of HTTP endpoint failure.",
+      "scope_conclusion": "V2.1–V2.3 nonaffected: bilingual operation lists and last technical operation plus exact official selected service schemas exclude ShortHaul. V2.4 first and last available affected candidate/integration schema context: official PDF explicitly introduces it; both upstream master and selected candidate omit its existing global response only from the group. No official V2.4 release tag; upstream Common V2.4 missing; no later dedicated publication identified.",
+      "boundary_checks": [
+        {
+          "version": "V2.1",
+          "role": "predecessor_not_affected",
+          "language_status": "Both DE and EN operation lists exclude ShortHaul; last technical operation RetrieveTripData.",
+          "source_ids": [
+            "TVS_V2.1"
+          ]
+        },
+        {
+          "version": "V2.2",
+          "role": "predecessor_not_affected",
+          "language_status": "Both DE and EN operation lists exclude ShortHaul; last technical operation RetrieveTripData.",
+          "source_ids": [
+            "TVS_V2.2"
+          ]
+        },
+        {
+          "version": "V2.3",
+          "role": "predecessor_not_affected",
+          "language_status": "Both DE and EN operation lists exclude ShortHaul; last technical operation RetrieveTripData.",
+          "source_ids": [
+            "TVS_V2.3"
+          ]
+        },
+        {
+          "version": "V2.4",
+          "role": "first_and_last_available_affected_candidate_schema_context",
+          "language_status": "German and English operation list, foreword and functional upgrade agree; technical body English.",
+          "source_ids": [
+            "TVS_V2.4"
           ]
         }
       ]
