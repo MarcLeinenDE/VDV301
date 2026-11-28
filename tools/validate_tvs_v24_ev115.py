@@ -235,6 +235,77 @@ def main() -> int:
     validate_text(deviation_probe, "EV115.RouteDeviation", "onroute", True)
     validate_text(deviation_probe, "EV115.RouteDeviation", "Forward", False)
 
+    # TVS002-payload: exact selected families and full response documents.
+    # This diagnostic predicate is a test model, NOT a runtime implementation.
+    families = [
+        ("2.1", "1.0", "1.0", "f6497e6469b82ee19b185c4de749d13a7ca60bed",
+         "194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c", "a9bea5bc73003ed91ded8519db06c32c4067831d", False),
+        ("2.2", "2.2", "2.2", "5a4be2b2ba66860f035777ec0458dba0790880e1",
+         "468fee6d177e7185dbcd5d3f90cfb114e29e01ae", "2a23b512379b18e8f122ac1272cef8229fb86283", True),
+        ("2.3", "2.2", "2.2", "b17591c5b067254dd3e2260f3ef2acd2e18394a9",
+         "468fee6d177e7185dbcd5d3f90cfb114e29e01ae", "2a23b512379b18e8f122ac1272cef8229fb86283", True),
+        ("2.4", "2.4", "2.4", EXPECTED_GIT_BLOBS[SERVICE.name],
+         EXPECTED_GIT_BLOBS[COMMON.name], EXPECTED_GIT_BLOBS[ENUMS.name], True),
+    ]
+    vehicle_root = "TicketValidationService.GetVehicleDataResponse"
+    expected_path = f"/{vehicle_root}/VehicleData/RouteDeviation"
+    allowed = {"onroute", "offroute", "unknown"}
+    directions = {"Forward", "Backward", "Clockwise", "Counterclockwise", "Other"}
+
+    for version, cv, ev, sb, cb, eb, has_direction in families:
+        label = f"TVS002-payload {version}"
+        service = ROOT / f"IBIS-IP_TicketValidationService_V{version}.xsd"
+        common = ROOT / f"IBIS-IP_common_V{cv}.xsd"
+        enums = ROOT / f"IBIS-IP_Enumerations_V{ev}.xsd"
+        for file, pin in ((service, sb), (common, cb), (enums, eb)):
+            require(git_blob_sha(file.read_bytes()) == pin, f"{label} exact blob {file.name}")
+        st = etree.parse(str(service))
+        et = etree.parse(str(enums))
+        require(st.xpath("/xs:schema/xs:include/@schemaLocation", namespaces=NS) ==
+                [common.name, enums.name], f"{label} exact include route")
+        field = st.xpath("/xs:schema/xs:complexType[@name='TicketValidationService.VehicleDataStructure']/xs:sequence/xs:element[@name='RouteDeviation']", namespaces=NS)
+        require(len(field) == 1 and field[0].get("type") == "RouteDeviationEnumeration" and
+                field[0].get("minOccurs") == "0", f"{label} optional exact deviation type")
+        dv = set(et.xpath("/xs:schema/xs:simpleType[@name='RouteDeviationEnumeration']/xs:restriction/xs:enumeration/@value", namespaces=NS))
+        dr = set(et.xpath("/xs:schema/xs:simpleType[@name='RouteDirectionEnumeration']/xs:restriction/xs:enumeration/@value", namespaces=NS))
+        require(dv == allowed and dr == (directions if has_direction else set()), f"{label} exact non-interchangeable value sets")
+        schema = etree.XMLSchema(st)
+
+        def payload(value=None, *, vehicle_ref=True, root=vehicle_root, extra=""):
+            field_xml = "" if value is None else f"<RouteDeviation>{value}</RouteDeviation>"
+            ref = "<VehicleRef><Value>vehicle1</Value></VehicleRef>" if vehicle_ref else ""
+            return (f"<{root}><VehicleData><TimeStamp><Value>2026-11-28T12:00:00Z</Value></TimeStamp>"
+                    f"{ref}{field_xml}{extra}</VehicleData></{root}>")
+
+        def check(xml, valid, advisory, case):
+            doc = etree.fromstring(xml.encode())
+            actual = schema.validate(doc)
+            errors = list(schema.error_log)
+            # Strictly decisive enumeration error at exact global response path.
+            value = doc.findtext("./VehicleData/RouteDeviation")
+            predicate = (not actual and has_direction and doc.tag == vehicle_root and
+                         value in dr - dv and len(errors) == 1 and
+                         errors[0].type_name == "SCHEMAV_CVC_ENUMERATION_VALID" and
+                         errors[0].path == expected_path)
+            require(actual is valid, f"{label} {case} normative {'valid' if valid else 'invalid'}")
+            require(predicate is advisory, f"{label} {case} diagnostic model {'match' if advisory else 'no match'}")
+
+        check(payload(), True, False, "omitted optional deviation")
+        for value in sorted(allowed):
+            check(payload(value), True, False, value)
+        for value in sorted(directions):
+            check(payload(value), False, has_direction, value)
+        for value in ("Onroute", "forward", "NOT_A_ROUTE_DEVIATION", ""):
+            check(payload(value), False, False, repr(value))
+        check(payload("Forward", vehicle_ref=False), False, False, "unrelated required field missing")
+        check(payload("Forward", root="TicketValidationService.GetCurrentLineResponse"), False, False, "wrong root")
+        check(payload("onroute", extra="<Unexpected/>"), False, False, "unrelated structure error")
+        check(f"<{vehicle_root}><OperationErrorMessage><Value>test</Value></OperationErrorMessage></{vehicle_root}>",
+              True, False, "valid error response branch")
+    # Official V2.3 routes to the V2.2 lane above; the separate V2.3-named
+    # candidate is tested independently and does not create official authority.
+
+
     # DRTVS21-001: both CurrentTripRef occurrences use exact NMTOKEN.
     tariff_trip_type = service_tree.xpath(
         "string(//xs:complexType[@name='TicketValidationService.CurrentTariffStopDataStructure']"

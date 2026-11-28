@@ -15,3 +15,16 @@ Requested TVS_V2.2 p16, pin 1915a1b12c24386e9a8ab5638fd88af6a442b5e42586b7b2d48f
 Requested TVS_V2.3 p16, pin 74d9fd279e13f2661be24319c414ef9128b61c8fc6f30ea62b63f92f94ddbff4 (404383 bytes), parent e45d6bf0ed3fed05dc56066fe782e1dddb1dc6c1. Pending visual verification.
 
 Requested TVS_V2.4 p16, pin e7caca3de444b3eca15d539572cd4b896e56e5bb608b4827211b51be0ad56c51 (864860 bytes), parent 100cec264a1c1ddd333f9ca8a18c71c8d3d2b044. Pending visual verification.
+
+## Pinned visual evidence completed
+All four fresh fallback jobs completed SUCCESS. Independent ZIP SHA256/CRC, pinned PDF identity (source hash and size), page PNG SHA256 and byte count verified locally. Relevant body area of page 16 in every edition visibly inspected, not TOC. All four show actual §3.10.2 Table 8 Description of TicketValidationService.VehicleData: optional RouteDeviation, incorrectly typed RouteDirectionEnumeration, deviation meaning, Common chapter 3.20; distinct MovingDirectionForward row. Table 7 establishes the GetVehicleDataResponse parent. Bilingual publications share English technical body; no independent German table inferred.
+| Version | Run | Artifact | ZIP SHA256 | Page 16 PNG SHA256 |
+|---|---|---|---|---|
+| V2.1 | 46198122520 | 15283744346 | 939d0c94a85d3ff7784a2703792766c72be679ea0df00eb37b3e6d3923621b11 | b3036cf2ad7e1e1c709ec7124856eaf6d93a2a955f88e35495f60763c117ec31 |
+| V2.2 | 46198132408 | 15283624621 | a40cabbc5a26aac7b983b535c157317323a523627a2ae8a2f33901d88b8dfa83 | e8879e9efbf86d2eb5bdf4cd2c4d7c7980eb7bd008c797d0a812367dacc93b10 |
+| V2.3 | 46198144492 | 15284114435 | 7398a7117577ae8827028de36792c9e3bb3fc88ec7185bc074a441fc18f27ad8 | 07b6308a0e69b22737155bbfc7fa32c18cfa4c5f8b0174779d35bb09026044e3 |
+| V2.4 | 46198153744 | 15284069692 | 2b3df15510d2576d8a01b5853c6253a5ab77ce0a1f07b5cfec1f5202938839a1 | 8db921b12ec7974db4f8973e1e64186b9f08ee939349e8a485e90075c834f521 |
+Historical EV112/113/114/115 jobs 33249561880/33257767942/33264437557/33265239836 verified SUCCESS; no old run replay claimed. TVS-001 catalogue and exact dependency boundary reused: earliest available dedicated V2.1, latest V2.4, no later dedicated correction; no official V2.4 tag and incomplete upstream dependency family. Prior V2.1/V2.2/V2.3 exact Common hashes retained, selected candidate V2.4 not official.
+
+## Targeted test design (execution pending)
+Full GetVehicleDataResponse controls across exact selected families, including candidate V2.3-named file separately from official V2.3 route (same official V2.2 lane). Strict value sets, valid omission and three deviation values, five direction tokens, arbitrary/case/empty values, unrelated structure and missing mandatory fields, wrong root and error choice. Narrow test-only diagnostic predicate requires selected family containing exact wrong enum, sole decisive enum error at exact VehicleData.RouteDeviation path and offending value in direction but not deviation. V2.1 lacks wrong enum, so no value-specific runtime advisory (documentation finding remains); no import from later profiles. No XSD or runtime change. Canonical registry synchronization pending successful execution and review.
