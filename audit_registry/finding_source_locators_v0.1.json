@@ -4,7 +4,7 @@
   "state": "in_progress",
   "source_semantic_registry": {
     "path": "audit_registry/finding_semantic_classification_v0.1.json",
-    "git_blob": "3679f543409bf78af8cc7db040f60312fbe96b26",
+    "git_blob": "a0f20a2e239d5a2a107513a67a5476552fe3e5f6",
     "finding_count": 192
   },
   "policy": {
@@ -19,10 +19,10 @@
   },
   "counts": {
     "semantic_finding_count": 192,
-    "locator_entry_count": 163,
-    "coverage_complete_count": 163,
+    "locator_entry_count": 164,
+    "coverage_complete_count": 164,
     "coverage_partial_count": 0,
-    "remaining_finding_count": 29
+    "remaining_finding_count": 28
   },
   "entries": [
     {
@@ -38267,6 +38267,299 @@
         "EV160 source ZIP 10336466475 SHA256 30089b9d4f2c86dd57f8bb184844a428ee08e91b0d327517c84f6689ea231bfb and both PDF bytes/sizes independently verified; five fresh local PyMuPDF 1.26.7 180dpi renders visually inspected: V2.1 pp28,30; V2.2 pp29,31,51. Web screenshots cache-missed; no new raw PDF download.",
         "EV162 artifact 10339282538 SHA256 8083d5badea1af9922302b202f06c33f4961d53878dfbc5d84324a4e4d65a4a0 independently rehashed and ZIP integrity verified; archived EV109 old valid/corrected absent with SCHEMAV_CVC_ELT_1 and EV104 corrected valid/old globally absent, stale local group distinct. Historical gate not rerun with changed prestate.",
         "Eight exact closure blobs independently equal selected integration and official 2.1/2.2 tags; 2.3 identical corrected closure. Exact 1.0/2.0 trees no TrainSet files. Earlier catalogue TSD-001. Permanent EV109 boundary tests added; current full gate pending."
+      ]
+    },
+    {
+      "finding_id": "TSM-002",
+      "service": "TrainSetManagementService",
+      "coverage_state": "complete",
+      "scope_claims": [
+        {
+          "version": "V2.2",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_TrainSetManagementService_V2.2.xsd + IBIS-IP_TrainSetInformationService_V2.2.xsd + IBIS-IP_common_V2.2.xsd + IBIS-IP_Enumerations_V2.2.xsd",
+          "note": "Official dedicated V2.2 (08/2019) first and last available affected TrainSet version: XSD global response line 44 corrected to GetTrainSetCompositionResponse; group line 19 retains GetTrainSetComposition, both same TSI response type. V2.1 (05/2018) is predecessor without this internal mismatch (both old name; separate TSM-001). V2.2 p31 actual §5.5.3.2 and p51 §11.1.2 DE/EN correction establish corrected global naming. VDV-301-2.3 tag and upstream master retain identical four-file V2.2 closure; no distinct later dedicated publication or official correction verified. Earlier 1.0/2.0 trees have no TrainSet files. No V2.4 tag found."
+        }
+      ],
+      "coverage": [
+        {
+          "version": "V2.1",
+          "authority": "official_release",
+          "coverage_status": "complete",
+          "scope_role": "predecessor_not_affected",
+          "pdf_locators": [
+            {
+              "source_id": "TRAINSET_V2.1",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.1 (05/2018)",
+              "document_version": "2.1",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/vdv-301-2-14-v2-1-sds-trainsetservices.pdfx",
+              "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+              "printed_pages": [
+                30
+              ],
+              "section": "5.5.3 GetTrainSetComposition / 5.5.3.2 Response",
+              "table": null,
+              "point_summary": "Response structure and embedded old global name; XSD group uses same old name, no internal discrepancy. TSM-001 separate."
+            }
+          ],
+          "xsd_locators": [
+            {
+              "file": "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+              "git_blob": "add9d1cb37e5759ff7a77855b239108d38373206",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently verified identical selected integration blob. Predecessor without this internal mismatch.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "element",
+              "component": "TrainSetManagementService.GetTrainSetComposition",
+              "xpath_hint": "/xs:schema/xs:element[@name='TrainSetManagementService.GetTrainSetComposition']",
+              "line_hint": "44",
+              "point_summary": "Historical global name matches local group; TSM-001 separate."
+            },
+            {
+              "file": "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+              "git_blob": "add9d1cb37e5759ff7a77855b239108d38373206",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently verified identical selected integration blob. Predecessor without this internal mismatch.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "group",
+              "component": "TrainSetManagementServiceOperations",
+              "xpath_hint": "/xs:schema/xs:group[@name='TrainSetManagementServiceOperations']/xs:sequence/xs:element[@name='TrainSetManagementService.GetTrainSetComposition']",
+              "line_hint": "19",
+              "point_summary": "Local name matches historical global name and shared response type."
+            },
+            {
+              "file": "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+              "git_blob": "add9d1cb37e5759ff7a77855b239108d38373206",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently verified identical selected integration blob. Predecessor without this internal mismatch.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema/xs:include",
+              "line_hint": "4–6",
+              "point_summary": "Exact TSI, Common and Enumerations dependencies."
+            },
+            {
+              "file": "IBIS-IP_TrainSetInformationService_V2.1.xsd",
+              "git_blob": "897f373e31b76aa23d8bc206854b042524e4c102",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently verified identical selected integration blob. Predecessor without this internal mismatch.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "complexType",
+              "component": "TrainSetInformationService.GetTrainSetCompositionResponseStructure",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='TrainSetInformationService.GetTrainSetCompositionResponseStructure']/xs:sequence",
+              "line_hint": "37–59",
+              "point_summary": "One flat sequence, default maxOccurs=1, CoachType and CoupledSide optional, five required fields."
+            },
+            {
+              "file": "IBIS-IP_common_V2.0.xsd",
+              "git_blob": "8608e3dcd665c197c34da7f6ec6af5a3758da164",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently verified identical selected integration blob. Predecessor without this internal mismatch.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema/xs:include",
+              "line_hint": null,
+              "point_summary": "Exact direct Common dependency, includes matching Enumerations."
+            },
+            {
+              "file": "IBIS-IP_Enumerations_V2.0.xsd",
+              "git_blob": "27e3c183b00381d959622d13c10543123af8eef6",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently verified identical selected integration blob. Predecessor without this internal mismatch.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Exact transitive Enumerations dependency."
+            }
+          ],
+          "coverage_note": "Predecessor without this internal mismatch, old global and local names match."
+        },
+        {
+          "version": "V2.2",
+          "authority": "official_release",
+          "coverage_status": "complete",
+          "scope_role": "first_and_last_affected_official",
+          "pdf_locators": [
+            {
+              "source_id": "TRAINSET_V2.2",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.2 (08/2019)",
+              "document_version": "2.2",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-14-sdes-v2-2-trainsetservices.pdfx",
+              "sha256": "c1946694a1809933a9a4a23adff1c551effdb0a2fbc6a7f7f68faec0b0c7bd6e",
+              "printed_pages": [
+                31
+              ],
+              "section": "5.5.3 GetTrainSetComposition / 5.5.3.2 Response",
+              "table": null,
+              "point_summary": "Response structure and corrected embedded global name; exact XSD group still uses old name. Flat diagram is TSM-003."
+            },
+            {
+              "source_id": "TRAINSET_V2.2",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.2 (08/2019)",
+              "document_version": "2.2",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-14-sdes-v2-2-trainsetservices.pdfx",
+              "sha256": "c1946694a1809933a9a4a23adff1c551effdb0a2fbc6a7f7f68faec0b0c7bd6e",
+              "printed_pages": [
+                51
+              ],
+              "section": "11 Versionshistorie / Version history / 11.1 Version 2.2 / 11.1.2 Technische Ergänzungen/Korrekturen / Technical Upgrade/Corrections",
+              "table": null,
+              "point_summary": "Independent German and English correction statements identify the corrected response name; no statement that every local element must match global or that the local group was fixed."
+            }
+          ],
+          "xsd_locators": [
+            {
+              "file": "IBIS-IP_TrainSetManagementService_V2.2.xsd",
+              "git_blob": "da9465d6683e3f7d54a546ab4a13739fb3c3e902",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "element",
+              "component": "TrainSetManagementService.GetTrainSetCompositionResponse",
+              "xpath_hint": "/xs:schema/xs:element[@name='TrainSetManagementService.GetTrainSetCompositionResponse']",
+              "line_hint": "44",
+              "point_summary": "Corrected global root, old name absent globally; group declaration still old."
+            },
+            {
+              "file": "IBIS-IP_TrainSetManagementService_V2.2.xsd",
+              "git_blob": "da9465d6683e3f7d54a546ab4a13739fb3c3e902",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "group",
+              "component": "TrainSetManagementServiceOperations",
+              "xpath_hint": "/xs:schema/xs:group[@name='TrainSetManagementServiceOperations']/xs:sequence/xs:element[@name='TrainSetManagementService.GetTrainSetComposition']",
+              "line_hint": "19",
+              "point_summary": "Local old-name declaration (xs:element name, not ref), uses same response type as corrected global; internal mismatch."
+            },
+            {
+              "file": "IBIS-IP_TrainSetManagementService_V2.2.xsd",
+              "git_blob": "da9465d6683e3f7d54a546ab4a13739fb3c3e902",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema/xs:include",
+              "line_hint": "4–6",
+              "point_summary": "Exact TSI, Common and Enumerations dependencies."
+            },
+            {
+              "file": "IBIS-IP_TrainSetInformationService_V2.2.xsd",
+              "git_blob": "7ab1f8f892bfcea2a8b8a055f07de92c143356f9",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "complexType",
+              "component": "TrainSetInformationService.GetTrainSetCompositionResponseStructure",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='TrainSetInformationService.GetTrainSetCompositionResponseStructure']/xs:sequence",
+              "line_hint": "37–41",
+              "point_summary": "SingleCoach minOccurs default 1, maxOccurs unbounded; sequence minOccurs 1."
+            },
+            {
+              "file": "IBIS-IP_common_V2.2.xsd",
+              "git_blob": "468fee6d177e7185dbcd5d3f90cfb114e29e01ae",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema/xs:include",
+              "line_hint": null,
+              "point_summary": "Exact direct Common dependency, includes matching Enumerations."
+            },
+            {
+              "file": "IBIS-IP_Enumerations_V2.2.xsd",
+              "git_blob": "2a23b512379b18e8f122ac1272cef8229fb86283",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Exact transitive Enumerations dependency."
+            },
+            {
+              "file": "IBIS-IP_TrainSetInformationService_V2.2.xsd",
+              "git_blob": "7ab1f8f892bfcea2a8b8a055f07de92c143356f9",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "complexType",
+              "component": "SingleCoachInATrainSet",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='SingleCoachInATrainSet']/xs:sequence",
+              "line_hint": "42–64",
+              "point_summary": "Seven fields of individual coach, CoachType and CoupledSide optional."
+            },
+            {
+              "file": "IBIS-IP_TrainSetInformationService_V2.2.xsd",
+              "git_blob": "7ab1f8f892bfcea2a8b8a055f07de92c143356f9",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.3, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.3",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Official 2.3 carries same corrected closure, not affected."
+            },
+            {
+              "file": "IBIS-IP_common_V2.2.xsd",
+              "git_blob": "468fee6d177e7185dbcd5d3f90cfb114e29e01ae",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.3, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.3",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Official 2.3 carries same corrected closure, not affected."
+            },
+            {
+              "file": "IBIS-IP_Enumerations_V2.2.xsd",
+              "git_blob": "2a23b512379b18e8f122ac1272cef8229fb86283",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.3, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.3",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Official 2.3 carries same corrected closure, not affected."
+            },
+            {
+              "file": "IBIS-IP_TrainSetManagementService_V2.2.xsd",
+              "git_blob": "da9465d6683e3f7d54a546ab4a13739fb3c3e902",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.3, independently verified identical selected integration blob. Affected exact V2.2 closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.3",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": "4–6, 19, 44",
+              "point_summary": "Identical V2.2 closure in official 2.3, same local/global mismatch persists."
+            }
+          ],
+          "coverage_note": "Official dedicated V2.2 (08/2019) first and last available affected TrainSet version: XSD global response line 44 corrected to GetTrainSetCompositionResponse; group line 19 retains GetTrainSetComposition, both same TSI response type. V2.1 (05/2018) is predecessor without this internal mismatch (both old name; separate TSM-001). V2.2 p31 actual §5.5.3.2 and p51 §11.1.2 DE/EN correction establish corrected global naming. VDV-301-2.3 tag and upstream master retain identical four-file V2.2 closure; no distinct later dedicated publication or official correction verified. Earlier 1.0/2.0 trees have no TrainSet files. No V2.4 tag found."
+        }
+      ],
+      "supporting_evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSM_002_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_TSM_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_REVIEW_TRAINSET_V22_TSD_002_004_TSM_002_003_2026-09-21.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSM_001_2026-11-28.md",
+        "tools/validate_trainset_ev104.py",
+        "EV160 source ZIP 10336466475 SHA256 30089b9d4f2c86dd57f8bb184844a428ee08e91b0d327517c84f6689ea231bfb and both PDF bytes/sizes independently rehashed; V2.1 p30 and V2.2 pp31,51 fresh local 180dpi renders visually inspected and identical hashes to prior TSM-001. Web screenshots cache-missed; no new raw PDF download.",
+        "EV162 ZIP 10339282538 SHA256 8083d5badea1af9922302b202f06c33f4961d53878dfbc5d84324a4e4d65a4a0 independently rehashed and ZIP integrity verified; ev104.log four context controls PASS; historical gate not rerun with changed prestate.",
+        "Eight exact closure blobs rechecked against official tags and selected integration; 2.3/master identical V2.2 closure; V1.0/2.0 recursive trees no TrainSet files, no 2.4 tag, VDV catalogue only dedicated 2.1/2.2. Permanent EV104 predecessor and group/standalone decisive controls added; full gate pending."
       ]
     }
   ]

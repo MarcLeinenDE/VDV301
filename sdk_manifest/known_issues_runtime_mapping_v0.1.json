@@ -4,7 +4,7 @@
   "state": "reviewed_inventory",
   "source_semantic_registry": {
     "path": "audit_registry/finding_semantic_classification_v0.1.json",
-    "git_blob": "3679f543409bf78af8cc7db040f60312fbe96b26",
+    "git_blob": "a0f20a2e239d5a2a107513a67a5476552fe3e5f6",
     "classification_state": "complete",
     "finding_count": 192
   },
@@ -2322,14 +2322,14 @@
         {
           "version": "V2.2",
           "authority": "official_release",
-          "xsd_profile": "official TrainSetManagementService V2.2 XSD route",
-          "note": "The global response root is corrected, while the operations group retains the old member name."
+          "xsd_profile": "IBIS-IP_TrainSetManagementService_V2.2.xsd + IBIS-IP_TrainSetInformationService_V2.2.xsd + IBIS-IP_common_V2.2.xsd + IBIS-IP_Enumerations_V2.2.xsd",
+          "note": "Official dedicated V2.2 (08/2019) first and last available affected TrainSet version: XSD global response line 44 corrected to GetTrainSetCompositionResponse; group line 19 retains GetTrainSetComposition, both same TSI response type. V2.1 (05/2018) is predecessor without this internal mismatch (both old name; separate TSM-001). V2.2 p31 actual §5.5.3.2 and p51 §11.1.2 DE/EN correction establish corrected global naming. VDV-301-2.3 tag and upstream master retain identical four-file V2.2 closure; no distinct later dedicated publication or official correction verified. Earlier 1.0/2.0 trees have no TrainSet files. No V2.4 tag found."
         }
       ],
       "trigger_descriptions": [
-        "selected profile is TSM V2.2",
-        "operation inventory is derived from TrainSetManagementServiceOperations",
-        "stale member conflicts with corrected global response root"
+        "exact selected official TrainSetManagementService V2.2 four-file closure (including identical VDV-301-2.3 release route); no filename-only selection or V2.1 back-application",
+        "operation inventory/resolver explicitly derives the GetTrainSetComposition response member from TrainSetManagementServiceOperations and observes the local/global identifier disagreement in that exact XSD",
+        "emit resolver/profile warning only; global standalone corrected response remains normative, local group validation remains independently normative in actual group context; no advisory merely from ordinary payload failure, no alias or name substitution"
       ],
       "diagnostic_source": {
         "registry": "audit_registry/finding_semantic_classification_v0.1.json",

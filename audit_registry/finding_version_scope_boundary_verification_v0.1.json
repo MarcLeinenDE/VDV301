@@ -20,8 +20,8 @@
     "baseline_locator_count": 70
   },
   "counts": {
-    "tracked_findings": 163,
-    "verified": 163,
+    "tracked_findings": 164,
+    "verified": 164,
     "pending_revalidation": 0
   },
   "next_pending_finding": null,
@@ -8993,6 +8993,40 @@
           "version": "V2.2",
           "role": "correction_boundary_not_affected",
           "language_status": "Shared EN body pp29,31 corrected global declaration; p51 DE/EN correction; identical 2.3 closure.",
+          "source_ids": [
+            "TRAINSET_V2.2"
+          ]
+        }
+      ]
+    },
+    {
+      "finding_id": "TSM-002",
+      "state": "verified",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSM_002_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_TSM_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_REVIEW_TRAINSET_V22_TSD_002_004_TSM_002_003_2026-09-21.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSM_001_2026-11-28.md",
+        "tools/validate_trainset_ev104.py",
+        "EV160 source ZIP 10336466475 SHA256 30089b9d4f2c86dd57f8bb184844a428ee08e91b0d327517c84f6689ea231bfb and both PDF bytes/sizes independently rehashed; V2.1 p30 and V2.2 pp31,51 fresh local 180dpi renders visually inspected and identical hashes to prior TSM-001. Web screenshots cache-missed; no new raw PDF download.",
+        "EV162 ZIP 10339282538 SHA256 8083d5badea1af9922302b202f06c33f4961d53878dfbc5d84324a4e4d65a4a0 independently rehashed and ZIP integrity verified; ev104.log four context controls PASS; historical gate not rerun with changed prestate.",
+        "Eight exact closure blobs rechecked against official tags and selected integration; 2.3/master identical V2.2 closure; V1.0/2.0 recursive trees no TrainSet files, no 2.4 tag, VDV catalogue only dedicated 2.1/2.2. Permanent EV104 predecessor and group/standalone decisive controls added; full gate pending."
+      ],
+      "note": "TSM-002 observed local/global identifier mismatch executable-confirmed, likely_xsd_defect/high; author intent not independently proven. V2.1 predecessor old global/local names match; V2.2 affected, same exact closure in 2.3 and master, no later correction known. Resolver/profile warning only on exact affected profile and group-derived operation inventory with detected mismatch; standalone corrected global and old local in actual group independently normative. No alias, production wrapper, protocol inference, XSD mutation, or runtime implementation. TSM-001/003 and contextual TSD-003 distinct.",
+      "scope_conclusion": "Official dedicated V2.2 (08/2019) first and last available affected TrainSet version: XSD global response line 44 corrected to GetTrainSetCompositionResponse; group line 19 retains GetTrainSetComposition, both same TSI response type. V2.1 (05/2018) is predecessor without this internal mismatch (both old name; separate TSM-001). V2.2 p31 actual §5.5.3.2 and p51 §11.1.2 DE/EN correction establish corrected global naming. VDV-301-2.3 tag and upstream master retain identical four-file V2.2 closure; no distinct later dedicated publication or official correction verified. Earlier 1.0/2.0 trees have no TrainSet files. No V2.4 tag found.",
+      "boundary_checks": [
+        {
+          "version": "V2.1",
+          "role": "predecessor_not_affected",
+          "language_status": "Shared EN body p30; exact global/local names match, TSM-001 separate.",
+          "source_ids": [
+            "TRAINSET_V2.1"
+          ]
+        },
+        {
+          "version": "V2.2",
+          "role": "first_and_last_affected_official",
+          "language_status": "Shared EN body p31 corrected global declaration; p51 DE/EN correction; same mismatch in identical 2.3/master closure, no later separate publication.",
           "source_ids": [
             "TRAINSET_V2.2"
           ]

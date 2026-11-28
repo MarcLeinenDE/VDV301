@@ -323,8 +323,117 @@ def run_tsd003() -> int:
     return failures
 
 
+
+def run_tsm002_boundary() -> int:
+    """Compare exact historical closures, real local declarations and global roots."""
+    import hashlib
+
+    failures = 0
+    pins = {
+    "2.1": [
+        [
+            "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+            "add9d1cb37e5759ff7a77855b239108d38373206"
+        ],
+        [
+            "IBIS-IP_TrainSetInformationService_V2.1.xsd",
+            "897f373e31b76aa23d8bc206854b042524e4c102"
+        ],
+        [
+            "IBIS-IP_common_V2.0.xsd",
+            "8608e3dcd665c197c34da7f6ec6af5a3758da164"
+        ],
+        [
+            "IBIS-IP_Enumerations_V2.0.xsd",
+            "27e3c183b00381d959622d13c10543123af8eef6"
+        ]
+    ],
+    "2.2": [
+        [
+            "IBIS-IP_TrainSetManagementService_V2.2.xsd",
+            "da9465d6683e3f7d54a546ab4a13739fb3c3e902"
+        ],
+        [
+            "IBIS-IP_TrainSetInformationService_V2.2.xsd",
+            "7ab1f8f892bfcea2a8b8a055f07de92c143356f9"
+        ],
+        [
+            "IBIS-IP_common_V2.2.xsd",
+            "468fee6d177e7185dbcd5d3f90cfb114e29e01ae"
+        ],
+        [
+            "IBIS-IP_Enumerations_V2.2.xsd",
+            "2a23b512379b18e8f122ac1272cef8229fb86283"
+        ]
+    ]
+}
+    old = "TrainSetManagementService.GetTrainSetComposition"
+    corrected = old + "Response"
+    response_type = "TrainSetInformationService.GetTrainSetCompositionResponseStructure"
+
+    def check(ok, label):
+        nonlocal failures
+        print(("OK  " if ok else "ERR ") + "TSM002-boundary: " + label)
+        failures += not ok
+
+    for version, files in pins.items():
+        for filename, expected in files:
+            raw = (ROOT / filename).read_bytes()
+            actual = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+            check(actual == expected, f"V{version} exact Git blob {filename}")
+        filename = files[0][0]
+        tree = parse_xsd(filename)
+        globals_ = {e.get("name"): e.get("type") for e in tree.xpath("/xs:schema/xs:element", namespaces=NS)}
+        group = tree.xpath("/xs:schema/xs:group[@name='TrainSetManagementServiceOperations']/xs:sequence/xs:element", namespaces=NS)
+        local = [e for e in group if e.get("name") == old]
+        expected_global = old if version == "2.1" else corrected
+        absent_global = corrected if version == "2.1" else old
+        check(globals_.get(expected_global) == response_type and absent_global not in globals_,
+              f"V{version} exact global response name/type")
+        check(len(local) == 1 and local[0].get("type") == response_type and local[0].get("ref") is None
+              and not any(e.get("name") == corrected for e in group),
+              f"V{version} old locally named member, same response type, not a global ref")
+        check((expected_global != old) == (version == "2.2"),
+              f"V{version} predecessor/affected distinction")
+
+        def composition(name):
+            xml = management_composition_element(name)
+            return xml.replace("<SingleCoach>", "").replace("</SingleCoach>", "") if version == "2.1" else xml
+
+        def group_payload(name):
+            xml = management_group_payload(name)
+            return xml.replace("<SingleCoach>", "").replace("</SingleCoach>", "") if version == "2.1" else xml
+
+        schema = compile_xsd(filename)
+        check(schema.validate(etree.fromstring(composition(expected_global).encode())),
+              f"V{version} standalone expected global root accepted")
+        node = etree.fromstring(composition(absent_global).encode())
+        invalid = not schema.validate(node)
+        error = schema.error_log.last_error
+        check(invalid and error is not None and error.type_name == "SCHEMAV_CVC_ELT_1"
+              and absent_global in error.message,
+              f"V{version} wrong standalone name rejected for missing global declaration")
+        tmp, harness = temp_harness(filename, """<xs:element name="TestTrainSetManagementOperations">
+  <xs:complexType><xs:group ref="TrainSetManagementServiceOperations"/></xs:complexType>
+</xs:element>""")
+        try:
+            group_schema = etree.XMLSchema(etree.parse(str(harness)))
+            check(group_schema.validate(etree.fromstring(group_payload(old).encode())),
+                  f"V{version} actual local group accepts old member")
+            invalid = not group_schema.validate(etree.fromstring(group_payload(corrected).encode()))
+            error = group_schema.error_log.last_error
+            check(invalid and error is not None and error.type_name == "SCHEMAV_ELEMENT_CONTENT"
+                  and corrected in error.message and old in error.message,
+                  f"V{version} actual local group rejects corrected member and expects old member")
+        finally:
+            tmp.cleanup()
+    if not failures:
+        print("PASSED: TSM-002 exact predecessor and affected local/global boundary")
+    return failures
+
+
 def main() -> int:
-    failures = run_tsm002() + run_tsd003()
+    failures = run_tsm002() + run_tsm002_boundary() + run_tsd003()
     if failures:
         print(f"\nFAILED: {failures} EV-104 check(s) did not match expectation")
         return 1
