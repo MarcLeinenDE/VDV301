@@ -11,3 +11,5 @@ V2.4 live visible page 16 §3.10.2 Table 8: RouteDeviation 0:1, RouteDirectionEn
 Requested TVS_V2.1 p16, pin 676c05d7615f2f2ce95ec4eb085428cb0c970a4226809566e8968200df69988d (752652 bytes), parent d271542d998ce7836071ae34baee804676996f3a. Pending visual verification.
 
 Requested TVS_V2.2 p16, pin 1915a1b12c24386e9a8ab5638fd88af6a442b5e42586b7b2d48f03e9a4205083 (785931 bytes), parent 2ca6650c44850b6f69d92c6502b2168c7300d9be. Pending visual verification.
+
+Requested TVS_V2.3 p16, pin 74d9fd279e13f2661be24319c414ef9128b61c8fc6f30ea62b63f92f94ddbff4 (404383 bytes), parent e45d6bf0ed3fed05dc56066fe782e1dddb1dc6c1. Pending visual verification.
