@@ -330,8 +330,88 @@ def run_tsd001_boundary() -> int:
         print("PASSED: TSD-001 exact V2.1/V2.2 parameterised subscription boundary")
     return failures
 
+
+def run_tsi001_boundary() -> int:
+    """Prove the corrected official release, without back-applying it."""
+    import hashlib
+
+    failures = 0
+    print("\nTSI-001 - exact V2.1/V2.2 composition cardinality boundary")
+    pins = {
+    "2.1": [
+        [
+            "IBIS-IP_TrainSetInformationService_V2.1.xsd",
+            "897f373e31b76aa23d8bc206854b042524e4c102"
+        ],
+        [
+            "IBIS-IP_common_V2.0.xsd",
+            "8608e3dcd665c197c34da7f6ec6af5a3758da164"
+        ],
+        [
+            "IBIS-IP_Enumerations_V2.0.xsd",
+            "27e3c183b00381d959622d13c10543123af8eef6"
+        ]
+    ],
+    "2.2": [
+        [
+            "IBIS-IP_TrainSetInformationService_V2.2.xsd",
+            "7ab1f8f892bfcea2a8b8a055f07de92c143356f9"
+        ],
+        [
+            "IBIS-IP_common_V2.2.xsd",
+            "468fee6d177e7185dbcd5d3f90cfb114e29e01ae"
+        ],
+        [
+            "IBIS-IP_Enumerations_V2.2.xsd",
+            "2a23b512379b18e8f122ac1272cef8229fb86283"
+        ]
+    ]
+}
+    schemas = {}
+    for version, files in pins.items():
+        for filename, expected in files:
+            raw = (ROOT / filename).read_bytes()
+            actual = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+            ok = actual == expected
+            print(("OK  " if ok else "ERR ") + f"TSI001-boundary {version} exact Git blob {filename}")
+            failures += not ok
+        schemas[version] = compile_schema(files[0][0])
+
+    root = "TrainSetInformationService.GetTrainSetCompositionResponse"
+    def payload(content):
+        return f"<{root}>{content}</{root}>"
+    first = coach_fields("coach-1", 1, "Master")
+    second = coach_fields("coach-2", 2, "Slave")
+    wrapped1 = f"<SingleCoach>{first}</SingleCoach>"
+    wrapped2 = f"<SingleCoach>{second}</SingleCoach>"
+    cases = [
+        ("2.1", first, True, "first flat coach valid"),
+        ("2.1", second, True, "second flat coach independently valid"),
+        ("2.1", first + second, False, "two flat coaches rejected"),
+        ("2.1", wrapped1, False, "later SingleCoach wrapper rejected"),
+        ("2.1", wrapped1 + wrapped2, False, "later multi-coach wrappers rejected"),
+        ("2.2", wrapped1, True, "corrected one SingleCoach valid"),
+        ("2.2", wrapped1 + wrapped2, True, "corrected two SingleCoach valid"),
+        ("2.2", "", False, "zero SingleCoach rejected"),
+        ("2.2", first, False, "historical flat shape rejected"),
+        ("2.2", first + second, False, "two historical flat records rejected"),
+        ("2.2", wrapped1 + "<SingleCoach/>", False, "malformed second SingleCoach rejected"),
+    ]
+    for version, content, expected, label in cases:
+        failures += not validate(schemas[version], payload(content), expected,
+                                 f"TSI001-boundary V{version}: {label}")
+    schema21 = schemas["2.1"]
+    schema21.validate(etree.fromstring(payload(first + second).encode()))
+    err = schema21.error_log.last_error
+    ok = err is not None and err.type_name == "SCHEMAV_ELEMENT_CONTENT" and "CoachNumber" in err.message and "not expected" in err.message
+    print(("OK  " if ok else "ERR ") + "TSI001-boundary decisive second CoachNumber extra-content rejection")
+    failures += not ok
+    if not failures:
+        print("PASSED: TSI-001 exact V2.1/V2.2 cardinality correction boundary")
+    return failures
+
 def main() -> int:
-    failures = run_tsi001() + run_tsm001() + run_tsd001() + run_tsd001_boundary()
+    failures = run_tsi001() + run_tsi001_boundary() + run_tsm001() + run_tsd001() + run_tsd001_boundary()
     if failures:
         print(f"\nFAILED: {failures} EV-109 check(s) did not match expectation")
         return 1

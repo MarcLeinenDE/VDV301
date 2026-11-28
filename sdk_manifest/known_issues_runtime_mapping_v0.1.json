@@ -4,7 +4,7 @@
   "state": "reviewed_inventory",
   "source_semantic_registry": {
     "path": "audit_registry/finding_semantic_classification_v0.1.json",
-    "git_blob": "40e193a367e10f959fa02c67e80899b98b6d9fe1",
+    "git_blob": "b46935cd177ed95330e41c587d39385ba403bfbf",
     "classification_state": "complete",
     "finding_count": 192
   },
@@ -2266,20 +2266,14 @@
         {
           "version": "V2.1",
           "authority": "official_release",
-          "xsd_profile": "IBIS-IP_TrainSetInformationService_V2.1.xsd + selected Common/Enumerations dependencies",
-          "note": "The official V2.1 writing requires a sequence of coach data sets, one per coach, while the exact V2.1 response structure contains only one flat non-repeating coach-field sequence."
-        },
-        {
-          "version": "V2.2 correction history",
-          "authority": "official_release",
-          "xsd_profile": "IBIS-IP_TrainSetInformationService_V2.2.xsd",
-          "note": "V2.2 introduces a repeatable SingleCoach wrapper with maxOccurs=unbounded. This is correction-history evidence only and is not substituted into V2.1 validation."
+          "xsd_profile": "IBIS-IP_TrainSetInformationService_V2.1.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd",
+          "note": "V2.1 (05/2018) first/last affected dedicated release: pp24–25 §4.5.1.2 requires one data set per coach, yet embedded diagram and exact XSD show a single flat non-repeatable sequence. V2.2 (08/2019) pp24–25 and explicit bilingual history p51 §11.1.2 correct the model with SingleCoach 1..unbounded of type SingleCoachInATrainSet. Correction boundary only, not affected/runtime scope. Official 2.3 tag retains exact corrected three-file closure. No TrainSet schema in official 1.0/2.0 trees; catalogue previously checked. Shared English technical body, bilingual correction history. TSM-001 root identity and TSM-003 stale management diagram remain distinct."
         }
       ],
       "trigger_descriptions": [
-        "selected profile is TrainSetInformationService V2.1",
-        "XSD validation rejects GetTrainSetCompositionResponse when the payload attempts to carry a second coach data set",
-        "the failure is attributable to the absence of a repeatable coach wrapper or repeatable coach fields in the exact V2.1 schema"
+        "exact selected official TrainSetInformationService V2.1 three-file dependency closure; no filename-only selection or later-profile back-application",
+        "selected XSD result invalid in exactly global TrainSetInformationService.GetTrainSetCompositionResponse context",
+        "complete first independently V2.1-valid flat coach record followed by an otherwise independently V2.1-valid second flat coach record, with decisive extra-content rejection at start of second record; unrelated field/value/order errors, invented wrappers, other roots and V2.2 excluded"
       ],
       "diagnostic_source": {
         "registry": "audit_registry/finding_semantic_classification_v0.1.json",

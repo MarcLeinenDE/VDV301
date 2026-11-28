@@ -9,8 +9,8 @@
   "frozen_structural_entry_count": 40,
   "block_new_structural_progress_until_complete": false,
   "counts": {
-    "tracked_findings": 161,
-    "verified_current_standard": 161,
+    "tracked_findings": 162,
+    "verified_current_standard": 162,
     "pending_current_standard": 0
   },
   "entries": [
@@ -1868,6 +1868,22 @@
         "All seven cross-release XSD file blobs rechecked against exact selected branch and official 2.1/2.2 tags; V2.2 service/Common/Enum also identical in official 2.3 tag."
       ],
       "note": "TSD-004 V2.2-only wrong event type reference confirmed; V2.1 predecessor lacks erroneous sentence and service-specific Subscribe event roots, TSD-001 separate. V2.2 p40 incorrectly names TripRef event structure for TripInformation; p38 parallel and p39 correct Retrieve response disprove intentional interchangeability. 2.3 exact V2.2 closure. EV104 permanent positive/negative controls and decisive expected TripInformation error rechecked. Reviewed advisory narrowed to exact global SubscribeTripInformationResponse event root and otherwise TripRef-valid body; no Retrieve response, local acknowledgement, arbitrary malformed body, aliases or runtime implementation. No XSD changes."
+    },
+    {
+      "finding_id": "TSI-001",
+      "state": "verified_current_standard",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSI_001_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_TSI_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_REVIEW_TRAINSET_V21_TSI_001_TSM_001_2026-09-21.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_001_2026-11-28.md",
+        "tools/validate_trainset_v21_ev109.py",
+        "EV160 source ZIP 10336466475 SHA256 30089b9d4f2c86dd57f8bb184844a428ee08e91b0d327517c84f6689ea231bfb verified ZIP and both PDF bytes/sizes; five fresh local PyMuPDF 1.26.7 180dpi renders visually inspected: V2.1 pp24–25, V2.2 pp24–25,51. No new raw official URL download.",
+        "EV161 independent validation run 34822675019 artifact 10339022101 SHA256 705aa436963a49f4478099f884b63d19d14f02f79a18c3cde89603ecb31fced8 independently rehashed and ZIP verified; EV109/EV161 logs show single valid, second rejected, corrected wrapper static; root pool PASS. Existing EV161 historical prestate gate not rerun.",
+        "Official tags 1.0/2.0 exact recursive trees no TrainSet files; six exact dependency blobs independently equal selected integration and official 2.1/2.2 tags; 2.3 exact corrected closure. Earlier catalogue TSD-001. No duplicate identity; TSM-001 same type but separate root naming issue, TSM-003 separate management PDF stale diagram. Same correction-history scope pattern in TSM-001 queued for its own next block.",
+        "EV109 additional tests include corrected-profile positive/negative controls and strict historical counterexamples; no synthetic root or production change; full gate pending."
+      ],
+      "note": "TSI-001 cross_artifact_mismatch confirmed, affected exact V2.1 only; V2.2 removed from both affected semantic/runtime scope (previous correction-history entry preserved in historical evidence and explicit correction lane). Visible pp24–25 in both releases and bilingual p51 correction verified. Single flat record accepted V2.1, two flat records rejected; V2.2 SingleCoach wrappers allow one or multiple, reject zero and flat shapes, V2.1 rejects later wrapper. No XSD mutation, no runtime implementation; advisory on exact V2.1 TSI global response only when complete valid first and otherwise valid second flat coach data set cause decisive unexpected extra coach-field error. No generic malformed payload or TSM root diagnostic."
     }
   ]
 }

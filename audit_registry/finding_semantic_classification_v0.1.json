@@ -16188,14 +16188,8 @@
         {
           "version": "V2.1",
           "authority": "official_release",
-          "xsd_profile": "IBIS-IP_TrainSetInformationService_V2.1.xsd + selected Common/Enumerations dependencies",
-          "note": "The official V2.1 writing requires a sequence of coach data sets, one per coach, while the exact V2.1 response structure contains only one flat non-repeating coach-field sequence."
-        },
-        {
-          "version": "V2.2 correction history",
-          "authority": "official_release",
-          "xsd_profile": "IBIS-IP_TrainSetInformationService_V2.2.xsd",
-          "note": "V2.2 introduces a repeatable SingleCoach wrapper with maxOccurs=unbounded. This is correction-history evidence only and is not substituted into V2.1 validation."
+          "xsd_profile": "IBIS-IP_TrainSetInformationService_V2.1.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd",
+          "note": "V2.1 (05/2018) first/last affected dedicated release: pp24–25 §4.5.1.2 requires one data set per coach, yet embedded diagram and exact XSD show a single flat non-repeatable sequence. V2.2 (08/2019) pp24–25 and explicit bilingual history p51 §11.1.2 correct the model with SingleCoach 1..unbounded of type SingleCoachInATrainSet. Correction boundary only, not affected/runtime scope. Official 2.3 tag retains exact corrected three-file closure. No TrainSet schema in official 1.0/2.0 trees; catalogue previously checked. Shared English technical body, bilingual correction history. TSM-001 root identity and TSM-003 stale management diagram remain distinct."
         }
       ],
       "review_state": "manually_reviewed",
@@ -16228,11 +16222,11 @@
         },
         {
           "type": "executable_validation",
-          "note": "EV-109 and EV-161 confirm that one flat V2.1 coach record validates while a second documented coach record is rejected."
+          "note": "Historical EV109 and EV161 verify V2.1 positive single and negative two flat records. Permanent EV109 extended with executable V2.2 one/two wrapped coaches positive, zero/flat negative, V2.1 later wrapper negative, individually valid second flat record and decisive extra content control, exact six closure pins. Pending full gate."
         },
         {
           "type": "later_official_correction",
-          "note": "V2.2 introduces SingleCoach of type SingleCoachInATrainSet with maxOccurs=unbounded, matching the documented multi-coach concept but serving only as correction-history evidence for the V2.1 finding."
+          "note": "Visible V2.2 pp24–25 §4.5.1.2 revised prose and diagrams and p51 §11.1.2 independent DE/EN history explicitly correct the inability to transmit several coaches; XSD lines 37–64 SingleCoach 1..unbounded, exact 2.3 closure identical. Correction boundary only."
         },
         {
           "type": "technical_inference",
@@ -16256,9 +16250,9 @@
       "runtime_match": {
         "state": "reviewed",
         "candidate_triggers": [
-          "selected profile is TrainSetInformationService V2.1",
-          "XSD validation rejects GetTrainSetCompositionResponse when the payload attempts to carry a second coach data set",
-          "the failure is attributable to the absence of a repeatable coach wrapper or repeatable coach fields in the exact V2.1 schema"
+          "exact selected official TrainSetInformationService V2.1 three-file dependency closure; no filename-only selection or later-profile back-application",
+          "selected XSD result invalid in exactly global TrainSetInformationService.GetTrainSetCompositionResponse context",
+          "complete first independently V2.1-valid flat coach record followed by an otherwise independently V2.1-valid second flat coach record, with decisive extra-content rejection at start of second record; unrelated field/value/order errors, invented wrappers, other roots and V2.2 excluded"
         ]
       },
       "source_references": [
@@ -16286,9 +16280,14 @@
           "kind": "xsd",
           "reference": "IBIS-IP_TrainSetInformationService_V2.2.xsd @ 7ab1f8f892bfcea2a8b8a055f07de92c143356f9",
           "note": "Correction-history evidence: repeatable SingleCoach wrapper with maxOccurs=unbounded."
+        },
+        {
+          "kind": "review",
+          "reference": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSI_001_2026-11-28.md",
+          "note": "Visible body, exact upstream closure, affected-scope correction and executable corrected boundary."
         }
       ],
-      "notes": "Confirmed V2.1 PDF/XSD cardinality mismatch. V2.2 is explanatory correction history only; no schema substitution or wrapper synthesis is introduced. Runtime-mapping review 2026-09-21: reviewed for exact official V2.1 profile only; later V2.2 correction remains explanatory evidence and is never back-applied."
+      "notes": "TSI-001 cross_artifact_mismatch confirmed, affected exact V2.1 only; V2.2 removed from both affected semantic/runtime scope (previous correction-history entry preserved in historical evidence and explicit correction lane). Visible pp24–25 in both releases and bilingual p51 correction verified. Single flat record accepted V2.1, two flat records rejected; V2.2 SingleCoach wrappers allow one or multiple, reject zero and flat shapes, V2.1 rejects later wrapper. No XSD mutation, no runtime implementation; advisory on exact V2.1 TSI global response only when complete valid first and otherwise valid second flat coach data set cause decisive unexpected extra coach-field error. No generic malformed payload or TSM root diagnostic."
     },
     {
       "finding_id": "TSM-001",
