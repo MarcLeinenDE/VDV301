@@ -9,8 +9,8 @@
   "frozen_structural_entry_count": 40,
   "block_new_structural_progress_until_complete": false,
   "counts": {
-    "tracked_findings": 162,
-    "verified_current_standard": 162,
+    "tracked_findings": 163,
+    "verified_current_standard": 163,
     "pending_current_standard": 0
   },
   "entries": [
@@ -1884,6 +1884,21 @@
         "EV109 additional tests include corrected-profile positive/negative controls and strict historical counterexamples; no synthetic root or production change; full gate pending."
       ],
       "note": "TSI-001 cross_artifact_mismatch confirmed, affected exact V2.1 only; V2.2 removed from both affected semantic/runtime scope (previous correction-history entry preserved in historical evidence and explicit correction lane). Visible pp24–25 in both releases and bilingual p51 correction verified. Single flat record accepted V2.1, two flat records rejected; V2.2 SingleCoach wrappers allow one or multiple, reject zero and flat shapes, V2.1 rejects later wrapper. No XSD mutation, no runtime implementation; advisory on exact V2.1 TSI global response only when complete valid first and otherwise valid second flat coach data set cause decisive unexpected extra coach-field error. No generic malformed payload or TSM root diagnostic."
+    },
+    {
+      "finding_id": "TSM-001",
+      "state": "verified_current_standard",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSM_001_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_TSM_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_REVIEW_TRAINSET_V21_TSI_001_TSM_001_2026-09-21.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_001_2026-11-28.md",
+        "tools/validate_trainset_v21_ev109.py",
+        "EV160 source ZIP 10336466475 SHA256 30089b9d4f2c86dd57f8bb184844a428ee08e91b0d327517c84f6689ea231bfb and both PDF bytes/sizes independently verified; five fresh local PyMuPDF 1.26.7 180dpi renders visually inspected: V2.1 pp28,30; V2.2 pp29,31,51. Web screenshots cache-missed; no new raw PDF download.",
+        "EV162 artifact 10339282538 SHA256 8083d5badea1af9922302b202f06c33f4961d53878dfbc5d84324a4e4d65a4a0 independently rehashed and ZIP integrity verified; archived EV109 old valid/corrected absent with SCHEMAV_CVC_ELT_1 and EV104 corrected valid/old globally absent, stale local group distinct. Historical gate not rerun with changed prestate.",
+        "Eight exact closure blobs independently equal selected integration and official 2.1/2.2 tags; 2.3 identical corrected closure. Exact 1.0/2.0 trees no TrainSet files. Earlier catalogue TSD-001. Permanent EV109 boundary tests added; current full gate pending."
+      ],
+      "note": "TSM-001 confirmed historical XSD identifier defect; exact V2.1 only. V2.2 correction-history entry removed from affected semantic/runtime scope, retained as correction evidence. Global name distinct from local group and shared response type. Advisory only for decisive missing-global-declaration error at exact V2.1 corrected-name root with otherwise valid V2.1 flat content. No alias, schema substitution, runtime implementation, or live test. TSM-002 and TSM-003 remain separate."
     }
   ]
 }

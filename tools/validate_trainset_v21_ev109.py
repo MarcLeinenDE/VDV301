@@ -410,8 +410,107 @@ def run_tsi001_boundary() -> int:
         print("PASSED: TSI-001 exact V2.1/V2.2 cardinality correction boundary")
     return failures
 
+
+def run_tsm001_boundary() -> int:
+    """Prove exact global root correction, not the stale local group."""
+    import hashlib
+
+    failures = 0
+    pins = {
+    "2.1": [
+        [
+            "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+            "add9d1cb37e5759ff7a77855b239108d38373206"
+        ],
+        [
+            "IBIS-IP_TrainSetInformationService_V2.1.xsd",
+            "897f373e31b76aa23d8bc206854b042524e4c102"
+        ],
+        [
+            "IBIS-IP_common_V2.0.xsd",
+            "8608e3dcd665c197c34da7f6ec6af5a3758da164"
+        ],
+        [
+            "IBIS-IP_Enumerations_V2.0.xsd",
+            "27e3c183b00381d959622d13c10543123af8eef6"
+        ]
+    ],
+    "2.2": [
+        [
+            "IBIS-IP_TrainSetManagementService_V2.2.xsd",
+            "da9465d6683e3f7d54a546ab4a13739fb3c3e902"
+        ],
+        [
+            "IBIS-IP_TrainSetInformationService_V2.2.xsd",
+            "7ab1f8f892bfcea2a8b8a055f07de92c143356f9"
+        ],
+        [
+            "IBIS-IP_common_V2.2.xsd",
+            "468fee6d177e7185dbcd5d3f90cfb114e29e01ae"
+        ],
+        [
+            "IBIS-IP_Enumerations_V2.2.xsd",
+            "2a23b512379b18e8f122ac1272cef8229fb86283"
+        ]
+    ]
+}
+    old = "TrainSetManagementService.GetTrainSetComposition"
+    corrected = old + "Response"
+    response_type = "TrainSetInformationService.GetTrainSetCompositionResponseStructure"
+    schemas = {}
+    def check(ok, label):
+        nonlocal failures
+        print(("OK  " if ok else "ERR ") + "TSM001-boundary: " + label)
+        failures += not ok
+    for version, files in pins.items():
+        for filename, expected in files:
+            raw = (ROOT / filename).read_bytes()
+            actual = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+            check(actual == expected, f"V{version} exact Git blob {filename}")
+        name = files[0][0]
+        tree = parse(name)
+        schemas[version] = compile_schema(name)
+        globals_ = {e.get("name"): e.get("type") for e in tree.xpath("/xs:schema/xs:element", namespaces=NS)}
+        group = {e.get("name"): e.get("type") for e in tree.xpath("/xs:schema/xs:group[@name='TrainSetManagementServiceOperations']/xs:sequence/xs:element", namespaces=NS)}
+        check(globals_.get(old if version == "2.1" else corrected) == response_type,
+              f"V{version} exact global response type/name")
+        check((corrected if version == "2.1" else old) not in globals_,
+              f"V{version} other root absent globally")
+        check(group.get(old) == response_type and corrected not in group,
+              f"V{version} old local member remains (V2.2 separate TSM-002)")
+    first = coach_fields("coach-1", 1, "Master")
+    second = coach_fields("coach-2", 2, "Slave")
+    wrapped = f"<SingleCoach>{first}</SingleCoach>"
+    two = wrapped + f"<SingleCoach>{second}</SingleCoach>"
+    def xml(root, content):
+        return f"<{root}>{content}</{root}>"
+    cases = [
+        ("2.1", old, first, True, "historical global root + flat content"),
+        ("2.1", corrected, first, False, "corrected name absent globally"),
+        ("2.1", old, wrapped, False, "later wrapper rejected under historical root"),
+        ("2.1", old, "", False, "malformed historical content rejected"),
+        ("2.2", corrected, wrapped, True, "corrected root + one wrapped coach"),
+        ("2.2", corrected, two, True, "corrected root + two wrapped coaches"),
+        ("2.2", old, wrapped, False, "stale local name absent globally"),
+        ("2.2", corrected, first, False, "flat diagram shape rejected (separate TSM-003)"),
+        ("2.2", corrected, "", False, "missing required wrapper rejected"),
+    ]
+    for version, root, content, expected, label in cases:
+        failures += not validate(schemas[version], xml(root, content), expected,
+                                 f"TSM001-boundary V{version}: {label}")
+    for version, root, content in [("2.1", corrected, first), ("2.2", old, wrapped)]:
+        schema = schemas[version]
+        schema.validate(etree.fromstring(xml(root, content).encode()))
+        err = schema.error_log.last_error
+        check(err is not None and err.type_name == "SCHEMAV_CVC_ELT_1" and root in err.message,
+              f"V{version} decisive missing global declaration")
+    if not failures:
+        print("PASSED: TSM-001 exact V2.1/V2.2 global response-name correction boundary")
+    return failures
+
+
 def main() -> int:
-    failures = run_tsi001() + run_tsi001_boundary() + run_tsm001() + run_tsd001() + run_tsd001_boundary()
+    failures = run_tsi001() + run_tsi001_boundary() + run_tsm001() + run_tsm001_boundary() + run_tsd001() + run_tsd001_boundary()
     if failures:
         print(f"\nFAILED: {failures} EV-109 check(s) did not match expectation")
         return 1
