@@ -4,7 +4,7 @@
   "state": "reviewed_inventory",
   "source_semantic_registry": {
     "path": "audit_registry/finding_semantic_classification_v0.1.json",
-    "git_blob": "859ee2c886b787c587772151747a4eb276c08e75",
+    "git_blob": "4e9548edfaca7c793d744ea39fa4f9851f954ee9",
     "classification_state": "complete",
     "finding_count": 192
   },
@@ -2401,9 +2401,9 @@
         }
       ],
       "trigger_descriptions": [
-        "XSD validation failure at VehicleData.RouteDeviation",
-        "value belongs to RouteDirectionEnumeration but not RouteDeviationEnumeration",
-        "selected profile is an affected TVS version"
+        "exact selected affected TVS profile and closure contains RouteDirectionEnumeration (official V2.2, official V2.3 via V2.2, explicitly selected candidate/integration V2.4); official V2.1 lacks that type and must not import later values",
+        "exact global TicketValidationService.GetVehicleDataResponse / VehicleData / RouteDeviation; sole decisive XSD enumeration error on that element, value in selected RouteDirectionEnumeration but not RouteDeviationEnumeration",
+        "preserve invalid result; no advisory for unknown/case variants, omission, valid deviation values, wrong root or additional/unrelated structure errors; no automatic alias or value normalization"
       ],
       "diagnostic_source": {
         "registry": "audit_registry/finding_semantic_classification_v0.1.json",

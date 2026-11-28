@@ -283,7 +283,7 @@ def main() -> int:
             errors = list(schema.error_log)
             # Strictly decisive enumeration error at exact global response path.
             value = doc.findtext("./VehicleData/RouteDeviation")
-            predicate = (not actual and has_direction and doc.tag == vehicle_root and
+            predicate = (not actual and has_direction and version != "2.3" and doc.tag == vehicle_root and
                          value in dr - dv and len(errors) == 1 and
                          errors[0].type_name == "SCHEMAV_CVC_ENUMERATION_VALID" and
                          errors[0].path == expected_path)
@@ -294,7 +294,7 @@ def main() -> int:
         for value in sorted(allowed):
             check(payload(value), True, False, value)
         for value in sorted(directions):
-            check(payload(value), False, has_direction, value)
+            check(payload(value), False, has_direction and version != "2.3", value)
         for value in ("Onroute", "forward", "NOT_A_ROUTE_DEVIATION", ""):
             check(payload(value), False, False, repr(value))
         check(payload("Forward", vehicle_ref=False), False, False, "unrelated required field missing")
@@ -303,7 +303,7 @@ def main() -> int:
         check(f"<{vehicle_root}><OperationErrorMessage><Value>test</Value></OperationErrorMessage></{vehicle_root}>",
               True, False, "valid error response branch")
     # Official V2.3 routes to the V2.2 lane above; the separate V2.3-named
-    # candidate is tested independently and does not create official authority.
+    # candidate is tested independently and excluded from this advisory scope.
 
 
     # DRTVS21-001: both CurrentTripRef occurrences use exact NMTOKEN.

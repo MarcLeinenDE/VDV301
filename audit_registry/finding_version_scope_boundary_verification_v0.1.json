@@ -20,8 +20,8 @@
     "baseline_locator_count": 70
   },
   "counts": {
-    "tracked_findings": 166,
-    "verified": 166,
+    "tracked_findings": 167,
+    "verified": 167,
     "pending_revalidation": 0
   },
   "next_pending_finding": null,
@@ -9112,6 +9112,57 @@
           "version": "V2.4",
           "role": "first_and_last_available_affected_candidate_schema_context",
           "language_status": "German and English operation list, foreword and functional upgrade agree; technical body English.",
+          "source_ids": [
+            "TVS_V2.4"
+          ]
+        }
+      ]
+    },
+    {
+      "finding_id": "TVS-002",
+      "state": "verified",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TVS_002_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_TVS_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/TICKET_VALIDATION_SERVICE_FINDINGS_REGISTER_ADDENDUM.md",
+        "tools/validate_tvs_v24_ev115.py",
+        "V2.1 render 46198122520 artifact 15283744346",
+        "V2.2 render 46198132408 artifact 15283624621",
+        "V2.3 render 46198144492 artifact 15284114435",
+        "V2.4 render 46198153744 artifact 15284069692",
+        "Initial full payload gate 46198376150 artifact 15285155116"
+      ],
+      "note": "TVS-002 confirmed_pdf_defect, error_with_advisory, reviewed_not_implemented. All four document editions affected. Specific advisory requires exact scoped selected closure with direction enum present, sole decisive enum rejection at global GetVehicleDataResponse/VehicleData/RouteDeviation, value in direction but not deviation. V2.1 no later-value inference; V2.3-named candidate not automatically official scope; wrong roots and unrelated errors excluded. No alias, XSD change or runtime implementation.",
+      "scope_conclusion": "V2.1 first available affected official PDF and V2.2/V2.3 official PDF persist; V2.4 last available affected official PDF with candidate/integration executable closure and incomplete upstream structural correspondence. All four p16 §3.10.2 Table 8 have RouteDeviation 0:1 wrongly typed RouteDirectionEnumeration. V2.1 selected Enums V1.0 lacks the wrong enum; V2.2/V2.3 exact V2.2 and candidate V2.4 define a distinct direction enum. No later correction or official V2.4 tag established in TVS-001 catalogue/authority checks.",
+      "boundary_checks": [
+        {
+          "version": "V2.1",
+          "role": "first_available_affected_official_version",
+          "language_status": "Shared EN technical body p16 §3.10.2 Table 8, wrong type; no independent German table inferred.",
+          "source_ids": [
+            "TVS_V2.1"
+          ]
+        },
+        {
+          "version": "V2.2",
+          "role": "affected_official_version",
+          "language_status": "Shared EN technical body p16 §3.10.2 Table 8, wrong type; no independent German table inferred.",
+          "source_ids": [
+            "TVS_V2.2"
+          ]
+        },
+        {
+          "version": "V2.3",
+          "role": "affected_official_version",
+          "language_status": "Shared EN technical body p16 §3.10.2 Table 8, wrong type; no independent German table inferred.",
+          "source_ids": [
+            "TVS_V2.3"
+          ]
+        },
+        {
+          "version": "V2.4",
+          "role": "last_available_affected_official_pdf_candidate_schema_context",
+          "language_status": "Shared EN technical body p16 §3.10.2 Table 8, wrong type; no independent German table inferred.",
           "source_ids": [
             "TVS_V2.4"
           ]

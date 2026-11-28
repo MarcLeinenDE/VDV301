@@ -16714,7 +16714,7 @@
         },
         {
           "type": "executable_validation",
-          "note": "EV-112/EV-113/EV-114 demonstrate the accepted RouteDeviation values and reject RouteDirection values for RouteDeviation."
+          "note": "Historical EV-112/113/114/115 and full-payload EV-115 regression: selected deviation type accepts onroute/offroute/unknown. V2.1 selected Enums V1.0 does not define the incorrectly referenced direction type; V2.2 and candidate V2.4 define a distinct disjoint value set."
         },
         {
           "type": "domain_semantics",
@@ -16725,22 +16725,22 @@
         "de": {
           "title": "Falscher Enumerationstyp in der offiziellen PDF",
           "short": "Die PDF nennt für RouteDeviation den Typ RouteDirectionEnumeration. Die ausgewählte XSD verlangt jedoch RouteDeviationEnumeration.",
-          "long": "Die offizielle Dokumentation nennt für VehicleData.RouteDeviation den Typ RouteDirectionEnumeration. Die ausgewählten XSDs verwenden dagegen RouteDeviationEnumeration. In V2.2 sind sogar beide Enumerationstypen vorhanden, aber mit unterschiedlicher Bedeutung: RouteDeviation beschreibt beispielsweise onroute/offroute, RouteDirection dagegen Fahrtrichtungen wie Forward oder Backward. Die Typen sind daher nicht austauschbar. Eine XML-Nachricht mit einem RouteDirection-Wert für RouteDeviation ist gemäß der ausgewählten XSD ungültig, auch wenn die PDF an dieser Stelle irreführend ist.",
+          "long": "Die offizielle Dokumentation nennt für VehicleData.RouteDeviation den Typ RouteDirectionEnumeration. Die ausgewählten XSDs verwenden dagegen RouteDeviationEnumeration. In V2.2 sind sogar beide Enumerationstypen vorhanden, aber mit unterschiedlicher Bedeutung: RouteDeviation beschreibt beispielsweise onroute/offroute, RouteDirection dagegen Fahrtrichtungen wie Forward oder Backward. Die Typen sind daher nicht austauschbar. Eine XML-Nachricht mit einem RouteDirection-Wert für RouteDeviation ist gemäß der ausgewählten XSD ungültig, auch wenn die PDF an dieser Stelle irreführend ist. In der offiziellen V2.1-Familie fehlt der im PDF genannte Typ vollständig. Die spezifische Laufzeitdiagnose setzt einen im exakt ausgewählten Profil tatsächlich definierten falschen Enumerationstyp und eine eindeutige Enumeration-Ablehnung am betroffenen Feld voraus; keine Übertragung späterer Werte auf V2.1.",
           "recommendation": "Für RouteDeviation die Werte aus RouteDeviationEnumeration verwenden. Den PDF-Typverweis nicht als Kompatibilitätsalias behandeln."
         },
         "en": {
           "title": "Wrong enumeration type in the official PDF",
           "short": "The PDF lists RouteDirectionEnumeration for RouteDeviation, while the selected XSD requires RouteDeviationEnumeration.",
-          "long": "The official documentation lists RouteDirectionEnumeration for VehicleData.RouteDeviation, whereas the selected XSDs use RouteDeviationEnumeration. In V2.2 both enumeration types even exist, but they describe different concepts: RouteDeviation contains values such as onroute/offroute, while RouteDirection contains directions such as Forward or Backward. They are therefore not interchangeable. An XML message using a RouteDirection value for RouteDeviation is invalid according to the selected XSD even though the PDF is misleading at this point.",
+          "long": "The official documentation lists RouteDirectionEnumeration for VehicleData.RouteDeviation, whereas the selected XSDs use RouteDeviationEnumeration. In V2.2 both enumeration types even exist, but they describe different concepts: RouteDeviation contains values such as onroute/offroute, while RouteDirection contains directions such as Forward or Backward. They are therefore not interchangeable. An XML message using a RouteDirection value for RouteDeviation is invalid according to the selected XSD even though the PDF is misleading at this point. In the official V2.1 family the PDF-referenced type is absent altogether. The specific runtime advisory requires the incorrect enumeration to exist in the exact selected profile and a decisive enumeration failure at the affected field; never import later values into V2.1.",
           "recommendation": "Use values from RouteDeviationEnumeration for RouteDeviation. Do not treat the PDF type reference as a compatibility alias."
         }
       },
       "runtime_match": {
         "state": "reviewed",
         "candidate_triggers": [
-          "XSD validation failure at VehicleData.RouteDeviation",
-          "value belongs to RouteDirectionEnumeration but not RouteDeviationEnumeration",
-          "selected profile is an affected TVS version"
+          "exact selected affected TVS profile and closure contains RouteDirectionEnumeration (official V2.2, official V2.3 via V2.2, explicitly selected candidate/integration V2.4); official V2.1 lacks that type and must not import later values",
+          "exact global TicketValidationService.GetVehicleDataResponse / VehicleData / RouteDeviation; sole decisive XSD enumeration error on that element, value in selected RouteDirectionEnumeration but not RouteDeviationEnumeration",
+          "preserve invalid result; no advisory for unknown/case variants, omission, valid deviation values, wrong root or additional/unrelated structure errors; no automatic alias or value normalization"
         ]
       },
       "source_references": [
@@ -16755,9 +16755,13 @@
         {
           "kind": "evidence",
           "reference": "EV-112 / EV-113 / EV-114 / EV-115"
+        },
+        {
+          "kind": "other",
+          "reference": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TVS_002_2026-11-28.md"
         }
       ],
-      "notes": "The V2.4 lane remains candidate/integration only. Runtime-mapping review 2026-09-21: reviewed; official release authority preserved and V2.4 candidate/integration evidence not promoted to official conformance."
+      "notes": "The V2.4 lane remains candidate/integration only. Runtime-mapping review 2026-09-21: reviewed; official release authority preserved and V2.4 candidate/integration evidence not promoted to official conformance. 2026-11-28: all four original Table 8 bodies confirmed; V2.1 remains a documentation defect but has no value-specific runtime match for a nonexistent selected enum. Advisory model is not runtime implementation."
     },
     {
       "finding_id": "TVS-003",
