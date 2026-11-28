@@ -20,8 +20,8 @@
     "baseline_locator_count": 70
   },
   "counts": {
-    "tracked_findings": 160,
-    "verified": 160,
+    "tracked_findings": 161,
+    "verified": 161,
     "pending_revalidation": 0
   },
   "next_pending_finding": null,
@@ -8882,6 +8882,48 @@
           "version": "VDV-301-2.3 and later",
           "role": "unchanged_schema_no_verified_new_publication",
           "language_status": "Exact 2.2 closure in 2.3 tag; no distinct later dedicated edition established by previous catalogue review.",
+          "source_ids": [
+            "TRAINSET_V2.2"
+          ]
+        }
+      ]
+    },
+    {
+      "finding_id": "TSD-004",
+      "state": "verified",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_004_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_TSD_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_003_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_001_2026-11-28.md",
+        "tools/validate_trainset_ev104.py",
+        "EV160 source artifact 10336466475 SHA256 30089b9d4f2c86dd57f8bb184844a428ee08e91b0d327517c84f6689ea231bfb rechecked ZIP, both exact PDF byte pins and all 14 archived PNG hashes. Eight pages visually reopened: V2.1 pp34,36,37,38 and V2.2 pp35,38,39,40. Prior catalogue and earlier release inventory proof from TSD-001; no new raw official URL download.",
+        "Previous TSD-003 full gate 46185574833 result artifact 15279790881 SHA256 3ef107622495f5766f26c7e435f1f4a9fec5245605747af9cc90d097ce5e5251 independently rehashed and EV104 log rechecked. Both correct event bodies accepted; same TripRef-only body accepted under corresponding TripRef roots and rejected under global SubscribeTripInformationResponse, error expected TripInformation. Generic acknowledgements separate. Existing EV104 rerun in current full gate; no redundant test code.",
+        "All seven cross-release XSD file blobs rechecked against exact selected branch and official 2.1/2.2 tags; V2.2 service/Common/Enum also identical in official 2.3 tag."
+      ],
+      "note": "TSD-004 V2.2-only wrong event type reference confirmed; V2.1 predecessor lacks erroneous sentence and service-specific Subscribe event roots, TSD-001 separate. V2.2 p40 incorrectly names TripRef event structure for TripInformation; p38 parallel and p39 correct Retrieve response disprove intentional interchangeability. 2.3 exact V2.2 closure. EV104 permanent positive/negative controls and decisive expected TripInformation error rechecked. Reviewed advisory narrowed to exact global SubscribeTripInformationResponse event root and otherwise TripRef-valid body; no Retrieve response, local acknowledgement, arbitrary malformed body, aliases or runtime implementation. No XSD changes.",
+      "scope_conclusion": "V2.2 (08/2019) first and last verified dedicated publication with this wrong event structure reference: §6.5.7.2 p40 names RetrieveTripRefResponseStructure for SubscribeTripInformation updates, whereas §6.5.4.2 p38 correctly names it for TripRef and §6.5.6.2 p39 correctly describes TripInformationStructure. V2.1 §6.5.5.2 p38 contains only immediate generic acknowledgement prose, not this event sentence; no service-specific Subscribe event roots in V2.1 (TSD-001 separate). Official 2.3 tag carries the identical V2.2 three-file closure; no distinct later dedicated publication or correction established. Shared EN technical body of bilingual editions.",
+      "boundary_checks": [
+        {
+          "version": "V2.1",
+          "role": "predecessor_not_affected",
+          "language_status": "Shared EN technical body pp34,36–38, generic ack only; no erroneous later event sentence.",
+          "source_ids": [
+            "TRAINSET_V2.1"
+          ]
+        },
+        {
+          "version": "V2.2",
+          "role": "first_and_last_affected_official",
+          "language_status": "Shared EN technical body pp35,38–40; wrong p40 reference and correct TripRef parallel / Retrieve data structure.",
+          "source_ids": [
+            "TRAINSET_V2.2"
+          ]
+        },
+        {
+          "version": "VDV-301-2.3 and later",
+          "role": "unchanged_schema_no_verified_new_publication",
+          "language_status": "Exact 2.2 closure in 2.3 tag; no later dedicated publication established in prior catalogue review.",
           "source_ids": [
             "TRAINSET_V2.2"
           ]

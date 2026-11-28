@@ -4,7 +4,7 @@
   "state": "in_progress",
   "source_semantic_registry": {
     "path": "audit_registry/finding_semantic_classification_v0.1.json",
-    "git_blob": "199615b314692b5c823d21933cf5a8768426cb92",
+    "git_blob": "40e193a367e10f959fa02c67e80899b98b6d9fe1",
     "finding_count": 192
   },
   "policy": {
@@ -19,10 +19,10 @@
   },
   "counts": {
     "semantic_finding_count": 192,
-    "locator_entry_count": 160,
-    "coverage_complete_count": 160,
+    "locator_entry_count": 161,
+    "coverage_complete_count": 161,
     "coverage_partial_count": 0,
-    "remaining_finding_count": 32
+    "remaining_finding_count": 31
   },
   "entries": [
     {
@@ -37299,6 +37299,393 @@
         "GC V2.2 source artifact 9892036202 SHA256 263b468f0d5752fa160e7d03e5097482c49e3e56650c8b33d014cc0cf5297030 rechecked, exact PDF pin 96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051 1562305 bytes. Fresh deterministic local PyMuPDF 1.26.7 180dpi render DE pp38–41, EN pp47–49 visually reviewed; individual PNG hashes in report. No new raw official URL download.",
         "EV160 validation artifact 10337324977 SHA256 47c862255c57a90fddbe1948f92ca1ebc991e5c5f19d1f6cc78ae117ae77fbac rechecked; ev104.log PASS. Historical type harness and global tests preserved; additional positive TripInformation global event and actual group positive/negative controls in permanent EV104, pending full gate. No production wrapper or root created.",
         "Exact seven-file cross-release dependency closure checked via work branch and official tags; V2.2 3-file closure also byte-identical in official VDV-301-2.3 tag. Catalogue/no earlier dedicated TSD checked in TSD-001. Shared EN technical body of bilingual TrainSet editions; GC independent DE/EN tracks."
+      ]
+    },
+    {
+      "finding_id": "TSD-004",
+      "service": "TrainSetDataService",
+      "coverage_state": "complete",
+      "scope_claims": [
+        {
+          "version": "V2.2",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_TrainSetDataService_V2.2.xsd + IBIS-IP_common_V2.2.xsd + IBIS-IP_Enumerations_V2.2.xsd",
+          "note": "V2.2 (08/2019) first and last verified dedicated publication with this wrong event structure reference: §6.5.7.2 p40 names RetrieveTripRefResponseStructure for SubscribeTripInformation updates, whereas §6.5.4.2 p38 correctly names it for TripRef and §6.5.6.2 p39 correctly describes TripInformationStructure. V2.1 §6.5.5.2 p38 contains only immediate generic acknowledgement prose, not this event sentence; no service-specific Subscribe event roots in V2.1 (TSD-001 separate). Official 2.3 tag carries the identical V2.2 three-file closure; no distinct later dedicated publication or correction established. Shared EN technical body of bilingual editions."
+        }
+      ],
+      "coverage": [
+        {
+          "version": "V2.1",
+          "authority": "official_release",
+          "coverage_status": "complete",
+          "scope_role": "predecessor_not_affected",
+          "pdf_locators": [
+            {
+              "source_id": "TRAINSET_V2.1",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.1 (05/2018)",
+              "document_version": "2.1",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/vdv-301-2-14-v2-1-sds-trainsetservices.pdfx",
+              "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+              "printed_pages": [
+                34
+              ],
+              "section": "6.5 Operations of the TrainSetDataService (unnumbered operation overview table continuation)",
+              "table": null,
+              "point_summary": "Correct RetrieveTripInformationResponseStructure; Subscribe response generic, no event type reference."
+            },
+            {
+              "source_id": "TRAINSET_V2.1",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.1 (05/2018)",
+              "document_version": "2.1",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/vdv-301-2-14-v2-1-sds-trainsetservices.pdfx",
+              "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+              "printed_pages": [
+                36
+              ],
+              "section": "6.5.2.2 Response / 6.5.4 Operation RetrieveTripInformation",
+              "table": null,
+              "point_summary": "TripRef subscription response generic only; RetrieveTripInformation describes complete trip data."
+            },
+            {
+              "source_id": "TRAINSET_V2.1",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.1 (05/2018)",
+              "document_version": "2.1",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/vdv-301-2-14-v2-1-sds-trainsetservices.pdfx",
+              "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+              "printed_pages": [
+                37
+              ],
+              "section": "6.5.4.2 Response / 6.5.5 Operation SubscribeTripInformation",
+              "table": null,
+              "point_summary": "Retrieve response makes use of TripInformationStructure; diagram matches. Subscribe operation sequence diagram shows generic response."
+            },
+            {
+              "source_id": "TRAINSET_V2.1",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.1 (05/2018)",
+              "document_version": "2.1",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/vdv-301-2-14-v2-1-sds-trainsetservices.pdfx",
+              "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+              "printed_pages": [
+                38
+              ],
+              "section": "6.5.5.2 Response",
+              "table": null,
+              "point_summary": "Only SubscribeResponseStructure specified; no later event update sentence and no wrong TripRef reference."
+            }
+          ],
+          "xsd_locators": [
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.1.xsd",
+              "git_blob": "c2cdb73fcae265a2e4e0349ac6072e3548e36d8b",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "group",
+              "component": "TrainSetDataServiceOperations",
+              "xpath_hint": "/xs:schema/xs:group[@name='TrainSetDataServiceOperations']/xs:sequence/xs:element",
+              "line_hint": "8–28",
+              "point_summary": "Four Retrieve members only; neither service-qualified Subscribe response member declared."
+            },
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.1.xsd",
+              "git_blob": "c2cdb73fcae265a2e4e0349ac6072e3548e36d8b",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema/xs:element",
+              "line_hint": "34–74",
+              "point_summary": "Four Retrieve global roots only, neither Subscribe response global root present."
+            },
+            {
+              "file": "IBIS-IP_common_V2.0.xsd",
+              "git_blob": "8608e3dcd665c197c34da7f6ec6af5a3758da164",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "complexType",
+              "component": "SubscribeResponseStructure",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='SubscribeResponseStructure']",
+              "line_hint": "874–879",
+              "point_summary": "Generic acknowledgement type; distinct from missing service-qualified declarations."
+            },
+            {
+              "file": "IBIS-IP_Enumerations_V2.0.xsd",
+              "git_blob": "27e3c183b00381d959622d13c10543123af8eef6",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Exact dependency closure."
+            },
+            {
+              "file": "IBIS-IP_CustomerInformationService_V2.0.xsd",
+              "git_blob": "fa8f0a51ad5f612660c9532c8557ad1ca473a908",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.1, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.1",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Exact dependency closure."
+            }
+          ],
+          "coverage_note": "V2.1 generic acknowledgement only, no erroneous event sentence or service-specific subscription roots; separate TSD-001."
+        },
+        {
+          "version": "V2.2",
+          "authority": "official_release",
+          "coverage_status": "complete",
+          "scope_role": "first_and_last_affected_official",
+          "pdf_locators": [
+            {
+              "source_id": "TRAINSET_V2.2",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.2 (08/2019)",
+              "document_version": "2.2",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-14-sdes-v2-2-trainsetservices.pdfx",
+              "sha256": "c1946694a1809933a9a4a23adff1c551effdb0a2fbc6a7f7f68faec0b0c7bd6e",
+              "printed_pages": [
+                35
+              ],
+              "section": "6.5 Operations of the TrainSetDataService (unnumbered operation overview table continuation)",
+              "table": null,
+              "point_summary": "Correct RetrieveTripInformationResponseStructure and generic immediate SubscribeResponseStructure."
+            },
+            {
+              "source_id": "TRAINSET_V2.2",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.2 (08/2019)",
+              "document_version": "2.2",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-14-sdes-v2-2-trainsetservices.pdfx",
+              "sha256": "c1946694a1809933a9a4a23adff1c551effdb0a2fbc6a7f7f68faec0b0c7bd6e",
+              "printed_pages": [
+                38
+              ],
+              "section": "6.5.4.2 Response / 6.5.6 Operation RetrieveTripInformation",
+              "table": null,
+              "point_summary": "TripRef event correctly refers to RetrieveTripRefResponseStructure; complete TripInformation is a different dataset."
+            },
+            {
+              "source_id": "TRAINSET_V2.2",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.2 (08/2019)",
+              "document_version": "2.2",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-14-sdes-v2-2-trainsetservices.pdfx",
+              "sha256": "c1946694a1809933a9a4a23adff1c551effdb0a2fbc6a7f7f68faec0b0c7bd6e",
+              "printed_pages": [
+                39
+              ],
+              "section": "6.5.6.2 Response",
+              "table": null,
+              "point_summary": "Correct TripInformationStructure and embedded XSD response diagrams, not TripRef-only structure."
+            },
+            {
+              "source_id": "TRAINSET_V2.2",
+              "document_title": "VDV-Schrift 301-2-14 TrainSetServices V2.2 (08/2019)",
+              "document_version": "2.2",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-14-sdes-v2-2-trainsetservices.pdfx",
+              "sha256": "c1946694a1809933a9a4a23adff1c551effdb0a2fbc6a7f7f68faec0b0c7bd6e",
+              "printed_pages": [
+                40
+              ],
+              "section": "6.5.7 Operation SubscribeTripInformation / 6.5.7.2 Response",
+              "table": null,
+              "point_summary": "Generic immediate SubscribeResponseStructure is correct; following note wrongly names RetrieveTripRefResponseStructure for later event data."
+            }
+          ],
+          "xsd_locators": [
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.2.xsd",
+              "git_blob": "7a132894c281d613e16514a6fa1bcbffe713d066",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "group",
+              "component": "TrainSetDataServiceOperations",
+              "xpath_hint": "/xs:schema/xs:group[@name='TrainSetDataServiceOperations']/xs:sequence/xs:element[@name='TrainSetDataService.SubscribeTripRefResponse']",
+              "line_hint": "39",
+              "point_summary": "Local response has type SubscribeResponseStructure."
+            },
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.2.xsd",
+              "git_blob": "7a132894c281d613e16514a6fa1bcbffe713d066",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "element",
+              "component": "TrainSetDataService.SubscribeTripRefResponse",
+              "xpath_hint": "/xs:schema/xs:element[@name='TrainSetDataService.SubscribeTripRefResponse']",
+              "line_hint": "68",
+              "point_summary": "Global event has type TrainSetDataService.RetrieveTripRefResponseStructure."
+            },
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.2.xsd",
+              "git_blob": "7a132894c281d613e16514a6fa1bcbffe713d066",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "complexType",
+              "component": "TrainSetDataService.RetrieveTripRefResponseStructure",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='TrainSetDataService.RetrieveTripRefResponseStructure']/xs:sequence/xs:element",
+              "line_hint": "69–73",
+              "point_summary": "Requires TripRef; not a generic acknowledgement."
+            },
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.2.xsd",
+              "git_blob": "7a132894c281d613e16514a6fa1bcbffe713d066",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "group",
+              "component": "TrainSetDataServiceOperations",
+              "xpath_hint": "/xs:schema/xs:group[@name='TrainSetDataServiceOperations']/xs:sequence/xs:element[@name='TrainSetDataService.SubscribeTripInformationResponse']",
+              "line_hint": "41",
+              "point_summary": "Local response has type SubscribeResponseStructure."
+            },
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.2.xsd",
+              "git_blob": "7a132894c281d613e16514a6fa1bcbffe713d066",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "element",
+              "component": "TrainSetDataService.SubscribeTripInformationResponse",
+              "xpath_hint": "/xs:schema/xs:element[@name='TrainSetDataService.SubscribeTripInformationResponse']",
+              "line_hint": "89",
+              "point_summary": "Global event has type TrainSetDataService.RetrieveTripInformationResponseStructure."
+            },
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.2.xsd",
+              "git_blob": "7a132894c281d613e16514a6fa1bcbffe713d066",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "complexType",
+              "component": "TrainSetDataService.RetrieveTripInformationResponseStructure",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='TrainSetDataService.RetrieveTripInformationResponseStructure']/xs:sequence/xs:element",
+              "line_hint": "90–94",
+              "point_summary": "Requires TripInformation; not a generic acknowledgement."
+            },
+            {
+              "file": "IBIS-IP_common_V2.2.xsd",
+              "git_blob": "468fee6d177e7185dbcd5d3f90cfb114e29e01ae",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "element",
+              "component": "SubscribeResponse",
+              "xpath_hint": "/xs:schema/xs:element[@name='SubscribeResponse']",
+              "line_hint": "883",
+              "point_summary": "Separate generic global acknowledgement root."
+            },
+            {
+              "file": "IBIS-IP_common_V2.2.xsd",
+              "git_blob": "468fee6d177e7185dbcd5d3f90cfb114e29e01ae",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "complexType",
+              "component": "SubscribeResponseStructure",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='SubscribeResponseStructure']/xs:sequence",
+              "line_hint": "884–897",
+              "point_summary": "Optional ordered Active, Heartbeat, OperationErrorMessage; meaningful-data annotation not a new XSD cardinality."
+            },
+            {
+              "file": "IBIS-IP_Enumerations_V2.2.xsd",
+              "git_blob": "2a23b512379b18e8f122ac1272cef8229fb86283",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Exact transitive dependency."
+            },
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.2.xsd",
+              "git_blob": "7a132894c281d613e16514a6fa1bcbffe713d066",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.3, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.3",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Identical complete V2.2 closure carried forward; not a new dedicated edition."
+            },
+            {
+              "file": "IBIS-IP_common_V2.2.xsd",
+              "git_blob": "468fee6d177e7185dbcd5d3f90cfb114e29e01ae",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.3, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.3",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Identical complete V2.2 closure carried forward; not a new dedicated edition."
+            },
+            {
+              "file": "IBIS-IP_Enumerations_V2.2.xsd",
+              "git_blob": "2a23b512379b18e8f122ac1272cef8229fb86283",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.3, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.3",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "line_hint": null,
+              "point_summary": "Identical complete V2.2 closure carried forward; not a new dedicated edition."
+            },
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.2.xsd",
+              "git_blob": "7a132894c281d613e16514a6fa1bcbffe713d066",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "element",
+              "component": "TrainSetDataService.RetrieveTripRefResponse",
+              "xpath_hint": "/xs:schema/xs:element[@name='TrainSetDataService.RetrieveTripRefResponse']",
+              "line_hint": "67",
+              "point_summary": "Correct corresponding Retrieve response root uses TrainSetDataService.RetrieveTripRefResponseStructure; separate from wrong event prose."
+            },
+            {
+              "file": "IBIS-IP_TrainSetDataService_V2.2.xsd",
+              "git_blob": "7a132894c281d613e16514a6fa1bcbffe713d066",
+              "authority_detail": "Exact official VDVde/VDV301@VDV-301-2.2, independently checked against selected work-branch blob; exact historical dependency closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.2",
+              "component_kind": "element",
+              "component": "TrainSetDataService.RetrieveTripInformationResponse",
+              "xpath_hint": "/xs:schema/xs:element[@name='TrainSetDataService.RetrieveTripInformationResponse']",
+              "line_hint": "88",
+              "point_summary": "Correct corresponding Retrieve response root uses TrainSetDataService.RetrieveTripInformationResponseStructure; separate from wrong event prose."
+            }
+          ],
+          "coverage_note": "V2.2 (08/2019) first and last verified dedicated publication with this wrong event structure reference: §6.5.7.2 p40 names RetrieveTripRefResponseStructure for SubscribeTripInformation updates, whereas §6.5.4.2 p38 correctly names it for TripRef and §6.5.6.2 p39 correctly describes TripInformationStructure. V2.1 §6.5.5.2 p38 contains only immediate generic acknowledgement prose, not this event sentence; no service-specific Subscribe event roots in V2.1 (TSD-001 separate). Official 2.3 tag carries the identical V2.2 three-file closure; no distinct later dedicated publication or correction established. Shared EN technical body of bilingual editions."
+        }
+      ],
+      "supporting_evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_004_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_TSD_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_003_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_001_2026-11-28.md",
+        "tools/validate_trainset_ev104.py",
+        "EV160 source artifact 10336466475 SHA256 30089b9d4f2c86dd57f8bb184844a428ee08e91b0d327517c84f6689ea231bfb rechecked ZIP, both exact PDF byte pins and all 14 archived PNG hashes. Eight pages visually reopened: V2.1 pp34,36,37,38 and V2.2 pp35,38,39,40. Prior catalogue and earlier release inventory proof from TSD-001; no new raw official URL download.",
+        "Previous TSD-003 full gate 46185574833 result artifact 15279790881 SHA256 3ef107622495f5766f26c7e435f1f4a9fec5245605747af9cc90d097ce5e5251 independently rehashed and EV104 log rechecked. Both correct event bodies accepted; same TripRef-only body accepted under corresponding TripRef roots and rejected under global SubscribeTripInformationResponse, error expected TripInformation. Generic acknowledgements separate. Existing EV104 rerun in current full gate; no redundant test code.",
+        "All seven cross-release XSD file blobs rechecked against exact selected branch and official 2.1/2.2 tags; V2.2 service/Common/Enum also identical in official 2.3 tag."
       ]
     }
   ]

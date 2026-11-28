@@ -9,8 +9,8 @@
   "frozen_structural_entry_count": 40,
   "block_new_structural_progress_until_complete": false,
   "counts": {
-    "tracked_findings": 160,
-    "verified_current_standard": 160,
+    "tracked_findings": 161,
+    "verified_current_standard": 161,
     "pending_current_standard": 0
   },
   "entries": [
@@ -1853,6 +1853,21 @@
         "Exact seven-file cross-release dependency closure checked via work branch and official tags; V2.2 3-file closure also byte-identical in official VDV-301-2.3 tag. Catalogue/no earlier dedicated TSD checked in TSD-001. Shared EN technical body of bilingual TrainSet editions; GC independent DE/EN tracks."
       ],
       "note": "TSD-003 V2.2 non-defect: distinct local immediate acknowledgement and global event types. Generic global SubscribeResponse is separate; no normalization/alias or standalone service-qualified acknowledgement acceptance. V2.1 predecessor lacks dual declarations, TSD-001 separate; 2.3 exact V2.2 closure. DE/EN General Conventions normally exclude parameter-dependent Retrieve subscription; explicit TrainSet extension. Wrong TripInformation event prose remains TSD-004. No runtime matcher or XSD changes."
+    },
+    {
+      "finding_id": "TSD-004",
+      "state": "verified_current_standard",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_004_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_TSD_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_003_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_001_2026-11-28.md",
+        "tools/validate_trainset_ev104.py",
+        "EV160 source artifact 10336466475 SHA256 30089b9d4f2c86dd57f8bb184844a428ee08e91b0d327517c84f6689ea231bfb rechecked ZIP, both exact PDF byte pins and all 14 archived PNG hashes. Eight pages visually reopened: V2.1 pp34,36,37,38 and V2.2 pp35,38,39,40. Prior catalogue and earlier release inventory proof from TSD-001; no new raw official URL download.",
+        "Previous TSD-003 full gate 46185574833 result artifact 15279790881 SHA256 3ef107622495f5766f26c7e435f1f4a9fec5245605747af9cc90d097ce5e5251 independently rehashed and EV104 log rechecked. Both correct event bodies accepted; same TripRef-only body accepted under corresponding TripRef roots and rejected under global SubscribeTripInformationResponse, error expected TripInformation. Generic acknowledgements separate. Existing EV104 rerun in current full gate; no redundant test code.",
+        "All seven cross-release XSD file blobs rechecked against exact selected branch and official 2.1/2.2 tags; V2.2 service/Common/Enum also identical in official 2.3 tag."
+      ],
+      "note": "TSD-004 V2.2-only wrong event type reference confirmed; V2.1 predecessor lacks erroneous sentence and service-specific Subscribe event roots, TSD-001 separate. V2.2 p40 incorrectly names TripRef event structure for TripInformation; p38 parallel and p39 correct Retrieve response disprove intentional interchangeability. 2.3 exact V2.2 closure. EV104 permanent positive/negative controls and decisive expected TripInformation error rechecked. Reviewed advisory narrowed to exact global SubscribeTripInformationResponse event root and otherwise TripRef-valid body; no Retrieve response, local acknowledgement, arbitrary malformed body, aliases or runtime implementation. No XSD changes."
     }
   ]
 }
