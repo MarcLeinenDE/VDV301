@@ -509,8 +509,63 @@ def run_tsm001_boundary() -> int:
     return failures
 
 
+
+def run_tsm003_structure() -> int:
+    """Target stale diagram shape, with negative controls for diagnostic isolation."""
+    failures = 0
+    historical = compile_schema("IBIS-IP_TrainSetManagementService_V2.1.xsd")
+    current = compile_schema("IBIS-IP_TrainSetManagementService_V2.2.xsd")
+    old = "TrainSetManagementService.GetTrainSetComposition"
+    root = old + "Response"
+    tsi = "TrainSetInformationService.GetTrainSetCompositionResponse"
+    first = coach_fields("coach-1", 1, "Master")
+    second = coach_fields("coach-2", 2, "Slave")
+    # Optional CoachType first, with same valid historical record.
+    typed = "<CoachType><Value>EMU</Value></CoachType>" + first
+    def xml(name, body):
+        return f"<{name}>{body}</{name}>"
+    def wrap(body):
+        return f"<SingleCoach>{body}</SingleCoach>"
+    def check(ok, label):
+        nonlocal failures
+        print(("OK  " if ok else "ERR ") + "TSM003-structure: " + label)
+        failures += not ok
+    def flat_fixture_matches(name, body):
+        # Test-only discriminator model, not an implemented SDK matcher.
+        node = etree.fromstring(xml(name, body).encode())
+        invalid = not current.validate(node)
+        error = current.error_log.last_error
+        return (name == root and invalid and error is not None
+                and error.type_name == "SCHEMAV_ELEMENT_CONTENT"
+                and "SingleCoach" in error.message
+                and any(f"Element '{field}'" in error.message for field in ("CoachType", "CoachNumber"))
+                and historical.validate(etree.fromstring(xml(old, body).encode())))
+    for label, body in (("flat record without CoachType", first), ("optional CoachType flat record", typed)):
+        check(historical.validate(etree.fromstring(xml(old, body).encode())), label + " valid historical body")
+        check(flat_fixture_matches(root, body), label + " decisive V2.2 direct-field rejection")
+        check(current.validate(etree.fromstring(xml(root, wrap(body)).encode())), label + " valid with normative wrapper")
+    cases = [
+        (root, wrap(first) + wrap(second), True, "multiple wrapped coaches"),
+        (root, "", False, "empty body"),
+        (root, "<CoachNumber><Value>coach-1</Value></CoachNumber>", False, "incomplete flat record"),
+        (root, first + second, False, "two historical flat records"),
+        (root, "<SingleCoach/>", False, "malformed wrapper"),
+        (root, wrap(first) + "<SingleCoach/>", False, "malformed second wrapper"),
+        (root, first.replace("<CoachState>Master</CoachState>", "<CoachState>INVALID</CoachState>"), False, "invalid flat enumeration"),
+        (old, first, False, "old global name (TSM-002 context, not diagram advisory)"),
+        (tsi, first, False, "different TSI root"),
+        (root, "<Unknown/>", False, "unrelated field"),
+    ]
+    for name, body, valid, label in cases:
+        check(current.validate(etree.fromstring(xml(name, body).encode())) == valid, label + " normative result")
+        check(not flat_fixture_matches(name, body), label + " excluded from narrow diagram discriminator")
+    if not failures:
+        print("PASSED: TSM-003 stale diagram structure and targeted negative controls")
+    return failures
+
+
 def main() -> int:
-    failures = run_tsi001() + run_tsi001_boundary() + run_tsm001() + run_tsm001_boundary() + run_tsd001() + run_tsd001_boundary()
+    failures = run_tsi001() + run_tsi001_boundary() + run_tsm001() + run_tsm001_boundary() + run_tsm003_structure() + run_tsd001() + run_tsd001_boundary()
     if failures:
         print(f"\nFAILED: {failures} EV-109 check(s) did not match expectation")
         return 1
