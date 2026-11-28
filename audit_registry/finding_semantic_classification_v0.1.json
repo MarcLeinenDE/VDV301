@@ -15896,8 +15896,8 @@
         {
           "version": "V2.2",
           "authority": "official_release",
-          "xsd_profile": "IBIS-IP_TrainSetDataService_V2.2.xsd + IBIS-IP_common_V2.2.xsd + selected Enumerations dependency",
-          "note": "The overview labels UnsubscribeTripRef and UnsubscribeTripInformation requests with Retrieve*RequestStructure names, while the detailed definition and exact XSD require TrainSetDataService.TrainSetUnsubscribeRequestStructure."
+          "xsd_profile": "IBIS-IP_TrainSetDataService_V2.2.xsd + IBIS-IP_common_V2.2.xsd + IBIS-IP_Enumerations_V2.2.xsd",
+          "note": "First and last affected dedicated V2.2 (08/2019) publication: unnumbered §6.5 overview pp34–35 assigns Retrieve request types to both Unsubscribe operations, contrary to named dedicated type in §6.5.5.1 p38 and §6.5.8.1 p40, actual definition §6.5.2 pp35–36 and exact global/local XSD. V2.1 predecessor table and detail agree on Retrieve type, separate TSD-001 modelling gap, not affected by this specific stale overview. VDV-301-2.3 carries exact V2.2 closure, no distinct later dedicated publication or correction established. Shared EN technical body of bilingual documents."
         }
       ],
       "review_state": "manually_reviewed",
@@ -15935,6 +15935,10 @@
         {
           "type": "technical_inference",
           "note": "The overview is stale/misleading while the detailed text and executable XSD agree. This produces a stable request-shape validation boundary suitable for a targeted advisory."
+        },
+        {
+          "type": "technical_inference",
+          "note": "V2.1 original overview and detail consistently use Retrieve types, with no service-specific subscription roots (TSD-001). V2.2 introduces dedicated structure, corrects Subscribe overview rows but leaves the Unsubscribe rows stale. The table explicitly specifies data types/structures, not merely coach parameter shorthand. The dedicated Subscribe type has identical fields but separate declaration; do not infer type alias. DRTRAINSET22-002 incorrect section numbers distinct."
         }
       ],
       "diagnostic": {
@@ -15942,21 +15946,21 @@
           "title": "TrainSetDataService V2.2: Unsubscribe-Übersicht verweist auf falsche Retrieve-Request-Strukturen",
           "short": "Die Übersicht nennt Retrieve*RequestStructure; Detailbeschreibung und XSD verlangen TrainSetUnsubscribeRequestStructure.",
           "long": "TSD-002 ist ein ausführbar bestätigter Dokumentationsfehler. In der V2.2-Operationsübersicht werden UnsubscribeTripRef und UnsubscribeTripInformation mit den jeweiligen Retrieve*RequestStructure-Namen verknüpft. Die unmittelbar folgenden Detaildefinitionen und die exakte XSD verwenden dagegen TrainSetDataService.TrainSetUnsubscribeRequestStructure. EV-110 und EV-160 bestätigen die praktische Grenze: die spezifische Unsubscribe-Struktur wird akzeptiert, während eine aus der Übersicht abgeleitete Retrieve-artige Form ohne Client-IP-Address zurückgewiesen wird.",
-          "recommendation": "Für UnsubscribeTripRef und UnsubscribeTripInformation ausschließlich TrainSetUnsubscribeRequestStructure gemäß XSD verwenden. Wenn eine Retrieve-artige Request-Form exakt an dieser Strukturgrenze scheitert, den XSD-Fehler beibehalten und ergänzend auf den fehlerhaften PDF-Overview-Verweis hinweisen."
+          "recommendation": "Für beide Unsubscribe-Operationen TrainSetUnsubscribeRequestStructure gemäß ausgewählter XSD verwenden. Nur beim exakt nachgewiesenen Retrieve-artigen CoachNumber-only-Request im offiziellen V2.2-Profil, der wegen fehlender initialer Client-IP-Address scheitert, den unveränderten XSD-FAIL mit einem Hinweis auf die fehlerhafte PDF-Übersicht ergänzen. Keine automatische Ergänzung, Aliasbildung oder pauschale Zuordnung anderer XML-Fehler."
         },
         "en": {
           "title": "TrainSetDataService V2.2: Unsubscribe overview references the wrong Retrieve request structures",
           "short": "The overview names Retrieve*RequestStructure; the detailed definition and XSD require TrainSetUnsubscribeRequestStructure.",
           "long": "TSD-002 is an executably confirmed documentation defect. In the V2.2 operation overview, UnsubscribeTripRef and UnsubscribeTripInformation are associated with their corresponding Retrieve*RequestStructure names. The immediately following detailed definitions and the exact XSD instead use TrainSetDataService.TrainSetUnsubscribeRequestStructure. EV-110 and EV-160 confirm the executable boundary: the specific unsubscribe shape is accepted, while a Retrieve-like form derived from the overview and lacking Client-IP-Address is rejected.",
-          "recommendation": "Use only TrainSetUnsubscribeRequestStructure for UnsubscribeTripRef and UnsubscribeTripInformation as defined by the XSD. When a Retrieve-like request fails at this exact structure boundary, preserve the XSD error and add an advisory explaining the incorrect PDF overview reference."
+          "recommendation": "Use TrainSetUnsubscribeRequestStructure for both Unsubscribe operations as defined by the selected XSD. Only for the proven Retrieve-like CoachNumber-only request under the exact official V2.2 profile, rejected because the initial Client-IP-Address is missing, add an advisory about the erroneous PDF overview to the unchanged XSD FAIL. No automatic field insertion, aliases or attribution of unrelated XML failures."
         }
       },
       "runtime_match": {
         "state": "reviewed",
         "candidate_triggers": [
-          "selected profile is TrainSetDataService V2.2",
-          "XSD validation rejects UnsubscribeTripRefRequest or UnsubscribeTripInformationRequest because the payload follows the corresponding Retrieve*RequestStructure shape",
-          "the request lacks or misplaces fields required by TrainSetUnsubscribeRequestStructure such as Client-IP-Address"
+          "exact selected official TrainSetDataService V2.2 profile and dependency closure (not a filename-only match)",
+          "XSD result invalid for exactly TrainSetDataService.UnsubscribeTripRefRequest or TrainSetDataService.UnsubscribeTripInformationRequest",
+          "payload follows corresponding Retrieve request shape: CoachNumber only, otherwise valid for that Retrieve request type; decisive XSD rejection expects initial Client-IP-Address; no unrelated XML errors or arbitrary malformed/misordered fields"
         ]
       },
       "source_references": [
@@ -15979,9 +15983,14 @@
           "kind": "xsd",
           "reference": "IBIS-IP_TrainSetDataService_V2.2.xsd @ 7a132894c281d613e16514a6fa1bcbffe713d066",
           "note": "Exact V2.2 executable authority requiring TrainSetUnsubscribeRequestStructure."
+        },
+        {
+          "kind": "evidence",
+          "reference": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_002_2026-11-28.md",
+          "note": "Original body, exact profile, version boundary and narrowed advisory guard; existing EV109 full gate covers the EV110 positive/negative cases."
         }
       ],
-      "notes": "Confirmed overview/XSD request-structure mismatch. The exact Retrieve-like rejection is a robust Known-Issues advisory candidate. Runtime-mapping review 2026-09-21: reviewed with exact official TrainSet V2.2 authority and context-specific guards; selected-XSD result remains normative."
+      "notes": "Confirmed V2.2-only PDF overview error, likely stale V2.1 table entries (inference), distinct from TSD-001 and DRTRAINSET22-002. Runtime review refined to exact invalid Retrieve-shaped CoachNumber-only payload and missing initial Client-IP-Address, no broad missing/misplaced-field trigger. reviewed_not_implemented; selected-XSD FAIL unchanged. No later corrected publication established. docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_002_2026-11-28.md"
     },
     {
       "finding_id": "TSD-003",

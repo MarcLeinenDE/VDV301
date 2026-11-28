@@ -4,7 +4,7 @@
   "state": "reviewed_inventory",
   "source_semantic_registry": {
     "path": "audit_registry/finding_semantic_classification_v0.1.json",
-    "git_blob": "e90c860d4a77e04e4d18ef883beb225ee57bcd10",
+    "git_blob": "cf78a2a460ec6946dda65dbe958b30b1bf821665",
     "classification_state": "complete",
     "finding_count": 192
   },
@@ -2210,14 +2210,14 @@
         {
           "version": "V2.2",
           "authority": "official_release",
-          "xsd_profile": "IBIS-IP_TrainSetDataService_V2.2.xsd + IBIS-IP_common_V2.2.xsd + selected Enumerations dependency",
-          "note": "The overview labels UnsubscribeTripRef and UnsubscribeTripInformation requests with Retrieve*RequestStructure names, while the detailed definition and exact XSD require TrainSetDataService.TrainSetUnsubscribeRequestStructure."
+          "xsd_profile": "IBIS-IP_TrainSetDataService_V2.2.xsd + IBIS-IP_common_V2.2.xsd + IBIS-IP_Enumerations_V2.2.xsd",
+          "note": "First and last affected dedicated V2.2 (08/2019) publication: unnumbered §6.5 overview pp34–35 assigns Retrieve request types to both Unsubscribe operations, contrary to named dedicated type in §6.5.5.1 p38 and §6.5.8.1 p40, actual definition §6.5.2 pp35–36 and exact global/local XSD. V2.1 predecessor table and detail agree on Retrieve type, separate TSD-001 modelling gap, not affected by this specific stale overview. VDV-301-2.3 carries exact V2.2 closure, no distinct later dedicated publication or correction established. Shared EN technical body of bilingual documents."
         }
       ],
       "trigger_descriptions": [
-        "selected profile is TrainSetDataService V2.2",
-        "XSD validation rejects UnsubscribeTripRefRequest or UnsubscribeTripInformationRequest because the payload follows the corresponding Retrieve*RequestStructure shape",
-        "the request lacks or misplaces fields required by TrainSetUnsubscribeRequestStructure such as Client-IP-Address"
+        "exact selected official TrainSetDataService V2.2 profile and dependency closure (not a filename-only match)",
+        "XSD result invalid for exactly TrainSetDataService.UnsubscribeTripRefRequest or TrainSetDataService.UnsubscribeTripInformationRequest",
+        "payload follows corresponding Retrieve request shape: CoachNumber only, otherwise valid for that Retrieve request type; decisive XSD rejection expects initial Client-IP-Address; no unrelated XML errors or arbitrary malformed/misordered fields"
       ],
       "diagnostic_source": {
         "registry": "audit_registry/finding_semantic_classification_v0.1.json",
