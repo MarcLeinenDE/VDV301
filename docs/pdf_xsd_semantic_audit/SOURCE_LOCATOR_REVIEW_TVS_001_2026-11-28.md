@@ -52,3 +52,6 @@ Targeted EV115 regression added for exact global inventory, standalone data/erro
 
 ## Canonical register integration
 Source locator, body verification and boundary registers updated to 166 entries; mirrored CURRENT_STATE and SDK manifest, pending full gate. Semantic and runtime mapping registers retained byte-identical; current DE/EN diagnostic already preserves strict official/candidate distinction. No additional finding ID; no terminal credit or memory update until gates pass.
+
+## Full gate coverage correction
+Substantive register commit e311bfb84cae6e67167e88bfb43c3200952f01a1: schema gate 46197061003 SUCCESS, handoff 46197061033 SUCCESS. Artifact 15284172162 SHA256 70c65faf67e098b9d711febee6600f610cccec013e04547d5c312be5f72948a4, 64512 bytes, independent ZIP SHA/CRC verified; 24 CSV exit codes 0. Archive inspection disclosed EV115 not part of original gate; do not treat new tests as executed. Extend existing schema workflow with permanent EV115 check, path trigger, log, CSV row, status file and failure propagation. New 25-check run and final handoff required. No runtime or XSD changes.
