@@ -20,3 +20,7 @@ Exact closure pins: {"2.1":[["IBIS-IP_TrainSetInformationService_V2.1.xsd","897f
 ## Scope correction and SDK
 
 Previous semantic and runtime profile_scope included V2.2 correction history despite notes explicitly limiting activation to V2.1. Remove that scope entry from both canonical stores; preserve original historical review and locator correction lane. Exact V2.1 global TSI response only: advisory decorates existing FAIL only if first and second flat records independently validate and decisive extra-content failure is attributable to second coach. No generic field/value errors, arbitrary wrappers, other roots, or later profiles. Same correction-history scope pattern detected in TSM-001; correct when next canonical block audits that distinct root-name finding. TSM-003 stale management PDF diagram distinct, no conflation. No changes to historical XSDs, runtime implementation, or live vehicle/protocol test. 78 reviewed / 0 implemented / 114 not applicable unchanged. 162/192 locator/body/boundary slots pending gate, 30 remaining; next TSM-001 after full/final gates and reviewed memory PR.
+
+## Gate correction
+
+Initial schema gate 46191077558 failed only boundary JSON schema: absent predecessor entry had empty source_ids. EV109 and remaining 23 checks exit 0. Remove empty pseudo-source boundary entry, preserve verified absence of predecessor in scope_conclusion and evidence; rerun full gate. Failed artifact 15281771502 SHA256 0936bc270297c1348e6d255220efc8f3484587b596b57cadea6ef29fadec229c independently verified.
