@@ -31,3 +31,21 @@ Requested TVS_V2.1 exact-byte pages 4,10,12,17; expected source 676c05d7615f2f2c
 Requested TVS_V2.2 exact-byte pages 4,10,12,17,18; expected source 1915a1b12c24386e9a8ab5638fd88af6a442b5e42586b7b2d48f03e9a4205083 (785931 bytes), based on parent 6f386982d1685edb3b5c8c345b504135a9b684ee. Pending run/visual verification.
 
 Requested TVS_V2.3 exact-byte pages 4,10,12,17,18; expected source 74d9fd279e13f2661be24319c414ef9128b61c8fc6f30ea62b63f92f94ddbff4 (404383 bytes), based on parent fe4e9657c82f5c7d49643f0c2cf40a469ed8a100. Pending run/visual verification.
+
+## Predecessor verification (completed)
+Fresh fallback jobs SUCCESS: V2.1 46196177937 / handoff 46196177854; V2.2 46196186495 / handoff 46196186476; V2.3 46196195171 / handoff 46196195211. Exact PDF pins unchanged. Independent ZIP SHA256 and CRC, manifest source identity, all PNG sizes and SHA256 verified.
+
+| Version | Artifact | ZIP SHA256 | Bytes |
+|---|---|---|---|
+| V2.1 | 15283871674 | e6afacd1a41905d5baf7030f9ba45704e711fb7eabb8de644cd193cde529ad82 | 619350 |
+| V2.2 | 15283831341 | ef7c600900541abd6491b2fb38a2e8d420daa39e330dcb5a2255f1911193d101 | 649608 |
+| V2.3 | 15283757726 | fcf319025f851385e0fb043ad259446fa67eec7a7281839b5b93e1076fd49443 | 700376 |
+
+Visually inspected pp10,12,17 of each predecessor. German §2.2 and English §2.2 lists end with RetrieveTripData; actual last technical §3.13 and Table 11 on p17, no ShortHaul. Other requested predecessor pages hash-verified but not visually inspected; no findings claimed from them. In total 19 PNGs hashed, 14 visually read across four versions. Key inspected page SHA256:
+- V2.1 p10 415cecca6689e18dd4c61228de31a3268fe06d78e6039e330621c88251e4eb82; p12 c447fc96cf391e8d841e21806bd54d4b3080f4f99c50b5f059a846f77ca9381c; p17 599b5aabcc7c4194a065a8428d42760695d6661b57da5088be7c9acd6ff128e3.
+- V2.2 p10 7f187fb80a566076cde8ab6fc502d34270f8d4d2ea3db637e3fccd433a51e733; p12 ec19bdbe9a4778b552bfc116887dac8f493ebe44e7232266d85e7f804635c321; p17 b155ea9efb6e7b078ef896d642b8b7299fc84c48367e4e2b9213af3b73fae2b9.
+- V2.3 p10 59c10b2332b40bda6ee2474c277b1919bf2f6eaa00c463f6410efb41c9cc0f29; p12 9511137e942171271adfc6ed856a0df6586d1f1b313739b5f4e4f061ba58e5b0; p17 6142ba95c7b240e6989a737d777dfa65d79e0ca09bfc3b701a8174567a6b943d.
+
+## Conclusion and pending executable controls
+V2.1–V2.3 nonaffected. V2.4 first and last available affected candidate/integration schema context. Official PDF introduces the operation; upstream master and candidate both omit its existing global response only from the group. No official V2.4 release tag; upstream Common V2.4 missing; no later dedicated publication identified. Existing likely_xsd_defect/high; unsupported_profile applies to strict official V2.4 authority, not selected complete candidate; no runtime matcher or inference of absent HTTP endpoint.
+Targeted EV115 regression added for exact global inventory, standalone data/error/invalid shape, synthetic six-member group and rejected insertion at all seven positions; predecessor rejection checks exact service blobs (V2.3-named candidate separate from official V2.2 route). Group wrapper test-only. No XSD mutation, runtime implementation or live device test. Execution pending. Canonical source/body/boundary registers still unchanged (165/192); next commit must synchronize them after checking regression, then full and final gates and reviewed memory milestone. The first attempted atomic register write hit connector call limit before branch update; no branch changes resulted.

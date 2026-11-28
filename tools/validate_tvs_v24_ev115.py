@@ -118,7 +118,7 @@ def main() -> int:
     exact_schema = etree.XMLSchema(service_tree)
     print(f"OK  compiled candidate/integration {SERVICE.name}")
 
-    global_elements = schema_names(service_tree, "element")
+    global_elements = set(service_tree.xpath("/xs:schema/xs:element/@name", namespaces=NS))
     service_complex_types = schema_names(service_tree, "complexType")
 
     # TVS-001: the new ShortHaul response is globally declared and structured,
@@ -149,6 +149,53 @@ def main() -> int:
         "</TicketValidationService.GetCurrentShortHaulStopsResponse>"
     )
     validate_xml(exact_schema, short_error, True, "candidate ShortHaul global response error branch")
+
+    # TVS001-inventory: synthetic group probe, not a wire envelope or runtime matcher.
+    require(global_elements - set(group_names) == {short_root},
+            "TVS001-inventory exact global/group difference is ShortHaul alone")
+    require(len(group_names) == 6 and len(global_elements) == 7,
+            "TVS001-inventory six group members and seven global elements")
+    short_data = (
+        f"<{short_root}><CurrentShortHaulStopsData>"
+        "<TimeStamp><Value>2026-11-28T12:00:00Z</Value></TimeStamp>"
+        f"</CurrentShortHaulStopsData></{short_root}>"
+    )
+    validate_xml(exact_schema, short_data, True, "TVS001-inventory standalone data branch")
+    validate_xml(exact_schema, f"<{short_root}/>", False, "TVS001-inventory empty standalone response")
+    group_probe = compile_probe(
+        '<xs:element name="EV115.GroupProbe"><xs:complexType>'
+        '<xs:group ref="TicketValidationServiceOperations"/>'
+        '</xs:complexType></xs:element>'
+    )
+    group_parts = [
+        f"<{name}><TripRef><Value>trip1</Value></TripRef></{name}>"
+        if name.endswith("Request") else
+        f"<{name}><OperationErrorMessage><Value>test</Value></OperationErrorMessage></{name}>"
+        for name in group_names
+    ]
+    baseline = "".join(group_parts)
+    validate_xml(group_probe, "<EV115.GroupProbe>" + baseline + "</EV115.GroupProbe>",
+                 True, "TVS001-inventory complete six-member synthetic group")
+    for position in range(len(group_parts) + 1):
+        inserted = "".join(group_parts[:position]) + short_error + "".join(group_parts[position:])
+        validate_xml(group_probe, "<EV115.GroupProbe>" + inserted + "</EV115.GroupProbe>",
+                     False, f"TVS001-inventory extra ShortHaul at group position {position}")
+        require(short_root in str(group_probe.error_log),
+                f"TVS001-inventory rejection identifies ShortHaul at position {position}")
+    preceding = [
+        ("IBIS-IP_TicketValidationService_V2.1.xsd", "f6497e6469b82ee19b185c4de749d13a7ca60bed"),
+        ("IBIS-IP_TicketValidationService_V2.2.xsd", "5a4be2b2ba66860f035777ec0458dba0790880e1"),
+        ("IBIS-IP_TicketValidationService_V2.3.xsd", "b17591c5b067254dd3e2260f3ef2acd2e18394a9"),
+    ]
+    for filename, blob in preceding:
+        previous = ROOT / filename
+        require(git_blob_sha(previous.read_bytes()) == blob, f"TVS001-inventory exact predecessor {filename}")
+        previous_tree = etree.parse(str(previous))
+        require(not previous_tree.xpath("/xs:schema/xs:element[@name=$name]", namespaces=NS, name=short_root),
+                f"TVS001-inventory no predecessor global declaration {filename}")
+        previous_schema = etree.XMLSchema(previous_tree)
+        validate_xml(previous_schema, short_error, False, f"TVS001-inventory predecessor rejects new root {filename}")
+
 
     # ShortHaul field declarations: independently confirm the new V2.4 body.
     current_stops_min = service_tree.xpath(
