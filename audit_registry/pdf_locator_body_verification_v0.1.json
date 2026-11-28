@@ -9,8 +9,8 @@
   "frozen_structural_entry_count": 40,
   "block_new_structural_progress_until_complete": false,
   "counts": {
-    "tracked_findings": 157,
-    "verified_current_standard": 157,
+    "tracked_findings": 158,
+    "verified_current_standard": 158,
     "pending_current_standard": 0
   },
   "entries": [
@@ -1806,6 +1806,21 @@
         "VDV official catalog accessed 2026-11-28; only dedicated V1.0; DE correct, EN affected; no dedicated predecessor or corrected successor verified. DR3012-006 distinct. Confirmed TS-002 legacy duplicate of DRTIME10-001, same exact bilingual source/p4; one additional archival locator slot, zero new logical defects. Preserve 192 historical IDs; no XSD/SDK runtime change."
       ],
       "note": "Confirmed TS-002 legacy duplicate of DRTIME10-001, same exact bilingual source/p4; one additional archival locator slot, zero new logical defects. Preserve 192 historical IDs; no XSD/SDK runtime change."
+    },
+    {
+      "finding_id": "TSD-001",
+      "state": "verified_current_standard",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_001_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_TSD_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_SUB_002_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_DRTRAINSET22_002_2026-11-25.md",
+        "EV160 acquisition run 34816735900 artifact 10336466475 ZIP SHA256 30089b9d4f2c86dd57f8bb184844a428ee08e91b0d327517c84f6689ea231bfb verified integrity; exact original PDFs V2.1 1708401 bytes and V2.2 1744296 bytes rehashed to canonical pins. All 14 archived PNG hashes match render-sha256.txt; original V2.1 pp33–38 and V2.2 pp34–40 actually visually inspected (13 pages); V2.2 p51 fresh local PyMuPDF 180dpi render SHA256 e1ee632943de8c2fcf1ee08be8b5c3f6e64387b4392ecc17419be237e88e8cad 293474 bytes matches previous pinned renderer. Web screenshots cache-missed; no new official URL raw download.",
+        "EV160 validation run 34820627306 artifact 10337324977 ZIP SHA256 47c862255c57a90fddbe1948f92ca1ebc991e5c5f19d1f6cc78ae117ae77fbac rehashed integrity PASS. EV109 log confirms compile, four Retrieve roots/group entries, absence of service subscription members/roots and four Common V2.0 generic types; EV110 and EV104 historical logs corroborate separate V2.2 request/response context. XSD before/after hashes identical. Historical gate not re-executed with changed prestate.",
+        "VDV official index https://www.vdv.de/ip-kom-oev.aspx checked 2026-11-28 (indexed representation crawled earlier): only dedicated TrainSet 2.1/2.2. Exact upstream VDV-301-1.0/2.0 tree no TSD file; 2.1 first/last affected; 2.2 corrected modelling; 2.3 carries identical complete V2.2 three-file closure. Shared English technical body of bilingual documents, V2.2 p51 DE/EN history explicitly technical correction; no independent DE technical edition.",
+        "tools/validate_trainset_v21_ev109.py expanded targeted V2.1/V2.2 boundary checks, pending fresh full gate; no XSD change. Keep scope V2.1 only, no runtime matcher. V2.2 local 12/group vs 10 global roots, generic acknowledgement vs data-event, TSD-002/003/004 distinct."
+      ],
+      "note": "Actual visible original technical body in both bilingual PDFs (shared EN technical text), V2.1 pp33–38 and V2.2 pp34–40; local p51 exact pinned original render explicitly bilingual correction. No TOC-derived table number. TSD-001 V2.1-only parameterised subscription modelling gap confirmed. Original V2.1 pp33–38 and V2.2 pp34–40,51; exact seven-file across-release closures verified, V2.3 exact V2.2 carryover. Common V2.0 generic types lack CoachNumber; Retrieve types lack callback fields. V2.2 adds dedicated types/requests; no service-global unsubscribe acknowledgement alias. Distinct from SUB-002, TSD-002/003/004, DRTRAINSET22-002. No XSD mutation, SDK implementation, provider availability or HTTP inference. Extended EV109 targeted boundary regression pending full gate."
     }
   ]
 }

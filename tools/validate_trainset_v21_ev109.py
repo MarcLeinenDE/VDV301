@@ -221,8 +221,117 @@ def run_tsd001() -> int:
     return failures
 
 
+
+def run_tsd001_boundary() -> int:
+    """Current regression extension: parameterised subscriptions, not sparse groups alone.
+
+    Preserve historical EV-109 assertions above. No production schema, root
+    alias, HTTP behaviour or resolver changes. Test-only roots expose shared
+    Common types where the exact historical schema has no global declaration.
+    """
+    import hashlib
+    import tempfile
+
+    print("\nTSD-001 - V2.1/V2.2 exact subscription correction boundary")
+    failures = 0
+
+    def check(ok, label):
+        nonlocal failures
+        print(("OK  " if ok else "ERR ") + "TSD001-boundary: " + label)
+        failures += not ok
+
+    pins = {
+        "V2.1": {
+            "IBIS-IP_TrainSetDataService_V2.1.xsd": "c2cdb73fcae265a2e4e0349ac6072e3548e36d8b",
+            "IBIS-IP_common_V2.0.xsd": "8608e3dcd665c197c34da7f6ec6af5a3758da164",
+            "IBIS-IP_Enumerations_V2.0.xsd": "27e3c183b00381d959622d13c10543123af8eef6",
+            "IBIS-IP_CustomerInformationService_V2.0.xsd": "fa8f0a51ad5f612660c9532c8557ad1ca473a908",
+        },
+        "V2.2": {
+            "IBIS-IP_TrainSetDataService_V2.2.xsd": "7a132894c281d613e16514a6fa1bcbffe713d066",
+            "IBIS-IP_common_V2.2.xsd": "468fee6d177e7185dbcd5d3f90cfb114e29e01ae",
+            "IBIS-IP_Enumerations_V2.2.xsd": "2a23b512379b18e8f122ac1272cef8229fb86283",
+        },
+    }
+    prefix = "TrainSetDataService."
+    coach = "<CoachNumber><Value>coach-2</Value></CoachNumber>"
+    ip = "<Client-IP-Address><Value>192.0.2.2</Value></Client-IP-Address>"
+    optional = "<ReplyPort><Value>8080</Value></ReplyPort><ReplyPath><Value>/callback</Value></ReplyPath>"
+
+    def xml(root, inner):
+        return f"<{root}>{inner}</{root}>"
+
+    for version, files in pins.items():
+        name = next(iter(files))
+        for filename, expected in files.items():
+            raw = (ROOT / filename).read_bytes()
+            digest = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+            check(digest == expected, f"{version} exact Git blob {filename}")
+        tree = parse(name)
+        schema = compile_schema(name)
+        global_names = set(tree.xpath("/xs:schema/xs:element/@name", namespaces=NS))
+        group = dict((e.get("name"), e.get("type")) for e in tree.xpath(
+            "/xs:schema/xs:group[@name='TrainSetDataServiceOperations']/xs:sequence/xs:element",
+            namespaces=NS))
+        retrieve = {prefix + "Retrieve" + data + suffix
+                    for data in ("TripRef", "TripInformation") for suffix in ("Request", "Response")}
+        requests = {prefix + action + data + "Request"
+                    for action in ("Subscribe", "Unsubscribe") for data in ("TripRef", "TripInformation")}
+        event_roots = {prefix + "Subscribe" + data + "Response" for data in ("TripRef", "TripInformation")}
+        unsub_acks = {prefix + "Unsubscribe" + data + "Response" for data in ("TripRef", "TripInformation")}
+        check(global_names == (retrieve if version == "V2.1" else retrieve | requests | event_roots),
+              f"{version} exact service-global root set")
+        check(set(group) == (retrieve if version == "V2.1" else retrieve | requests | event_roots | unsub_acks),
+              f"{version} exact local operation group set")
+
+        for data in ("TripRef", "TripInformation"):
+            root = prefix + "Retrieve" + data + "Request"
+            failures += not validate(schema, xml(root, coach), True, f"TSD001-boundary: {version} {root} CoachNumber only")
+            failures += not validate(schema, xml(root, ip + coach), False, f"TSD001-boundary: {version} Retrieve rejects callback fields")
+
+        for root in sorted(requests):
+            if version == "V2.1":
+                failures += not validate(schema, xml(root, coach), False, f"TSD001-boundary: V2.1 {root} absent")
+                failures += not validate(schema, xml(root, ip + coach), False, f"TSD001-boundary: V2.1 {root} cannot borrow V2.2 shape")
+            else:
+                type_name = prefix + ("TrainSetUnsubscribeRequestStructure" if ".Unsubscribe" in root
+                                      else "TrainSetSubscribeRequestStructure")
+                check(group[root] == type_name, f"{root} exact local request type")
+                failures += not validate(schema, xml(root, ip + coach), True, f"TSD001-boundary: V2.2 {root} required fields")
+                failures += not validate(schema, xml(root, ip + optional + coach), True, f"TSD001-boundary: V2.2 {root} full fields")
+                failures += not validate(schema, xml(root, ip), False, f"TSD001-boundary: V2.2 {root} missing CoachNumber")
+                failures += not validate(schema, xml(root, coach), False, f"TSD001-boundary: V2.2 {root} missing Client-IP-Address")
+
+        if version == "V2.1":
+            # The Common V2.0 types exist; do not infer a production root.
+            # A test-only wrapper isolates type behaviour, not service endpoints.
+            with tempfile.TemporaryDirectory(prefix="tsd001_") as folder:
+                folder = Path(folder)
+                for filename in files:
+                    (folder / filename).write_bytes((ROOT / filename).read_bytes())
+                harness = folder / "test.xsd"
+                harness.write_text(
+                    f'<xs:schema xmlns:xs="{XS}"><xs:include schemaLocation="{name}"/>'
+                    '<xs:element name="TestSubscribe" type="SubscribeRequestStructure"/>'
+                    '<xs:element name="TestUnsubscribe" type="UnsubscribeRequestStructure"/>'
+                    '</xs:schema>', encoding="utf-8")
+                typed = etree.XMLSchema(etree.parse(str(harness)))
+                for root in ("TestSubscribe", "TestUnsubscribe"):
+                    failures += not validate(typed, xml(root, ip + optional), True, f"TSD001-boundary: V2.1 {root} generic callback data")
+                    failures += not validate(typed, xml(root, ip + optional + coach), False, f"TSD001-boundary: V2.1 {root} cannot carry CoachNumber")
+        else:
+            for root in sorted(event_roots):
+                check(group[root] == "SubscribeResponseStructure", f"V2.2 {root} local acknowledgement; global event kept distinct")
+            for root in sorted(unsub_acks):
+                check(group[root] == "UnsubscribeResponseStructure" and root not in global_names,
+                      f"V2.2 {root} local generic acknowledgement; no service-global alias")
+
+    if failures == 0:
+        print("PASSED: TSD-001 exact V2.1/V2.2 parameterised subscription boundary")
+    return failures
+
 def main() -> int:
-    failures = run_tsi001() + run_tsm001() + run_tsd001()
+    failures = run_tsi001() + run_tsm001() + run_tsd001() + run_tsd001_boundary()
     if failures:
         print(f"\nFAILED: {failures} EV-109 check(s) did not match expectation")
         return 1

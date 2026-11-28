@@ -15774,8 +15774,8 @@
         {
           "version": "V2.1",
           "authority": "official_release",
-          "xsd_profile": "IBIS-IP_TrainSetDataService_V2.1.xsd + IBIS-IP_common_V2.0.xsd + selected Enumerations dependency",
-          "note": "The official V2.1 writing documents Retrieve/Subscribe/Unsubscribe triples for TripRef and TripInformation. The service XSD exposes only the service-specific Retrieve roots/group members, while generic Subscribe/Unsubscribe infrastructure exists in Common V2.0."
+          "xsd_profile": "IBIS-IP_TrainSetDataService_V2.1.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd + IBIS-IP_CustomerInformationService_V2.0.xsd",
+          "note": "First/last affected dedicated publication V2.1 (05/2018), shared EN technical body of bilingual document: actual pp33–38 §6.5/§6.5.1–6.5.6 describe both Retrieve/Subscribe/Unsubscribe triples. Only four service-specific Retrieve roots/group entries; Retrieve request type carries CoachNumber alone, generic Common V2.0 subscription request types carry callback parameters but no CoachNumber. V2.2 (08/2019) introduces dedicated coach-specific subscribe/unsubscribe structures and roots, first corrected boundary for this modelling gap, not affected scope. V2.3 official tag retains exact V2.2 schema closure. Remaining V2.2 table/response/navigation issues TSD-002/003/004 and DRTRAINSET22-002 are separate. No synthetic XML root or assumption of provider unavailability."
         }
       ],
       "review_state": "manually_reviewed",
@@ -15818,20 +15818,32 @@
         {
           "type": "technical_inference",
           "note": "The confirmed discrepancy is a service-specific operation/root modelling gap affecting discovery/code generation. It does not justify inventing missing service-specific XML roots or overriding selected-XSD validation."
+        },
+        {
+          "type": "official_pdf_explicit",
+          "note": "Actual V2.1 pp33–38 unnumbered §6.5 table, request prose and diagrams explicitly reuse respective Retrieve request structures; actual V2.2 p35–36 §6.5.1/6.5.2 combines callback parameters and CoachNumber, p51 bilingual §11.1.2 explicitly records technical correction. Correction of parameterised subscription modelling, not merely a generic operation inventory."
+        },
+        {
+          "type": "official_release_provenance",
+          "note": "Exact official VDV-301-2.1 four-file closure and VDV-301-2.2 three-file closure match integration blobs; official VDV-301-1.0/2.0 have no TSD schema; VDV-301-2.3 carries byte-identical complete V2.2 closure. Only two dedicated publications in VDV index."
+        },
+        {
+          "type": "technical_inference",
+          "note": "Common V2.0 has named generic types, not standalone generic global roots in that Common file. The Retrieve requests have CoachNumber but no callback fields; generic types have Client-IP-Address and optional ReplyPort/ReplyPath but no CoachNumber. SUB-002 sparse groups are not a defect by themselves; this parameterised gap and explicit later correction distinguish TSD-001. V2.2 12 local entries/10 service globals; generic acknowledgements and global event roots are distinct, no requirement for service-global unsubscribe acknowledgements. No HTTP behavior or provider availability inferred."
         }
       ],
       "diagnostic": {
         "de": {
           "title": "TrainSetDataService V2.1: dokumentierte Subscription-Operationen fehlen in der service-spezifischen XSD-Operationsebene",
           "short": "Die PDF beschreibt Retrieve/Subscribe/Unsubscribe für TripRef und TripInformation; die Service-XSD enthält service-spezifisch nur die Retrieve-Roots/-Gruppeneinträge.",
-          "long": "TSD-001 ist ein bestätigter PDF/XSD-Modellierungskonflikt in TrainSetDataService V2.1. Die offizielle Schrift beschreibt für TripRef und TripInformation jeweils Retrieve-, Subscribe- und Unsubscribe-Operationen. Die exakte Service-XSD enthält jedoch nur die service-spezifischen Retrieve-Roots und entsprechenden Einträge in TrainSetDataServiceOperations. Gleichzeitig existieren in Common V2.0 die generischen Subscribe-/Unsubscribe-Strukturen. Damit fehlt nicht die Subscription-Infrastruktur insgesamt; die Lücke liegt speziell in der service-spezifischen Root-/Operationsmodellierung.",
-          "recommendation": "Bei Discovery und Codegenerierung den dokumentierten V2.1-Kontext erhalten, aber keine fehlenden TrainSetDataService.Subscribe*/Unsubscribe*-Roots synthetisieren. Für XML-Validierung die ausgewählte XSD-Familie normativ lassen und den Befund als Modellierungs-/Discovery-Hinweis führen."
+          "long": "TSD-001 ist ein bestätigter historischer PDF/XSD-Modellierungskonflikt in TrainSetDataService V2.1. Die offizielle Schrift beschreibt für TripRef und TripInformation jeweils Retrieve-, Subscribe- und Unsubscribe-Operationen und verweist für beide Subscription-Request-Arten auf die jeweilige Retrieve-Struktur mit CoachNumber. Das exakte Service-XSD besitzt vier service-spezifische Retrieve-Roots und vier lokale Gruppenmitglieder. Die generischen Common-V2.0-Subscription-Request-Typen enthalten die Callback-Parameter Client-IP-Address, optional ReplyPort und ReplyPath, aber keine CoachNumber. Die Retrieve-Request-Typen enthalten CoachNumber, aber keine Callback-Parameter. V2.2 ergänzt ausdrücklich zwei dedizierte, wagenbezogene Subscription-Request-Strukturen und vier globale Request-Roots; die zweisprachige Versionshistorie nennt dies technische Korrektur. Das ist mehr als die bei anderen Diensten zulässige reduzierte Operationsgruppenmodellierung (SUB-002). V2.2 bleibt für genau diese Lücke Korrekturgrenze, nicht betroffene Version; andere V2.2-Findings bleiben separat.",
+          "recommendation": "Dokumentierte Operationen bei Discovery und Codegenerierung berücksichtigen, jedoch keine fehlenden service-spezifischen XML-Roots oder kombinierten Request-Strukturen in V2.1 erfinden. Common-V2.0-Typen nicht mit globalen Roots verwechseln und V2.2 nicht rückwirkend einsetzen. XML strikt gegen das gewählte exakte Profil prüfen; keine Aussage über tatsächliche HTTP-/Provider-Unterstützung aus der XSD-Lücke ableiten."
         },
         "en": {
           "title": "TrainSetDataService V2.1: documented subscription operations are absent from the service-specific XSD operation layer",
           "short": "The PDF documents Retrieve/Subscribe/Unsubscribe for TripRef and TripInformation; the service XSD contains only service-specific Retrieve roots/group members.",
-          "long": "TSD-001 is a confirmed PDF/XSD modelling mismatch in TrainSetDataService V2.1. The official writing describes Retrieve, Subscribe and Unsubscribe operations for both TripRef and TripInformation. The exact service XSD, however, exposes only the service-specific Retrieve roots and matching TrainSetDataServiceOperations members. At the same time, Common V2.0 provides the generic Subscribe/Unsubscribe structures. Subscription infrastructure is therefore not absent as a whole; the gap is specifically in service-specific root/operation modelling.",
-          "recommendation": "Preserve the documented V2.1 context for discovery and code generation, but do not synthesize missing TrainSetDataService.Subscribe*/Unsubscribe* roots. Keep the selected XSD family authoritative for XML validation and retain this as modelling/discovery guidance."
+          "long": "TSD-001 is a confirmed historical PDF/XSD modelling mismatch in TrainSetDataService V2.1. The writing describes Retrieve, Subscribe and Unsubscribe for TripRef and TripInformation and reuses the respective Retrieve request structure with CoachNumber for both subscription request kinds. The exact service XSD exposes four service-specific Retrieve roots and four local group members. Generic Common V2.0 subscription request types include Client-IP-Address and optional ReplyPort and ReplyPath but not CoachNumber; the Retrieve request types carry CoachNumber but no callback parameters. V2.2 explicitly adds two dedicated coach-specific subscription request structures and four global request roots; the bilingual version history identifies this as a technical correction. This is more than sparse local operation-group modelling (SUB-002). V2.2 is the correction boundary for this exact gap, not an affected version; separate V2.2 findings remain independent.",
+          "recommendation": "Retain documented operations for discovery and code generation without synthesizing absent service-specific XML roots or combined request structures in V2.1. Do not confuse Common V2.0 types with global roots or apply V2.2 retroactively. Validate XML strictly against the exact selected profile; do not infer actual HTTP/provider availability from the modelling gap."
         }
       },
       "runtime_match": {
@@ -15858,9 +15870,24 @@
           "kind": "xsd",
           "reference": "IBIS-IP_TrainSetDataService_V2.1.xsd @ c2cdb73fcae265a2e4e0349ac6072e3548e36d8b + IBIS-IP_common_V2.0.xsd @ 8608e3dcd665c197c34da7f6ec6af5a3758da164",
           "note": "Exact service authority and generic subscription dependency."
+        },
+        {
+          "kind": "evidence",
+          "reference": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_001_2026-11-28.md",
+          "note": "Exact original visual, language, release-closure and correction-boundary review; EV109 extension targeted regression."
+        },
+        {
+          "kind": "pdf",
+          "reference": "TRAINSET_V2.2 / sha256 c1946694a1809933a9a4a23adff1c551effdb0a2fbc6a7f7f68faec0b0c7bd6e / pp34–40,51",
+          "note": "Correction boundary only; §6.5.1/6.5.2 actual request structure body, §11.1.2 bilingual correction."
+        },
+        {
+          "kind": "xsd",
+          "reference": "IBIS-IP_TrainSetDataService_V2.2.xsd @ 7a132894c281d613e16514a6fa1bcbffe713d066",
+          "note": "Official 2.2 and 2.3 identical closure, corrected parameterised request types; local ack/global event distinction."
         }
       ],
-      "notes": "Confirmed service-specific modelling gap. Generic subscription infrastructure exists; no synthetic service roots and no standalone runtime diagnostic are introduced."
+      "notes": "Confirmed historical parameterised service-specific modelling gap, not merely sparse local group (SUB-002). V2.1 only affected; V2.2 first corrected boundary, VDV-301-2.3 same exact V2.2 closure, no additional standalone edition. Common V2.0 generic types exist, cannot carry CoachNumber; no synthetic roots, no runtime diagnostic, no HTTP/provider support inference. TSD-002/003/004 and DRTRAINSET22-002 remain distinct. See docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_001_2026-11-28.md."
     },
     {
       "finding_id": "TSD-002",
