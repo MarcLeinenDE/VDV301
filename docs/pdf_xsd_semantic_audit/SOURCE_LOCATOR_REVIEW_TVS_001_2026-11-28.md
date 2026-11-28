@@ -29,3 +29,5 @@ Run 46195966982 SUCCESS; handoff 46195967096 SUCCESS on 1c3a1d17cd320570fa52ba42
 Requested TVS_V2.1 exact-byte pages 4,10,12,17; expected source 676c05d7615f2f2ce95ec4eb085428cb0c970a4226809566e8968200df69988d (752652 bytes), based on parent 1c3a1d17cd320570fa52ba42d2a79e763c928949. Pending run/visual verification.
 
 Requested TVS_V2.2 exact-byte pages 4,10,12,17,18; expected source 1915a1b12c24386e9a8ab5638fd88af6a442b5e42586b7b2d48f03e9a4205083 (785931 bytes), based on parent 6f386982d1685edb3b5c8c345b504135a9b684ee. Pending run/visual verification.
+
+Requested TVS_V2.3 exact-byte pages 4,10,12,17,18; expected source 74d9fd279e13f2661be24319c414ef9128b61c8fc6f30ea62b63f92f94ddbff4 (404383 bytes), based on parent fe4e9657c82f5c7d49643f0c2cf40a469ed8a100. Pending run/visual verification.
