@@ -24,3 +24,7 @@ V2.1 (05/2018) first/last affected dedicated release: p30 §5.5.3.2 embedded dec
 TSM-001 confirmed historical XSD identifier defect; exact V2.1 only. V2.2 correction-history entry removed from affected semantic/runtime scope, retained as correction evidence. Global name distinct from local group and shared response type. Advisory only for decisive missing-global-declaration error at exact V2.1 corrected-name root with otherwise valid V2.1 flat content. No alias, schema substitution, runtime implementation, or live test. TSM-002 and TSM-003 remain separate.
 
 Semantic and runtime profile scopes now match. The historical correction entry remains in source references and historical Git, not activation. Strict XSD result normative, no provider alias or replacement. 78 reviewed / 0 implemented / 114 not applicable unchanged. 163/192 locator/body/boundary slots pending gate, 29 remaining; next TSM-002 only after full and final gates plus reviewed memory milestone.
+
+## Gate correction
+
+Initial full schema gate 46192669736 and handoff gate 46192669731 failed solely because runtime mapping retained the previous semantic registry Git blob. EV109 all new TSM001-boundary controls passed; 23/24 full checks exit 0. Failed result ZIP 15281774543 SHA256 6e893505fff81caf2a76489cf1f980f214d64a3c61d844f069324344e0a2f7ae rehashed and ZIP integrity verified, 24 status files and 24 CSV rows agree. Update runtime semantic-registry pin and repeat full gates; no XSD or test modification.
