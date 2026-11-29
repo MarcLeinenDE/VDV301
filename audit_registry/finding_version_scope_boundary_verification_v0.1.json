@@ -20,8 +20,8 @@
     "baseline_locator_count": 70
   },
   "counts": {
-    "tracked_findings": 175,
-    "verified": 175,
+    "tracked_findings": 176,
+    "verified": 176,
     "pending_revalidation": 0
   },
   "next_pending_finding": null,
@@ -9511,6 +9511,41 @@
           "language_status": "DE and EN reference (7) visually inspected; both inconsistent.",
           "source_ids": [
             "VRS_V2.4"
+          ]
+        }
+      ]
+    },
+    {
+      "finding_id": "VDS-008",
+      "state": "verified",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VDS_008_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VDS_001_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_VDS_2026-09-14.md",
+        "https://www.vdv.de/ip-kom-oev.aspx (catalog checked 2026-11-29)",
+        "https://www.rfc-editor.org/rfc/rfc3550.html (RFC 3550 July 2003, p1 abstract; checked 2026-11-29)",
+        "https://docs.oasis-open.org/soa-rm/v1.0/soa-rm.html (OASIS Standard 2006-10-12, §2.1 and glossary; checked 2026-11-29)",
+        "VDS V1.0 render 46268616742 artifact 15313235992",
+        "VDS V2.0 render 46268624009 artifact 15313405701",
+        "docs/pdf_xsd_semantic_audit/EXTERNAL_PROTOCOL_STANDARD_AUTHORITY.md"
+      ],
+      "note": "VDS V1.0 p7 and V2.0 p6 shared DE/EN-heading abbreviation lists print RTP = Real Time Protocol and SOA = Server Oriented Architecture. RTP expansion also repeated in EN protocol prose V1.0 p36 §3.3 and V2.0 p10 §2.3. V1.0 p20 English Services and Applications prose correctly uses Service Oriented Architecture (SOA), an independent internal control. RFC 3550 (July 2003) abstract and OASIS SOA-RM 1.0 (12 October 2006) §2.1/glossary establish the terms, predating both VDS editions. These are terminology comparators, not blanket VDV adoption of all external clauses. No XSD or wire-level change, no runtime matcher.",
+      "scope_conclusion": "VDV catalog lists VDS V1.0 (05/2017) and V2.0 (08/2019) only. Both affected, no listed predecessor, intermediate or later corrected edition. Both use a shared abbreviation list under bilingual heading; technical protocol prose shared English. RFC 3550 and OASIS RM predate both. No separate affected executable profile.",
+      "boundary_checks": [
+        {
+          "version": "V1.0",
+          "role": "first_available_affected_official_publication",
+          "language_status": "Shared DE/EN-heading list p7, correct EN SOA context p20, incorrect EN RTP prose p36 inspected.",
+          "source_ids": [
+            "VDS_V1.0"
+          ]
+        },
+        {
+          "version": "V2.0",
+          "role": "last_available_affected_official_publication",
+          "language_status": "Shared DE/EN-heading list p6 and EN RTP prose p10 inspected.",
+          "source_ids": [
+            "VDS_V2.0"
           ]
         }
       ]
