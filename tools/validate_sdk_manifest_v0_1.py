@@ -154,6 +154,21 @@ def main() -> int:
     expect("VLS-001 runtime scope excludes V2.0 successor", len(finding["profile_scope"]) == 1 and finding["profile_scope"][0]["version"] == "V1.0" and finding["profile_scope"][0]["authority"] == "unresolved" and finding["profile_scope"][0]["xsd_profile"] is None)
     expect("VLS-001 runtime mapping remains reviewed not implemented", finding["implementation_state"] == "reviewed_not_implemented")
 
+    # VRS-009: bibliography typos must not introduce V1.1 service profiles.
+    for service in (vls, vds):
+        token = f"{service}_V1.1".lower()
+        expect(f"VRS-009 {service} no V1.1 root XSD", not any(token in p.name.lower() for p in ROOT.glob("*.xsd")))
+        expect(f"VRS-009 {service} no V1.1 root authority", not any(token in name.lower() for names in roots.values() for name in names))
+        for key, entries in overrides.items():
+            if not isinstance(entries, list):
+                continue
+            expect(f"VRS-009 {service} no V1.1 route in {key}", not any(
+                (entry.get("service_name") == service or entry.get("public_service_name") == service or entry.get("schema_filename_token") == service)
+                and any(str(entry.get(field, "")).lower().removeprefix("v") == "1.1" for field in ("service_version", "document_version", "schema_version"))
+                for entry in entries
+            ))
+    expect("VRS-009 has no runtime mapping", not any(x["finding_id"] == "VRS-009" for x in runtime_mapping["mappings"]))
+
     # VRS-001: strict V1.0 authority cannot be invented from later official/candidate versions.
     vrs = "VideoRecordingService"
     expect("VRS-001 V1.0 strict profile explicitly unresolved", sum(x.get("service_name") == vrs and x.get("document_version") == "1.0" for x in unresolved) == 1)
