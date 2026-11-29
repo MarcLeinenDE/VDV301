@@ -1,0 +1,5 @@
+# VLS-002 source-locator and version-boundary review
+
+Status: **gate_pending — original-page review pending** (2026-11-29).
+
+Starting terminal HEAD 4cc468d8326453de9a5b94d55fc5e939cc26da47; 177/192 complete. Final VLS-001 schema 46273868055 and handoff 46273868032 SUCCESS; ai-mem PR #471 merged. Canonical semantic and runtime records restrict VLS-002 to exact official V2.0, cross_artifact_mismatch/confirmed, error_with_advisory on existing XSD invalid result, reviewed_not_implemented. V1.0 is historical PDF context only (VLS-001). Catalog lists only V1.0 and V2.0. Web PDF screenshots for V1.0 p40 and V2.0 p37 returned cache miss; use exact pinned render fallback. V1.0 p39-41 requested, then V2.0 p36-38. Existing EV-103 live_cases tests single StreamID valid, three fields and complete record invalid. New disproof tests must isolate nested choice from outer response choice, datatype errors, invalid enums, malformed XML and unrelated root errors. No schema mutation or runtime implementation authorized.
