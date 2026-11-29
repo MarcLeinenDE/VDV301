@@ -138,6 +138,59 @@ def recording_v24_control_cases() -> list[Case]:
     ]
 
 
+def recording_response_matrix(candidate: bool) -> list[Case]:
+    """Test-only structural controls for all six global roots sharing the type.
+
+    These are XSD checks, not operation/state-machine conformance or a runtime
+    advisory matcher. The candidate lane is explicitly separate.
+    """
+    cases = []
+    for operation, value in (
+        ("StartRecordingRRM", "RRM"),
+        ("StartRecordingERM", "ERM"),
+        ("PauseRecordingRRM", "PAUSE"),
+        ("StopRecording", "OFF"),
+        ("ForceStopRecording", "OFF"),
+        ("GetVideoRecordingState", "RRM"),
+    ):
+        tag = f"VideoRecordingService.{operation}Response"
+        state = f"<State>{value}</State>"
+        fill = "<AlarmArchiveFillLevel><Value>50</Value></AlarmArchiveFillLevel>"
+        error = "<OperationErrorMessage><Value>example</Value></OperationErrorMessage>"
+        mode = "<StartStopMode>IBIS-IP</StartStopMode>"
+        nested = lambda value: f"<VideoRecordingState>{value}</VideoRecordingState>"
+        if candidate:
+            version = "V2.4 candidate"
+            shapes = (
+                ("nested mandatory State only", nested(state), True),
+                ("nested State and optional peers", nested(state + fill + mode), True),
+                ("outer error only", error, True),
+                ("both outer alternatives", nested(state) + error, False),
+                ("nested missing mandatory State", nested(fill + mode), False),
+                ("legacy flat State", state, False),
+                ("nested wrong sequence order", nested(fill + state), False),
+                ("empty outer choice", "", False),
+            )
+        else:
+            version = "V2.0 official"
+            shapes = (
+                ("State alone", state, True),
+                ("fill alone", fill, True),
+                ("error alone", error, True),
+                ("mode alone", mode, True),
+                ("State plus fill", state + fill, False),
+                ("State plus error", state + error, False),
+                ("State plus both ordinary required PDF peers", state + fill + error, False),
+                ("both PDF a/b alternatives", state + mode, False),
+                ("empty choice", "", False),
+                ("later nested shape", nested(state + fill + mode), False),
+            )
+        for label, payload, expected in shapes:
+            cases.append(Case(f"VRS-003 matrix {version} {operation}: {label}",
+                              f"<{tag}>{payload}</{tag}>", expected))
+    return cases
+
+
 def display_cases() -> list[Case]:
     return [
         Case(
@@ -635,7 +688,7 @@ def main() -> int:
         (
             "VideoRecordingService V2.0 official",
             "IBIS-IP_VideoRecordingService_V2.0.xsd",
-            recording_v20_cases(),
+            recording_v20_cases() + recording_response_matrix(False),
         ),
         (
             "VideoDisplayService V2.0 official",
@@ -645,7 +698,7 @@ def main() -> int:
         (
             "VideoRecordingService V2.4 candidate explanatory control",
             "IBIS-IP_VideoRecordingService_V2.4.xsd",
-            recording_v24_control_cases(),
+            recording_v24_control_cases() + recording_response_matrix(True),
         ),
     ]
 
