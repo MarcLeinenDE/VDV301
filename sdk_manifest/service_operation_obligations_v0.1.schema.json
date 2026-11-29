@@ -1,0 +1,630 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VDV301 operation obligation pilot v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "kind",
+    "state",
+    "scope",
+    "policy",
+    "profile_authority_source",
+    "pdf_source_registry",
+    "pdf_source_pins",
+    "v20_dependency_closure",
+    "counts",
+    "profiles"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "0.1"
+    },
+    "kind": {
+      "const": "service-operation-obligation-pilot"
+    },
+    "state": {
+      "const": "in_progress"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xsd_inventory_is_not_support_obligation",
+        "service_presence_is_not_operation_support",
+        "selected_xsd_remains_normative",
+        "unresolved_cannot_fault_manufacturer",
+        "probe_safety_independent",
+        "manufacturer_release_ready",
+        "live_invocation_authorized"
+      ],
+      "properties": {
+        "xsd_inventory_is_not_support_obligation": {
+          "const": true
+        },
+        "service_presence_is_not_operation_support": {
+          "const": true
+        },
+        "selected_xsd_remains_normative": {
+          "const": true
+        },
+        "unresolved_cannot_fault_manufacturer": {
+          "const": true
+        },
+        "probe_safety_independent": {
+          "const": true
+        },
+        "manufacturer_release_ready": {
+          "const": false
+        },
+        "live_invocation_authorized": {
+          "const": false
+        }
+      }
+    },
+    "profile_authority_source": {
+      "const": "sdk_manifest/root_schema_authority_v0.1.json"
+    },
+    "pdf_source_registry": {
+      "const": "audit_registry/pdf_source_registry_v0.1.json"
+    },
+    "pdf_source_pins": {
+      "const": "audit_registry/pdf_source_pins_v0.1.json"
+    },
+    "v20_dependency_closure": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "git_blob"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "git_blob": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profiles",
+        "inventories_verified",
+        "operations_recorded",
+        "obligations_terminal",
+        "obligations_unresolved",
+        "automatic_probes_allowed"
+      ],
+      "properties": {
+        "profiles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inventories_verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operations_recorded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligations_terminal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligations_unresolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "automatic_probes_allowed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/profile"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "sha256",
+        "printed_pages",
+        "section",
+        "table"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "printed_pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "table": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fact",
+            "equals"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "equals": {
+              "type": [
+                "string",
+                "boolean",
+                "integer"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all"
+          ],
+          "properties": {
+            "all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "any"
+          ],
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "not"
+          ],
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/condition"
+            }
+          }
+        }
+      ]
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "interaction_role",
+        "operation_kind",
+        "documented_inventory",
+        "inventory_locator",
+        "documented_request_type",
+        "documented_response_type",
+        "xsd_structure",
+        "obligation",
+        "obligation_evidence",
+        "condition",
+        "unsupported_response",
+        "probe_policy",
+        "probe_policy_reason",
+        "automatic_probe_allowed",
+        "review_state"
+      ],
+      "properties": {
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interaction_role": {
+          "enum": [
+            "client_request_provider_immediate_response",
+            "provider_callback_client_acknowledgement"
+          ]
+        },
+        "operation_kind": {
+          "enum": [
+            "query",
+            "subscribe",
+            "unsubscribe",
+            "configuration_change",
+            "device_control",
+            "service_control",
+            "update",
+            "other"
+          ]
+        },
+        "documented_inventory": {
+          "enum": [
+            "present",
+            "absent"
+          ]
+        },
+        "inventory_locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "documented_request_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "documented_response_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "xsd_structure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "service_global_elements",
+            "service_group_members",
+            "common_types"
+          ],
+          "properties": {
+            "service_global_elements": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "service_group_members": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "common_types": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "obligation": {
+          "enum": [
+            "MANDATORY",
+            "OPTIONAL",
+            "CONDITIONAL",
+            "NOT_APPLICABLE",
+            "UNRESOLVED"
+          ]
+        },
+        "obligation_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        },
+        "condition": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/condition"
+            }
+          ]
+        },
+        "unsupported_response": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "representation",
+                "evidence"
+              ],
+              "properties": {
+                "representation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "$ref": "#/$defs/locator"
+                }
+              }
+            }
+          ]
+        },
+        "probe_policy": {
+          "enum": [
+            "passive_only",
+            "safe_query",
+            "explicit_opt_in_required",
+            "prohibited_automatic"
+          ]
+        },
+        "probe_policy_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "automatic_probe_allowed": {
+          "const": false
+        },
+        "review_state": {
+          "enum": [
+            "inventory_verified_obligation_pending",
+            "obligation_verified"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "obligation": {
+                "const": "UNRESOLVED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "condition": {
+                "type": "null"
+              },
+              "obligation_evidence": {
+                "maxItems": 0
+              },
+              "review_state": {
+                "const": "inventory_verified_obligation_pending"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "obligation_evidence": {
+                "minItems": 1
+              },
+              "review_state": {
+                "const": "obligation_verified"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "obligation": {
+                "const": "CONDITIONAL"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "condition": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "condition": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "documented_inventory": {
+                "const": "absent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "obligation": {
+                "enum": [
+                  "NOT_APPLICABLE",
+                  "UNRESOLVED"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_id",
+        "service",
+        "service_version",
+        "xsd_authority",
+        "service_xsd",
+        "service_xsd_blob",
+        "document_source_ids",
+        "inventory_state",
+        "service_presence",
+        "operations"
+      ],
+      "properties": {
+        "profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "service": {
+          "const": "DeviceManagementService"
+        },
+        "service_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "xsd_authority": {
+          "enum": [
+            "official",
+            "candidate",
+            "integration"
+          ]
+        },
+        "service_xsd": {
+          "type": "string",
+          "minLength": 1
+        },
+        "service_xsd_blob": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "document_source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "inventory_state": {
+          "enum": [
+            "not_started",
+            "inventory_verified"
+          ]
+        },
+        "service_presence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "obligation",
+            "evidence"
+          ],
+          "properties": {
+            "obligation": {
+              "enum": [
+                "MANDATORY",
+                "UNRESOLVED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/locator"
+              }
+            }
+          }
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operation"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "inventory_state": {
+                "const": "not_started"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "operations": {
+                "maxItems": 0
+              },
+              "service_presence": {
+                "properties": {
+                  "obligation": {
+                    "const": "UNRESOLVED"
+                  },
+                  "evidence": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "operations": {
+                "minItems": 1
+              },
+              "document_source_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1950,7 +1950,7 @@
     "known_issues_runtime_mapping_not_applicable_count": 114,
     "sdk_audit_completion_roadmap": "docs/pdf_xsd_semantic_audit/SDK_AUDIT_COMPLETION_ROADMAP_2026-09-21.md",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "planned_not_started",
+    "service_operation_capability_matrix_state": "dms_v20_inventory_gate_pending",
     "service_operation_capability_matrix_origin": "field_test_frozen_legacy_VDV301_ServiceTool_2026-09-21",
     "service_operation_capability_matrix_rule": "Do not derive manufacturer findings from unsupported operations until exact service-version obligation is normatively resolved as MANDATORY/OPTIONAL/CONDITIONAL/NOT_APPLICABLE; XSD operation inventory alone is insufficient authority for obligation.",
     "service_operation_capability_matrix_pilot": "DeviceManagementService",
@@ -2022,7 +2022,19 @@
       "body_verified": 192,
       "boundary_verified": 192,
       "remaining": 0
-    }
+    },
+    "service_operation_obligation_manifest": "sdk_manifest/service_operation_obligations_v0.1.json",
+    "service_operation_obligation_schema": "sdk_manifest/service_operation_obligations_v0.1.schema.json",
+    "service_operation_obligation_validator": "tools/validate_service_operation_obligations_v0_1.py",
+    "service_operation_obligation_counts": {
+      "profiles": 6,
+      "inventories_verified": 1,
+      "operations_recorded": 25,
+      "obligations_terminal": 0,
+      "obligations_unresolved": 25,
+      "automatic_probes_allowed": 0
+    },
+    "service_operation_obligation_latest_report": "docs/pdf_xsd_semantic_audit/PHASE_C_DMS_PILOT_INVENTORY_2026-11-30.md"
   },
   "evidence": {
     "xsd_ev_completed": [
@@ -2074,7 +2086,7 @@
     "common_v2_3_executable_evidence": "EV-121 / 33657653888"
   },
   "sdk": {
-    "status": "service_operation_capability_matrix_planned",
+    "status": "service_operation_capability_matrix_pilot_in_progress",
     "implementation_frozen_during_deep_read": true,
     "manifest": "sdk_manifest/manifest_v0.1.json",
     "routing_overrides": "sdk_manifest/routing_overrides_v0.1.json",
@@ -2101,7 +2113,7 @@
     "runtime_mapping_not_applicable_count": 114,
     "runtime_mapping_latest_gate_run_id": "46173086777",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "planned_not_started",
+    "service_operation_capability_matrix_state": "dms_v20_inventory_gate_pending",
     "diagnostic_goal": "For triggered findings, report PASS/FAIL strictly from the selected XSD, then add verified explanatory context: exact profile, finding classification, source attribution, rationale/disproof, provider expectation, version history, source locators, and clear separation between conformance failure and known VDV artifact issue.",
     "runtime_mapping_phase_a_closure_report": "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_PHASE_A_CLOSURE_2026-09-25.md",
     "source_locator_manifest": "audit_registry/finding_source_locators_v0.1.json",
@@ -2137,10 +2149,21 @@
     "version_scope_boundary_tracked_count": 192,
     "version_scope_boundary_verified_count": 192,
     "version_scope_boundary_pending_count": 0,
-    "version_scope_boundary_latest_gate_run_id": 46321045503
+    "version_scope_boundary_latest_gate_run_id": 46321045503,
+    "service_operation_obligation_manifest": "sdk_manifest/service_operation_obligations_v0.1.json",
+    "service_operation_obligation_schema": "sdk_manifest/service_operation_obligations_v0.1.schema.json",
+    "service_operation_obligation_validator": "tools/validate_service_operation_obligations_v0_1.py",
+    "service_operation_obligation_counts": {
+      "profiles": 6,
+      "inventories_verified": 1,
+      "operations_recorded": 25,
+      "obligations_terminal": 0,
+      "obligations_unresolved": 25,
+      "automatic_probes_allowed": 0
+    }
   },
   "next_actions": [
-    "Phase C: DeviceManagementService operation-obligation and safe-probe capability matrix pilot, NOT STARTED. First verify final Phase B schema/handoff gates and ai-mem milestone; read docs/pdf_xsd_semantic_audit/SDK_AUDIT_COMPLETION_ROADMAP_2026-09-21.md, exact DMS version/profile inventory, pinned PDFs and XSDs. Design canonical matrix and pilot with obligation and probe safety separate. Do not equate optional, unknown or unsupported operation with manufacturer failure; complete the required gates."
+    "Phase C DMS V2.0 inventory foundation gate pending: inspect full schema/handoff runs for exact HEAD, independently check results, finalize and verify final gates, then review V2.0 normative operation-support strength and unsupported response semantics from exact official service and general-convention bodies. No automatic probes or manufacturer verdicts."
   ],
   "source_locator_progress": {
     "locator_entry_count": 192,
@@ -2218,12 +2241,25 @@
       "docs/pdf_xsd_semantic_audit/validation_backlog.md",
       "docs/superbranch_status.md"
     ],
-    "work_cycle_state": "terminal_clean",
-    "pending_gate": false,
+    "work_cycle_state": "gate_pending",
+    "pending_gate": true,
     "latest_completed_full_gate_run_id": 46321045503,
     "latest_completed_full_gate_status": "success",
     "latest_handoff_check_before_finalization_run_id": 46321045599,
-    "resume_instruction": "Phase C: DeviceManagementService operation-obligation and safe-probe capability matrix pilot, NOT STARTED. First verify final Phase B schema/handoff gates and ai-mem milestone; read docs/pdf_xsd_semantic_audit/SDK_AUDIT_COMPLETION_ROADMAP_2026-09-21.md, exact DMS version/profile inventory, pinned PDFs and XSDs. Design canonical matrix and pilot with obligation and probe safety separate. Do not equate optional, unknown or unsupported operation with manufacturer failure; complete the required gates."
+    "resume_instruction": "Phase C DMS V2.0 inventory foundation gate pending: inspect full schema/handoff runs for exact HEAD, independently check results, finalize and verify final gates, then review V2.0 normative operation-support strength and unsupported response semantics from exact official service and general-convention bodies. No automatic probes or manufacturer verdicts.",
+    "pending_block": "Phase C DMS V2.0 operation inventory foundation",
+    "active_finding": "PHASE-C-DMS-INVENTORY-01",
+    "active_step": "V2.0 Table 11 inventory and exact structure links recorded; 25 unresolved operation obligations; six profiles explicitly scoped; new validation gate pending.",
+    "next_step": "Phase C DMS V2.0 inventory foundation gate pending: inspect full schema/handoff runs for exact HEAD, independently check results, finalize and verify final gates, then review V2.0 normative operation-support strength and unsupported response semantics from exact official service and general-convention bodies. No automatic probes or manufacturer verdicts.",
+    "recovery_instruction": "Phase C DMS V2.0 inventory foundation gate pending: inspect full schema/handoff runs for exact HEAD, independently check results, finalize and verify final gates, then review V2.0 normative operation-support strength and unsupported response semantics from exact official service and general-convention bodies. No automatic probes or manufacturer verdicts.",
+    "evidence_refs": [
+      "sdk_manifest/service_operation_obligations_v0.1.json",
+      "sdk_manifest/service_operation_obligations_v0.1.schema.json",
+      "tools/validate_service_operation_obligations_v0_1.py",
+      "docs/pdf_xsd_semantic_audit/PHASE_C_DMS_PILOT_INVENTORY_2026-11-30.md",
+      "Original PDF artifact 9892036202",
+      "VDV-301-2.0 exact DMS/Common/Enums"
+    ]
   },
   "scope_boundary_progress": {
     "policy": "docs/pdf_xsd_semantic_audit/VERSION_SCOPE_BOUNDARY_POLICY.md",
