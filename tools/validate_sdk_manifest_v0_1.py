@@ -171,6 +171,25 @@ def main() -> int:
     expect("VRS-001 runtime scope excludes V2.0 and V2.4 successors", len(finding["profile_scope"]) == 1 and finding["profile_scope"][0]["version"] == "V1.0" and finding["profile_scope"][0]["authority"] == "unresolved" and finding["profile_scope"][0]["xsd_profile"] is None)
     expect("VRS-001 runtime mapping remains reviewed not implemented", finding["implementation_state"] == "reviewed_not_implemented")
 
+    # VRS-002: explicit candidate authority and exact dependency graph are independent.
+    vrs24 = "IBIS-IP_VideoRecordingService_V2.4.xsd"
+    vrs24_gate = [x for x in overrides.get("candidate_gates", []) if x.get("service_name") == vrs and x.get("service_version") == "2.4"]
+    expect("VRS-002 exact candidate route and upstream provenance", len(vrs24_gate) == 1 and vrs24_gate[0]["schema"] == vrs24 and vrs24_gate[0]["source"] == "open upstream VDVde/VDV301 PR #27" and vrs24_gate[0]["authority"] == "candidate" and vrs24_gate[0]["explicit_opt_in_required"] is True)
+    expect("VRS-002 candidate root not official or integration-only", vrs24 in roots["candidate"] and vrs24 not in roots["official"] and vrs24 not in roots["integration"])
+    expect("VRS-002 no V2.4 document-to-schema substitution", not any(x.get("service_name") == vrs and x.get("document_version") == "2.4" for x in doc_routes))
+    expect("VRS-002 no V2.4 alias", not any(x.get("public_service_name") == vrs and x.get("service_version") == "2.4" for x in aliases))
+    for key in ("legacy_root_profiles", "official_historical_backfills", "integration_only_gates", "non_xsd_routes"):
+        expect(f"VRS-002 no invented V2.4 route in {key}", not any(x.get("service_name") == vrs and x.get("service_version") == "2.4" for x in overrides.get(key, [])))
+    def direct_includes(filename):
+        return sorted(x.get("schemaLocation") for x in ET.parse(ROOT / filename).getroot().findall(f"{{{XS_NS}}}include"))
+    expect("VRS-002 exact V2.0 direct dependencies", direct_includes(vrs24) == ["IBIS-IP_Enumerations_V2.0.xsd", "IBIS-IP_common_V2.0.xsd"])
+    expect("VRS-002 exact transitive dependency closure", direct_includes("IBIS-IP_common_V2.0.xsd") == ["IBIS-IP_Enumerations_V2.0.xsd"] and direct_includes("IBIS-IP_Enumerations_V2.0.xsd") == [])
+    expect("VRS-002 dependency authority stays official V2.0", all(x in roots["official"] for x in ["IBIS-IP_common_V2.0.xsd", "IBIS-IP_Enumerations_V2.0.xsd"]))
+    finding = next(x for x in runtime_mapping["mappings"] if x["finding_id"] == "VRS-002")
+    expect("VRS-002 unsupported profile only on strict profile resolution failure", finding["sdk_behavior"] == "unsupported_profile" and finding["activation_class"] == "profile_resolution_failure" and finding["required_precondition"] == "strict_profile_resolution_failed" and finding["result_effect"] == "emit_unsupported_profile")
+    expect("VRS-002 official and candidate scope remain distinct", {(x["version"], x["authority"], x["xsd_profile"]) for x in finding["profile_scope"]} == {("V2.4 official documentation", "unresolved", None), ("V2.4 candidate/integration", "candidate_integration", vrs24)})
+    expect("VRS-002 runtime mapping remains reviewed not implemented", finding["implementation_state"] == "reviewed_not_implemented")
+
     op_overrides = overrides.get("operation_context_overrides", [])
     expect("TSM-002 override is present", any(x.get("finding") == "TSM-002" for x in op_overrides))
     expect("TSD-003 contextual overrides are present", sum(1 for x in op_overrides if x.get("finding") == "TSD-003") == 2)

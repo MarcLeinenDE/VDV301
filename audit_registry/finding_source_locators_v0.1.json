@@ -19,10 +19,10 @@
   },
   "counts": {
     "semantic_finding_count": 192,
-    "locator_entry_count": 182,
-    "coverage_complete_count": 182,
+    "locator_entry_count": 183,
+    "coverage_complete_count": 183,
     "coverage_partial_count": 0,
-    "remaining_finding_count": 10
+    "remaining_finding_count": 9
   },
   "entries": [
     {
@@ -43606,6 +43606,295 @@
         "VDVde/VDV301 PR #27 open unmerged head 0aa728aab47a7f13b6f36da415581d51592c4ca7",
         "tools/validate_sdk_manifest_v0_1.py",
         "sdk_manifest/routing_overrides_v0.1.json"
+      ]
+    },
+    {
+      "finding_id": "VRS-002",
+      "service": "VideoRecordingService",
+      "coverage_state": "complete",
+      "scope_claims": [
+        {
+          "version": "V2.4 official documentation",
+          "authority": "unresolved",
+          "xsd_profile": null,
+          "note": "The V2.4 PDF is an official public VDV writing, but no official release-tag VRS V2.4 XSD authority is established."
+        },
+        {
+          "version": "V2.4 candidate/integration",
+          "authority": "candidate_integration",
+          "xsd_profile": "IBIS-IP_VideoRecordingService_V2.4.xsd",
+          "note": "The checked V2.4 XSD is byte-identical to open, unmerged upstream PR #27 head 0aa728aab47a7f13b6f36da415581d51592c4ca7; service blob 07ff2c41731e63fd85b203e4b8e0186136caaaaf. It is candidate/integration evidence only."
+        }
+      ],
+      "coverage": [
+        {
+          "version": "V2.0",
+          "authority": "official_release",
+          "coverage_status": "complete",
+          "scope_role": "last_available_nonaffected_official_service_predecessor",
+          "pdf_locators": [
+            {
+              "source_id": "VRS_V2.0",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (08/2019)",
+              "document_version": "2.0",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdes-v2-0-video-recording-service.pdfx",
+              "sha256": "fbe9e68e72de4e5450f562aa6a6117283a94f87a28bded0e05458670527b6c5f",
+              "printed_pages": [
+                1
+              ],
+              "section": "Cover — VDV-Schrift 301-2-12 / VideoRecordingService – V2.0 / 08/2019",
+              "table": null,
+              "point_summary": "Explicit V2.0 publication identity."
+            },
+            {
+              "source_id": "VRS_V2.0",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (08/2019)",
+              "document_version": "2.0",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdes-v2-0-video-recording-service.pdfx",
+              "sha256": "fbe9e68e72de4e5450f562aa6a6117283a94f87a28bded0e05458670527b6c5f",
+              "printed_pages": [
+                4
+              ],
+              "section": "Vorwort / Foreword",
+              "table": null,
+              "point_summary": "Both languages state base VDV301 1.0 and 2.x compatibility, not retroactive service-XSD authority."
+            },
+            {
+              "source_id": "VRS_V2.0",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (08/2019)",
+              "document_version": "2.0",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdes-v2-0-video-recording-service.pdfx",
+              "sha256": "fbe9e68e72de4e5450f562aa6a6117283a94f87a28bded0e05458670527b6c5f",
+              "printed_pages": [
+                17
+              ],
+              "section": "Operations table (body continuation)",
+              "table": "Table 1: Operations of IBIS-IP VideoRecordingService",
+              "point_summary": "Eight named service operations; control/state operations share VideoRecordingStateResponseStructure, subscription pair uses generic Common structures. Identity control only; no new XML grammar inferred."
+            }
+          ],
+          "xsd_locators": [
+            {
+              "file": "IBIS-IP_VideoRecordingService_V2.0.xsd",
+              "git_blob": "6ef0dae64ce6f4d3aa4f652d6d166896e71aaac7",
+              "authority_detail": "Exact official VDV-301-2.0 release and matching work-branch blob.",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "point_summary": "Exact official successor service; direct Common and Enumerations V2.0 includes.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0"
+            },
+            {
+              "file": "IBIS-IP_common_V2.0.xsd",
+              "git_blob": "8608e3dcd665c197c34da7f6ec6af5a3758da164",
+              "authority_detail": "Exact official VDV-301-2.0 release and matching work-branch blob.",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "point_summary": "Includes exact Enumerations V2.0.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0"
+            },
+            {
+              "file": "IBIS-IP_Enumerations_V2.0.xsd",
+              "git_blob": "27e3c183b00381d959622d13c10543123af8eef6",
+              "authority_detail": "Exact official VDV-301-2.0 release and matching work-branch blob.",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "point_summary": "No additional includes.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0"
+            }
+          ],
+          "coverage_note": "V2.0 service publication and exact official closure are distinct predecessor; same VRS V2.0 service blob retained in releases 2.0 through 2.3. Not a substitute for VRS V2.4."
+        },
+        {
+          "version": "V2.4 official documentation",
+          "authority": "unresolved_official_release_schema",
+          "coverage_status": "complete",
+          "scope_role": "first_and_last_available_affected_official_publication",
+          "pdf_locators": [
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                1
+              ],
+              "section": "Cover — VDV-Schrift 301-2-12 / VideoRecordingService – V2.4 / 01/2023",
+              "table": null,
+              "point_summary": "Explicit separate V2.4 publication identity."
+            },
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                6
+              ],
+              "section": "Vorwort / Foreword",
+              "table": null,
+              "point_summary": "Both languages retain base VDV301 1.0 and 2.x compatibility; not a V1.0 service-XSD route."
+            },
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                19
+              ],
+              "section": "Operations table (body continuation)",
+              "table": "Table 1: Operations of IBIS-IP VideoRecordingService",
+              "point_summary": "Eight named service operations; control/state operations share VideoRecordingStateResponseStructure, subscription pair uses generic Common structures. Identity control only; no new XML grammar inferred."
+            },
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                27
+              ],
+              "section": "§4 Versionshistorie / Version History; §4.1 Version 2.4; §4.1.1 / §4.1.2",
+              "table": null,
+              "point_summary": "No functional upgrade; subscription copy/paste and GetVideoRecordingState clarifications; not a release-XSD attestation."
+            }
+          ],
+          "xsd_locators": [],
+          "coverage_note": "VRS-002 authority_gap/confirmed. Official V2.4 PDF, no official V2.4 XSD release in checked upstream: all five listed release trees, default tree, expected 2.4 tag and PR #27 independently checked. V2.0 through 2.3 release trees retain exact same VRS V2.0 blob. PR #27 open/unmerged, exact candidate service and exact official V2.0 Common/Enums dependency closure match branch. Explicit candidate selection is valid for candidate-profile validation; no automatic official/nearby substitute or candidate promotion. VRS-001 V1.0 and VRS-003 compositor remain separate. Existing unsupported_profile mapping only after strict_profile_resolution_failed, reviewed_not_implemented. No XSD mutation, semantic/runtime mapping change or production resolver."
+        },
+        {
+          "version": "V2.4 candidate/integration",
+          "authority": "candidate_integration",
+          "coverage_status": "complete",
+          "scope_role": "explicit_candidate_validation_authority_only",
+          "pdf_locators": [
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                1
+              ],
+              "section": "Cover — VDV-Schrift 301-2-12 / VideoRecordingService – V2.4 / 01/2023",
+              "table": null,
+              "point_summary": "Explicit separate V2.4 publication identity."
+            },
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                6
+              ],
+              "section": "Vorwort / Foreword",
+              "table": null,
+              "point_summary": "Both languages retain base VDV301 1.0 and 2.x compatibility; not a V1.0 service-XSD route."
+            },
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                19
+              ],
+              "section": "Operations table (body continuation)",
+              "table": "Table 1: Operations of IBIS-IP VideoRecordingService",
+              "point_summary": "Eight named service operations; control/state operations share VideoRecordingStateResponseStructure, subscription pair uses generic Common structures. Identity control only; no new XML grammar inferred."
+            },
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                27
+              ],
+              "section": "§4 Versionshistorie / Version History; §4.1 Version 2.4; §4.1.1 / §4.1.2",
+              "table": null,
+              "point_summary": "No functional upgrade; subscription copy/paste and GetVideoRecordingState clarifications; not a release-XSD attestation."
+            }
+          ],
+          "xsd_locators": [
+            {
+              "file": "IBIS-IP_VideoRecordingService_V2.4.xsd",
+              "git_blob": "07ff2c41731e63fd85b203e4b8e0186136caaaaf",
+              "authority_detail": "Open unmerged upstream PR #27; exact branch blob, candidate only, not official.",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "point_summary": "Candidate service explicitly includes Common and Enumerations V2.0.",
+              "repository": "VDVde/VDV301",
+              "ref": "0aa728aab47a7f13b6f36da415581d51592c4ca7"
+            },
+            {
+              "file": "IBIS-IP_common_V2.0.xsd",
+              "git_blob": "8608e3dcd665c197c34da7f6ec6af5a3758da164",
+              "authority_detail": "Exact official VDV-301-2.0 release and matching work-branch blob.",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "point_summary": "Includes exact Enumerations V2.0.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0"
+            },
+            {
+              "file": "IBIS-IP_Enumerations_V2.0.xsd",
+              "git_blob": "27e3c183b00381d959622d13c10543123af8eef6",
+              "authority_detail": "Exact official VDV-301-2.0 release and matching work-branch blob.",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "point_summary": "No additional includes.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0"
+            }
+          ],
+          "coverage_note": "Exact candidate closure: service from PR #27 head; Common and Enumerations V2.0 byte-identical to both PR head and official V2.0 release. Candidate validation selectable explicitly, not official strict profile. Historical EV-103 candidate control supports executable capability, not release promotion."
+        }
+      ],
+      "supporting_evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_002_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_VRS_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_001_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/deep_read/VRS_V2.0.md",
+        "docs/pdf_xsd_semantic_audit/deep_read/VRS_V2.4.md",
+        "https://www.vdv.de/ip-kom-oev.aspx (catalog retrieved 2026-11-29; cache possible)",
+        "V2.0 render 46292338388 artifact 15321988080",
+        "V2.4 render 46292351244 artifact 15322508013",
+        "EV-166 run 34840970136 artifact 10346331279",
+        "VDVde/VDV301 releases 1.0 through 2.3, complete trees",
+        "VDVde/VDV301 PR #27 open/unmerged @ 0aa728aab47a7f13b6f36da415581d51592c4ca7",
+        "Final VRS-001 schema 46293280752 artifact 15322727432; generated profile inventory and EV-103 candidate control",
+        "sdk_manifest/routing_overrides_v0.1.json",
+        "tools/validate_sdk_manifest_v0_1.py"
       ]
     }
   ]
