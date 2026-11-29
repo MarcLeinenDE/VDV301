@@ -1,0 +1,17 @@
+# VLS-001 source-locator and version-boundary review
+
+Status: **gate_pending — visual evidence requested, not complete** (2026-11-29).
+
+Starting terminal HEAD: `84b4bbb1acdc12e7582b383e92287d80fe94f9b3`, 176/192 complete. VDS-008 substantial schema/handoff 46269010743/46269010782 and final schema/handoff 46269162332/46269162337 independently rechecked SUCCESS at their exact commits. ai-mem PR #466 merged, VDS-008 knowledge read back.
+
+## Independent preliminary authority checks
+
+- VDV public catalog https://www.vdv.de/ip-kom-oev.aspx lists VLS V1.0 and V2.0 only in the dedicated service lineage. Web native text identifies VDV 301-2-11, 05/2017 and 08/2019, with explicit V2.0 base-standard compatibility in the bilingual foreword. Not a byte-verified visual review; catalog retrieval may be cached.
+- Official annotated VDV-301-1.0 tag object ef38d3babebfbb72e6bcdc42c7026e13bab77f69 resolves to f5b53785f703e898632603eec3bfa3555a79fdba. Recursive tree complete (13 files, 12 XSDs). All 12 XSD contents fetched; returned blob SHA matches tree for each, no VideoLive, Video.Live, ListAllLiveStreams, LiveStreamData or rtspURI token found (case-insensitive). Aggregate IBIS_IP_V1.0.xsd blob 41289eaed2674a169fdf77a10a2eff293c76d5c4 contains 11 includes: Common, Enums and nine service XSDs, no VLS. Bounded official tag evidence, not proof no unpublished or third-party schema exists.
+- VDV-301-2.0 tag resolves directly to f2569a91f0a7c737a0ca7c0280b28ad223d7ee08; tree complete. Service IBIS-IP_VideoLiveService_V2.0.xsd blob d8c52f5de9ef3f5915524fef12da11eabf0ca041, Common 8608e3dcd665c197c34da7f6ec6af5a3758da164, Enums 27e3c183b00381d959622d13c10543123af8eef6. All three contents and returned blob identities equal between exact tag and working HEAD; service includes Common and Enums, Common includes Enums, Enums no includes.
+- Routing overrides list VideoLiveService document version 1.0 explicitly unresolved, no matching alias, legacy root, document route, candidate or non-XSD route found; root authority lists V2.0 official. Runtime map VLS-001: unsupported_profile, strict_profile_resolution_failed, V1.0/unresolved only, reviewed_not_implemented. Historical semantic block confirms authority_gap/confirmed, DE+EN diagnostics. No runtime execution implied. Exact canonical aggregate registry and regression still to verify before closure.
+- EV-165 artifact 10345886539 downloaded; independent ZIP SHA256 20d85319cc0d8014102abaf9ce6bf985c5510d59d631403030f172be5c5c90b7 matches archived report. Evidence JSON confirms V1.0 unresolved/no V2.0 substitution and V2.0 official closure. No new instance-validation claim.
+
+## Visual fallback pending
+
+Live screenshot calls for V1.0 p1,4,7,39 and V2.0 p1,4 failed cache miss/status. Historical runs 33197955036, 33203673347, 33202961159, 33203162588, 33203850390 currently list no artifacts. Recovered VDS-007 VLS render artifacts 15311499881 and 15312575999 contain only p45 and p41 bibliography respectively, insufficient for VLS-001 publication/operation identity. Request fresh exact pinned V1.0 pages using existing render fallback, then V2.0. Pins: VLS_V1.0 f535673427ff8f495102e1fc7723ca157408949b981572c4342b862f6d9c2a3c / 1166329 bytes; VLS_V2.0 d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b / 1218788 bytes. Verify archive digest and render manifest / PNG sizes and SHA256 before reading. No body or scope credit yet. No XSD or runtime modifications.
