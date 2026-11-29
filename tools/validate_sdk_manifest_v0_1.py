@@ -154,6 +154,23 @@ def main() -> int:
     expect("VLS-001 runtime scope excludes V2.0 successor", len(finding["profile_scope"]) == 1 and finding["profile_scope"][0]["version"] == "V1.0" and finding["profile_scope"][0]["authority"] == "unresolved" and finding["profile_scope"][0]["xsd_profile"] is None)
     expect("VLS-001 runtime mapping remains reviewed not implemented", finding["implementation_state"] == "reviewed_not_implemented")
 
+    # VRS-001: strict V1.0 authority cannot be invented from later official/candidate versions.
+    vrs = "VideoRecordingService"
+    expect("VRS-001 V1.0 strict profile explicitly unresolved", sum(x.get("service_name") == vrs and x.get("document_version") == "1.0" for x in unresolved) == 1)
+    expect("VRS-001 V2.0 not marked unresolved", not any(x.get("service_name") == vrs and x.get("document_version") == "2.0" for x in unresolved))
+    expect("VRS-001 no V1.0 document-to-schema substitution", not any(x.get("service_name") == vrs and x.get("document_version") == "1.0" for x in doc_routes))
+    expect("VRS-001 no V1.0 alias", not any(x.get("public_service_name") == vrs and x.get("service_version") == "1.0" for x in aliases))
+    for key in ("legacy_root_profiles", "official_historical_backfills", "candidate_gates", "integration_only_gates", "non_xsd_routes"):
+        expect(f"VRS-001 no invented V1.0 route in {key}", not any(x.get("service_name") == vrs and x.get("service_version") == "1.0" for x in overrides.get(key, [])))
+    expect("VRS-001 V2.0 exact service file in official authority inventory", "IBIS-IP_VideoRecordingService_V2.0.xsd" in roots["official"])
+    expect("VRS-001 no V1.0 service root", not any("videorecordingservice_v1.0" in p.name.lower() for p in ROOT.glob("*.xsd")))
+    expect("VRS-001 V2.4 candidate is not official or a V1.0 substitute", "IBIS-IP_VideoRecordingService_V2.4.xsd" in roots["candidate"] and "IBIS-IP_VideoRecordingService_V2.4.xsd" not in roots["official"])
+    expect("VRS-001 V2.4 candidate route requires explicit opt-in", sum(x.get("service_name") == vrs and x.get("service_version") == "2.4" and x.get("authority") == "candidate" and x.get("explicit_opt_in_required") is True for x in overrides.get("candidate_gates", [])) == 1)
+    finding = next(x for x in runtime_mapping["mappings"] if x["finding_id"] == "VRS-001")
+    expect("VRS-001 unsupported profile only on strict profile resolution failure", finding["sdk_behavior"] == "unsupported_profile" and finding["activation_class"] == "profile_resolution_failure" and finding["required_precondition"] == "strict_profile_resolution_failed" and finding["result_effect"] == "emit_unsupported_profile")
+    expect("VRS-001 runtime scope excludes V2.0 and V2.4 successors", len(finding["profile_scope"]) == 1 and finding["profile_scope"][0]["version"] == "V1.0" and finding["profile_scope"][0]["authority"] == "unresolved" and finding["profile_scope"][0]["xsd_profile"] is None)
+    expect("VRS-001 runtime mapping remains reviewed not implemented", finding["implementation_state"] == "reviewed_not_implemented")
+
     op_overrides = overrides.get("operation_context_overrides", [])
     expect("TSM-002 override is present", any(x.get("finding") == "TSM-002" for x in op_overrides))
     expect("TSD-003 contextual overrides are present", sum(1 for x in op_overrides if x.get("finding") == "TSD-003") == 2)
