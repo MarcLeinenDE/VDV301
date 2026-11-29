@@ -191,6 +191,35 @@ def recording_response_matrix(candidate: bool) -> list[Case]:
     return cases
 
 
+def recording_pause_type_controls(candidate: bool) -> list[Case]:
+    """VRS-005: exact type QName versus correctly named instance root.
+
+    No normalization, schema modification, or operational interval assertion.
+    Explicit xsi:type is a test control, not a required wire attribute.
+    """
+    lane = "V2.4 candidate" if candidate else "V2.0 official"
+    root = "VideoRecordingService.PauseRecordingRRMRequest"
+    exact, corrected = root + "Struture", root + "Structure"
+    payload = "<PauseInterval><Value>30</Value></PauseInterval>"
+    xsi = ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
+
+    def wrap(inner, tag=root, attrs=""):
+        return f"<{tag}{attrs}>{inner}</{tag}>"
+
+    shapes = [
+        ("ordinary request root", wrap(payload), True),
+        ("exact historical xsi:type", wrap(payload, attrs=xsi + f' xsi:type="{exact}"'), True),
+        ("corrected nonexistent xsi:type", wrap(payload, attrs=xsi + f' xsi:type="{corrected}"'), False),
+        ("historical type as root", wrap(payload, exact), False),
+        ("corrected type as root", wrap(payload, corrected), False),
+        ("missing interval", wrap(""), False),
+        ("bare scalar instead of Common wrapper", wrap("<PauseInterval>30</PauseInterval>"), False),
+        ("duplicate interval", wrap(payload + payload), False),
+    ]
+    return [Case(f"VRS-005 {lane}: {label}", xml, expected)
+            for label, xml, expected in shapes]
+
+
 def display_cases() -> list[Case]:
     return [
         Case(
@@ -688,7 +717,7 @@ def main() -> int:
         (
             "VideoRecordingService V2.0 official",
             "IBIS-IP_VideoRecordingService_V2.0.xsd",
-            recording_v20_cases() + recording_response_matrix(False),
+            recording_v20_cases() + recording_response_matrix(False) + recording_pause_type_controls(False),
         ),
         (
             "VideoDisplayService V2.0 official",
@@ -698,7 +727,7 @@ def main() -> int:
         (
             "VideoRecordingService V2.4 candidate explanatory control",
             "IBIS-IP_VideoRecordingService_V2.4.xsd",
-            recording_v24_control_cases() + recording_response_matrix(True),
+            recording_v24_control_cases() + recording_response_matrix(True) + recording_pause_type_controls(True),
         ),
     ]
 
