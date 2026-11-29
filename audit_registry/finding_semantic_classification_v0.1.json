@@ -17355,7 +17355,7 @@
           "version": "V1.0 / V2.0 documentation",
           "authority": "documentation_only",
           "xsd_profile": null,
-          "note": "The checked tables use valid VDV leading-minus XML-choice notation but show a single lower-case 'a' alternative without a visible peer 'b' alternative in the same structure; surrounding rows use ordinary multiplicities."
+          "note": "Both VDS V1.0 and V2.0 official publications: four original response tables per edition visibly show a/-1:1 only on ViewType or State; no peer b and surrounding ordinary multiplicities. Historical VDV301-2 V1.0 DE and V2.0 DE/EN notation definitions and their a/b example distinguish element choices from enumerated datatype values. Likely documentation anomaly only; redundant single-alternative choice is not explicitly forbidden. No executable affected-profile scope."
         }
       ],
       "review_state": "manually_reviewed",
@@ -17379,28 +17379,28 @@
       "semantic_basis": [
         {
           "type": "common_conventions",
-          "note": "VDV 301-2 V2.0 section 6.1.3.3 establishes that a prefixed minus sign denotes XML choice and a lower-case letter identifies listed choice alternatives. The minus sign is therefore not a negative cardinality."
+          "note": "Byte-pinned VDV 301-2 V1.0 DE p52 §6.1.3.3 and V2.0 p86 §6.1.3.3 (DE/EN) define the leading minus as XML-choice notation, lower-case labels as element alternatives. V1.0 DE pp51–52 Table 5 and V2.0 pp84–85 Tables 9/10 explicitly show two element alternatives sharing -1:1, each with its own enum values; datatype sections pp52–53 and p87 separately explain enumerated values."
         },
         {
           "type": "official_pdf_explicit",
-          "note": "The checked VDS V1.0/V2.0 tables visibly show examples such as 'a ViewType -1:1' or 'a State -1:1' without a visible peer 'b' alternative in the same structure, while surrounding rows carry ordinary 1:1 or 0:1 multiplicities."
+          "note": "VDS V1.0 p40 Table 6, p41 Tables 9/10, p42 Table 11 and V2.0 p13 Table 2, p14 Tables 5/6, p15 Table 7 show four a/-1:1 rows per edition on ViewType or State with no visible peer. The accompanying enum tables list values, not XML element alternatives. Other rows are ordinary 1:1 or 0:1."
         },
         {
           "type": "technical_inference",
-          "note": "The surviving issue is the incomplete/degenerate presentation of the choice group, not the validity of -1:1 itself. Executable compositor semantics continue to come only from the selected XSD."
+          "note": "The visible notation is incomplete or degenerate; the definition does not explicitly prohibit a redundant single-alternative choice, so retain likely_pdf_defect/high rather than claiming a proven illegal syntax. Exact V2.0 service XSD separates xs:choice element particles from simpleType enum restrictions. VDS-002/004 retain their independent compositor evidence; no new runtime trigger or validation effect."
         }
       ],
       "diagnostic": {
         "de": {
           "title": "VideoDisplayService: unvollständige Anwendung der gültigen VDV-Choice-Notation",
           "short": "„-1:1“ ist gültige Choice-Notation; auffällig ist stattdessen ein einzelnes sichtbares „a“ ohne erkennbare Peer-Alternative „b“.",
-          "long": "VDS-006 ist nach der Audit-Korrektur ausdrücklich kein Kardinalitätsfehler. Die VDV-Konvention definiert den führenden Minusstrich als XML-Choice-Markierung. In den geprüften VDS-Tabellen erscheint jedoch bei ViewType bzw. State ein einzelnes Choice-Label „a“, ohne dass in derselben Struktur eine sichtbare Peer-Alternative „b“ folgt; die übrigen Zeilen verwenden normale Multiplizitäten. Das ist eine wahrscheinlich unvollständige oder degenerierte Darstellung der Choice-Notation, ohne eigenständige XML/XSD-Auswirkung.",
+          "long": "VDS-006 ist nach der Audit-Korrektur ausdrücklich kein Kardinalitätsfehler. Die VDV-Konvention definiert den führenden Minusstrich als XML-Choice-Markierung. In den geprüften VDS-Tabellen erscheint jedoch bei ViewType bzw. State ein einzelnes Choice-Label „a“, ohne dass in derselben Struktur eine sichtbare Peer-Alternative „b“ folgt; die übrigen Zeilen verwenden normale Multiplizitäten. Das ist eine wahrscheinlich unvollständige oder degenerierte Darstellung der Choice-Notation, ohne eigenständige XML/XSD-Auswirkung. Die ursprünglichen VDV-Beispiele unterscheiden ausdrücklich zwischen XML-Elementalternativen und den Enumerationswerten ihres Datentyps. Da die Notation eine redundante Einzelalternative nicht ausdrücklich verbietet, bleibt die Fehlerzuordnung wahrscheinlich; eine beabsichtigte alternative Struktur lässt sich daraus nicht rekonstruieren.",
           "recommendation": "„-1:1“ niemals als negative Mindestkardinalität oder ungültige Multiplizität melden. Den Befund nur als Dokumentationsanomalie führen und für ausführbare Compositor-Semantik ausschließlich die ausgewählte XSD verwenden."
         },
         "en": {
           "title": "VideoDisplayService: incomplete application of valid VDV choice notation",
           "short": "'-1:1' is valid choice notation; the anomaly is a single visible 'a' without an apparent peer 'b' alternative.",
-          "long": "After the audit correction, VDS-006 is explicitly not a cardinality error. The VDV convention defines the leading minus sign as an XML-choice marker. In the reviewed VDS tables, however, ViewType or State is shown with a single choice label 'a' and no visible peer 'b' alternative in the same structure, while surrounding rows use ordinary multiplicities. This is a likely incomplete or degenerate presentation of the choice notation and has no independent XML/XSD effect.",
+          "long": "After the audit correction, VDS-006 is explicitly not a cardinality error. The VDV convention defines the leading minus sign as an XML-choice marker. In the reviewed VDS tables, however, ViewType or State is shown with a single choice label 'a' and no visible peer 'b' alternative in the same structure, while surrounding rows use ordinary multiplicities. This is a likely incomplete or degenerate presentation of the choice notation and has no independent XML/XSD effect. The original VDV examples distinguish XML element alternatives from the enumeration values of their datatype. Since the notation does not expressly prohibit a redundant single alternative, the defect attribution remains likely; no intended alternative structure can be reconstructed.",
           "recommendation": "Never report '-1:1' as a negative minimum or invalid multiplicity. Retain this only as a documentation anomaly and use the selected XSD exclusively for executable compositor semantics."
         }
       },
@@ -17423,9 +17423,14 @@
           "kind": "other",
           "reference": "docs/pdf_xsd_semantic_audit/VIDEO_DISPLAY_SERVICE_FINDINGS_REGISTER_ADDENDUM.md",
           "note": "Final refined VDS-006 wording and separation from VDS-002/VDS-004."
+        },
+        {
+          "kind": "other",
+          "reference": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VDS_006_2026-11-29.md",
+          "note": "Eight original VDS notation rows and byte-pinned historical base notation definitions/examples rechecked; strong counter-hypothesis retained, no confidence promotion."
         }
       ],
-      "notes": "Corrected classification only. The historical claim that -1:1 itself is invalid is superseded and must not be reused."
+      "notes": "Corrected classification only. The historical claim that -1:1 itself is invalid is superseded and must not be reused. 2026-11-29: both edition bodies independently verified, direct original historical notation sources recovered and inspected. No explicit ban on a degenerate one-alternative choice; likely_pdf_defect/high retained; no inferred repair, new XSD-instance behavior or runtime matcher."
     },
     {
       "finding_id": "VDS-007",
