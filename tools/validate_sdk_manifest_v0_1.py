@@ -137,6 +137,23 @@ def main() -> int:
     expect("VDS-001 runtime scope excludes V2.0 successor", len(finding["profile_scope"]) == 1 and finding["profile_scope"][0]["version"] == "V1.0" and finding["profile_scope"][0]["authority"] == "unresolved" and finding["profile_scope"][0]["xsd_profile"] is None)
     expect("VDS-001 runtime mapping remains reviewed not implemented", finding["implementation_state"] == "reviewed_not_implemented")
 
+    # VLS-001: a service version is not interchangeable with the IBIS-IP base version.
+    vls = "VideoLiveService"
+    unresolved = overrides.get("unresolved_strict_xsd_profiles", [])
+    expect("VLS-001 V1.0 strict profile explicitly unresolved", sum(x.get("service_name") == vls and x.get("document_version") == "1.0" for x in unresolved) == 1)
+    expect("VLS-001 V2.0 not marked unresolved", not any(x.get("service_name") == vls and x.get("document_version") == "2.0" for x in unresolved))
+    expect("VLS-001 no V1.0 document-to-schema substitution", not any(x.get("service_name") == vls and x.get("document_version") == "1.0" for x in doc_routes))
+    expect("VLS-001 no V1.0 alias", not any(x.get("public_service_name") == vls and x.get("service_version") == "1.0" for x in aliases))
+    for key in ("legacy_root_profiles", "official_historical_backfills", "candidate_gates", "integration_only_gates", "non_xsd_routes"):
+        expect(f"VLS-001 no invented V1.0 route in {key}", not any(x.get("service_name") == vls and x.get("service_version") == "1.0" for x in overrides.get(key, [])))
+    roots = load_json("root_schema_authority_v0.1.json")["classes"]
+    expect("VLS-001 V2.0 exact service file in official authority inventory", "IBIS-IP_VideoLiveService_V2.0.xsd" in roots["official"])
+    expect("VLS-001 no V1.0 service root", not any("videoliveservice_v1.0" in p.name.lower() for p in ROOT.glob("*.xsd")))
+    finding = next(x for x in runtime_mapping["mappings"] if x["finding_id"] == "VLS-001")
+    expect("VLS-001 unsupported profile only on strict profile resolution failure", finding["sdk_behavior"] == "unsupported_profile" and finding["activation_class"] == "profile_resolution_failure" and finding["required_precondition"] == "strict_profile_resolution_failed" and finding["result_effect"] == "emit_unsupported_profile")
+    expect("VLS-001 runtime scope excludes V2.0 successor", len(finding["profile_scope"]) == 1 and finding["profile_scope"][0]["version"] == "V1.0" and finding["profile_scope"][0]["authority"] == "unresolved" and finding["profile_scope"][0]["xsd_profile"] is None)
+    expect("VLS-001 runtime mapping remains reviewed not implemented", finding["implementation_state"] == "reviewed_not_implemented")
+
     op_overrides = overrides.get("operation_context_overrides", [])
     expect("TSM-002 override is present", any(x.get("finding") == "TSM-002" for x in op_overrides))
     expect("TSD-003 contextual overrides are present", sum(1 for x in op_overrides if x.get("finding") == "TSD-003") == 2)
