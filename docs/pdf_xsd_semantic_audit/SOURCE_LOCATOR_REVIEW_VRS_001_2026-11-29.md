@@ -43,3 +43,7 @@ Strongest counterhypothesis: later compatibility with base VDV301 1.0 could just
 ## Scope
 
 V1.0 first and last affected for VRS-001; V2.0 first available nonaffected successor with official strict family. V2.4 later candidate context; its official-release gap remains VRS-002. No earlier/intermediate/later dedicated VRS publication established in retrieved catalog. 182/192 recorded, full gate pending. Next VRS-002 only after terminal closure and Memory PR.
+
+## Final-gate infrastructure correction
+
+Final schema run 46292947464 attempts 1 and 2 failed before any audit check, at lxml 6.2.1 sdist build due missing libxml2/libxslt development packages; no artifacts. Substantive run 46292782644 succeeded with lxml 6.2.0 cp312 manylinux wheel and jsonschema 4.26.0. Pin existing lxml dependency to previously tested 6.2.0 and require binary wheel for lxml only; no new software package, no XSD or validation logic change. Reopen VRS-001 gate_pending for a full rerun; historical substantive PASS is preserved. No new finding or scope credit.

@@ -1976,8 +1976,8 @@
     "source_locator_remaining_count": 10,
     "source_locator_latest_review_block": "VRS_001",
     "source_locator_latest_review_report": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_001_2026-11-29.md",
-    "source_locator_latest_gate_status": "success_VRS_001",
-    "source_locator_latest_gate_note": "VRS-001 bounded historical authority_gap/confirmed: official V1.0 PDF, no exact V1.0 official strict service XSD in complete checked 13-entry upstream release tree (12 XSD contents matched tree and checked) or expected-path default history. V2.0 official closure is distinct, not retrospective substitution. V2.4 official PDF plus explicit-opt-in PR #27 candidate context only; VRS-002 separate authority-gap review. V1.0 strict profile unresolved, unsupported_profile on strict_profile_resolution_failed only, reviewed_not_implemented. No XSD mutation, semantic/runtime mapping change or production implementation. Substantive schema 46292782644 and handoff 46292782722 SUCCESS at e670b6a26591935931a22c1332054db56f5533f7; artifact 15322847259 SHA256 f2b92d1bedec8bcccd2f4c1ed1b9929dc30b466b0984870a12c65e46d47563c7 independently verified, 25/25 status and CSV exit zero; 361 EV-103, 26 RV-004 and 16 VRS-001 manifest OK lines.",
+    "source_locator_latest_gate_status": "gate_pending_VRS_001",
+    "source_locator_latest_gate_note": "VRS-001 bounded historical authority_gap/confirmed: official V1.0 PDF, no exact V1.0 official strict service XSD in complete checked 13-entry upstream release tree (12 XSD contents matched tree and checked) or expected-path default history. V2.0 official closure is distinct, not retrospective substitution. V2.4 official PDF plus explicit-opt-in PR #27 candidate context only; VRS-002 separate authority-gap review. V1.0 strict profile unresolved, unsupported_profile on strict_profile_resolution_failed only, reviewed_not_implemented. No XSD mutation, semantic/runtime mapping change or production implementation. Substantive schema 46292782644 and handoff 46292782722 SUCCESS at e670b6a26591935931a22c1332054db56f5533f7; artifact 15322847259 SHA256 f2b92d1bedec8bcccd2f4c1ed1b9929dc30b466b0984870a12c65e46d47563c7 independently verified, 25/25 status and CSV exit zero; 361 EV-103, 26 RV-004 and 16 VRS-001 manifest OK lines. Final schema run 46292947464 attempts 1 and 2 failed before any audit check, at lxml 6.2.1 sdist build due missing libxml2/libxslt development packages; no artifacts. Substantive run 46292782644 succeeded with lxml 6.2.0 cp312 manylinux wheel and jsonschema 4.26.0. Pin existing lxml dependency to previously tested 6.2.0 and require binary wheel for lxml only; no new software package, no XSD or validation logic change.",
     "unpublished_future_profile_boundary_rule": "Rules from unpublished or future profiles must not be inferred into supported profiles.",
     "source_locator_completeness_policy": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_COMPLETENESS_POLICY.md",
     "source_locator_complete_requires_exact_pdf_page_section_table_when_applicable": true,
@@ -2101,7 +2101,7 @@
     "source_locator_latest_review_block": "VRS_001",
     "source_locator_latest_review_report": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_001_2026-11-29.md",
     "source_locator_latest_gate_run_id": 46292782644,
-    "source_locator_latest_gate_status": "success_VRS_001",
+    "source_locator_latest_gate_status": "gate_pending_VRS_001",
     "audit_diagnostic_reporting_model": "docs/pdf_xsd_semantic_audit/SDK_AUDIT_DIAGNOSTIC_REPORTING_MODEL.md",
     "audit_report_languages": [
       "de",
@@ -2127,7 +2127,7 @@
     "version_scope_boundary_latest_gate_run_id": 46292782644
   },
   "next_actions": [
-    "VRS-002 is next and NOT STARTED; first verify final schema/handoff gates and reviewed ai-mem milestone for VRS-001. Inspect exact VRS-002 semantic record, pinned official V2.4 publication, official release provenance and exact upstream PR #27 candidate status/closure; distinguish official strict authority from explicitly selected candidate and preserve VRS-001/003 boundaries. Complete full gates and memory before VRS-003."
+    "VRS-001 CI dependency repair committed: verify full schema and handoff gates for exact repair HEAD, inspect result artifact, finalize terminal state and verify final gates, then reviewed ai-mem PR before VRS-002. Do not start VRS-002 until closure."
   ],
   "source_locator_progress": {
     "locator_entry_count": 182,
@@ -2135,7 +2135,7 @@
     "coverage_partial_count": 0,
     "remaining_finding_count": 10,
     "latest_review_block": "VRS_001",
-    "latest_gate_status": "success_VRS_001",
+    "latest_gate_status": "gate_pending_VRS_001",
     "latest_gate_run_id": 46292782644,
     "body_verification_state": "complete",
     "body_verified_current_standard_count": 182,
@@ -2205,12 +2205,24 @@
       "docs/pdf_xsd_semantic_audit/validation_backlog.md",
       "docs/superbranch_status.md"
     ],
-    "work_cycle_state": "terminal_clean",
-    "pending_gate": false,
+    "work_cycle_state": "gate_pending",
+    "pending_gate": true,
     "latest_completed_full_gate_run_id": 46292782644,
     "latest_completed_full_gate_status": "success",
     "latest_handoff_check_before_finalization_run_id": 46292782722,
-    "resume_instruction": "VRS-002 is next and NOT STARTED; first verify final schema/handoff gates and reviewed ai-mem milestone for VRS-001. Inspect exact VRS-002 semantic record, pinned official V2.4 publication, official release provenance and exact upstream PR #27 candidate status/closure; distinguish official strict authority from explicitly selected candidate and preserve VRS-001/003 boundaries. Complete full gates and memory before VRS-003."
+    "resume_instruction": "VRS-001 CI dependency repair committed: verify full schema and handoff gates for exact repair HEAD, inspect result artifact, finalize terminal state and verify final gates, then reviewed ai-mem PR before VRS-002. Do not start VRS-002 until closure.",
+    "pending_block": "VRS-001 final schema gate dependency repair",
+    "active_finding": "VRS-001",
+    "active_step": "Final schema run 46292947464 attempts 1 and 2 failed before any audit check, at lxml 6.2.1 sdist build due missing libxml2/libxslt development packages; no artifacts. Substantive run 46292782644 succeeded with lxml 6.2.0 cp312 manylinux wheel and jsonschema 4.26.0. Pin existing lxml dependency to previously tested 6.2.0 and require binary wheel for lxml only; no new software package, no XSD or validation logic change.",
+    "next_step": "VRS-001 CI dependency repair committed: verify full schema and handoff gates for exact repair HEAD, inspect result artifact, finalize terminal state and verify final gates, then reviewed ai-mem PR before VRS-002. Do not start VRS-002 until closure.",
+    "recovery_instruction": "VRS-001 CI dependency repair committed: verify full schema and handoff gates for exact repair HEAD, inspect result artifact, finalize terminal state and verify final gates, then reviewed ai-mem PR before VRS-002. Do not start VRS-002 until closure.",
+    "evidence_refs": [
+      "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_001_2026-11-29.md",
+      ".github/workflows/schema-audit-validation.yml",
+      "Substantive run 46292782644 job 141439923058",
+      "Final run 46292947464 attempts 1 and 2 jobs 141440434370 and 141440640187",
+      "Final handoff run 46292947473"
+    ]
   },
   "scope_boundary_progress": {
     "policy": "docs/pdf_xsd_semantic_audit/VERSION_SCOPE_BOUNDARY_POLICY.md",

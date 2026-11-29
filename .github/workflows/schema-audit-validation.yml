@@ -44,7 +44,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install validation dependency
-        run: python -m pip install --disable-pip-version-check lxml jsonschema
+        run: python -m pip install --disable-pip-version-check --only-binary=lxml lxml==6.2.0 jsonschema
 
       - name: Run audit checks
         shell: bash
