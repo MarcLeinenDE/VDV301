@@ -20,8 +20,8 @@
     "baseline_locator_count": 70
   },
   "counts": {
-    "tracked_findings": 188,
-    "verified": 188,
+    "tracked_findings": 189,
+    "verified": 189,
     "pending_revalidation": 0
   },
   "next_pending_finding": null,
@@ -10056,6 +10056,50 @@
           "source_ids": [
             "VRS_V2.4",
             "VDV301-2_GC_V2.4"
+          ]
+        }
+      ]
+    },
+    {
+      "finding_id": "VRS-008",
+      "state": "verified",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_008_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_VRS_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/VIDEO_RECORDING_SERVICE_FINDINGS_REGISTER_ADDENDUM.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_001_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_002_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_005_2026-11-29.md",
+        "VRS V1.0 render 46309135366 artifact 15329281388 and 46311296601 artifact 15329928152",
+        "VRS V2.0 render 46292338388 artifact 15321988080 and 46311308204 artifact 15330336257",
+        "VRS V2.4 render 46292351244 artifact 15322508013, 46311319976 artifact 15330206980 and 46306096789 artifact 15328290662",
+        "Exact upstream VDV-301-2.0 and PR #27 head 0aa728aab47a7f13b6f36da415581d51592c4ca7 plus Common/Enums V2.0 closure"
+      ],
+      "note": "VRS-008 confirmed_pdf_defect, documentation_only, no_runtime_diagnostic, runtime_match not_applicable. All three official service editions retain StopRecording in operation inventory and body heading, while the request paragraph names StopRecordingERM. Inventory has no additional request data; response uses shared VideoRecordingStateResponseStructure. StopRecording concerns ERM and RRM subject to configured start/stop mode, not a separate ERM-only operation. V2.4 history identifies other corrections but does not remove this typo. Exact official V2.0 and PR #27 candidate V2.4 declare StopRecordingResponse and separate ForceStopRecordingResponse; no StopRecordingERM declaration in either exact transitive schema closure. V1.0 strict VRS XSD unresolved. No invented request root, endpoint, alias, runtime matcher, or live behavior claim.",
+      "scope_conclusion": "V1.0 first, V2.0 intervening and V2.4 last available affected official PDF; no earlier/intermediate additional or later corrected dedicated edition established by the VRS-001/002 publication catalog. Shared English technical body, bilingual V2.4 history. No affected executable profile: V1.0 unresolved, V2.0 official and V2.4 candidate are contextual comparators only.",
+      "boundary_checks": [
+        {
+          "version": "V1.0",
+          "role": "first_available_affected_official_publication",
+          "language_status": "Shared English technical body pp42 and 45 visibly checked.",
+          "source_ids": [
+            "VRS_V1.0"
+          ]
+        },
+        {
+          "version": "V2.0",
+          "role": "affected_intermediate_official_publication",
+          "language_status": "Shared English technical body pp17 and 20 visibly checked.",
+          "source_ids": [
+            "VRS_V2.0"
+          ]
+        },
+        {
+          "version": "V2.4",
+          "role": "last_available_affected_official_publication",
+          "language_status": "Shared English technical body pp19,22,23 and bilingual history p27 visibly checked.",
+          "source_ids": [
+            "VRS_V2.4"
           ]
         }
       ]
