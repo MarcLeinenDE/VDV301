@@ -19,10 +19,10 @@
   },
   "counts": {
     "semantic_finding_count": 192,
-    "locator_entry_count": 190,
-    "coverage_complete_count": 190,
+    "locator_entry_count": 191,
+    "coverage_complete_count": 191,
     "coverage_partial_count": 0,
-    "remaining_finding_count": 2
+    "remaining_finding_count": 1
   },
   "entries": [
     {
@@ -46359,6 +46359,307 @@
         "sdk_manifest/routing_overrides_v0.1.json",
         "sdk_manifest/root_schema_authority_v0.1.json",
         "tools/validate_sdk_manifest_v0_1.py"
+      ]
+    },
+    {
+      "finding_id": "VRS-010",
+      "service": "VideoRecordingService",
+      "coverage_state": "complete",
+      "scope_claims": [
+        {
+          "version": "V1.0 / V2.0 / V2.4 documentation",
+          "authority": "documentation_only",
+          "xsd_profile": null,
+          "note": "Across all checked VRS PDFs, the PauseRecordingRRM request table caption calls the table a response structure and shortens the logical structure name to PauseRecordingRequest."
+        }
+      ],
+      "coverage": [
+        {
+          "version": "V1.0",
+          "authority": "documentation_only",
+          "coverage_status": "complete",
+          "scope_role": "first_available_affected_official_publication",
+          "pdf_locators": [
+            {
+              "source_id": "VRS_V1.0",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (05/2017)",
+              "document_version": "1.0",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sds.pdfx",
+              "sha256": "29d0bcb270fdab2119c4653296d4bca01e0f8b127eb9aaf393f66b2b34dcd390",
+              "printed_pages": [
+                42
+              ],
+              "section": "Operations of IBIS-IP VideoRecordingService",
+              "table": "Table 5: Operations of IBIS-IP VideoRecordingService",
+              "point_summary": "Operation inventory lists PauseRecordingRRM with exact historical request type VideoRecordingService.PauseRecordingRRMRequestStruture and shared VideoRecordingStateResponseStructure response; no separate shortened operation."
+            },
+            {
+              "source_id": "VRS_V1.0",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (05/2017)",
+              "document_version": "1.0",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sds.pdfx",
+              "sha256": "29d0bcb270fdab2119c4653296d4bca01e0f8b127eb9aaf393f66b2b34dcd390",
+              "printed_pages": [
+                45
+              ],
+              "section": "§3.5.3.1 Request",
+              "table": "Table 9: Description of response structure VideoRecordingService.PauseRecordingRequest",
+              "point_summary": "Actual request table header VideoRecordingService.PauseRecordingRRMRequest, mandatory PauseInterval 1:1 +IBIS-IP.int in seconds; visible caption incorrectly says response structure and omits RRM. Following response section refers to VideoRecordingStateResponse and PAUSE."
+            }
+          ],
+          "xsd_locators": [],
+          "coverage_note": "VRS-010 confirmed_pdf_defect/confirmed, documentation_only, no_runtime_diagnostic, runtime_match not_applicable. Actual V1.0 p45 Table 9, V2.0 p20 Table 5 and V2.4 p22 Table 6 are request tables; caption incorrectly says response and shortens VideoRecordingService.PauseRecordingRRMRequest to VideoRecordingService.PauseRecordingRequest. Actual body heading, correct table header, mandatory PauseInterval 1:1 IBIS-IP.int, operation inventory and following response section disprove a distinct response or alias. Official V2.0 and exact open PR #27 candidate V2.4 use distinct request and response roots and exact historical request type PauseRecordingRRMRequestStruture, separately VRS-005; no shortened alias in either closure. V1.0 executable authority unresolved. No XSD mutation, alias, runtime matcher, routing change or live behavior claim."
+        },
+        {
+          "version": "V2.0",
+          "authority": "documentation_only",
+          "coverage_status": "complete",
+          "scope_role": "affected_intermediate_official_publication",
+          "pdf_locators": [
+            {
+              "source_id": "VRS_V2.0",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (08/2019)",
+              "document_version": "2.0",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdes-v2-0-video-recording-service.pdfx",
+              "sha256": "fbe9e68e72de4e5450f562aa6a6117283a94f87a28bded0e05458670527b6c5f",
+              "printed_pages": [
+                17
+              ],
+              "section": "Operations of IBIS-IP VideoRecordingService",
+              "table": "Table 1: Operations of IBIS-IP VideoRecordingService",
+              "point_summary": "Operation inventory lists PauseRecordingRRM with exact historical request type VideoRecordingService.PauseRecordingRRMRequestStruture and shared VideoRecordingStateResponseStructure response; no separate shortened operation."
+            },
+            {
+              "source_id": "VRS_V2.0",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (08/2019)",
+              "document_version": "2.0",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdes-v2-0-video-recording-service.pdfx",
+              "sha256": "fbe9e68e72de4e5450f562aa6a6117283a94f87a28bded0e05458670527b6c5f",
+              "printed_pages": [
+                20
+              ],
+              "section": "§2.5.3.1 Request",
+              "table": "Table 5: Description of response structure VideoRecordingService.PauseRecordingRequest",
+              "point_summary": "Actual request table header VideoRecordingService.PauseRecordingRRMRequest, mandatory PauseInterval 1:1 +IBIS-IP.int in seconds; visible caption incorrectly says response structure and omits RRM. Following response section refers to VideoRecordingStateResponse and PAUSE."
+            }
+          ],
+          "xsd_locators": [
+            {
+              "file": "IBIS-IP_VideoRecordingService_V2.0.xsd",
+              "git_blob": "6ef0dae64ce6f4d3aa4f652d6d166896e71aaac7",
+              "authority_detail": "Exact official VDV-301-2.0 release and matching work-branch blob.",
+              "component_kind": "element",
+              "component": "VideoRecordingService.PauseRecordingRRMRequest",
+              "xpath_hint": "/xs:schema/xs:element[@name='VideoRecordingService.PauseRecordingRRMRequest']",
+              "point_summary": "Global element uses exact type VideoRecordingService.PauseRecordingRRMRequestStruture; element name itself is correct.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0",
+              "line_hint": "51"
+            },
+            {
+              "file": "IBIS-IP_VideoRecordingService_V2.0.xsd",
+              "git_blob": "6ef0dae64ce6f4d3aa4f652d6d166896e71aaac7",
+              "authority_detail": "Exact official VDV-301-2.0 release and matching work-branch blob.",
+              "component_kind": "group",
+              "component": "VideoRecordingServiceGroup",
+              "xpath_hint": "/xs:schema/xs:group[@name='VideoRecordingServiceGroup']/xs:sequence/xs:element[@name='VideoRecordingService.PauseRecordingRRMRequest']",
+              "point_summary": "Local operation group element uses same exact type VideoRecordingService.PauseRecordingRRMRequestStruture.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0",
+              "line_hint": "30"
+            },
+            {
+              "file": "IBIS-IP_VideoRecordingService_V2.0.xsd",
+              "git_blob": "6ef0dae64ce6f4d3aa4f652d6d166896e71aaac7",
+              "authority_detail": "Exact official VDV-301-2.0 release and matching work-branch blob.",
+              "component_kind": "complexType",
+              "component": "VideoRecordingService.PauseRecordingRRMRequestStruture",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='VideoRecordingService.PauseRecordingRRMRequestStruture']/xs:choice",
+              "point_summary": "Single mandatory PauseInterval of IBIS-IP.int; historical type spelling is exact. No shortened PauseRecordingRequest alias in selected closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0",
+              "line_hint": "52-56"
+            },
+            {
+              "file": "IBIS-IP_common_V2.0.xsd",
+              "git_blob": "8608e3dcd665c197c34da7f6ec6af5a3758da164",
+              "authority_detail": "Exact official V2.0 Common, also exact dependency of PR #27 candidate.",
+              "component_kind": "complexType",
+              "component": "IBIS-IP.int",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='IBIS-IP.int']/xs:sequence",
+              "line_hint": "812-817",
+              "point_summary": "Required Value xs:int and optional ErrorCode; no shortened PauseRecordingRequest alias.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0"
+            },
+            {
+              "file": "IBIS-IP_Enumerations_V2.0.xsd",
+              "git_blob": "27e3c183b00381d959622d13c10543123af8eef6",
+              "authority_detail": "Exact official V2.0 Enumerations, also exact dependency of PR #27 candidate.",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "point_summary": "Exact selected dependency closure; no shortened PauseRecordingRequest alias.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0"
+            },
+            {
+              "file": "IBIS-IP_VideoRecordingService_V2.0.xsd",
+              "git_blob": "6ef0dae64ce6f4d3aa4f652d6d166896e71aaac7",
+              "authority_detail": "Exact official VDV-301-2.0 release and matching work-branch blob.",
+              "component_kind": "element",
+              "component": "VideoRecordingService.PauseRecordingRRMResponse",
+              "xpath_hint": "/xs:schema/xs:element[@name='VideoRecordingService.PauseRecordingRRMResponse']",
+              "point_summary": "Distinct actual response root uses VideoRecordingService.VideoRecordingStateResponseStructure; not the request table or shortened caption name.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0",
+              "line_hint": "57"
+            }
+          ],
+          "coverage_note": "VRS-010 confirmed_pdf_defect/confirmed, documentation_only, no_runtime_diagnostic, runtime_match not_applicable. Actual V1.0 p45 Table 9, V2.0 p20 Table 5 and V2.4 p22 Table 6 are request tables; caption incorrectly says response and shortens VideoRecordingService.PauseRecordingRRMRequest to VideoRecordingService.PauseRecordingRequest. Actual body heading, correct table header, mandatory PauseInterval 1:1 IBIS-IP.int, operation inventory and following response section disprove a distinct response or alias. Official V2.0 and exact open PR #27 candidate V2.4 use distinct request and response roots and exact historical request type PauseRecordingRRMRequestStruture, separately VRS-005; no shortened alias in either closure. V1.0 executable authority unresolved. No XSD mutation, alias, runtime matcher, routing change or live behavior claim."
+        },
+        {
+          "version": "V2.4",
+          "authority": "documentation_only",
+          "coverage_status": "complete",
+          "scope_role": "last_available_affected_official_publication",
+          "pdf_locators": [
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                19
+              ],
+              "section": "Operations of IBIS-IP VideoRecordingService",
+              "table": "Table 1: Operations of IBIS-IP VideoRecordingService",
+              "point_summary": "Operation inventory lists PauseRecordingRRM with exact historical request type VideoRecordingService.PauseRecordingRRMRequestStruture and shared VideoRecordingStateResponseStructure response; no separate shortened operation."
+            },
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                22
+              ],
+              "section": "§2.5.3.1 Request",
+              "table": "Table 6: Description of response structure VideoRecordingService.PauseRecordingRequest",
+              "point_summary": "Actual request table header VideoRecordingService.PauseRecordingRRMRequest, mandatory PauseInterval 1:1 +IBIS-IP.int in seconds; visible caption incorrectly says response structure and omits RRM. Following response section refers to VideoRecordingStateResponse and PAUSE."
+            },
+            {
+              "source_id": "VRS_V2.4",
+              "document_title": "VDV-Schrift 301-2-12 VideoRecordingService (01/2023)",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-12-sdg-v2.4-videorecordingservice.pdfx",
+              "sha256": "d1a3cf36b4a9719ff8d233a84ade34ed7ff9c3dccb58f8a8688727d82a568a7b",
+              "printed_pages": [
+                27
+              ],
+              "section": "§4.1.1 Funktionale Erweiterungen – Functional Upgrade; §4.1.2 Technische Ergänzungen/Korrekturen – Technical Upgrade/Corrections",
+              "table": null,
+              "point_summary": "Bilingual history lists no functional upgrade, subscription-copy/paste fixes and GetVideoRecordingState clarification; actual request table retains caption defect."
+            }
+          ],
+          "xsd_locators": [
+            {
+              "file": "IBIS-IP_VideoRecordingService_V2.4.xsd",
+              "git_blob": "07ff2c41731e63fd85b203e4b8e0186136caaaaf",
+              "authority_detail": "Open unmerged PR #27 candidate; exact matching work-branch blob, not official.",
+              "component_kind": "element",
+              "component": "VideoRecordingService.PauseRecordingRRMRequest",
+              "xpath_hint": "/xs:schema/xs:element[@name='VideoRecordingService.PauseRecordingRRMRequest']",
+              "point_summary": "Global element uses exact type VideoRecordingService.PauseRecordingRRMRequestStruture; element name itself is correct.",
+              "repository": "VDVde/VDV301",
+              "ref": "0aa728aab47a7f13b6f36da415581d51592c4ca7",
+              "line_hint": "48"
+            },
+            {
+              "file": "IBIS-IP_VideoRecordingService_V2.4.xsd",
+              "git_blob": "07ff2c41731e63fd85b203e4b8e0186136caaaaf",
+              "authority_detail": "Open unmerged PR #27 candidate; exact matching work-branch blob, not official.",
+              "component_kind": "group",
+              "component": "VideoRecordingServiceGroup",
+              "xpath_hint": "/xs:schema/xs:group[@name='VideoRecordingServiceGroup']/xs:sequence/xs:element[@name='VideoRecordingService.PauseRecordingRRMRequest']",
+              "point_summary": "Local operation group element uses same exact type VideoRecordingService.PauseRecordingRRMRequestStruture.",
+              "repository": "VDVde/VDV301",
+              "ref": "0aa728aab47a7f13b6f36da415581d51592c4ca7",
+              "line_hint": "29"
+            },
+            {
+              "file": "IBIS-IP_VideoRecordingService_V2.4.xsd",
+              "git_blob": "07ff2c41731e63fd85b203e4b8e0186136caaaaf",
+              "authority_detail": "Open unmerged PR #27 candidate; exact matching work-branch blob, not official.",
+              "component_kind": "complexType",
+              "component": "VideoRecordingService.PauseRecordingRRMRequestStruture",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='VideoRecordingService.PauseRecordingRRMRequestStruture']/xs:choice",
+              "point_summary": "Single mandatory PauseInterval of IBIS-IP.int; historical type spelling is exact. No shortened PauseRecordingRequest alias in selected closure.",
+              "repository": "VDVde/VDV301",
+              "ref": "0aa728aab47a7f13b6f36da415581d51592c4ca7",
+              "line_hint": "49-53"
+            },
+            {
+              "file": "IBIS-IP_common_V2.0.xsd",
+              "git_blob": "8608e3dcd665c197c34da7f6ec6af5a3758da164",
+              "authority_detail": "Exact official V2.0 Common, also exact dependency of PR #27 candidate.",
+              "component_kind": "complexType",
+              "component": "IBIS-IP.int",
+              "xpath_hint": "/xs:schema/xs:complexType[@name='IBIS-IP.int']/xs:sequence",
+              "line_hint": "812-817",
+              "point_summary": "Required Value xs:int and optional ErrorCode; no shortened PauseRecordingRequest alias.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0"
+            },
+            {
+              "file": "IBIS-IP_Enumerations_V2.0.xsd",
+              "git_blob": "27e3c183b00381d959622d13c10543123af8eef6",
+              "authority_detail": "Exact official V2.0 Enumerations, also exact dependency of PR #27 candidate.",
+              "component_kind": "schema",
+              "component": "xs:schema",
+              "xpath_hint": "/xs:schema",
+              "point_summary": "Exact selected dependency closure; no shortened PauseRecordingRequest alias.",
+              "repository": "VDVde/VDV301",
+              "ref": "VDV-301-2.0"
+            },
+            {
+              "file": "IBIS-IP_VideoRecordingService_V2.4.xsd",
+              "git_blob": "07ff2c41731e63fd85b203e4b8e0186136caaaaf",
+              "authority_detail": "Open unmerged PR #27 candidate; exact matching work-branch blob, not official.",
+              "component_kind": "element",
+              "component": "VideoRecordingService.PauseRecordingRRMResponse",
+              "xpath_hint": "/xs:schema/xs:element[@name='VideoRecordingService.PauseRecordingRRMResponse']",
+              "point_summary": "Distinct actual response root uses VideoRecordingService.VideoRecordingStateResponseStructure; not the request table or shortened caption name.",
+              "repository": "VDVde/VDV301",
+              "ref": "0aa728aab47a7f13b6f36da415581d51592c4ca7",
+              "line_hint": "54"
+            }
+          ],
+          "coverage_note": "VRS-010 confirmed_pdf_defect/confirmed, documentation_only, no_runtime_diagnostic, runtime_match not_applicable. Actual V1.0 p45 Table 9, V2.0 p20 Table 5 and V2.4 p22 Table 6 are request tables; caption incorrectly says response and shortens VideoRecordingService.PauseRecordingRRMRequest to VideoRecordingService.PauseRecordingRequest. Actual body heading, correct table header, mandatory PauseInterval 1:1 IBIS-IP.int, operation inventory and following response section disprove a distinct response or alias. Official V2.0 and exact open PR #27 candidate V2.4 use distinct request and response roots and exact historical request type PauseRecordingRRMRequestStruture, separately VRS-005; no shortened alias in either closure. V1.0 executable authority unresolved. No XSD mutation, alias, runtime matcher, routing change or live behavior claim."
+        }
+      ],
+      "supporting_evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_010_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_VRS_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/VIDEO_RECORDING_SERVICE_FINDINGS_REGISTER_ADDENDUM.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_001_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_002_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_005_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VRS_009_2026-11-29.md",
+        "V1.0 renders 46309135366 artifact 15329281388 and 46311296601 artifact 15329928152",
+        "V2.0 renders 46292338388 artifact 15321988080 and 46311308204 artifact 15330336257",
+        "V2.4 renders 46292351244 artifact 15322508013 and 46311319976 artifact 15330206980; additional archive 46306096789 artifact 15328290662",
+        "Exact upstream VDV-301-2.0 and PR #27 head 0aa728aab47a7f13b6f36da415581d51592c4ca7 plus Common/Enums V2.0 closure",
+        "tools/validate_video_v20_compositors.py"
       ]
     }
   ]
