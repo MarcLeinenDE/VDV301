@@ -384,6 +384,113 @@ def vds003_disproof() -> int:
     return failures
 
 
+
+def vds004_disproof() -> int:
+    """Test-only diagnostic oracle for exact VDS V2.0 response compositors."""
+    schema = compile_schema("IBIS-IP_VideoDisplayService_V2.0.xsd")
+    roots = ("VideoDisplayService.SetVideoViewResponse",
+             "VideoDisplayService.SetNextViewIndexResponse",
+             "VideoDisplayService.GetDisplayStateResponse")
+    states = ("On", "Off", "InvalidViewID", "InvalidOperation", "NetworkError", "NoSync")
+    ec = "<ErrorCode>DataEstimated</ErrorCode>"
+    bad_ec = "<ErrorCode>NotAnErrorCode</ErrorCode>"
+
+    def state_member(value: str) -> str:
+        return f"<State>{value}</State>"
+
+    def ident(value: str, error: str = "") -> str:
+        return f"<CurrentViewID><Value>{value}</Value>{error}</CurrentViewID>"
+
+    def msg(value: str, error: str = "") -> str:
+        return f"<OperationErrorMessage><Value>{value}</Value>{error}</OperationErrorMessage>"
+
+    def wrap(root: str, content: str) -> str:
+        return f"<{root}>{content}</{root}>"
+
+    def assess(xml: str) -> tuple[bool | None, bool]:
+        try:
+            doc = etree.fromstring(xml.encode("utf-8"))
+        except etree.XMLSyntaxError:
+            return None, False
+        valid = bool(schema.validate(doc))
+        errors = list(schema.error_log)
+        if valid or doc.tag not in roots or doc.attrib or (doc.text or "").strip():
+            return valid, False
+        children = list(doc)
+        names = [c.tag for c in children]
+        allowed = (["State", "OperationErrorMessage"],) if doc.tag == roots[1] else (
+            ["State", "CurrentViewID"], ["State", "CurrentViewID", "OperationErrorMessage"])
+        if names not in allowed or any((c.tail or "").strip() for c in children):
+            return valid, False
+        if len(errors) != 1 or errors[0].type_name != "SCHEMAV_ELEMENT_CONTENT" or errors[0].path != f"/{doc.tag}/{names[1]}":
+            return valid, False
+        for child in children:
+            projected = etree.Element(doc.tag)
+            projected.append(etree.fromstring(etree.tostring(child, with_tail=False)))
+            if not schema.validate(projected):
+                return valid, False
+        return valid, True
+
+    cases = []
+    for root in roots:
+        st, cid, message = state_member("On"), ident("1"), msg("example")
+        second = message if root == roots[1] else cid
+        def add(label, content, valid, advisory):
+            cases.append((root + " " + label, wrap(root, content), valid, advisory))
+        add("empty response element", "", True, False)
+        for value in states:
+            add("single State " + value, state_member(value), True, False)
+            add("ordered pair " + value, state_member(value) + second, False, True)
+        add("single error message", message, True, False)
+        add("single empty string Value", msg(""), True, False)
+        add("single message valid ErrorCode", msg("example", ec), True, False)
+        add("single invalid State", state_member("Wrong"), False, False)
+        add("single message missing Value", "<OperationErrorMessage/>", False, False)
+        add("single message bad ErrorCode", msg("example", bad_ec), False, False)
+        add("reversed pair", second + st, False, False)
+        add("duplicate State", st + st, False, False)
+        add("duplicate second", st + second + second, False, False)
+        add("unknown field", st + second + "<Other/>", False, False)
+        add("invalid State", state_member("Wrong") + second, False, False)
+        add("mixed text", st + "unexpected" + second, False, False)
+        if root == roots[1]:
+            add("pair with valid ErrorCode", st + msg("example", ec), False, True)
+            add("pair with hidden bad ErrorCode", st + msg("example", bad_ec), False, False)
+            add("pair with hidden missing Value", st + "<OperationErrorMessage/>", False, False)
+            add("CurrentViewID not a member", st + cid, False, False)
+        else:
+            for n in ("0", "2147483647", "-2147483648"):
+                add("single CurrentViewID " + n, ident(n), True, False)
+                add("pair CurrentViewID " + n, st + ident(n), False, True)
+            add("single CurrentViewID valid ErrorCode", ident("1", ec), True, False)
+            add("pair valid ErrorCode", st + ident("1", ec), False, True)
+            add("triple", st + cid + message, False, True)
+            add("triple with valid ErrorCodes", st + ident("1", ec) + msg("example", ec), False, True)
+            add("triple with hidden bad ErrorCode", st + cid + msg("example", bad_ec), False, False)
+            add("triple with hidden missing Value", st + cid + "<OperationErrorMessage/>", False, False)
+            add("hidden int lexical failure", st + ident("abc"), False, False)
+            add("hidden int overflow", st + ident("2147483648"), False, False)
+            add("hidden int underflow", st + ident("-2147483649"), False, False)
+            add("hidden invalid wrapper", st + "<CurrentViewID/>", False, False)
+            add("hidden invalid ErrorCode", st + ident("1", bad_ec), False, False)
+            add("ordinary ID plus message outside narrow advisory", cid + message, False, False)
+            add("State plus message without ID outside narrow advisory", st + message, False, False)
+        cases.append((root + " malformed XML", f"<{root}>{st}", None, False))
+        cases.append((root + " root attribute", f'<{root} unknown="1">{st}{second}</{root}>', False, False))
+    cases.append(("wrong root", wrap("VideoDisplayService.SetVideoViewRequest", state_member("On") + ident("1")), False, False))
+    cases.append(("valid different operation", wrap("VideoDisplayService.SetVideoViewRequest", "<ViewID><Value>1</Value></ViewID>"), True, False))
+    failures = 0
+    for label, xml, expected_valid, expected_advisory in cases:
+        got = assess(xml)
+        if got == (expected_valid, expected_advisory):
+            print(f"OK  VDS-004 disproof {label} (xsd={got[0]}, test_oracle={got[1]})")
+        else:
+            failures += 1
+            print(f"ERR VDS-004 disproof {label}: expected {(expected_valid, expected_advisory)}, got {got}")
+    print(f"VDS-004 disproof: {len(cases)-failures}/{len(cases)} PASS")
+    return failures
+
+
 def main() -> int:
     failures = 0
 
@@ -426,6 +533,7 @@ def main() -> int:
 
     failures += vds002_disproof()
     failures += vds003_disproof()
+    failures += vds004_disproof()
 
     if failures:
         print(f"\nFAILED: {failures} EV-103 check(s) did not match expectation")

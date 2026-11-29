@@ -17161,7 +17161,7 @@
         {
           "version": "V2.0",
           "authority": "official_release",
-          "xsd_profile": "IBIS-IP_VideoDisplayService_V2.0.xsd + selected Common/Enumerations dependencies",
+          "xsd_profile": "IBIS-IP_VideoDisplayService_V2.0.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd",
           "note": "The official response tables combine ordinary non-choice members with a choice-marked State row, while the exact XSD places all listed members of SetVideoViewResponse, SetNextViewIndexResponse and GetDisplayStateResponse into one xs:choice."
         }
       ],
@@ -17205,29 +17205,32 @@
         {
           "type": "technical_inference",
           "note": "The mismatch remains after correcting the meaning of the leading-minus notation because the surrounding ordinary rows are still not shown as alternatives, while the selected XSD makes every member mutually exclusive."
+        },
+        {
+          "type": "official_xsd_explicit",
+          "note": "Each choice has a minOccurs=0 OperationErrorMessage alternative, so an empty global response element is permitted by the content model; ordinary PDF CurrentViewID is 1:1 in two tables. Empty acceptance is a separate XSD-valid control and not an invalid-advisory trigger."
         }
       ],
       "diagnostic": {
         "de": {
           "title": "VideoDisplayService V2.0: Response-Tabellen und XSD-Compositor widersprechen sich",
           "short": "Die PDF kombiniert State mit weiteren normalen Response-Feldern; die XSD macht alle aufgeführten Felder jeweils zu Alternativen eines einzigen xs:choice.",
-          "long": "VDS-004 ist ein ausführbar bestätigter Compositor-Konflikt für mehrere VDS-V2.0-Responses. In der korrigierten PDF-Lesart trägt State eine gültige Choice-Markierung, während CurrentViewID und/oder OperationErrorMessage als normale 1:1-/0:1-Zeilen daneben stehen. Die exakte XSD legt dagegen bei SetVideoViewResponse, SetNextViewIndexResponse und GetDisplayStateResponse sämtliche aufgeführten Mitglieder in jeweils ein einziges xs:choice. EV-103 bestätigt, dass PDF-artige Kombinationen nach dem ersten Feld verworfen werden.",
+          "long": "VDS-004 ist ein ausführbar bestätigter Compositor-Konflikt für mehrere VDS-V2.0-Responses. In der korrigierten PDF-Lesart trägt State eine gültige Choice-Markierung, während CurrentViewID und/oder OperationErrorMessage als normale 1:1-/0:1-Zeilen daneben stehen. Die exakte XSD legt dagegen bei SetVideoViewResponse, SetNextViewIndexResponse und GetDisplayStateResponse sämtliche aufgeführten Mitglieder in jeweils ein einziges xs:choice. EV-103 bestätigt, dass PDF-artige Kombinationen nach dem ersten Feld verworfen werden. Die XSD enthält jeweils eine optionale OperationErrorMessage-Alternative und erlaubt daher auch ein leeres Response-Element. Ein solches XSD-gültiges Ergebnis wird durch diesen Advisory nicht verändert.",
           "recommendation": "Die ausgewählte V2.0-XSD normativ lassen. Bei einem exakt passenden Compositor-Fehler den XSD-Fehler beibehalten und einen Advisory zum bekannten PDF/XSD-Konflikt ergänzen. Die führende Minus-Markierung selbst nicht als Kardinalitätsfehler darstellen."
         },
         "en": {
           "title": "VideoDisplayService V2.0: response tables conflict with the XSD compositor",
           "short": "The PDF combines State with additional ordinary response fields; the XSD makes all listed fields alternatives of a single xs:choice.",
-          "long": "VDS-004 is an executably confirmed compositor mismatch affecting several VDS V2.0 responses. Under the corrected PDF reading, State carries valid choice notation while CurrentViewID and/or OperationErrorMessage remain ordinary 1:1/0:1 rows alongside it. The exact XSD instead places every listed member of SetVideoViewResponse, SetNextViewIndexResponse and GetDisplayStateResponse into one xs:choice per response. EV-103 confirms that PDF-shaped combinations are rejected after the first member.",
+          "long": "VDS-004 is an executably confirmed compositor mismatch affecting several VDS V2.0 responses. Under the corrected PDF reading, State carries valid choice notation while CurrentViewID and/or OperationErrorMessage remain ordinary 1:1/0:1 rows alongside it. The exact XSD instead places every listed member of SetVideoViewResponse, SetNextViewIndexResponse and GetDisplayStateResponse into one xs:choice per response. EV-103 confirms that PDF-shaped combinations are rejected after the first member. Each XSD choice has an optional OperationErrorMessage alternative and thus permits an empty response element. This advisory does not alter such an XSD-valid result.",
           "recommendation": "Keep the selected V2.0 XSD authoritative. For an exact matching compositor failure, preserve the XSD error and add an advisory explaining the known PDF/XSD mismatch. Do not present the leading-minus marker itself as a cardinality error."
         }
       },
       "runtime_match": {
         "state": "reviewed",
         "candidate_triggers": [
-          "selected profile is VideoDisplayService V2.0",
-          "XSD validation rejects SetVideoViewResponse or GetDisplayStateResponse when State is followed by CurrentViewID",
-          "XSD validation rejects SetNextViewIndexResponse when State is followed by OperationErrorMessage",
-          "the rejection is attributable to the corresponding single xs:choice compositor"
+          "selected exact official VideoDisplayService V2.0 closure (service fcfdadd3b62a584370cae326004050b4dc832e23, Common 8608e3dcd665c197c34da7f6ec6af5a3758da164, Enumerations 27e3c183b00381d959622d13c10543123af8eef6); only exact global SetVideoViewResponse, SetNextViewIndexResponse or GetDisplayStateResponse roots",
+          "XSD-invalid SetVideoViewResponse or GetDisplayStateResponse contains exactly ordered direct State then CurrentViewID, optionally followed by OperationErrorMessage; XSD-invalid SetNextViewIndexResponse contains exactly State then OperationErrorMessage; all supplied members independently valid under the unchanged same root as single choice member, including enum, required Value, xs:int range, xs:string and optional ErrorCode",
+          "sole decisive element-content error at the second direct member attributable to the corresponding xs:choice; exclude valid empty/single-member bodies, malformed XML, other roots/closures, duplicate/reversed/extra fields, invalid wrappers/values/ErrorCode, and other combinations outside these conservative lanes; preserve normative FAIL; explanation only"
         ]
       },
       "source_references": [
@@ -17251,9 +17254,14 @@
           "kind": "other",
           "reference": "docs/pdf_xsd_semantic_audit/AUDIT_CORRECTION_DELTA_CHOICE_NOTATION_2026-08-29.md",
           "note": "Correct choice-notation interpretation; confirms VDS-004 still stands."
+        },
+        {
+          "kind": "other",
+          "reference": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VDS_004_2026-11-29.md",
+          "note": "Four visually inspected original body pages, exact response and enum locators, verified official closure and expanded EV-103 controls."
         }
       ],
-      "notes": "Confirmed response-family compositor mismatch. Choice-notation correction applied; exact V2.0 XSD remains authoritative. Runtime-mapping review 2026-09-25: reviewed for exact official V2.0 XSD-invalid compositor advisory; VDV leading-minus choice notation correction preserved."
+      "notes": "Confirmed response-family compositor mismatch. Choice-notation correction applied; exact V2.0 XSD remains authoritative. Runtime-mapping review 2026-09-25: reviewed for exact official V2.0 XSD-invalid compositor advisory; VDV leading-minus choice notation correction preserved. 2026-11-29 locator review: VDS-004 cross-artifact structure mismatch; V1.0 historical documentation only, V2.0 exact official closure sole executable affected lane. State alone has the visible a/-1:1 marker; ordinary CurrentViewID 1:1 and OperationErrorMessage 0:1 are not marked alternatives. XSD choice includes optional error-message branch, hence empty response is XSD-valid (new regression pending). Conservative existing advisory lanes require State followed by CurrentViewID (optionally followed by OperationErrorMessage) or State followed by OperationErrorMessage for SetNextViewIndex, all individually valid with sole decisive content rejection. No broader diagnostic for other invalid shapes or valid empty response. No XSD or production matcher change."
     },
     {
       "finding_id": "VDS-005",

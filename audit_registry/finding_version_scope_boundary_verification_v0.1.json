@@ -20,8 +20,8 @@
     "baseline_locator_count": 70
   },
   "counts": {
-    "tracked_findings": 171,
-    "verified": 171,
+    "tracked_findings": 172,
+    "verified": 172,
     "pending_revalidation": 0
   },
   "next_pending_finding": null,
@@ -9322,6 +9322,41 @@
           "version": "V2.0",
           "role": "first_and_last_available_affected_official_version",
           "language_status": "Common EN request table p14 visually read; no separate DE technical table.",
+          "source_ids": [
+            "VDS_V2.0"
+          ]
+        }
+      ]
+    },
+    {
+      "finding_id": "VDS-004",
+      "state": "verified",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VDS_004_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VDS_001_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VDS_002_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_VDS_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/AUDIT_CORRECTION_DELTA_CHOICE_NOTATION_2026-08-29.md",
+        "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_REVIEW_VIDEO_V20_VDS_002_004_VLS_002_VRS_003_2026-09-25.md",
+        "V1.0 render 46245925566 artifact 15302904932",
+        "V2.0 render 46246080216 artifact 15304220277",
+        "tools/validate_video_v20_compositors.py"
+      ],
+      "note": "VDS-004 cross-artifact structure mismatch; V1.0 historical documentation only, V2.0 exact official closure sole executable affected lane. State alone has the visible a/-1:1 marker; ordinary CurrentViewID 1:1 and OperationErrorMessage 0:1 are not marked alternatives. XSD choice includes optional error-message branch, hence empty response is XSD-valid (new regression pending). Conservative existing advisory lanes require State followed by CurrentViewID (optionally followed by OperationErrorMessage) or State followed by OperationErrorMessage for SetNextViewIndex, all individually valid with sole decisive content rejection. No broader diagnostic for other invalid shapes or valid empty response. No XSD or production matcher change.",
+      "scope_conclusion": "V1.0 historical PDF continuity only; V2.0 first and last available affected official executable schema; no successor in verified VDS-001 catalog. Both have common English technical body, not two independently translated tables.",
+      "boundary_checks": [
+        {
+          "version": "V1.0",
+          "role": "historical_documentation_only",
+          "language_status": "Common EN response tables p41–42 visually read; no separate DE technical tables.",
+          "source_ids": [
+            "VDS_V1.0"
+          ]
+        },
+        {
+          "version": "V2.0",
+          "role": "first_and_last_available_affected_official_version",
+          "language_status": "Common EN response tables p14–15 visually read; no separate DE technical tables.",
           "source_ids": [
             "VDS_V2.0"
           ]

@@ -2547,15 +2547,14 @@
         {
           "version": "V2.0",
           "authority": "official_release",
-          "xsd_profile": "IBIS-IP_VideoDisplayService_V2.0.xsd + selected Common/Enumerations dependencies",
+          "xsd_profile": "IBIS-IP_VideoDisplayService_V2.0.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd",
           "note": "The official response tables combine ordinary non-choice members with a choice-marked State row, while the exact XSD places all listed members of SetVideoViewResponse, SetNextViewIndexResponse and GetDisplayStateResponse into one xs:choice."
         }
       ],
       "trigger_descriptions": [
-        "selected profile is VideoDisplayService V2.0",
-        "XSD validation rejects SetVideoViewResponse or GetDisplayStateResponse when State is followed by CurrentViewID",
-        "XSD validation rejects SetNextViewIndexResponse when State is followed by OperationErrorMessage",
-        "the rejection is attributable to the corresponding single xs:choice compositor"
+        "selected exact official VideoDisplayService V2.0 closure (service fcfdadd3b62a584370cae326004050b4dc832e23, Common 8608e3dcd665c197c34da7f6ec6af5a3758da164, Enumerations 27e3c183b00381d959622d13c10543123af8eef6); only exact global SetVideoViewResponse, SetNextViewIndexResponse or GetDisplayStateResponse roots",
+        "XSD-invalid SetVideoViewResponse or GetDisplayStateResponse contains exactly ordered direct State then CurrentViewID, optionally followed by OperationErrorMessage; XSD-invalid SetNextViewIndexResponse contains exactly State then OperationErrorMessage; all supplied members independently valid under the unchanged same root as single choice member, including enum, required Value, xs:int range, xs:string and optional ErrorCode",
+        "sole decisive element-content error at the second direct member attributable to the corresponding xs:choice; exclude valid empty/single-member bodies, malformed XML, other roots/closures, duplicate/reversed/extra fields, invalid wrappers/values/ErrorCode, and other combinations outside these conservative lanes; preserve normative FAIL; explanation only"
       ],
       "diagnostic_source": {
         "registry": "audit_registry/finding_semantic_classification_v0.1.json",
