@@ -854,7 +854,7 @@
       "CE-023": "V2.3_scope_confirmed_corrupt_duplicate_NetexMode_table_current_standard_2026-10-06"
     },
     "deep_read_pass_2_status": "frozen_complete",
-    "next_project_phase": "service_operation_capability_matrix_dms_pilot",
+    "next_project_phase": "service_operation_capability_matrix_dms_v20_obligation_review",
     "common_v2_4_deep_read_report": "docs/pdf_xsd_semantic_audit/deep_read/COMMON_V2.4.md",
     "common_v2_4_source_freeze": "docs/pdf_xsd_semantic_audit/deep_read/COMMON_V2.4_FRESH_2026-09-03.md",
     "common_v2_4_authority": {
@@ -1950,7 +1950,7 @@
     "known_issues_runtime_mapping_not_applicable_count": 114,
     "sdk_audit_completion_roadmap": "docs/pdf_xsd_semantic_audit/SDK_AUDIT_COMPLETION_ROADMAP_2026-09-21.md",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "dms_v20_inventory_gate_pending",
+    "service_operation_capability_matrix_state": "dms_v20_inventory_verified_obligation_review_pending",
     "service_operation_capability_matrix_origin": "field_test_frozen_legacy_VDV301_ServiceTool_2026-09-21",
     "service_operation_capability_matrix_rule": "Do not derive manufacturer findings from unsupported operations until exact service-version obligation is normatively resolved as MANDATORY/OPTIONAL/CONDITIONAL/NOT_APPLICABLE; XSD operation inventory alone is insufficient authority for obligation.",
     "service_operation_capability_matrix_pilot": "DeviceManagementService",
@@ -2034,7 +2034,18 @@
       "obligations_unresolved": 25,
       "automatic_probes_allowed": 0
     },
-    "service_operation_obligation_latest_report": "docs/pdf_xsd_semantic_audit/PHASE_C_DMS_PILOT_INVENTORY_2026-11-30.md"
+    "service_operation_obligation_latest_report": "docs/pdf_xsd_semantic_audit/PHASE_C_DMS_PILOT_INVENTORY_2026-11-30.md",
+    "service_operation_obligation_latest_gate_run_id": 46325264635,
+    "service_operation_obligation_latest_gate_evidence": {
+      "head_sha": "522b52a8cb5332e52e871c39b786c03e6374133b",
+      "schema_run_id": 46325264635,
+      "handoff_run_id": 46325264676,
+      "artifact_id": 15336210567,
+      "sha256": "de1b053944c1ba4e9bb735ea7ded67ae3d4a8a911bfbbf813ae03cd9e0bb6d67",
+      "checks_passed": 26,
+      "operation_inventory_assertions": 324,
+      "negative_controls": 9
+    }
   },
   "evidence": {
     "xsd_ev_completed": [
@@ -2113,7 +2124,7 @@
     "runtime_mapping_not_applicable_count": 114,
     "runtime_mapping_latest_gate_run_id": "46173086777",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "dms_v20_inventory_gate_pending",
+    "service_operation_capability_matrix_state": "dms_v20_inventory_verified_obligation_review_pending",
     "diagnostic_goal": "For triggered findings, report PASS/FAIL strictly from the selected XSD, then add verified explanatory context: exact profile, finding classification, source attribution, rationale/disproof, provider expectation, version history, source locators, and clear separation between conformance failure and known VDV artifact issue.",
     "runtime_mapping_phase_a_closure_report": "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_PHASE_A_CLOSURE_2026-09-25.md",
     "source_locator_manifest": "audit_registry/finding_source_locators_v0.1.json",
@@ -2160,10 +2171,11 @@
       "obligations_terminal": 0,
       "obligations_unresolved": 25,
       "automatic_probes_allowed": 0
-    }
+    },
+    "service_operation_obligation_latest_gate_run_id": 46325264635
   },
   "next_actions": [
-    "Phase C DMS V2.0 inventory foundation gate pending: inspect full schema/handoff runs for exact HEAD, independently check results, finalize and verify final gates, then review V2.0 normative operation-support strength and unsupported response semantics from exact official service and general-convention bodies. No automatic probes or manufacturer verdicts."
+    "Phase C DMS V2.0 normative operation-obligation review, NOT STARTED. First verify final schema/handoff gates and reviewed ai-mem milestone for PHASE-C-DMS-INVENTORY-01. Read exact pinned V2.0 service body and applicable general conventions, determine whether each of the 25 inventoried operations has source-backed MANDATORY/OPTIONAL/CONDITIONAL/NOT_APPLICABLE support or remains UNRESOLVED; distinguish provider versus client obligations and unsupported semantics. Retain safe probe restrictions; no device traffic. Update matrix and validator only with reviewed evidence, then full gates. Other five DMS inventories remain pending."
   ],
   "source_locator_progress": {
     "locator_entry_count": 192,
@@ -2241,25 +2253,12 @@
       "docs/pdf_xsd_semantic_audit/validation_backlog.md",
       "docs/superbranch_status.md"
     ],
-    "work_cycle_state": "gate_pending",
-    "pending_gate": true,
-    "latest_completed_full_gate_run_id": 46321045503,
+    "work_cycle_state": "terminal_clean",
+    "pending_gate": false,
+    "latest_completed_full_gate_run_id": 46325264635,
     "latest_completed_full_gate_status": "success",
-    "latest_handoff_check_before_finalization_run_id": 46321045599,
-    "resume_instruction": "Phase C DMS V2.0 inventory foundation gate pending: inspect full schema/handoff runs for exact HEAD, independently check results, finalize and verify final gates, then review V2.0 normative operation-support strength and unsupported response semantics from exact official service and general-convention bodies. No automatic probes or manufacturer verdicts.",
-    "pending_block": "Phase C DMS V2.0 operation inventory foundation",
-    "active_finding": "PHASE-C-DMS-INVENTORY-01",
-    "active_step": "V2.0 Table 11 inventory and exact structure links recorded; 25 unresolved operation obligations; six profiles explicitly scoped; new validation gate pending.",
-    "next_step": "Phase C DMS V2.0 inventory foundation gate pending: inspect full schema/handoff runs for exact HEAD, independently check results, finalize and verify final gates, then review V2.0 normative operation-support strength and unsupported response semantics from exact official service and general-convention bodies. No automatic probes or manufacturer verdicts.",
-    "recovery_instruction": "Phase C DMS V2.0 inventory foundation gate pending: inspect full schema/handoff runs for exact HEAD, independently check results, finalize and verify final gates, then review V2.0 normative operation-support strength and unsupported response semantics from exact official service and general-convention bodies. No automatic probes or manufacturer verdicts.",
-    "evidence_refs": [
-      "sdk_manifest/service_operation_obligations_v0.1.json",
-      "sdk_manifest/service_operation_obligations_v0.1.schema.json",
-      "tools/validate_service_operation_obligations_v0_1.py",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DMS_PILOT_INVENTORY_2026-11-30.md",
-      "Original PDF artifact 9892036202",
-      "VDV-301-2.0 exact DMS/Common/Enums"
-    ]
+    "latest_handoff_check_before_finalization_run_id": 46325264676,
+    "resume_instruction": "Phase C DMS V2.0 normative operation-obligation review, NOT STARTED. First verify final schema/handoff gates and reviewed ai-mem milestone for PHASE-C-DMS-INVENTORY-01. Read exact pinned V2.0 service body and applicable general conventions, determine whether each of the 25 inventoried operations has source-backed MANDATORY/OPTIONAL/CONDITIONAL/NOT_APPLICABLE support or remains UNRESOLVED; distinguish provider versus client obligations and unsupported semantics. Retain safe probe restrictions; no device traffic. Update matrix and validator only with reviewed evidence, then full gates. Other five DMS inventories remain pending."
   },
   "scope_boundary_progress": {
     "policy": "docs/pdf_xsd_semantic_audit/VERSION_SCOPE_BOUNDARY_POLICY.md",
