@@ -17024,9 +17024,9 @@
       "runtime_match": {
         "state": "reviewed",
         "candidate_triggers": [
-          "selected profile is VideoDisplayService V2.0",
-          "XSD validation rejects ListViewCapabilitiesResponse after a first valid capability member because the payload also contains another PDF-documented member such as ViewName",
-          "the failure is attributable to the exact xs:choice(ViewID | ViewName | ViewType) compositor"
+          "selected exact official VideoDisplayService V2.0 closure (service fcfdadd3b62a584370cae326004050b4dc832e23, Common 8608e3dcd665c197c34da7f6ec6af5a3758da164, Enumerations 27e3c183b00381d959622d13c10543123af8eef6), exact global ListViewCapabilitiesResponse root",
+          "XSD-invalid ordered body contains both ordinary PDF-mandatory direct ViewID and ViewName exactly once, with at most one trailing ViewType; every supplied member individually validates as sole choice member. Pair evidence proves the conflict independently of the ambiguous ViewType notation, not that ViewType is optional in the PDF.",
+          "decisive and sole XSD element-content error at the additional direct ViewName attributable to exact xs:choice; do not activate for valid singles, unknown/duplicate/out-of-order fields, missing mandatory pair, invalid member values or wrappers, malformed XML, different root, V1.0 or any different schema closure. Preserve normative FAIL; explanation only."
         ]
       },
       "source_references": [
@@ -17051,9 +17051,14 @@
           "kind": "other",
           "reference": "docs/pdf_xsd_semantic_audit/AUDIT_CORRECTION_DELTA_CHOICE_NOTATION_2026-08-29.md",
           "note": "Confirms leading-minus notation is valid choice syntax and does not invalidate VDS-002."
+        },
+        {
+          "kind": "other",
+          "reference": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VDS_002_2026-11-29.md",
+          "note": "Fresh pinned V1.0 p40 and V2.0 p13 visible bodies, exact closure and refined advisory disproof."
         }
       ],
-      "notes": "Confirmed V2.0 compositor mismatch. Choice-notation correction applied; the finding does not rely on treating -1:1 as malformed. Runtime-mapping review 2026-09-25: reviewed for exact official V2.0 XSD-invalid compositor advisory; VDV leading-minus choice notation correction preserved."
+      "notes": "Confirmed V2.0 compositor mismatch. Choice-notation correction applied; the finding does not rely on treating -1:1 as malformed. Runtime-mapping review 2026-09-25: reviewed for exact official V2.0 XSD-invalid compositor advisory; VDV leading-minus choice notation correction preserved. 2026-11-29 locator review: conservative advisory boundary requires the exact ordered mandatory pair and individually valid supplied members, with sole decisive additional ViewName rejection. Third member, if present, must validate alone; this does not assert optionality of ViewType. Test-only projection controls; no executable runtime matcher."
     },
     {
       "finding_id": "VDS-003",

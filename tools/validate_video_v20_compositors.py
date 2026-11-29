@@ -219,6 +219,82 @@ def display_cases() -> list[Case]:
     ]
 
 
+
+def vds002_disproof() -> int:
+    """Test-only diagnostic oracle, not an SDK matcher; never mutate the XSD."""
+    schema = compile_schema("IBIS-IP_VideoDisplayService_V2.0.xsd")
+    tag = "VideoDisplayService.ListViewCapabilitiesResponse"
+    vid = "<ViewID><Value>1</Value></ViewID>"
+    name = "<ViewName><Value>Front</Value></ViewName>"
+    view = "<ViewType>Single</ViewType>"
+    enums = ("Single", "Dual", "Quad", "1plus5", "1plus7", "Nona", "Black", "Sequence")
+
+    def wrap(content: str, root: str = tag) -> str:
+        return f"<{root}>{content}</{root}>"
+
+    # All checks are against the unchanged selected closure. The pair lane
+    # proves the ordinary-required-member conflict independently of the
+    # degenerate ViewType notation; it does not claim PDF optionality.
+    def assess(xml: str) -> tuple[bool | None, bool]:
+        try:
+            doc = etree.fromstring(xml.encode("utf-8"))
+        except etree.XMLSyntaxError:
+            return None, False
+        valid = bool(schema.validate(doc))
+        errors = list(schema.error_log)
+        if valid or doc.tag != tag or doc.attrib or (doc.text or "").strip():
+            return valid, False
+        children = list(doc)
+        names = [c.tag for c in children]
+        if names not in (["ViewID", "ViewName"], ["ViewID", "ViewName", "ViewType"]):
+            return valid, False
+        if any((c.tail or "").strip() for c in children):
+            return valid, False
+        if len(errors) != 1 or errors[0].type_name != "SCHEMAV_ELEMENT_CONTENT" or errors[0].path != f"/{tag}/ViewName":
+            return valid, False
+        for child in children:
+            projected = etree.Element(tag)
+            projected.append(etree.fromstring(etree.tostring(child, with_tail=False)))
+            if not schema.validate(projected):
+                return valid, False
+        return valid, True
+
+    cases = [
+        ("single ViewID", wrap(vid), True, False),
+        ("single ViewName", wrap(name), True, False),
+        *[(f"single ViewType {e}", wrap(f"<ViewType>{e}</ViewType>"), True, False) for e in enums],
+        ("ordinary mandatory pair", wrap(vid + name), False, True),
+        ("mandatory pair plus Single", wrap(vid + name + view), False, True),
+        *[(f"mandatory pair plus {e}", wrap(vid + name + f"<ViewType>{e}</ViewType>"), False, True) for e in enums[1:]],
+        ("reversed pair", wrap(name + vid), False, False),
+        ("missing ViewName", wrap(vid + view), False, False),
+        ("missing ViewID", wrap(name + view), False, False),
+        ("duplicate ViewID", wrap(vid + vid), False, False),
+        ("duplicate ViewName", wrap(vid + name + name), False, False),
+        ("duplicate ViewType", wrap(vid + name + view + view), False, False),
+        ("unknown direct field", wrap(vid + name + "<Other/>"), False, False),
+        ("empty response", wrap(""), False, False),
+        ("invalid int value", wrap("<ViewID><Value>abc</Value></ViewID>" + name), False, False),
+        ("invalid string wrapper", wrap(vid + "<ViewName><Wrong>Front</Wrong></ViewName>"), False, False),
+        ("invalid enum hidden behind decisive error", wrap(vid + name + "<ViewType>Wrong</ViewType>"), False, False),
+        ("malformed XML", f"<{tag}>{vid}{name}", None, False),
+        ("wrong response root", wrap(vid + name, "VideoDisplayService.SetVideoViewResponse"), False, False),
+        ("valid different operation", wrap(vid, "VideoDisplayService.SetVideoViewRequest"), True, False),
+        ("root attribute", f'<{tag} unknown="1">{vid}{name}</{tag}>', False, False),
+        ("mixed direct text", wrap(vid + "unexpected" + name), False, False),
+    ]
+    failures = 0
+    for label, xml, expected_valid, expected_advisory in cases:
+        got = assess(xml)
+        if got == (expected_valid, expected_advisory):
+            print(f"OK  VDS-002 disproof {label} (xsd={got[0]}, test_oracle={got[1]})")
+        else:
+            failures += 1
+            print(f"ERR VDS-002 disproof {label}: expected {(expected_valid, expected_advisory)}, got {got}")
+    print(f"VDS-002 disproof: {len(cases)-failures}/{len(cases)} PASS")
+    return failures
+
+
 def main() -> int:
     failures = 0
 
@@ -258,6 +334,8 @@ def main() -> int:
         for case in cases:
             if not check(schema, case):
                 failures += 1
+
+    failures += vds002_disproof()
 
     if failures:
         print(f"\nFAILED: {failures} EV-103 check(s) did not match expectation")

@@ -4,7 +4,7 @@
   "state": "reviewed_inventory",
   "source_semantic_registry": {
     "path": "audit_registry/finding_semantic_classification_v0.1.json",
-    "git_blob": "2a022c60ffe2f01089fc7ba73720f2f995a76551",
+    "git_blob": "ad9d9f09a5b0ec45135406b129a4725a115859c1",
     "classification_state": "complete",
     "finding_count": 192
   },
@@ -2496,9 +2496,9 @@
         }
       ],
       "trigger_descriptions": [
-        "selected profile is VideoDisplayService V2.0",
-        "XSD validation rejects ListViewCapabilitiesResponse after a first valid capability member because the payload also contains another PDF-documented member such as ViewName",
-        "the failure is attributable to the exact xs:choice(ViewID | ViewName | ViewType) compositor"
+        "selected exact official VideoDisplayService V2.0 closure (service fcfdadd3b62a584370cae326004050b4dc832e23, Common 8608e3dcd665c197c34da7f6ec6af5a3758da164, Enumerations 27e3c183b00381d959622d13c10543123af8eef6), exact global ListViewCapabilitiesResponse root",
+        "XSD-invalid ordered body contains both ordinary PDF-mandatory direct ViewID and ViewName exactly once, with at most one trailing ViewType; every supplied member individually validates as sole choice member. Pair evidence proves the conflict independently of the ambiguous ViewType notation, not that ViewType is optional in the PDF.",
+        "decisive and sole XSD element-content error at the additional direct ViewName attributable to exact xs:choice; do not activate for valid singles, unknown/duplicate/out-of-order fields, missing mandatory pair, invalid member values or wrappers, malformed XML, different root, V1.0 or any different schema closure. Preserve normative FAIL; explanation only."
       ],
       "diagnostic_source": {
         "registry": "audit_registry/finding_semantic_classification_v0.1.json",
