@@ -20,8 +20,8 @@
     "baseline_locator_count": 70
   },
   "counts": {
-    "tracked_findings": 177,
-    "verified": 177,
+    "tracked_findings": 178,
+    "verified": 178,
     "pending_revalidation": 0
   },
   "next_pending_finding": null,
@@ -9582,6 +9582,42 @@
           "version": "V2.0",
           "role": "first_available_nonaffected_successor",
           "language_status": "Bilingual foreword compatibility wording independently read, common EN operation body and explicit V2.0 cover verified.",
+          "source_ids": [
+            "VLS_V2.0"
+          ]
+        }
+      ]
+    },
+    {
+      "finding_id": "VLS-002",
+      "state": "verified",
+      "evidence": [
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VLS_002_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VLS_001_2026-11-29.md",
+        "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_VLS_2026-09-14.md",
+        "docs/pdf_xsd_semantic_audit/AUDIT_CORRECTION_DELTA_CHOICE_NOTATION_2026-08-29.md",
+        "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_REVIEW_VIDEO_V20_VDS_002_004_VLS_002_VRS_003_2026-09-25.md",
+        "V1.0 render 46274928177 artifact 15315314358",
+        "V2.0 render 46275111187 artifact 15316100074",
+        "EV-103 previous final gate 46273868055",
+        "https://www.vdv.de/ip-kom-oev.aspx (catalog checked 2026-11-29; cached retrieval)",
+        "tools/validate_video_v20_compositors.py"
+      ],
+      "note": "VLS-002 confirmed cross-artifact structure mismatch; V1.0 historical PDF context only, V2.0 only executable affected lane. Twelve plain mandatory fields suffice independent of choice-marker ambiguity; enum values are not element alternatives. Inner choice differs from outer response choice. Test-only conservative advisory oracle requires exact response root, single record, ordered distinct fields beginning with StreamID and CameraName, sole decisive nested CameraName content error and independent validity of every member. No inference of PDF optionality, no split-record repair or runtime implementation. Full gate pending.",
+      "scope_conclusion": "V1.0 predecessor historical PDF continuity only; V2.0 first and last available affected official executable schema; no successor in checked VDV catalog. Shared English technical body in both editions, not separate German tables.",
+      "boundary_checks": [
+        {
+          "version": "V1.0",
+          "role": "historical_documentation_only",
+          "language_status": "Shared English technical body pp39-41 visibly checked.",
+          "source_ids": [
+            "VLS_V1.0"
+          ]
+        },
+        {
+          "version": "V2.0",
+          "role": "first_and_last_available_affected_official_version",
+          "language_status": "Shared English technical body pp36-38 visibly checked.",
           "source_ids": [
             "VLS_V2.0"
           ]

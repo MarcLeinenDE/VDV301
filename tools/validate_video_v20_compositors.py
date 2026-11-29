@@ -491,6 +491,138 @@ def vds004_disproof() -> int:
     return failures
 
 
+
+def vls002_disproof() -> int:
+    """Test-only conservative nested choice oracle, never an SDK matcher."""
+    from itertools import combinations
+
+    schema = compile_schema("IBIS-IP_VideoLiveService_V2.0.xsd")
+    tag = "VideoLiveService.ListAllLiveStreamsResponse"
+    record = "ListAllLiveStreamsData"
+
+    def field(name: str, value: str, error: str = "") -> str:
+        return f"<{name}><Value>{value}</Value>{error}</{name}>"
+
+    samples = {
+        "StreamID": field("StreamID", "1"),
+        "CameraName": field("CameraName", "Front camera"),
+        "CameraType": field("CameraType", "Interior"),
+        "CameraCurrentState": "<CameraCurrentState>Connected</CameraCurrentState>",
+        "rtspURI": field("rtspURI", "rtsp://192.0.2.10/live"),
+        "VideoWidth": field("VideoWidth", "1920"),
+        "VideoHeight": field("VideoHeight", "1080"),
+        "VideoCodec": "<VideoCodec>H264</VideoCodec>",
+        "FramesPerSecond": field("FramesPerSecond", "25"),
+        "Bitrate": field("Bitrate", "4000000"),
+        "Mirrored": field("Mirrored", "false"),
+        "Flipped": field("Flipped", "false"),
+        "Rotation": field("Rotation", "0"),
+        "Quality": field("Quality", "100"),
+    }
+    names = list(samples)
+    ordinary = [n for n in names if n not in ("CameraCurrentState", "VideoCodec")]
+    ident, camera = samples["StreamID"], samples["CameraName"]
+    pair = ident + camera
+    message = field("OperationErrorMessage", "example")
+    ec = "<ErrorCode>DataEstimated</ErrorCode>"
+    bad_ec = "<ErrorCode>NotAnErrorCode</ErrorCode>"
+
+    def wrap(inner: str) -> str:
+        return f"<{tag}>{inner}</{tag}>"
+
+    def stream(inner: str) -> str:
+        return f"<{record}>{inner}</{record}>"
+
+    def assess(xml: str) -> tuple[bool | None, bool]:
+        try:
+            doc = etree.fromstring(xml.encode("utf-8"))
+        except etree.XMLSyntaxError:
+            return None, False
+        valid = bool(schema.validate(doc))
+        errors = list(schema.error_log)
+        if valid or doc.tag != tag or doc.attrib or (doc.text or "").strip():
+            return valid, False
+        children = list(doc)
+        if len(children) != 1 or children[0].tag != record:
+            return valid, False
+        rec = children[0]
+        if rec.attrib or (rec.text or "").strip() or (rec.tail or "").strip():
+            return valid, False
+        members = list(rec)
+        member_names = [c.tag for c in members]
+        if member_names[:2] != ["StreamID", "CameraName"]:
+            return valid, False
+        if member_names != [n for n in names if n in member_names]:
+            return valid, False
+        if any((c.tail or "").strip() for c in members):
+            return valid, False
+        if len(errors) != 1 or errors[0].type_name != "SCHEMAV_ELEMENT_CONTENT" or errors[0].path != f"/{tag}/{record}/CameraName":
+            return valid, False
+        for member in members:
+            projected = etree.Element(tag)
+            etree.SubElement(projected, record).append(etree.fromstring(etree.tostring(member, with_tail=False)))
+            if not schema.validate(projected):
+                return valid, False
+        return valid, True
+
+    # Partial records isolate the structural contradiction, not PDF validity.
+    cases = []
+    def add(label, inner, valid, advisory=False):
+        cases.append((label, wrap(stream(inner)), valid, advisory))
+
+    for name in names:
+        add("single " + name, samples[name], True)
+    for name, vals in (("CameraCurrentState", ("NoSync", "NoETHConnection")),
+                       ("VideoCodec", ("MJPEG", "MPEG4", "H265", "unknown"))):
+        for v in vals:
+            add("single enum " + v, f"<{name}>{v}</{name}>", True)
+    # All 91 distinct ordered pairs fail; only the ordinary prefix pair is
+    # inside this deliberately narrow test-oracle lane.
+    for a, b in combinations(names, 2):
+        add(a + "+" + b, samples[a] + samples[b], False, (a, b) == ("StreamID", "CameraName"))
+    add("ordinary 12-field record", "".join(samples[n] for n in ordinary), False, True)
+    add("all 14 fields", "".join(samples.values()), False, True)
+    add("prefix and URI", pair + samples["rtspURI"], False, True)
+    add("prefix valid ErrorCode", ident + field("CameraName", "Front", ec), False, True)
+    add("reversed prefix", camera + ident, False)
+    add("duplicate field", pair + camera, False)
+    add("unknown field", pair + "<Other/>", False)
+    add("empty stream", "", False)
+    add("first field invalid", field("StreamID", "abc") + camera, False)
+    add("hidden integer overflow", pair + field("VideoWidth", "2147483648"), False)
+    add("hidden boolean", pair + field("Mirrored", "yes"), False)
+    add("hidden bad state", pair + "<CameraCurrentState>Wrong</CameraCurrentState>", False)
+    add("hidden bad codec", pair + "<VideoCodec>Wrong</VideoCodec>", False)
+    add("hidden bad ErrorCode", ident + field("CameraName", "Front", bad_ec), False)
+    add("hidden missing Value", ident + "<CameraName/>", False)
+    add("hidden wrong wrapper", ident + "<CameraName><Wrong>Front</Wrong></CameraName>", False)
+    add("hidden duplicate Value", ident + "<CameraName><Value>A</Value><Value>B</Value></CameraName>", False)
+    add("mixed record text", ident + "unexpected" + camera, False)
+    cases.extend([
+        ("empty response", wrap(""), False, False),
+        ("two single-field records", wrap(stream(ident) + stream(camera)), True, False),
+        ("error-only response", wrap(message), True, False),
+        ("two errors", wrap(message + message), True, False),
+        ("outer mixed record/error", wrap(stream(ident) + message), False, False),
+        ("inner and outer errors", wrap(stream(pair) + message), False, False),
+        ("two records one invalid", wrap(stream(pair) + stream(ident)), False, False),
+        ("record attribute", wrap(f'<{record} unexpected="1">{pair}</{record}>'), False, False),
+        ("root attribute", f'<{tag} unexpected="1">{stream(pair)}</{tag}>', False, False),
+        ("wrong root", "<Other>" + stream(pair) + "</Other>", False, False),
+        ("malformed XML", f"<{tag}>" + stream(pair), None, False),
+    ])
+    failures = 0
+    for label, xml, expected_valid, expected_advisory in cases:
+        got = assess(xml)
+        if got == (expected_valid, expected_advisory):
+            print(f"OK  VLS-002 disproof {label} (xsd={got[0]}, test_oracle={got[1]})")
+        else:
+            failures += 1
+            print(f"ERR VLS-002 disproof {label}: expected {(expected_valid, expected_advisory)}, got {got}")
+    print(f"VLS-002 disproof: {len(cases)-failures}/{len(cases)} PASS")
+    return failures
+
+
 def main() -> int:
     failures = 0
 
@@ -531,6 +663,7 @@ def main() -> int:
             if not check(schema, case):
                 failures += 1
 
+    failures += vls002_disproof()
     failures += vds002_disproof()
     failures += vds003_disproof()
     failures += vds004_disproof()
