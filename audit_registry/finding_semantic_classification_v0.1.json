@@ -17067,7 +17067,7 @@
         {
           "version": "V2.0",
           "authority": "official_release",
-          "xsd_profile": "IBIS-IP_VideoDisplayService_V2.0.xsd + selected Common/Enumerations dependencies",
+          "xsd_profile": "IBIS-IP_VideoDisplayService_V2.0.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd",
           "note": "The official PDF requires both ViewID and Timeout in SetVideoViewRequest, while the exact XSD models xs:choice(ViewID | Timeout)."
         }
       ],
@@ -17124,9 +17124,9 @@
       "runtime_match": {
         "state": "reviewed",
         "candidate_triggers": [
-          "selected profile is VideoDisplayService V2.0",
-          "XSD validation rejects SetVideoViewRequest because both ViewID and Timeout are present",
-          "the failure is attributable to xs:choice(ViewID | Timeout)"
+          "selected exact official VideoDisplayService V2.0 closure (service fcfdadd3b62a584370cae326004050b4dc832e23, Common 8608e3dcd665c197c34da7f6ec6af5a3758da164, Enumerations 27e3c183b00381d959622d13c10543123af8eef6), exact global VideoDisplayService.SetVideoViewRequest root",
+          "XSD-invalid body contains exactly direct ViewID then Timeout, each separately valid against the unchanged selected XSD as sole choice member, including required Value, xs:int / xs:duration lexical/range rules and any optional ErrorCode",
+          "sole decisive element-content error at additional direct Timeout attributable to xs:choice(ViewID | Timeout); exclude valid singles, reversed or duplicate members, unknown fields, invalid member values or wrappers, invalid ErrorCode, malformed XML, different root, V1.0 or different closure; preserve normative FAIL; explanation only. No inference of device-specific ViewID or timeout range."
         ]
       },
       "source_references": [
@@ -17145,9 +17145,14 @@
         {
           "kind": "xsd",
           "reference": "IBIS-IP_VideoDisplayService_V2.0.xsd @ fcfdadd3b62a584370cae326004050b4dc832e23"
+        },
+        {
+          "kind": "other",
+          "reference": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_VDS_003_2026-11-29.md",
+          "note": "Rehashed original render archives, independently visible V1.0 p41 and V2.0 p14 request tables, exact V2.0 closure and narrowed EV-103 controls."
         }
       ],
-      "notes": "Confirmed SetVideoViewRequest compositor mismatch; exact V2.0 XSD remains normative. Runtime-mapping review 2026-09-25: reviewed for exact official V2.0 XSD-invalid compositor advisory; VDV leading-minus choice notation correction preserved."
+      "notes": "Confirmed SetVideoViewRequest compositor mismatch; exact V2.0 XSD remains normative. Runtime-mapping review 2026-09-25: reviewed for exact official V2.0 XSD-invalid compositor advisory; VDV leading-minus choice notation correction preserved. 2026-11-29 locator review: exact closure named explicitly; conservative advisory boundary requires ordered individually XSD-valid direct pair with sole decisive Timeout content rejection. Test-only projection controls; no production matcher, no device-behaviour claim."
     },
     {
       "finding_id": "VDS-004",

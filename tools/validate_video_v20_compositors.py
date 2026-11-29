@@ -295,6 +295,95 @@ def vds002_disproof() -> int:
     return failures
 
 
+
+def vds003_disproof() -> int:
+    """Test-only diagnostic oracle for exact VDS V2.0 request compositor."""
+    schema = compile_schema("IBIS-IP_VideoDisplayService_V2.0.xsd")
+    tag = "VideoDisplayService.SetVideoViewRequest"
+
+    def ident(value: str, error: str = "") -> str:
+        return f"<ViewID><Value>{value}</Value>{error}</ViewID>"
+
+    def timeout(value: str, error: str = "") -> str:
+        return f"<Timeout><Value>{value}</Value>{error}</Timeout>"
+
+    def wrap(content: str, root: str = tag) -> str:
+        return f"<{root}>{content}</{root}>"
+
+    def assess(xml: str) -> tuple[bool | None, bool]:
+        try:
+            doc = etree.fromstring(xml.encode("utf-8"))
+        except etree.XMLSyntaxError:
+            return None, False
+        valid = bool(schema.validate(doc))
+        errors = list(schema.error_log)
+        if valid or doc.tag != tag or doc.attrib or (doc.text or "").strip():
+            return valid, False
+        children = list(doc)
+        if [c.tag for c in children] != ["ViewID", "Timeout"]:
+            return valid, False
+        if any((c.tail or "").strip() for c in children):
+            return valid, False
+        if len(errors) != 1 or errors[0].type_name != "SCHEMAV_ELEMENT_CONTENT" or errors[0].path != f"/{tag}/Timeout":
+            return valid, False
+        for child in children:
+            projected = etree.Element(tag)
+            projected.append(etree.fromstring(etree.tostring(child, with_tail=False)))
+            if not schema.validate(projected):
+                return valid, False
+        return valid, True
+
+    vid = ident("1")
+    dur = timeout("PT5S")
+    ec = "<ErrorCode>DataEstimated</ErrorCode>"
+    bad_ec = "<ErrorCode>NotAnErrorCode</ErrorCode>"
+    # Lexical and datatype boundary controls do not assert valid device IDs,
+    # operational timeout ranges or application behaviour.
+    pairs = [("1", "PT5S"), ("0", "PT0S"), ("2147483647", "PT0.5S"),
+             ("-2147483648", "-PT1S"), ("2", "P1D")]
+    cases = [
+        *[(f"single ViewID {i}", wrap(ident(i)), True, False) for i in ("1", "0", "2147483647", "-2147483648")],
+        *[(f"single Timeout {d}", wrap(timeout(d)), True, False) for d in ("PT5S", "PT0S", "PT0.5S", "-PT1S", "P1D")],
+        ("single ViewID with ErrorCode", wrap(ident("1", ec)), True, False),
+        ("single Timeout with ErrorCode", wrap(timeout("PT5S", ec)), True, False),
+        *[(f"ordered valid pair {i}/{d}", wrap(ident(i) + timeout(d)), False, True) for i, d in pairs],
+        ("pair with both valid ErrorCodes", wrap(ident("1", ec) + timeout("PT5S", ec)), False, True),
+        ("reversed pair", wrap(dur + vid), False, False),
+        ("duplicate ViewID", wrap(vid + vid), False, False),
+        ("duplicate Timeout", wrap(dur + dur), False, False),
+        ("extra duplicate Timeout", wrap(vid + dur + dur), False, False),
+        ("extra unknown element", wrap(vid + dur + "<Other/>"), False, False),
+        ("unknown member instead of Timeout", wrap(vid + "<Other/>"), False, False),
+        ("empty request", wrap(""), False, False),
+        ("bad integer lexical", wrap(ident("abc") + dur), False, False),
+        ("integer overflow", wrap(ident("2147483648") + dur), False, False),
+        ("integer underflow", wrap(ident("-2147483649") + dur), False, False),
+        ("plain seconds hidden by choice", wrap(vid + timeout("5")), False, False),
+        ("invalid duration hidden by choice", wrap(vid + timeout("PT")), False, False),
+        ("missing Timeout Value", wrap(vid + "<Timeout/>"), False, False),
+        ("wrong Timeout wrapper", wrap(vid + "<Timeout><Wrong>PT5S</Wrong></Timeout>"), False, False),
+        ("missing ViewID Value", wrap("<ViewID/>" + dur), False, False),
+        ("invalid ViewID ErrorCode", wrap(ident("1", bad_ec) + dur), False, False),
+        ("invalid Timeout ErrorCode hidden by choice", wrap(vid + timeout("PT5S", bad_ec)), False, False),
+        ("duplicate nested Value", wrap(vid + "<Timeout><Value>PT5S</Value><Value>PT6S</Value></Timeout>"), False, False),
+        ("malformed XML", f"<{tag}>{vid}{dur}", None, False),
+        ("wrong response root", wrap(vid + dur, "VideoDisplayService.SetVideoViewResponse"), False, False),
+        ("valid different operation", wrap(vid, "VideoDisplayService.ListViewCapabilitiesResponse"), True, False),
+        ("root attribute", f'<{tag} unknown="1">{vid}{dur}</{tag}>', False, False),
+        ("mixed direct text", wrap(vid + "unexpected" + dur), False, False),
+    ]
+    failures = 0
+    for label, xml, expected_valid, expected_advisory in cases:
+        got = assess(xml)
+        if got == (expected_valid, expected_advisory):
+            print(f"OK  VDS-003 disproof {label} (xsd={got[0]}, test_oracle={got[1]})")
+        else:
+            failures += 1
+            print(f"ERR VDS-003 disproof {label}: expected {(expected_valid, expected_advisory)}, got {got}")
+    print(f"VDS-003 disproof: {len(cases)-failures}/{len(cases)} PASS")
+    return failures
+
+
 def main() -> int:
     failures = 0
 
@@ -336,6 +425,7 @@ def main() -> int:
                 failures += 1
 
     failures += vds002_disproof()
+    failures += vds003_disproof()
 
     if failures:
         print(f"\nFAILED: {failures} EV-103 check(s) did not match expectation")
