@@ -364,6 +364,22 @@
                 "minLength": 1
               },
               "uniqueItems": true
+            },
+            "legacy_aggregate_global_elements": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "legacy_aggregate_group_members": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
             }
           }
         },
@@ -486,6 +502,37 @@
               "const": false
             }
           }
+        },
+        "inventory_language_tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "locator",
+              "literal_request_type",
+              "literal_response_type"
+            ],
+            "properties": {
+              "locator": {
+                "$ref": "#/$defs/locator"
+              },
+              "literal_request_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "literal_response_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "minItems": 2,
+          "maxItems": 2
         }
       },
       "allOf": [
@@ -759,6 +806,124 @@
             ]
           },
           "uniqueItems": true,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "legacy_root_authority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_tag",
+            "source_aggregate",
+            "source_aggregate_blob",
+            "root_map",
+            "root_map_blob",
+            "dependency_closure"
+          ],
+          "properties": {
+            "source_tag": {
+              "const": "VDV-301-1.0"
+            },
+            "source_aggregate": {
+              "const": "IBIS_IP_V1.0.xsd"
+            },
+            "source_aggregate_blob": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "root_map": {
+              "const": "schema_profiles/VDV-301-1.0-root-map.csv"
+            },
+            "root_map_blob": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "dependency_closure": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "git_blob"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "git_blob": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  }
+                }
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "inventory_visual_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_id",
+              "artifact_id",
+              "artifact_sha256",
+              "run_id",
+              "render_kind",
+              "page_sha256"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifact_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "artifact_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "run_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "render_kind": {
+                "enum": [
+                  "local_render_from_pinned_archived_pdf",
+                  "canonical_pinned_renderer"
+                ]
+              },
+              "page_sha256": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "page",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
           "minItems": 2,
           "maxItems": 2
         }
