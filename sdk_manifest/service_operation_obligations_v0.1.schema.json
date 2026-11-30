@@ -500,6 +500,14 @@
             },
             "condition_false_or_unknown_fault_allowed": {
               "const": false
+            },
+            "transport_language_tracks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/locator"
+              },
+              "minItems": 2,
+              "maxItems": 2
             }
           }
         },
@@ -717,85 +725,202 @@
           }
         },
         "unsupported_semantics_review": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "state",
-            "base_evidence",
-            "common_evidence",
-            "exact_enum_blob",
-            "operation_not_supported_enum_present",
-            "rule",
-            "visual_enum_values",
-            "visual_evidence"
-          ],
-          "properties": {
-            "state": {
-              "const": "not_uniquely_specified_in_checked_scope"
-            },
-            "base_evidence": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/locator"
-              },
-              "minItems": 1
-            },
-            "common_evidence": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/locator"
-              },
-              "minItems": 1
-            },
-            "exact_enum_blob": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{40}$"
-            },
-            "operation_not_supported_enum_present": {
-              "const": false
-            },
-            "rule": {
-              "type": "string",
-              "minLength": 1
-            },
-            "visual_enum_values": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "uniqueItems": true,
-              "minItems": 7,
-              "maxItems": 7
-            },
-            "visual_evidence": {
+          "oneOf": [
+            {
               "type": "object",
               "additionalProperties": false,
               "required": [
-                "run_id",
-                "artifact_id",
-                "artifact_sha256",
-                "page34_png_sha256"
+                "state",
+                "base_evidence",
+                "common_evidence",
+                "exact_enum_blob",
+                "operation_not_supported_enum_present",
+                "rule",
+                "visual_enum_values",
+                "visual_evidence"
               ],
               "properties": {
-                "run_id": {
-                  "type": "integer",
-                  "minimum": 1
+                "state": {
+                  "const": "not_uniquely_specified_in_checked_scope"
                 },
-                "artifact_id": {
-                  "type": "integer",
-                  "minimum": 1
+                "base_evidence": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/locator"
+                  },
+                  "minItems": 1
                 },
-                "artifact_sha256": {
+                "common_evidence": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/locator"
+                  },
+                  "minItems": 1
+                },
+                "exact_enum_blob": {
                   "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
+                  "pattern": "^[0-9a-f]{40}$"
                 },
-                "page34_png_sha256": {
+                "operation_not_supported_enum_present": {
+                  "const": false
+                },
+                "rule": {
                   "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
+                  "minLength": 1
+                },
+                "visual_enum_values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true,
+                  "minItems": 7,
+                  "maxItems": 7
+                },
+                "visual_evidence": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "run_id",
+                    "artifact_id",
+                    "artifact_sha256",
+                    "page34_png_sha256"
+                  ],
+                  "properties": {
+                    "run_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "artifact_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "artifact_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "page34_png_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "base_evidence",
+                "common_evidence",
+                "exact_enum_blob",
+                "operation_not_supported_enum_present",
+                "rule",
+                "visual_enum_values",
+                "visual_evidence"
+              ],
+              "properties": {
+                "state": {
+                  "const": "not_uniquely_specified_in_checked_scope"
+                },
+                "base_evidence": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/locator"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "common_evidence": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/locator"
+                  },
+                  "minItems": 5,
+                  "maxItems": 5
+                },
+                "exact_enum_blob": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "operation_not_supported_enum_present": {
+                  "const": false
+                },
+                "rule": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "visual_enum_values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true,
+                  "minItems": 7,
+                  "maxItems": 7
+                },
+                "visual_evidence": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "run_id",
+                    "artifact_id",
+                    "artifact_sha256",
+                    "page9_png_sha256",
+                    "page26_png_sha256",
+                    "en_run_id",
+                    "en_artifact_id",
+                    "en_artifact_sha256",
+                    "en_page98_png_sha256",
+                    "en_page115_png_sha256"
+                  ],
+                  "properties": {
+                    "run_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "artifact_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "artifact_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "page9_png_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "page26_png_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "en_run_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "en_artifact_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "en_artifact_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "en_page98_png_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "en_page115_png_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
                 }
               }
             }
-          }
+          ]
         },
         "supplemental_source_ids": {
           "type": "array",
