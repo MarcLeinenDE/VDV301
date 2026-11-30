@@ -2,7 +2,7 @@
   "manifest_version": "0.1",
   "kind": "service-operation-obligation-pilot",
   "state": "in_progress",
-  "scope": "DeviceManagementService; V2.0 inventory and first normative obligation review; other five profiles and unresolved support/unsupported response still pending",
+  "scope": "DeviceManagementService; V2.0 inventory and control follow-up reviewed; three unresolved support obligations, no unique unsupported-operation response; other five profiles pending",
   "policy": {
     "xsd_inventory_is_not_support_obligation": true,
     "service_presence_is_not_operation_support": true,
@@ -35,8 +35,8 @@
     "profiles": 6,
     "inventories_verified": 1,
     "operations_recorded": 25,
-    "obligations_terminal": 20,
-    "obligations_unresolved": 5,
+    "obligations_terminal": 22,
+    "obligations_unresolved": 3,
     "automatic_probes_allowed": 0,
     "obligations_reviewed": 25
   },
@@ -1504,7 +1504,7 @@
           "review_state": "obligation_reviewed_unresolved",
           "normative_review": {
             "provider_support_assessment": "unresolved_after_service_and_conventions_review",
-            "reason": "The operation is specified without request data; the cited service body specifies acknowledgement, but no standalone mandatory/optional support strength is stated in the checked clauses.",
+            "reason": "V2.0 p95 specifies bodyless RestartDevice and generic acknowledgement; architecture p18 speaks of service restart, not a required whole-device restart. Common p33 DeviceTaskEnumeration.restart is a value, not evidence that the specific operation must be implemented. Retain UNRESOLVED.",
             "client_context": "No unconditional client invocation requirement established.",
             "review_evidence": [
               {
@@ -1573,9 +1573,18 @@
           "review_state": "obligation_reviewed_unresolved",
           "normative_review": {
             "provider_support_assessment": "unresolved_after_service_and_conventions_review",
-            "reason": "The operation is specified and changes communication state; §4.1.5 defines behavior, not an unconditional support requirement.",
+            "reason": "Recovery clause is directional: if Deactivate support is proven, Activate is required as recovery. It does not impose Deactivate merely because Activate exists. §4.1.5 behavior does not establish support or a reachable recovery endpoint. Retain UNRESOLVED.",
             "client_context": "No unconditional client invocation requirement established.",
             "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  51
+                ],
+                "section": "4.1.2.2.4 Deaktivieren eines Gerätes / Device Deactivation",
+                "table": null
+              },
               {
                 "source_id": "VDV301-2_BASE_V2.0",
                 "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
@@ -1641,19 +1650,68 @@
               "DataAcceptedResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                51
+              ],
+              "section": "4.1.2.2.4 Deaktivieren eines Gerätes / Device Deactivation; 4.1.2.2.5 Aktivieren eines Gerätes / Device Activation",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                96
+              ],
+              "section": "7.1.16 Data Structure of Operation ActivateDevice",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                53
+              ],
+              "section": "4.1.5 Konvention zu Deactivate/Activate / Convention for Deactivate/Activate",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "fact": "same_provider.same_profile.confirmed_support.DeactivateDevice",
+            "equals": true
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "V2.0 bodyless HTTP-GET control operation can change device state; method is not a safety guarantee; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "obligation_reviewed_unresolved",
+          "review_state": "obligation_verified",
           "normative_review": {
-            "provider_support_assessment": "unresolved_after_service_and_conventions_review",
-            "reason": "§4.1.5 defines the recovery state after deactivation; §4.1.2.2.4 describes the pairing. Reachability of a deactivated device and provider support strength are not established by that behavior rule alone.",
-            "client_context": "No unconditional client invocation requirement established.",
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "Derived conditional recovery support: the only stated return path after Deactivate is Activate (p51); p53 specifies post-activation startup state with DMS alone, not restoration of all previously running services. Applies only to confirmed DeactivateDevice support on the same provider/exact profile. Recovery endpoint, discovery/reachability, permissions and safe recovery procedure remain unproven; no execution or manufacturer fault from the pilot.",
+            "client_context": "A client recovery invocation is meaningful only after an authorized and confirmed deactivation with separately established reachability and recovery procedure; no automatic invocation.",
             "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  51
+                ],
+                "section": "4.1.2.2.4 Deaktivieren eines Gerätes / Device Deactivation; 4.1.2.2.5 Aktivieren eines Gerätes / Device Activation",
+                "table": null
+              },
               {
                 "source_id": "VDV301-2_BASE_V2.0",
                 "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
@@ -2543,19 +2601,121 @@
               "DataAcceptedResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-1_V1.0_DE",
+              "sha256": "5418f24190468a1823699688cf86f98d812591ad2c7c2eada07b1d34889c20c2",
+              "printed_pages": [
+                17
+              ],
+              "section": "5.1.1 Geräte-Management",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-1_V1.0_EN",
+              "sha256": "508cb52a9d9d459461954d46618d7b62a0ab9dc5698ef24e97fca2c458c551e4",
+              "printed_pages": [
+                17
+              ],
+              "section": "5.1.1 Device Management",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-1_V1.0_DE",
+              "sha256": "5418f24190468a1823699688cf86f98d812591ad2c7c2eada07b1d34889c20c2",
+              "printed_pages": [
+                18
+              ],
+              "section": "5.1.3 System-Management; 5.1.4 Diagnose-Management",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-1_V1.0_EN",
+              "sha256": "508cb52a9d9d459461954d46618d7b62a0ab9dc5698ef24e97fca2c458c551e4",
+              "printed_pages": [
+                18
+              ],
+              "section": "5.1.3 System Management; 5.1.4 Diagnostics Management",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                98
+              ],
+              "section": "7.1.24 Data Structure of Operation StopService",
+              "table": "Table 26"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "all": [
+              {
+                "fact": "configured_further_service_assigned_to_this_device",
+                "equals": true
+              },
+              {
+                "fact": "target_service_managed_by_this_device",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "obligation_reviewed_unresolved",
+          "review_state": "obligation_verified",
           "normative_review": {
-            "provider_support_assessment": "unresolved_after_service_and_conventions_review",
-            "reason": "The request and acknowledgement are specified; no explicit individual provider-support strength was established.",
-            "client_context": "No unconditional client invocation requirement established.",
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "Derived conditional provider support for a further configured service actually managed by this device. Both architecture languages §5.1.1 specify start/stop as device-management functions, §5.1.4 describes manual service control, V2.0 §7.1/7.1.24 maps to StopService. No universal stop requirement for infrastructure or DMS itself; no success or invocation guarantee.",
+            "client_context": "System/diagnostics management may stop a specific managed further service; operational authorization and state checks remain separate.",
             "review_evidence": [
+              {
+                "source_id": "VDV301-1_V1.0_DE",
+                "sha256": "5418f24190468a1823699688cf86f98d812591ad2c7c2eada07b1d34889c20c2",
+                "printed_pages": [
+                  17
+                ],
+                "section": "5.1.1 Geräte-Management",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-1_V1.0_EN",
+                "sha256": "508cb52a9d9d459461954d46618d7b62a0ab9dc5698ef24e97fca2c458c551e4",
+                "printed_pages": [
+                  17
+                ],
+                "section": "5.1.1 Device Management",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-1_V1.0_DE",
+                "sha256": "5418f24190468a1823699688cf86f98d812591ad2c7c2eada07b1d34889c20c2",
+                "printed_pages": [
+                  18
+                ],
+                "section": "5.1.3 System-Management; 5.1.4 Diagnose-Management",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-1_V1.0_EN",
+                "sha256": "508cb52a9d9d459461954d46618d7b62a0ab9dc5698ef24e97fca2c458c551e4",
+                "printed_pages": [
+                  18
+                ],
+                "section": "5.1.3 System Management; 5.1.4 Diagnostics Management",
+                "table": null
+              },
               {
                 "source_id": "VDV301-2_BASE_V2.0",
                 "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
@@ -2626,9 +2786,27 @@
           "review_state": "obligation_reviewed_unresolved",
           "normative_review": {
             "provider_support_assessment": "unresolved_after_service_and_conventions_review",
-            "reason": "The request and acknowledgement are specified; no explicit individual provider-support strength was established.",
+            "reason": "Both architecture languages §5.1.3 name restart or stop as possible failure-management measures, including alternatives. A service restart as a function does not uniquely require the exact RestartService operation rather than a stop/start sequence. V2.0 Table 27 specifies its message role, not an unconditional or conditional provider obligation; retain UNRESOLVED.",
             "client_context": "No unconditional client invocation requirement established.",
             "review_evidence": [
+              {
+                "source_id": "VDV301-1_V1.0_DE",
+                "sha256": "5418f24190468a1823699688cf86f98d812591ad2c7c2eada07b1d34889c20c2",
+                "printed_pages": [
+                  18
+                ],
+                "section": "5.1.3 System-Management; 5.1.4 Diagnose-Management",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-1_V1.0_EN",
+                "sha256": "508cb52a9d9d459461954d46618d7b62a0ab9dc5698ef24e97fca2c458c551e4",
+                "printed_pages": [
+                  18
+                ],
+                "section": "5.1.3 System Management; 5.1.4 Diagnostics Management",
+                "table": null
+              },
               {
                 "source_id": "VDV301-2_BASE_V2.0",
                 "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
@@ -2686,12 +2864,49 @@
             ],
             "section": "2.9 DataAcceptedResponse / 2.10 DataAcceptedResponseData",
             "table": "Tables 9 / 10"
+          },
+          {
+            "source_id": "COMMON_V2.0",
+            "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+            "printed_pages": [
+              33
+            ],
+            "section": "3.5 DeviceStateEnumeration; 3.6 DeviceTaskEnumeration",
+            "table": "Tables 69 / 70"
+          },
+          {
+            "source_id": "COMMON_V2.0",
+            "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+            "printed_pages": [
+              34
+            ],
+            "section": "3.11 ErrorCodeEnumeration",
+            "table": "Table 75"
           }
         ],
         "exact_enum_blob": "27e3c183b00381d959622d13c10543123af8eef6",
         "operation_not_supported_enum_present": false,
-        "rule": "HTTP 404 is illustrated for a wrong address, not established proof of unsupported operation; malformed XML, field-data errors and generic acknowledgement/error text are distinct. No standardized DMS V2.0 unsupported response established by checked sources; never import later OperationNotSupported. Existing DRCOM10-002 choice boundary remains authoritative. Common original p34 visual enum check still pending; exact enum absence established from selected XSD."
-      }
+        "rule": "Exact visible Common V2.0 p34 Table 75 and exact selected ErrorCodeEnumeration match all seven values. OperationNotSupported is absent; no later enum alias. Common p16 Tables 9/10 generic acknowledgement/error text and existing DRCOM10-002 choice remain separate. p33 DeviceTaskEnumeration.restart is not operation-support authority. V2.0 §4.3.2 pp55–56 distinguishes wrong-address HTTP 404, malformed XML and data errors; no unique unsupported-operation representation established. No generic 404, DataAccepted=false, arbitrary error text, DeviceMissing or NoServiceResponse may be interpreted as unsupported without further applicable authority.",
+        "visual_enum_values": [
+          "DataEstimated",
+          "FaultData",
+          "NoScheduleDataAvailable",
+          "DeviceMissing",
+          "NoServiceResponse",
+          "ImportantDataNotAvailable",
+          "DataNotValid"
+        ],
+        "visual_evidence": {
+          "run_id": 46376619449,
+          "artifact_id": 15355799145,
+          "artifact_sha256": "31b8cc9dfb814825bdacff9cd87dfead07f84a056985b0662027281658b0eb1b",
+          "page34_png_sha256": "d9cbe2dbed19659e5f4e1e450f105d4611f968278381d47cd7d42d47421bd3b2"
+        }
+      },
+      "supplemental_source_ids": [
+        "VDV301-1_V1.0_DE",
+        "VDV301-1_V1.0_EN"
+      ]
     },
     {
       "profile_id": "xsd:DeviceManagementService@2.1:official",

@@ -678,7 +678,9 @@
             "common_evidence",
             "exact_enum_blob",
             "operation_not_supported_enum_present",
-            "rule"
+            "rule",
+            "visual_enum_values",
+            "visual_evidence"
           ],
           "properties": {
             "state": {
@@ -708,8 +710,57 @@
             "rule": {
               "type": "string",
               "minLength": 1
+            },
+            "visual_enum_values": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "minItems": 7,
+              "maxItems": 7
+            },
+            "visual_evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "run_id",
+                "artifact_id",
+                "artifact_sha256",
+                "page34_png_sha256"
+              ],
+              "properties": {
+                "run_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "artifact_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "artifact_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "page34_png_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
             }
           }
+        },
+        "supplemental_source_ids": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "VDV301-1_V1.0_DE",
+              "VDV301-1_V1.0_EN"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 2,
+          "maxItems": 2
         }
       },
       "allOf": [

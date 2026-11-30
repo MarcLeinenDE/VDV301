@@ -21,7 +21,9 @@ COMMON = "IBIS-IP_common_V2.0.xsd"
 ENUMS = "IBIS-IP_Enumerations_V2.0.xsd"
 EXPECTED = [["GetDeviceInformation",[90]],["SubscribeDeviceInformation",[90]],["UnsubscribeDeviceInformation",[90]],["GetDeviceConfiguration",[90]],["SetDeviceConfiguration",[90]],["SubscribeDeviceConfiguration",[90]],["UnsubscribeDeviceConfiguration",[90]],["GetDeviceStatus",[90]],["SubscribeDeviceStatus",[90]],["UnsubscribeDeviceStatus",[90,91]],["GetDeviceErrorMessages",[91]],["SubscribeDeviceErrorMessages",[91]],["UnsubscribeDeviceErrorMessages",[91]],["RestartDevice",[91]],["DeactivateDevice",[91]],["ActivateDevice",[91]],["GetServiceInformation",[91]],["SubscribeServiceInformation",[91]],["UnsubscribeServiceInformation",[91]],["GetServiceStatus",[91]],["SubscribeServiceStatus",[91]],["UnsubscribeServiceStatus",[91]],["StartService",[91,92]],["StopService",[92]],["RestartService",[92]]]
 MANDATORY = {"GetDeviceInformation", "GetDeviceConfiguration", "GetServiceInformation", "GetDeviceStatus", "GetServiceStatus"}
-UNRESOLVED = {"RestartDevice", "DeactivateDevice", "ActivateDevice", "StopService", "RestartService"}
+UNRESOLVED = {"RestartDevice", "DeactivateDevice", "RestartService"}
+ARCH = ["VDV301-1_V1.0_DE", "VDV301-1_V1.0_EN"]
+ERROR_VALUES = ["DataEstimated","FaultData","NoScheduleDataAvailable","DeviceMissing","NoServiceResponse","ImportantDataNotAvailable","DataNotValid"]
 FAMILIES = ("DeviceInformation", "DeviceConfiguration", "DeviceStatus", "DeviceErrorMessages", "ServiceInformation", "ServiceStatus")
 
 def fact(name):
@@ -34,6 +36,10 @@ def expected_condition(name):
         return fact("device_id_automatic_assignment_unavailable")
     if name=="StartService":
         return {"all":[fact("configured_further_service_assigned_to_this_device"),fact("system_management_startup_context_confirmed")]}
+    if name=="ActivateDevice":
+        return fact("same_provider.same_profile.confirmed_support.DeactivateDevice")
+    if name=="StopService":
+        return {"all":[fact("configured_further_service_assigned_to_this_device"),fact("target_service_managed_by_this_device")]}
     family=next(f for f in FAMILIES if name.endswith(f))
     return {"any":[fact("same_provider.same_profile.confirmed_support."+verb+family) for verb in ("Get","Subscribe","Unsubscribe") if verb+family!=name]}
 
@@ -76,9 +82,10 @@ def validate(m, schema):
     require(len(m["profiles"]) == len(authorities), "profile identities unique")
     pdfs = {x["source_id"]: x for x in load(m["pdf_source_registry"])["sources"]}
     pins = {x["source_id"]: x for x in load(m["pdf_source_pins"])["sources"]}
-    def loccheck(loc, p):
+    def loccheck(loc, p, supplemental=False):
         sid = loc["source_id"]
-        require(sid in p["document_source_ids"] and sid in pdfs and sid in pins, "locator in selected registered publication scope: " + sid)
+        allowed=p["document_source_ids"]+(p.get("supplemental_source_ids",[]) if supplemental else [])
+        require(sid in allowed and sid in pdfs and sid in pins, "locator in selected registered publication scope: " + sid)
         require(loc["sha256"] == pins[sid]["expected_sha256"], "locator matches exact PDF pin")
     total = terminal = automatic = verified = reviewed = 0
     for p in m["profiles"]:
@@ -92,9 +99,11 @@ def validate(m, schema):
         for sid in p["document_source_ids"]:
             require(sid in pdfs and sid in pins, "registered byte-pinned source: " + sid)
         if ver != "2.0":
-            require(p["inventory_state"] == "not_started" and not p["operations"], "no back- or forward-propagated inventory: " + ver)
+            require(p["inventory_state"] == "not_started" and not p["operations"] and "supplemental_source_ids" not in p and "unsupported_semantics_review" not in p, "no back- or forward-propagated inventory: " + ver)
             continue
         require(p["inventory_state"] == "inventory_verified", "V2.0 visible inventory verified")
+        require(p.get("supplemental_source_ids")==ARCH,"exact V2.0 referenced architecture DE/EN scope")
+        require(all(a in pdfs and a in pins for a in ARCH),"referenced architecture sources pinned")
         verified += 1
         require(p["service_presence"]["obligation"] == "MANDATORY", "V2.0 service presence is required independently of operations")
         require(len(p["service_presence"]["evidence"]) == 1, "service-presence locator count")
@@ -119,8 +128,13 @@ def validate(m, schema):
         require(er["state"]=="not_uniquely_specified_in_checked_scope","no invented V2.0 unsupported response")
         require(len(er["base_evidence"])==1 and er["base_evidence"][0]["printed_pages"]==[55,56],"error-layer original clause")
         loccheck(er["base_evidence"][0],p)
-        cl=er["common_evidence"][0]
-        require(len(er["common_evidence"])==1 and cl["source_id"]=="COMMON_V2.0" and cl["sha256"]==pins["COMMON_V2.0"]["expected_sha256"] and cl["printed_pages"]==[16],"exact Common V2.0 acknowledgement locator")
+        cls=er["common_evidence"]
+        require([c["printed_pages"] for c in cls]==[[16],[33],[34]],"exact Common V2.0 ack/task/error body pages")
+        require(all(c["source_id"]=="COMMON_V2.0" and c["sha256"]==pins["COMMON_V2.0"]["expected_sha256"] for c in cls),"Common locators exact source pin")
+        require(cls[2]["section"]=="3.11 ErrorCodeEnumeration" and cls[2]["table"]=="Table 75","actual visible error enum table")
+        actual=[e.get("value") for e in enums.findall("xs:simpleType[@name='ErrorCodeEnumeration']/xs:restriction/xs:enumeration",XS)]
+        require(actual==ERROR_VALUES==er["visual_enum_values"],"all seven exact visible enum values match XSD")
+        require(er["visual_evidence"]=={"run_id":46376619449,"artifact_id":15355799145,"artifact_sha256":"31b8cc9dfb814825bdacff9cd87dfead07f84a056985b0662027281658b0eb1b","page34_png_sha256":"d9cbe2dbed19659e5f4e1e450f105d4611f968278381d47cd7d42d47421bd3b2"},"exact verified visual fallback provenance")
         choice=common.find("xs:complexType[@name='DataAcceptedResponseStructure']/xs:choice",XS)
         require(choice is not None and [x.get("name") for x in choice.findall("xs:element",XS)]==["DataAcceptedResponseData","OperationErrorMessage"],"existing DRCOM10-002 selected-XSD choice preserved")
         for o in p["operations"]:
@@ -146,7 +160,7 @@ def validate(m, schema):
             require(nr["condition_false_or_unknown_fault_allowed"] is False,name+" false/unknown condition cannot fault")
             require(nr["provider_support_assessment"]==("derived_core_system_function" if expected=="MANDATORY" else "unresolved_after_service_and_conventions_review" if expected=="UNRESOLVED" else "source_backed_conditional_inference"),name+" assessment strength separately recorded")
             for evidence in nr["review_evidence"]:
-                loccheck(evidence,p)
+                loccheck(evidence,p,supplemental=name in {"StopService","RestartService"})
             if expected=="UNRESOLVED":
                 require(not o["obligation_evidence"] and o["review_state"]=="obligation_reviewed_unresolved",name+" unresolved does not imply optional or absent")
             else:
@@ -158,6 +172,12 @@ def validate(m, schema):
                     require(93 in pages,name+" explicit fallback clause")
                 elif name=="StartService":
                     require(72 in pages,name+" configured start clause")
+                elif name=="ActivateDevice":
+                    require({51,53,96}<=pages,name+" directional recovery clauses and exact operation body")
+                elif name=="StopService":
+                    a={e["source_id"]:set(e["printed_pages"]) for e in o["obligation_evidence"] if e["source_id"] in ARCH and 17 in e["printed_pages"]}
+                    require(set(a)==set(ARCH) and 98 in pages,name+" both architecture functional clauses and exact StopService table")
+                    require(all(any(e["source_id"]==sid and 18 in e["printed_pages"] for e in o["obligation_evidence"]) for sid in ARCH),name+" both diagnostics contexts")
                 else:
                     require(52 in pages,name+" same-data triplet convention")
             reviewed+=1
@@ -203,7 +223,21 @@ def main():
     def no_core_evidence(x):
         row(x)["obligation_evidence"]=[row(x)["inventory_locator"]]
         row(x)["normative_review"]["review_evidence"]=[row(x)["inventory_locator"]]
-    for mutate in (wrong_authority,missing_row,unknown_as_mandatory,conditional_without_condition,invented_root,active_probe,incorrect_pin,manufactured_ready,fake_optional,wrong_peer,wrong_transport,invented_unsupported,no_core_evidence):
+    def reverse_recovery(x):
+        o=next(o for o in x["profiles"][i]["operations"] if o["operation"]=="DeactivateDevice")
+        o.update(obligation="CONDITIONAL",review_state="obligation_verified",condition=fact("same_provider.same_profile.confirmed_support.ActivateDevice"),obligation_evidence=o["normative_review"]["review_evidence"])
+    def unconditional_stop(x):
+        o=next(o for o in x["profiles"][i]["operations"] if o["operation"]=="StopService")
+        o.update(obligation="MANDATORY",condition=None)
+    def missing_arch(x):
+        o=next(o for o in x["profiles"][i]["operations"] if o["operation"]=="StopService")
+        o["obligation_evidence"]=[e for e in o["obligation_evidence"] if e["source_id"]!=ARCH[1]]
+        o["normative_review"]["review_evidence"]=o["obligation_evidence"]
+    def later_enum(x):
+        x["profiles"][i]["unsupported_semantics_review"]["visual_enum_values"][-1]="OperationNotSupported"
+    def missing_visual_enum(x):
+        x["profiles"][i]["unsupported_semantics_review"]["common_evidence"].pop()
+    for mutate in (wrong_authority,missing_row,unknown_as_mandatory,conditional_without_condition,invented_root,active_probe,incorrect_pin,manufactured_ready,fake_optional,wrong_peer,wrong_transport,invented_unsupported,no_core_evidence,reverse_recovery,unconditional_stop,missing_arch,later_enum,missing_visual_enum):
         bad=copy.deepcopy(m); mutate(bad)
         try:
             with redirect_stdout(io.StringIO()):
@@ -226,7 +260,7 @@ def main():
             require(condition_truth(c,{keys[0]:True}) is None,o["operation"]+" partial conjunction cannot trigger")
         if "any" in c:
             require(condition_truth(c,{keys[0]:True}) is True,o["operation"]+" a confirmed same-provider peer suffices")
-    print("PASSED: DMS V2.0 normative review; 5 mandatory core (derived), 15 conditional, 5 unresolved; zero automated probes; 13 negative controls")
+    print("PASSED: DMS V2.0 control follow-up; 5 mandatory core (derived), 17 conditional, 3 unresolved; zero automated probes; 18 negative controls")
     return 0
 
 if __name__=="__main__":
