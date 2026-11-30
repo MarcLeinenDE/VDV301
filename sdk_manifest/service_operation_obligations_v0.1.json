@@ -2,7 +2,7 @@
   "manifest_version": "0.1",
   "kind": "service-operation-obligation-pilot",
   "state": "in_progress",
-  "scope": "DeviceManagementService; V2.0 inventory only, obligation review pending",
+  "scope": "DeviceManagementService; V2.0 inventory and first normative obligation review; other five profiles and unresolved support/unsupported response still pending",
   "policy": {
     "xsd_inventory_is_not_support_obligation": true,
     "service_presence_is_not_operation_support": true,
@@ -10,7 +10,9 @@
     "unresolved_cannot_fault_manufacturer": true,
     "probe_safety_independent": true,
     "manufacturer_release_ready": false,
-    "live_invocation_authorized": false
+    "live_invocation_authorized": false,
+    "condition_requires_explicit_same_provider_evidence": true,
+    "condition_false_or_unknown_cannot_fault_manufacturer": true
   },
   "profile_authority_source": "sdk_manifest/root_schema_authority_v0.1.json",
   "pdf_source_registry": "audit_registry/pdf_source_registry_v0.1.json",
@@ -33,9 +35,10 @@
     "profiles": 6,
     "inventories_verified": 1,
     "operations_recorded": 25,
-    "obligations_terminal": 0,
-    "obligations_unresolved": 25,
-    "automatic_probes_allowed": 0
+    "obligations_terminal": 20,
+    "obligations_unresolved": 5,
+    "automatic_probes_allowed": 0,
+    "obligations_reviewed": 25
   },
   "profiles": [
     {
@@ -107,14 +110,108 @@
             ],
             "common_types": []
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
+          "obligation": "MANDATORY",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                14
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                70,
+                71
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
           "condition": null,
           "unsupported_response": null,
           "probe_policy": "passive_only",
           "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "derived_core_system_function",
+            "reason": "Device class is required by the system-management discovery/identification workflow; Figure 6 names the exact Get operation. Derived provider support for a participating V2.0 device, not a verbatim MANDATORY label.",
+            "client_context": "SystemManagementService retrieves information during startup and identification.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  14
+                ],
+                "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  70,
+                  71
+                ],
+                "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  80
+                ],
+                "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+                "table": "Figure 6"
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  90
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "GET",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "SubscribeDeviceInformation",
@@ -140,14 +237,81 @@
               "SubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetDeviceInformation",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.UnsubscribeDeviceInformation",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may request subscription; server callback obligations are a separate future context.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  90
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "UnsubscribeDeviceInformation",
@@ -173,14 +337,81 @@
               "UnsubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetDeviceInformation",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.SubscribeDeviceInformation",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may terminate an established subscription; no creation or cancellation during automatic audit.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  90
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "GetDeviceConfiguration",
@@ -207,14 +438,108 @@
             ],
             "common_types": []
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
+          "obligation": "MANDATORY",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                14
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                70,
+                71
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
           "condition": null,
           "unsupported_response": null,
           "probe_policy": "passive_only",
           "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "derived_core_system_function",
+            "reason": "The startup workflow requests device ID; Figure 6 identifies the exact Get operation; the response carries DeviceID. Stale setter wording is not a request mutation or support exception.",
+            "client_context": "SystemManagementService retrieves information during startup and identification.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  14
+                ],
+                "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  70,
+                  71
+                ],
+                "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  80
+                ],
+                "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+                "table": "Figure 6"
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  90
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "GET",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "SetDeviceConfiguration",
@@ -244,14 +569,73 @@
               "DataAcceptedResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.5 Data Structure of Operation SetDeviceConfiguration",
+              "table": "Table 16"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "fact": "device_id_automatic_assignment_unavailable",
+            "equals": true
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The service body explicitly identifies this as the fallback required when the device cannot determine its ID automatically. This is a support condition, not permission to change configuration.",
+            "client_context": "Initial commissioning fallback only; automatic mutation forbidden.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  93
+                ],
+                "section": "7.1.5 Data Structure of Operation SetDeviceConfiguration",
+                "table": "Table 16"
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  90
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "SubscribeDeviceConfiguration",
@@ -277,14 +661,81 @@
               "SubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetDeviceConfiguration",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.UnsubscribeDeviceConfiguration",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may request subscription; server callback obligations are a separate future context.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  90
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "UnsubscribeDeviceConfiguration",
@@ -310,14 +761,81 @@
               "UnsubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetDeviceConfiguration",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.SubscribeDeviceConfiguration",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may terminate an established subscription; no creation or cancellation during automatic audit.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  90
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "GetDeviceStatus",
@@ -344,14 +862,108 @@
             ],
             "common_types": []
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
+          "obligation": "MANDATORY",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                14
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                101,
+                102
+              ],
+              "section": "7.3 Dienst SystemManagementService / SystemManagementService",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
           "condition": null,
           "unsupported_response": null,
           "probe_policy": "passive_only",
           "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "derived_core_system_function",
+            "reason": "SystemManagementService must monitor the status of all devices; Figure 6 identifies the exact DMS query. Support does not mean an always-successful data response.",
+            "client_context": "SystemManagementService monitors device/service status during normal system operation.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  14
+                ],
+                "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  101,
+                  102
+                ],
+                "section": "7.3 Dienst SystemManagementService / SystemManagementService",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  80
+                ],
+                "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+                "table": "Figure 6"
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  90
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "GET",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "SubscribeDeviceStatus",
@@ -377,14 +989,81 @@
               "SubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetDeviceStatus",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.UnsubscribeDeviceStatus",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may request subscription; server callback obligations are a separate future context.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  90
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "UnsubscribeDeviceStatus",
@@ -411,14 +1090,83 @@
               "UnsubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90,
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetDeviceStatus",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.SubscribeDeviceStatus",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may terminate an established subscription; no creation or cancellation during automatic audit.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  90,
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "GetDeviceErrorMessages",
@@ -445,14 +1193,81 @@
             ],
             "common_types": []
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.SubscribeDeviceErrorMessages",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.UnsubscribeDeviceErrorMessages",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "passive_only",
           "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "One-shot retrieval when the same data structure is accessible.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "GET",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "SubscribeDeviceErrorMessages",
@@ -478,14 +1293,81 @@
               "SubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetDeviceErrorMessages",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.UnsubscribeDeviceErrorMessages",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may request subscription; server callback obligations are a separate future context.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "UnsubscribeDeviceErrorMessages",
@@ -511,14 +1393,81 @@
               "UnsubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetDeviceErrorMessages",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.SubscribeDeviceErrorMessages",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may terminate an established subscription; no creation or cancellation during automatic audit.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "RestartDevice",
@@ -550,9 +1499,46 @@
           "condition": null,
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
-          "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
+          "probe_policy_reason": "V2.0 bodyless HTTP-GET control operation can change device state; method is not a safety guarantee; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_reviewed_unresolved",
+          "normative_review": {
+            "provider_support_assessment": "unresolved_after_service_and_conventions_review",
+            "reason": "The operation is specified without request data; the cited service body specifies acknowledgement, but no standalone mandatory/optional support strength is stated in the checked clauses.",
+            "client_context": "No unconditional client invocation requirement established.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  95
+                ],
+                "section": "7.1.14 Data Structure of Operation RestartDevice",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "GET",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "DeactivateDevice",
@@ -582,9 +1568,55 @@
           "condition": null,
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
-          "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
+          "probe_policy_reason": "V2.0 bodyless HTTP-GET control operation can change device state; method is not a safety guarantee; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_reviewed_unresolved",
+          "normative_review": {
+            "provider_support_assessment": "unresolved_after_service_and_conventions_review",
+            "reason": "The operation is specified and changes communication state; §4.1.5 defines behavior, not an unconditional support requirement.",
+            "client_context": "No unconditional client invocation requirement established.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  95
+                ],
+                "section": "7.1.15 Data Structure of Operation DeActivateDevice",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  53
+                ],
+                "section": "4.1.5 Konvention zu Deactivate/Activate / Convention for Deactivate/Activate",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "GET",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "ActivateDevice",
@@ -614,9 +1646,55 @@
           "condition": null,
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
-          "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
+          "probe_policy_reason": "V2.0 bodyless HTTP-GET control operation can change device state; method is not a safety guarantee; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_reviewed_unresolved",
+          "normative_review": {
+            "provider_support_assessment": "unresolved_after_service_and_conventions_review",
+            "reason": "§4.1.5 defines the recovery state after deactivation; §4.1.2.2.4 describes the pairing. Reachability of a deactivated device and provider support strength are not established by that behavior rule alone.",
+            "client_context": "No unconditional client invocation requirement established.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  96
+                ],
+                "section": "7.1.16 Data Structure of Operation ActivateDevice",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  53
+                ],
+                "section": "4.1.5 Konvention zu Deactivate/Activate / Convention for Deactivate/Activate",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "GET",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "GetServiceInformation",
@@ -643,14 +1721,108 @@
             ],
             "common_types": []
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
+          "obligation": "MANDATORY",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                14
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                70,
+                71
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
           "condition": null,
           "unsupported_response": null,
           "probe_policy": "passive_only",
           "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "derived_core_system_function",
+            "reason": "The startup workflow requests available services; Figure 6 names this operation. Support is needed even if the device has no additional configured services.",
+            "client_context": "SystemManagementService retrieves information during startup and identification.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  14
+                ],
+                "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  70,
+                  71
+                ],
+                "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  80
+                ],
+                "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+                "table": "Figure 6"
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "GET",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "SubscribeServiceInformation",
@@ -676,14 +1848,81 @@
               "SubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetServiceInformation",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.UnsubscribeServiceInformation",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may request subscription; server callback obligations are a separate future context.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "UnsubscribeServiceInformation",
@@ -709,14 +1948,81 @@
               "UnsubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetServiceInformation",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.SubscribeServiceInformation",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may terminate an established subscription; no creation or cancellation during automatic audit.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "GetServiceStatus",
@@ -743,14 +2049,128 @@
             ],
             "common_types": []
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
+          "obligation": "MANDATORY",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                14
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                101,
+                102
+              ],
+              "section": "7.3 Dienst SystemManagementService / SystemManagementService",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                54,
+                55
+              ],
+              "section": "4.3.1 Konventionen für Zustände / Conventions for States",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
           "condition": null,
           "unsupported_response": null,
           "probe_policy": "passive_only",
           "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "derived_core_system_function",
+            "reason": "The service-state convention describes individual DMS queries and cyclic SMS queries; §7.3 and Figure 6 identify the provider function and exact operation.",
+            "client_context": "SystemManagementService monitors device/service status during normal system operation.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  14
+                ],
+                "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  101,
+                  102
+                ],
+                "section": "7.3 Dienst SystemManagementService / SystemManagementService",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  80
+                ],
+                "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+                "table": "Figure 6"
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  54,
+                  55
+                ],
+                "section": "4.3.1 Konventionen für Zustände / Conventions for States",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "GET",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "SubscribeServiceStatus",
@@ -776,14 +2196,81 @@
               "SubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetServiceStatus",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.UnsubscribeServiceStatus",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may request subscription; server callback obligations are a separate future context.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "UnsubscribeServiceStatus",
@@ -809,14 +2296,81 @@
               "UnsubscribeResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                52
+              ],
+              "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "any": [
+              {
+                "fact": "same_provider.same_profile.confirmed_support.GetServiceStatus",
+                "equals": true
+              },
+              {
+                "fact": "same_provider.same_profile.confirmed_support.SubscribeServiceStatus",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "The same-edition §4.1.3 defines reciprocal Get/Subscribe/Unsubscribe availability for the same data structure. Conservative provider support inference only when a peer is actually confirmed supported on the same provider and exact profile; inventory/XSD presence is not that evidence. False or unknown condition is not an optionality verdict.",
+            "client_context": "Client may terminate an established subscription; no creation or cancellation during automatic audit.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  52
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "StartService",
@@ -846,14 +2400,121 @@
               "DataAcceptedResponseStructure"
             ]
           },
-          "obligation": "UNRESOLVED",
-          "obligation_evidence": [],
-          "condition": null,
+          "obligation": "CONDITIONAL",
+          "obligation_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                72
+              ],
+              "section": "5.2.2.1 Start weiterer Dienste auf den Geräten / Start further Services on the Devices",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                101,
+                102
+              ],
+              "section": "7.3 Dienst SystemManagementService / SystemManagementService",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91,
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "condition": {
+            "all": [
+              {
+                "fact": "configured_further_service_assigned_to_this_device",
+                "equals": true
+              },
+              {
+                "fact": "system_management_startup_context_confirmed",
+                "equals": true
+              }
+            ]
+          },
           "unsupported_response": null,
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_verified",
+          "normative_review": {
+            "provider_support_assessment": "source_backed_conditional_inference",
+            "reason": "§5.2.2.1 explicitly names StartService in the configured startup sequence. Provider support is derived for this documented context; no invocation or success guarantee for arbitrary targets.",
+            "client_context": "SystemManagementService invokes StartService for further services assigned in configuration.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  72
+                ],
+                "section": "5.2.2.1 Start weiterer Dienste auf den Geräten / Start further Services on the Devices",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  101,
+                  102
+                ],
+                "section": "7.3 Dienst SystemManagementService / SystemManagementService",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  80
+                ],
+                "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+                "table": "Figure 6"
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  91,
+                  92
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "StopService",
@@ -889,7 +2550,44 @@
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_reviewed_unresolved",
+          "normative_review": {
+            "provider_support_assessment": "unresolved_after_service_and_conventions_review",
+            "reason": "The request and acknowledgement are specified; no explicit individual provider-support strength was established.",
+            "client_context": "No unconditional client invocation requirement established.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  98
+                ],
+                "section": "7.1.24 Data Structure of Operation StopService",
+                "table": "Table 26"
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  92
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         },
         {
           "operation": "RestartService",
@@ -925,9 +2623,75 @@
           "probe_policy": "explicit_opt_in_required",
           "probe_policy_reason": "May change subscription, configuration, device or service state; no invocation authorized.",
           "automatic_probe_allowed": false,
-          "review_state": "inventory_verified_obligation_pending"
+          "review_state": "obligation_reviewed_unresolved",
+          "normative_review": {
+            "provider_support_assessment": "unresolved_after_service_and_conventions_review",
+            "reason": "The request and acknowledgement are specified; no explicit individual provider-support strength was established.",
+            "client_context": "No unconditional client invocation requirement established.",
+            "review_evidence": [
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  98
+                ],
+                "section": "7.1.25 Data Structure of Operation RestartService",
+                "table": "Table 27"
+              },
+              {
+                "source_id": "VDV301-2_BASE_V2.0",
+                "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                "printed_pages": [
+                  92
+                ],
+                "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+                "table": "Tabelle 11 / Table 11"
+              }
+            ],
+            "transport_method": "POST",
+            "transport_locator": {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.1.1.1 / 4.1.1.2 Operationsaufrufe mit HTTP-POST / HTTP-GET",
+              "table": null
+            },
+            "condition_false_or_unknown_fault_allowed": false
+          }
         }
-      ]
+      ],
+      "unsupported_semantics_review": {
+        "state": "not_uniquely_specified_in_checked_scope",
+        "base_evidence": [
+          {
+            "source_id": "VDV301-2_BASE_V2.0",
+            "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+            "printed_pages": [
+              55,
+              56
+            ],
+            "section": "4.3.2 Konventionen für Fehlermeldungen / Conventions for Error Messages",
+            "table": null
+          }
+        ],
+        "common_evidence": [
+          {
+            "source_id": "COMMON_V2.0",
+            "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+            "printed_pages": [
+              16
+            ],
+            "section": "2.9 DataAcceptedResponse / 2.10 DataAcceptedResponseData",
+            "table": "Tables 9 / 10"
+          }
+        ],
+        "exact_enum_blob": "27e3c183b00381d959622d13c10543123af8eef6",
+        "operation_not_supported_enum_present": false,
+        "rule": "HTTP 404 is illustrated for a wrong address, not established proof of unsupported operation; malformed XML, field-data errors and generic acknowledgement/error text are distinct. No standardized DMS V2.0 unsupported response established by checked sources; never import later OperationNotSupported. Existing DRCOM10-002 choice boundary remains authoritative. Common original p34 visual enum check still pending; exact enum absence established from selected XSD."
+      }
     },
     {
       "profile_id": "xsd:DeviceManagementService@2.1:official",

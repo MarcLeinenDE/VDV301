@@ -40,7 +40,9 @@
         "unresolved_cannot_fault_manufacturer",
         "probe_safety_independent",
         "manufacturer_release_ready",
-        "live_invocation_authorized"
+        "live_invocation_authorized",
+        "condition_requires_explicit_same_provider_evidence",
+        "condition_false_or_unknown_cannot_fault_manufacturer"
       ],
       "properties": {
         "xsd_inventory_is_not_support_obligation": {
@@ -63,6 +65,12 @@
         },
         "live_invocation_authorized": {
           "const": false
+        },
+        "condition_requires_explicit_same_provider_evidence": {
+          "const": true
+        },
+        "condition_false_or_unknown_cannot_fault_manufacturer": {
+          "const": true
         }
       }
     },
@@ -107,7 +115,8 @@
         "operations_recorded",
         "obligations_terminal",
         "obligations_unresolved",
-        "automatic_probes_allowed"
+        "automatic_probes_allowed",
+        "obligations_reviewed"
       ],
       "properties": {
         "profiles": {
@@ -131,6 +140,10 @@
           "minimum": 0
         },
         "automatic_probes_allowed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligations_reviewed": {
           "type": "integer",
           "minimum": 0
         }
@@ -421,8 +434,58 @@
         "review_state": {
           "enum": [
             "inventory_verified_obligation_pending",
-            "obligation_verified"
+            "obligation_verified",
+            "obligation_reviewed_unresolved"
           ]
+        },
+        "normative_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider_support_assessment",
+            "reason",
+            "client_context",
+            "review_evidence",
+            "transport_method",
+            "transport_locator",
+            "condition_false_or_unknown_fault_allowed"
+          ],
+          "properties": {
+            "provider_support_assessment": {
+              "enum": [
+                "unresolved_after_service_and_conventions_review",
+                "derived_core_system_function",
+                "source_backed_conditional_inference"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "client_context": {
+              "type": "string",
+              "minLength": 1
+            },
+            "review_evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/locator"
+              },
+              "minItems": 1
+            },
+            "transport_method": {
+              "enum": [
+                "GET",
+                "POST"
+              ]
+            },
+            "transport_locator": {
+              "$ref": "#/$defs/locator"
+            },
+            "condition_false_or_unknown_fault_allowed": {
+              "const": false
+            }
+          }
         }
       },
       "allOf": [
@@ -443,7 +506,10 @@
                 "maxItems": 0
               },
               "review_state": {
-                "const": "inventory_verified_obligation_pending"
+                "enum": [
+                  "inventory_verified_obligation_pending",
+                  "obligation_reviewed_unresolved"
+                ]
               }
             }
           },
@@ -498,6 +564,23 @@
                 ]
               }
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "review_state": {
+                "enum": [
+                  "obligation_verified",
+                  "obligation_reviewed_unresolved"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "normative_review"
+            ]
           }
         }
       ]
@@ -584,6 +667,48 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/operation"
+          }
+        },
+        "unsupported_semantics_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "base_evidence",
+            "common_evidence",
+            "exact_enum_blob",
+            "operation_not_supported_enum_present",
+            "rule"
+          ],
+          "properties": {
+            "state": {
+              "const": "not_uniquely_specified_in_checked_scope"
+            },
+            "base_evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/locator"
+              },
+              "minItems": 1
+            },
+            "common_evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/locator"
+              },
+              "minItems": 1
+            },
+            "exact_enum_blob": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "operation_not_supported_enum_present": {
+              "const": false
+            },
+            "rule": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         }
       },
