@@ -2,7 +2,7 @@
   "manifest_version": "0.1",
   "kind": "service-operation-obligation-pilot",
   "state": "in_progress",
-  "scope": "DeviceManagementService; V1.0, V2.0, V2.1 and V2.2 independent inventories and normative reviews; unresolved rows retained; V2.3 integration and V2.4 candidate profiles pending",
+  "scope": "DeviceManagementService; V1.0, V2.0, V2.1 and V2.2 published service inventories and normative reviews; V2.3 integration-only structural inventory and authority-gap review, 34 unresolved not counted as normatively reviewed; V2.4 candidate pending",
   "policy": {
     "xsd_inventory_is_not_support_obligation": true,
     "service_presence_is_not_operation_support": true,
@@ -33,10 +33,10 @@
   ],
   "counts": {
     "profiles": 6,
-    "inventories_verified": 4,
-    "operations_recorded": 126,
+    "inventories_verified": 5,
+    "operations_recorded": 160,
     "obligations_terminal": 117,
-    "obligations_unresolved": 9,
+    "obligations_unresolved": 43,
     "automatic_probes_allowed": 0,
     "obligations_reviewed": 126
   },
@@ -21231,12 +21231,1126 @@
       "service_xsd": "IBIS-IP_DeviceManagementService_V2.3.xsd",
       "service_xsd_blob": "5fe444cf6d10462cc23fd159eb963abbec42248f",
       "document_source_ids": [],
-      "inventory_state": "not_started",
+      "inventory_state": "structural_inventory_verified",
       "service_presence": {
         "obligation": "UNRESOLVED",
         "evidence": []
       },
-      "operations": []
+      "operations": [
+        {
+          "operation": "GetDeviceInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetDeviceInformationResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetDeviceInformationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetDeviceInformationRequest",
+              "DeviceManagementService.GetDeviceInformationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "SubscribeDeviceInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "subscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "SubscribeRequestStructure",
+            "response": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeDeviceInformationRequest",
+              "DeviceManagementService.SubscribeDeviceInformationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "UnsubscribeDeviceInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "UnsubscribeRequestStructure",
+            "response": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeDeviceInformationRequest",
+              "DeviceManagementService.UnsubscribeDeviceInformationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "GetAllSubdeviceInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetAllSubdeviceInformationResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetAllSubdeviceInformationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetAllSubdeviceInformationRequest",
+              "DeviceManagementService.GetAllSubdeviceInformationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "SubscribeAllSubdeviceInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "subscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "SubscribeRequestStructure",
+            "response": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeAllSubdeviceInformationRequest",
+              "DeviceManagementService.SubscribeAllSubdeviceInformationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "UnsubscribeAllSubdeviceInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "UnsubscribeRequestStructure",
+            "response": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeAllSubdeviceInformationRequest",
+              "DeviceManagementService.UnsubscribeAllSubdeviceInformationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "GetDeviceConfiguration",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetDeviceConfigurationResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetDeviceConfigurationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetDeviceConfigurationRequest",
+              "DeviceManagementService.GetDeviceConfigurationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "GetDeviceStatus",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetDeviceStatusResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetDeviceStatusResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetDeviceStatusRequest",
+              "DeviceManagementService.GetDeviceStatusResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "SubscribeDeviceStatus",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "subscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "SubscribeRequestStructure",
+            "response": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeDeviceStatusRequest",
+              "DeviceManagementService.SubscribeDeviceStatusResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "UnsubscribeDeviceStatus",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "UnsubscribeRequestStructure",
+            "response": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeDeviceStatusRequest",
+              "DeviceManagementService.UnsubscribeDeviceStatusResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "GetDeviceStatusInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetDeviceStatusInformationResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetDeviceStatusInformationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetDeviceStatusInformationRequest",
+              "DeviceManagementService.GetDeviceStatusInformationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "SubscribeDeviceStatusInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "subscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "SubscribeRequestStructure",
+            "response": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeDeviceStatusInformationRequest",
+              "DeviceManagementService.SubscribeDeviceStatusInformationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "UnsubscribeDeviceStatusInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "UnsubscribeRequestStructure",
+            "response": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeDeviceStatusInformationRequest",
+              "DeviceManagementService.UnsubscribeDeviceStatusInformationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "GetAllSubdeviceStatusInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetAllSubdeviceStatusInformationResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetAllSubdeviceStatusInformationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetAllSubdeviceStatusInformationRequest",
+              "DeviceManagementService.GetAllSubdeviceStatusInformationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "SubscribeAllSubdeviceStatusInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "subscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "SubscribeRequestStructure",
+            "response": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeAllSubdeviceStatusInformationRequest",
+              "DeviceManagementService.SubscribeAllSubdeviceStatusInformationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "UnsubscribeAllSubdeviceStatusInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "UnsubscribeRequestStructure",
+            "response": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeAllSubdeviceStatusInformationRequest",
+              "DeviceManagementService.UnsubscribeAllSubdeviceStatusInformationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "GetDeviceErrorMessages",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetDeviceErrorMessagesResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetDeviceErrorMessagesResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetDeviceErrorMessagesRequest",
+              "DeviceManagementService.GetDeviceErrorMessagesResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "SubscribeDeviceErrorMessages",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "subscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "SubscribeRequestStructure",
+            "response": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeDeviceErrorMessagesRequest",
+              "DeviceManagementService.SubscribeDeviceErrorMessagesResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "UnsubscribeDeviceErrorMessages",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "UnsubscribeRequestStructure",
+            "response": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeDeviceErrorMessagesRequest",
+              "DeviceManagementService.UnsubscribeDeviceErrorMessagesResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "GetAllSubdeviceErrorMessages",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetAllSubdeviceErrorMessagesResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetAllSubdeviceErrorMessagesResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetAllSubdeviceErrorMessagesRequest",
+              "DeviceManagementService.GetAllSubdeviceErrorMessagesResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "SubscribeAllSubdeviceErrorMessages",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "subscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "SubscribeRequestStructure",
+            "response": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeAllSubdeviceErrorMessagesRequest",
+              "DeviceManagementService.SubscribeAllSubdeviceErrorMessagesResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "UnsubscribeAllSubdeviceErrorMessages",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "UnsubscribeRequestStructure",
+            "response": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeAllSubdeviceErrorMessagesRequest",
+              "DeviceManagementService.UnsubscribeAllSubdeviceErrorMessagesResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "GetServiceInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetServiceInformationResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetServiceInformationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetServiceInformationRequest",
+              "DeviceManagementService.GetServiceInformationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "SubscribeServiceInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "subscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "SubscribeRequestStructure",
+            "response": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeServiceInformationRequest",
+              "DeviceManagementService.SubscribeServiceInformationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "UnsubscribeServiceInformation",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "UnsubscribeRequestStructure",
+            "response": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeServiceInformationRequest",
+              "DeviceManagementService.UnsubscribeServiceInformationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "GetServiceStatus",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetServiceStatusResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetServiceStatusResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetServiceStatusRequest",
+              "DeviceManagementService.GetServiceStatusResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "SubscribeServiceStatus",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "subscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "SubscribeRequestStructure",
+            "response": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeServiceStatusRequest",
+              "DeviceManagementService.SubscribeServiceStatusResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "UnsubscribeServiceStatus",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "UnsubscribeRequestStructure",
+            "response": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeServiceStatusRequest",
+              "DeviceManagementService.UnsubscribeServiceStatusResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "RestartDevice",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "device_control",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DataAcceptedResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.RestartDeviceResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.RestartDeviceRequest",
+              "DeviceManagementService.RestartDeviceResponse"
+            ],
+            "common_types": [
+              "DataAcceptedResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "InstallUpdate",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "update",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "DeviceManagementService.InstallUpdateRequestStructure",
+            "response": "DeviceManagementService.InstallUpdateResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.InstallUpdateRequest",
+              "DeviceManagementService.InstallUpdateResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "RetrieveUpdateState",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "DeviceManagementService.RetrieveUpdateStateRequestStructure",
+            "response": "DeviceManagementService.RetrieveUpdateStateResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.RetrieveUpdateStateRequest",
+              "DeviceManagementService.RetrieveUpdateStateResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "GetUpdateHistory",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "query",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DeviceManagementService.GetUpdateHistoryResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.GetUpdateHistoryRequest",
+              "DeviceManagementService.GetUpdateHistoryResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "FinalizeUpdate",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "update",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": "DeviceManagementService.FinalizeUpdateRequestStructure",
+            "response": "DeviceManagementService.FinalizeUpdateResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.FinalizeUpdateRequest",
+              "DeviceManagementService.FinalizeUpdateResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        },
+        {
+          "operation": "FinalizeAllPendingUpdates",
+          "interaction_role": "structural_request_response_pair",
+          "operation_kind": "update",
+          "documented_inventory": "unverified",
+          "inventory_locator": null,
+          "documented_request_type": null,
+          "documented_response_type": null,
+          "structural_types": {
+            "request": null,
+            "response": "DataAcceptedResponseStructure"
+          },
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.FinalizeAllPendingUpdatesResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.FinalizeAllPendingUpdatesRequest",
+              "DeviceManagementService.FinalizeAllPendingUpdatesResponse"
+            ],
+            "common_types": [
+              "DataAcceptedResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Integration-only structural inventory; no normative support or transport/safety authority established; no automatic or live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "authority_gap_reviewed_unresolved"
+        }
+      ],
+      "integration_authority_gap": {
+        "state": "no_independent_service_obligation_authority_established",
+        "integration_origin": {
+          "repository": "MarcLeinenDE/VDV301",
+          "commit": "c9c086ac07f7e9bdb271c54f7a274e3cf0d03749",
+          "file": "IBIS-IP_DeviceManagementService_V2.3.xsd",
+          "git_blob": "5fe444cf6d10462cc23fd159eb963abbec42248f",
+          "scope": "first_identified_integration_commit_not_original_upstream_authorship"
+        },
+        "selected_dependency_closure": [
+          {
+            "file": "IBIS-IP_DeviceManagementService_V2.3.xsd",
+            "git_blob": "5fe444cf6d10462cc23fd159eb963abbec42248f"
+          },
+          {
+            "file": "IBIS-IP_common_V2.3.xsd",
+            "git_blob": "0d8926c4063c12de9a5e68b6f0addaab35a55dc1"
+          },
+          {
+            "file": "IBIS-IP_Enumerations_V2.2.xsd",
+            "git_blob": "2a23b512379b18e8f122ac1272cef8229fb86283"
+          }
+        ],
+        "official_tag_comparison": {
+          "repository": "VDVde/VDV301",
+          "tag": "VDV-301-2.3",
+          "commit": "39bf0c5bd7722eb1fae1069c8ad0bf37f487e9ef",
+          "dms_file": "IBIS-IP_DeviceManagementService_V2.2.xsd",
+          "dms_blob": "c589e9f9d9b9a0f60309a275ec36b76b8c5d1f1d",
+          "common_blob": "0d8926c4063c12de9a5e68b6f0addaab35a55dc1",
+          "enum_blob": "2a23b512379b18e8f122ac1272cef8229fb86283",
+          "dms_v23_file_present": false
+        },
+        "publication_catalog": {
+          "url": "https://www.vdv.de/ip-kom-oev.aspx",
+          "checked_on": "2026-12-01",
+          "listed_standalone_dms_versions": [
+            "2.2",
+            "2.4"
+          ],
+          "dms_v23_listed": false,
+          "limitation": "absence from checked catalog is not proof of universal absence; no registered standalone DMS V2.3 source established"
+        },
+        "review_rule": "XSD structure is not published service inventory or support obligation. No inherited V2.2/V2.4 classifications or optional labels, service presence, transport method, unsupported representation, lifecycle mandate or synthetic roots. General Conventions/Common V2.3 may constrain applicable behavior but do not by themselves establish support of this integration-only service profile. Explicit integration opt-in remains required."
+      }
     },
     {
       "profile_id": "xsd:DeviceManagementService@2.4:candidate",

@@ -296,7 +296,8 @@
         "interaction_role": {
           "enum": [
             "client_request_provider_immediate_response",
-            "provider_callback_client_acknowledgement"
+            "provider_callback_client_acknowledgement",
+            "structural_request_response_pair"
           ]
         },
         "operation_kind": {
@@ -314,11 +315,19 @@
         "documented_inventory": {
           "enum": [
             "present",
-            "absent"
+            "absent",
+            "unverified"
           ]
         },
         "inventory_locator": {
-          "$ref": "#/$defs/locator"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/locator"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "documented_request_type": {
           "type": [
@@ -451,7 +460,8 @@
           "enum": [
             "inventory_verified_obligation_pending",
             "obligation_verified",
-            "obligation_reviewed_unresolved"
+            "obligation_reviewed_unresolved",
+            "authority_gap_reviewed_unresolved"
           ]
         },
         "normative_review": {
@@ -598,6 +608,26 @@
               }
             }
           }
+        },
+        "structural_types": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "request",
+            "response"
+          ],
+          "properties": {
+            "request": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "response": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       },
       "allOf": [
@@ -620,7 +650,8 @@
               "review_state": {
                 "enum": [
                   "inventory_verified_obligation_pending",
-                  "obligation_reviewed_unresolved"
+                  "obligation_reviewed_unresolved",
+                  "authority_gap_reviewed_unresolved"
                 ]
               }
             }
@@ -694,6 +725,110 @@
               "normative_review"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "documented_inventory": {
+                "const": "unverified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "structural_types"
+            ],
+            "properties": {
+              "inventory_locator": {
+                "type": "null"
+              },
+              "documented_request_type": {
+                "type": "null"
+              },
+              "documented_response_type": {
+                "type": "null"
+              },
+              "interaction_role": {
+                "const": "structural_request_response_pair"
+              },
+              "obligation": {
+                "const": "UNRESOLVED"
+              },
+              "condition": {
+                "type": "null"
+              },
+              "obligation_evidence": {
+                "maxItems": 0
+              },
+              "unsupported_response": {
+                "type": "null"
+              },
+              "review_state": {
+                "const": "authority_gap_reviewed_unresolved"
+              },
+              "probe_policy": {
+                "enum": [
+                  "passive_only",
+                  "prohibited_automatic"
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "normative_review"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "inventory_optionality"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "inventory_language_tracks"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "directional_lifecycle_requirements"
+                  ]
+                }
+              }
+            ]
+          },
+          "else": {
+            "properties": {
+              "inventory_locator": {
+                "$ref": "#/$defs/locator"
+              },
+              "interaction_role": {
+                "enum": [
+                  "client_request_provider_immediate_response",
+                  "provider_callback_client_acknowledgement"
+                ]
+              },
+              "review_state": {
+                "enum": [
+                  "inventory_verified_obligation_pending",
+                  "obligation_verified",
+                  "obligation_reviewed_unresolved"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "structural_types"
+              ]
+            }
+          }
         }
       ]
     },
@@ -750,7 +885,8 @@
         "inventory_state": {
           "enum": [
             "not_started",
-            "inventory_verified"
+            "inventory_verified",
+            "structural_inventory_verified"
           ]
         },
         "service_presence": {
@@ -1619,6 +1755,53 @@
               "$ref": "#/$defs/locator"
             }
           }
+        },
+        "integration_authority_gap": {
+          "const": {
+            "state": "no_independent_service_obligation_authority_established",
+            "integration_origin": {
+              "repository": "MarcLeinenDE/VDV301",
+              "commit": "c9c086ac07f7e9bdb271c54f7a274e3cf0d03749",
+              "file": "IBIS-IP_DeviceManagementService_V2.3.xsd",
+              "git_blob": "5fe444cf6d10462cc23fd159eb963abbec42248f",
+              "scope": "first_identified_integration_commit_not_original_upstream_authorship"
+            },
+            "selected_dependency_closure": [
+              {
+                "file": "IBIS-IP_DeviceManagementService_V2.3.xsd",
+                "git_blob": "5fe444cf6d10462cc23fd159eb963abbec42248f"
+              },
+              {
+                "file": "IBIS-IP_common_V2.3.xsd",
+                "git_blob": "0d8926c4063c12de9a5e68b6f0addaab35a55dc1"
+              },
+              {
+                "file": "IBIS-IP_Enumerations_V2.2.xsd",
+                "git_blob": "2a23b512379b18e8f122ac1272cef8229fb86283"
+              }
+            ],
+            "official_tag_comparison": {
+              "repository": "VDVde/VDV301",
+              "tag": "VDV-301-2.3",
+              "commit": "39bf0c5bd7722eb1fae1069c8ad0bf37f487e9ef",
+              "dms_file": "IBIS-IP_DeviceManagementService_V2.2.xsd",
+              "dms_blob": "c589e9f9d9b9a0f60309a275ec36b76b8c5d1f1d",
+              "common_blob": "0d8926c4063c12de9a5e68b6f0addaab35a55dc1",
+              "enum_blob": "2a23b512379b18e8f122ac1272cef8229fb86283",
+              "dms_v23_file_present": false
+            },
+            "publication_catalog": {
+              "url": "https://www.vdv.de/ip-kom-oev.aspx",
+              "checked_on": "2026-12-01",
+              "listed_standalone_dms_versions": [
+                "2.2",
+                "2.4"
+              ],
+              "dms_v23_listed": false,
+              "limitation": "absence from checked catalog is not proof of universal absence; no registered standalone DMS V2.3 source established"
+            },
+            "review_rule": "XSD structure is not published service inventory or support obligation. No inherited V2.2/V2.4 classifications or optional labels, service presence, transport method, unsupported representation, lifecycle mandate or synthetic roots. General Conventions/Common V2.3 may constrain applicable behavior but do not by themselves establish support of this integration-only service profile. Explicit integration opt-in remains required."
+          }
         }
       },
       "allOf": [
@@ -1651,9 +1834,20 @@
             "properties": {
               "operations": {
                 "minItems": 1
-              },
-              "document_source_ids": {
-                "minItems": 1
+              }
+            },
+            "if": {
+              "properties": {
+                "inventory_state": {
+                  "const": "inventory_verified"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "document_source_ids": {
+                  "minItems": 1
+                }
               }
             }
           }
@@ -1859,6 +2053,109 @@
                   }
                 }
               }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "service_version": {
+                "const": "2.3"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "integration_authority_gap"
+            ],
+            "properties": {
+              "inventory_state": {
+                "const": "structural_inventory_verified"
+              },
+              "xsd_authority": {
+                "const": "integration"
+              },
+              "document_source_ids": {
+                "maxItems": 0
+              },
+              "operations": {
+                "minItems": 34,
+                "maxItems": 34,
+                "items": {
+                  "properties": {
+                    "documented_inventory": {
+                      "const": "unverified"
+                    }
+                  }
+                }
+              },
+              "service_presence": {
+                "properties": {
+                  "obligation": {
+                    "const": "UNRESOLVED"
+                  },
+                  "evidence": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            },
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "supplemental_source_ids"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "unsupported_semantics_review"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "inventory_visual_evidence"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "legacy_root_authority"
+                  ]
+                }
+              }
+            ]
+          },
+          "else": {
+            "properties": {
+              "inventory_state": {
+                "enum": [
+                  "not_started",
+                  "inventory_verified"
+                ]
+              },
+              "operations": {
+                "items": {
+                  "properties": {
+                    "documented_inventory": {
+                      "enum": [
+                        "present",
+                        "absent"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "not": {
+              "required": [
+                "integration_authority_gap"
+              ]
             }
           }
         }
