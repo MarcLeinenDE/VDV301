@@ -541,6 +541,12 @@
           },
           "minItems": 2,
           "maxItems": 2
+        },
+        "inventory_optionality": {
+          "enum": [
+            "explicit_optional",
+            "unmarked"
+          ]
         }
       },
       "allOf": [
@@ -1214,7 +1220,7 @@
                   }
                 },
                 "minItems": 3,
-                "maxItems": 5
+                "maxItems": 9
               }
             }
           },
@@ -1235,7 +1241,10 @@
               "const": "VDVde/VDV301"
             },
             "source_tag": {
-              "const": "VDV-301-2.1"
+              "enum": [
+                "VDV-301-2.1",
+                "VDV-301-2.2"
+              ]
             },
             "source_commit": {
               "type": "string",
@@ -1263,6 +1272,80 @@
               },
               "minItems": 3,
               "maxItems": 3
+            }
+          }
+        },
+        "inventory_optionality_footnote": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "marker",
+            "meaning",
+            "locator"
+          ],
+          "properties": {
+            "marker": {
+              "const": "1"
+            },
+            "meaning": {
+              "const": "Operation is optional"
+            },
+            "locator": {
+              "$ref": "#/$defs/locator"
+            }
+          }
+        },
+        "inventory_version_boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "previous_service_version",
+            "previous_service_xsd_blob",
+            "removed_operations",
+            "removed_group_members",
+            "removed_global_elements",
+            "history_locator"
+          ],
+          "properties": {
+            "previous_service_version": {
+              "const": "2.1"
+            },
+            "previous_service_xsd_blob": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "removed_operations": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "removed_group_members": {
+              "type": "array",
+              "minItems": 16,
+              "maxItems": 16,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "removed_global_elements": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "history_locator": {
+              "$ref": "#/$defs/locator"
             }
           }
         }
@@ -1308,7 +1391,10 @@
           "if": {
             "properties": {
               "service_version": {
-                "const": "2.1"
+                "enum": [
+                  "2.1",
+                  "2.2"
+                ]
               },
               "inventory_state": {
                 "const": "inventory_verified"
@@ -1319,8 +1405,36 @@
             "required": [
               "release_dependency_authority",
               "inventory_visual_evidence"
-            ],
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "release_dependency_authority"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
             "properties": {
+              "service_version": {
+                "const": "2.1"
+              },
+              "inventory_state": {
+                "const": "inventory_verified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "release_dependency_authority": {
+                "properties": {
+                  "source_tag": {
+                    "const": "VDV-301-2.1"
+                  }
+                }
+              },
               "inventory_visual_evidence": {
                 "minItems": 1,
                 "maxItems": 1,
@@ -1334,13 +1448,83 @@
                 }
               }
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "service_version": {
+                "const": "2.2"
+              },
+              "inventory_state": {
+                "const": "inventory_verified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "inventory_optionality_footnote",
+              "inventory_version_boundary"
+            ],
+            "properties": {
+              "release_dependency_authority": {
+                "properties": {
+                  "source_tag": {
+                    "const": "VDV-301-2.2"
+                  }
+                }
+              },
+              "inventory_visual_evidence": {
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "properties": {
+                    "page_sha256": {
+                      "minItems": 9,
+                      "maxItems": 9
+                    }
+                  }
+                }
+              },
+              "operations": {
+                "items": {
+                  "required": [
+                    "inventory_optionality"
+                  ]
+                }
+              }
+            }
           },
           "else": {
-            "not": {
-              "required": [
-                "release_dependency_authority"
-              ]
-            }
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "inventory_optionality_footnote"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "inventory_version_boundary"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "operations": {
+                    "items": {
+                      "not": {
+                        "required": [
+                          "inventory_optionality"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       ]
