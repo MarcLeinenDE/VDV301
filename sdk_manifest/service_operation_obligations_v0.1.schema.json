@@ -471,7 +471,8 @@
               "enum": [
                 "unresolved_after_service_and_conventions_review",
                 "derived_core_system_function",
-                "source_backed_conditional_inference"
+                "source_backed_conditional_inference",
+                "source_backed_explicit_optional"
               ]
             },
             "reason": {
@@ -547,6 +548,56 @@
             "explicit_optional",
             "unmarked"
           ]
+        },
+        "directional_lifecycle_requirements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "condition",
+              "requirement",
+              "evidence"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "provider",
+                  "update_controller"
+                ]
+              },
+              "condition": {
+                "$ref": "#/$defs/condition"
+              },
+              "requirement": {
+                "enum": [
+                  "reject_new_job_while_previous_unfinished",
+                  "enable_http_update_file_transfer_minimum",
+                  "initiate_update_via_install",
+                  "ensure_update_url_valid_until_finalization",
+                  "provide_restart_for_accepted_job",
+                  "invoke_restart_wait_reconnect_resume_polling",
+                  "provide_state_for_accepted_job",
+                  "poll_state_interval_1_to_5_seconds",
+                  "persist_at_least_latest_update_regardless_of_result",
+                  "provide_finalization_for_accepted_job",
+                  "return_to_normal_and_invalidate_update_id",
+                  "finalize_accepted_job",
+                  "provide_pending_job_finalization",
+                  "invoke_finalize_all_pending_updates"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/locator"
+                }
+              }
+            }
+          }
         }
       },
       "allOf": [
@@ -1094,20 +1145,240 @@
                   }
                 }
               }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "base_evidence",
+                "common_evidence",
+                "exact_enum_blob",
+                "operation_not_supported_enum_present",
+                "rule",
+                "visual_enum_values",
+                "visual_evidence",
+                "operation_error_context",
+                "other_structural_paths",
+                "response_compositors"
+              ],
+              "properties": {
+                "state": {
+                  "const": "not_uniquely_specified_in_checked_scope"
+                },
+                "base_evidence": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/locator"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "common_evidence": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/locator"
+                  },
+                  "minItems": 6,
+                  "maxItems": 6
+                },
+                "exact_enum_blob": {
+                  "const": "2a23b512379b18e8f122ac1272cef8229fb86283"
+                },
+                "operation_not_supported_enum_present": {
+                  "const": true
+                },
+                "rule": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "visual_enum_values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true,
+                  "minItems": 8,
+                  "maxItems": 8
+                },
+                "visual_evidence": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "run_id",
+                    "artifact_id",
+                    "artifact_sha256",
+                    "page_sha256"
+                  ],
+                  "properties": {
+                    "run_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "artifact_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "artifact_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "page_sha256": {
+                      "type": "array",
+                      "minItems": 6,
+                      "maxItems": 6,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "page",
+                          "sha256"
+                        ],
+                        "properties": {
+                          "page": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "operation_error_context": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "response_types",
+                    "relative_path",
+                    "value",
+                    "required_sibling",
+                    "semantic_status",
+                    "unique_required_representation",
+                    "automatic_matcher_authorized"
+                  ],
+                  "properties": {
+                    "response_types": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "uniqueItems": true,
+                      "minItems": 17,
+                      "maxItems": 17
+                    },
+                    "relative_path": {
+                      "const": "OperationErrorMessage/ErrorCode"
+                    },
+                    "value": {
+                      "const": "OperationNotSupported"
+                    },
+                    "required_sibling": {
+                      "const": "Value"
+                    },
+                    "semantic_status": {
+                      "const": "explicit_provider_report_only"
+                    },
+                    "unique_required_representation": {
+                      "const": false
+                    },
+                    "automatic_matcher_authorized": {
+                      "const": false
+                    }
+                  }
+                },
+                "other_structural_paths": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "response_type",
+                      "relative_path"
+                    ],
+                    "properties": {
+                      "response_type": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "relative_path": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                },
+                "response_compositors": {
+                  "const": {
+                    "SubscribeResponseStructure": {
+                      "compositor": "sequence",
+                      "elements": [
+                        [
+                          "Active",
+                          "IBIS-IP.boolean",
+                          "0"
+                        ],
+                        [
+                          "Heartbeat",
+                          "IBIS-IP.duration",
+                          "0"
+                        ],
+                        [
+                          "OperationErrorMessage",
+                          "IBIS-IP.string",
+                          "0"
+                        ]
+                      ]
+                    },
+                    "UnsubscribeResponseStructure": {
+                      "compositor": "sequence",
+                      "elements": [
+                        [
+                          "Active",
+                          "IBIS-IP.boolean",
+                          "1"
+                        ],
+                        [
+                          "OperationErrorMessage",
+                          "IBIS-IP.string",
+                          "0"
+                        ]
+                      ]
+                    },
+                    "other_documented_response_types": "choice"
+                  }
+                }
+              }
             }
           ]
         },
         "supplemental_source_ids": {
-          "type": "array",
-          "items": {
-            "enum": [
-              "VDV301-1_V1.0_DE",
-              "VDV301-1_V1.0_EN"
-            ]
-          },
-          "uniqueItems": true,
-          "minItems": 2,
-          "maxItems": 2
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "VDV301-1_V1.0_DE",
+                  "VDV301-1_V1.0_EN"
+                ]
+              },
+              "uniqueItems": true,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "const": [
+                "VDV301-2_GC_V2.2",
+                "COMMON_V2.2",
+                "SMS_V2.2"
+              ]
+            }
+          ]
         },
         "legacy_root_authority": {
           "type": "object",
@@ -1525,6 +1796,70 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "service_version": {
+                "const": "2.2"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "supplemental_source_ids",
+              "unsupported_semantics_review"
+            ],
+            "properties": {
+              "supplemental_source_ids": {
+                "const": [
+                  "VDV301-2_GC_V2.2",
+                  "COMMON_V2.2",
+                  "SMS_V2.2"
+                ]
+              },
+              "operations": {
+                "items": {
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "inventory_optionality": {
+                            "const": "explicit_optional"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "directional_lifecycle_requirements"
+                        ]
+                      },
+                      "else": {
+                        "not": {
+                          "required": [
+                            "directional_lifecycle_requirements"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "operations": {
+                "items": {
+                  "not": {
+                    "required": [
+                      "directional_lifecycle_requirements"
+                    ]
+                  }
+                }
+              }
+            }
           }
         }
       ]
