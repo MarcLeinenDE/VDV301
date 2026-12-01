@@ -2,7 +2,7 @@
   "manifest_version": "0.1",
   "kind": "service-operation-obligation-pilot",
   "state": "in_progress",
-  "scope": "DeviceManagementService; V1.0 independent DE/EN and V2.0 obligations reviewed; each has 22 terminal and three unresolved control obligations; neither has a unique unsupported-operation response; other four profiles pending",
+  "scope": "DeviceManagementService; V1.0 and V2.0 obligations independently reviewed; V2.1 exact official inventory and dependency closure verified, normative review pending; other three profiles pending",
   "policy": {
     "xsd_inventory_is_not_support_obligation": true,
     "service_presence_is_not_operation_support": true,
@@ -33,10 +33,10 @@
   ],
   "counts": {
     "profiles": 6,
-    "inventories_verified": 2,
-    "operations_recorded": 50,
+    "inventories_verified": 3,
+    "operations_recorded": 92,
     "obligations_terminal": 44,
-    "obligations_unresolved": 6,
+    "obligations_unresolved": 48,
     "automatic_probes_allowed": 0,
     "obligations_reviewed": 50
   },
@@ -8350,12 +8350,1575 @@
       "document_source_ids": [
         "VDV301-2_BASE_V2.1"
       ],
-      "inventory_state": "not_started",
+      "inventory_state": "inventory_verified",
       "service_presence": {
-        "obligation": "UNRESOLVED",
-        "evidence": []
+        "obligation": "MANDATORY",
+        "evidence": [
+          {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              90
+            ],
+            "section": "7.1 Dienst DeviceManagementService / DeviceManagementService",
+            "table": null
+          }
+        ]
       },
-      "operations": []
+      "operations": [
+        {
+          "operation": "GetDeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              91
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetDeviceInformationResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetDeviceInformationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetDeviceInformationRequest",
+              "DeviceManagementService.GetDeviceInformationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeDeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              91
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeDeviceInformationRequest",
+              "DeviceManagementService.SubscribeDeviceInformationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeDeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              91
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeDeviceInformationRequest",
+              "DeviceManagementService.UnsubscribeDeviceInformationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetDeviceConfiguration",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              91
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetDeviceConfigurationResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetDeviceConfigurationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetDeviceConfigurationRequest",
+              "DeviceManagementService.GetDeviceConfigurationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SetDeviceConfiguration",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "configuration_change",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              91
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "DeviceManagementService.SetDeviceConfigurationRequestStructure",
+          "documented_response_type": "DataAcceptedResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.SetDeviceConfigurationRequest",
+              "DeviceManagementService.SetDeviceConfigurationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.SetDeviceConfigurationRequest",
+              "DeviceManagementService.SetDeviceConfigurationResponse"
+            ],
+            "common_types": [
+              "DataAcceptedResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeDeviceConfiguration",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              91
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeDeviceConfigurationRequest",
+              "DeviceManagementService.SubscribeDeviceConfigurationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeDeviceConfiguration",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              91
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeDeviceConfigurationRequest",
+              "DeviceManagementService.UnsubscribeDeviceConfigurationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetDeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              91
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetDeviceStatusResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetDeviceStatusResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetDeviceStatusRequest",
+              "DeviceManagementService.GetDeviceStatusResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeDeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              91
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeDeviceStatusRequest",
+              "DeviceManagementService.SubscribeDeviceStatusResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeDeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              91,
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeDeviceStatusRequest",
+              "DeviceManagementService.UnsubscribeDeviceStatusResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetDeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetDeviceErrorMessagesResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetDeviceErrorMessagesResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetDeviceErrorMessagesRequest",
+              "DeviceManagementService.GetDeviceErrorMessagesResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeDeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeDeviceErrorMessagesRequest",
+              "DeviceManagementService.SubscribeDeviceErrorMessagesResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeDeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeDeviceErrorMessagesRequest",
+              "DeviceManagementService.UnsubscribeDeviceErrorMessagesResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "RestartDevice",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "device_control",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DataAcceptedResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.RestartDeviceResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.RestartDeviceRequest",
+              "DeviceManagementService.RestartDeviceResponse"
+            ],
+            "common_types": [
+              "DataAcceptedResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "DeactivateDevice",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "device_control",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DataAcceptedResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.DeactivateDeviceResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.DeactivateDeviceRequest",
+              "DeviceManagementService.DeactivateDeviceResponse"
+            ],
+            "common_types": [
+              "DataAcceptedResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "ActivateDevice",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "device_control",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DataAcceptedResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.ActivateDeviceResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.ActivateDeviceRequest",
+              "DeviceManagementService.ActivateDeviceResponse"
+            ],
+            "common_types": [
+              "DataAcceptedResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetServiceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetServiceInformationResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetServiceInformationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetServiceInformationRequest",
+              "DeviceManagementService.GetServiceInformationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeServiceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeServiceInformationRequest",
+              "DeviceManagementService.SubscribeServiceInformationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeServiceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeServiceInformationRequest",
+              "DeviceManagementService.UnsubscribeServiceInformationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetServiceStatusResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetServiceStatusResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetServiceStatusRequest",
+              "DeviceManagementService.GetServiceStatusResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeServiceStatusRequest",
+              "DeviceManagementService.SubscribeServiceStatusResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeServiceStatusRequest",
+              "DeviceManagementService.UnsubscribeServiceStatusResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "StartService",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "service_control",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              92,
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "DeviceManagementService.StartServiceRequestStructure",
+          "documented_response_type": "DataAcceptedResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.StartServiceRequest"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.StartServiceRequest",
+              "DeviceManagementService.StartServiceResponse"
+            ],
+            "common_types": [
+              "DataAcceptedResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "StopService",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "service_control",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "DeviceManagementService.StopServiceRequestStructure",
+          "documented_response_type": "DataAcceptedResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.StopServiceRequest"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.StopServiceRequest",
+              "DeviceManagementService.StopServiceResponse"
+            ],
+            "common_types": [
+              "DataAcceptedResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "RestartService",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "service_control",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "DeviceManagementService.RestartServiceRequestStructure",
+          "documented_response_type": "DataAcceptedResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.RestartServiceRequest"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.RestartServiceRequest",
+              "DeviceManagementService.RestartServiceResponse"
+            ],
+            "common_types": [
+              "DataAcceptedResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetAllSubdeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetAllSubdeviceInformationResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetAllSubdeviceInformationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetAllSubdeviceInformationRequest",
+              "DeviceManagementService.GetAllSubdeviceInformationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeAllSubdeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeAllSubdeviceInformationRequest",
+              "DeviceManagementService.SubscribeAllSubdeviceInformationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeAllSubdeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeAllSubdeviceInformationRequest",
+              "DeviceManagementService.UnsubscribeAllSubdeviceInformationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetDeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetDeviceStatusInformationResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetDeviceStatusInformationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetDeviceStatusInformationRequest",
+              "DeviceManagementService.GetDeviceStatusInformationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeDeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeDeviceStatusInformationRequest",
+              "DeviceManagementService.SubscribeDeviceStatusInformationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeDeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeDeviceStatusInformationRequest",
+              "DeviceManagementService.UnsubscribeDeviceStatusInformationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetAllSubdeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetAllSubdeviceStatusInformationResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetAllSubdeviceStatusInformationResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetAllSubdeviceStatusInformationRequest",
+              "DeviceManagementService.GetAllSubdeviceStatusInformationResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeAllSubdeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeAllSubdeviceStatusInformationRequest",
+              "DeviceManagementService.SubscribeAllSubdeviceStatusInformationResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeAllSubdeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeAllSubdeviceStatusInformationRequest",
+              "DeviceManagementService.UnsubscribeAllSubdeviceStatusInformationResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetAllSubdeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetAllSubdeviceErrorMessagesResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.GetAllSubdeviceErrorMessagesResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.GetAllSubdeviceErrorMessagesRequest",
+              "DeviceManagementService.GetAllSubdeviceErrorMessagesResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Query-shaped operation; active probe safety and applicability not yet reviewed.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeAllSubdeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              93,
+              94
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.SubscribeAllSubdeviceErrorMessagesRequest",
+              "DeviceManagementService.SubscribeAllSubdeviceErrorMessagesResponse"
+            ],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeAllSubdeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              94
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.UnsubscribeAllSubdeviceErrorMessagesRequest",
+              "DeviceManagementService.UnsubscribeAllSubdeviceErrorMessagesResponse"
+            ],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "probe_policy_reason": "Control or subscription changes state; explicit opt-in and separate safety review required, no live invocation authorized.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "InstallUpdate",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "update",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              94
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "DeviceManagementService.InstallUpdateRequestStructure",
+          "documented_response_type": "DeviceManagementService.InstallUpdateResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.InstallUpdateRequest",
+              "DeviceManagementService.InstallUpdateResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Update-lifecycle context; no active invocation, independent safety and support review pending.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "RetrieveUpdateState",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "update",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              94
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "DeviceManagementService.RetrieveUpdateStateRequestStructure",
+          "documented_response_type": "DeviceManagementService.RetrieveUpdateStateResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.RetrieveUpdateStateRequest",
+              "DeviceManagementService.RetrieveUpdateStateResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Update-lifecycle context; no active invocation, independent safety and support review pending.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetUpdateHistory",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "update",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              94
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DeviceManagementService.GetUpdateHistoryResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.GetUpdateHistoryRequest",
+              "DeviceManagementService.GetUpdateHistoryResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "probe_policy_reason": "Update-lifecycle context; no active invocation, independent safety and support review pending.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "FinalizeUpdate",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "update",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              94
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": "DeviceManagementService.FinalizeUpdateRequestStructure",
+          "documented_response_type": "DeviceManagementService.FinalizeUpdateResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [],
+            "service_group_members": [
+              "DeviceManagementService.FinalizeUpdateRequest",
+              "DeviceManagementService.FinalizeUpdateResponse"
+            ],
+            "common_types": []
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Update-lifecycle context; no active invocation, independent safety and support review pending.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "FinalizeAllPendingUpdates",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "update",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              94
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          },
+          "documented_request_type": null,
+          "documented_response_type": "DataAcceptedResponseStructure",
+          "xsd_structure": {
+            "service_global_elements": [
+              "DeviceManagementService.FinalizeAllPendingUpdatesResponse"
+            ],
+            "service_group_members": [
+              "DeviceManagementService.FinalizeAllPendingUpdatesRequest",
+              "DeviceManagementService.FinalizeAllPendingUpdatesResponse"
+            ],
+            "common_types": [
+              "DataAcceptedResponseStructure"
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "obligation_evidence": [],
+          "condition": null,
+          "unsupported_response": null,
+          "probe_policy": "prohibited_automatic",
+          "probe_policy_reason": "Update-lifecycle context; no active invocation, independent safety and support review pending.",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        }
+      ],
+      "release_dependency_authority": {
+        "repository": "VDVde/VDV301",
+        "source_tag": "VDV-301-2.1",
+        "source_commit": "585e0bea34b64887db4276f1c94d5f3e78f06c66",
+        "dependency_closure": [
+          {
+            "file": "IBIS-IP_DeviceManagementService_V2.1.xsd",
+            "git_blob": "191b43e01cdaba14b247725689a913c244a67eed"
+          },
+          {
+            "file": "IBIS-IP_common_V2.1.xsd",
+            "git_blob": "05977c9f86c7c9dd0b48f36a4a4e9be32e94659e"
+          },
+          {
+            "file": "IBIS-IP_Enumerations_V2.1.xsd",
+            "git_blob": "311464690ad60749ed8d326217787e4b8ed0b718"
+          }
+        ]
+      },
+      "inventory_visual_evidence": [
+        {
+          "source_id": "VDV301-2_BASE_V2.1",
+          "artifact_id": 9892036202,
+          "artifact_sha256": "263b468f0d5752fa160e7d03e5097482c49e3e56650c8b33d014cc0cf5297030",
+          "run_id": 33752224704,
+          "render_kind": "local_render_from_pinned_archived_pdf",
+          "page_sha256": [
+            {
+              "page": 90,
+              "sha256": "e9388d666e25d6005dc6686941f02e2848ed789285e4c6e8c15736b547349f92"
+            },
+            {
+              "page": 91,
+              "sha256": "7294899b17521baaf66bc6883ec487e4ff8fe5e09fba1e4de3d47d718c907cd6"
+            },
+            {
+              "page": 92,
+              "sha256": "a0653627172a6370cdd0fa6bbb99b2bdac98ea633c898f64c18ca316f57456fc"
+            },
+            {
+              "page": 93,
+              "sha256": "a6e3263150cd32f5ae3b5c24dde9c0f3defb28566131f6be41e7e79e9e5b71fc"
+            },
+            {
+              "page": 94,
+              "sha256": "c0bfd3d1fcfb224a1334d27e5c957d305374279ed6488953d8a1ee461e3a588c"
+            }
+          ]
+        }
+      ]
     },
     {
       "profile_id": "xsd:DeviceManagementService@2.2:official",

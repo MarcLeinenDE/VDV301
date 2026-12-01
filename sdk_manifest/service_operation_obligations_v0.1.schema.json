@@ -1045,12 +1045,57 @@
                   }
                 },
                 "minItems": 3,
-                "maxItems": 3
+                "maxItems": 5
               }
             }
           },
-          "minItems": 2,
+          "minItems": 1,
           "maxItems": 2
+        },
+        "release_dependency_authority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "source_tag",
+            "source_commit",
+            "dependency_closure"
+          ],
+          "properties": {
+            "repository": {
+              "const": "VDVde/VDV301"
+            },
+            "source_tag": {
+              "const": "VDV-301-2.1"
+            },
+            "source_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "dependency_closure": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "git_blob"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "git_blob": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  }
+                }
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
         }
       },
       "allOf": [
@@ -1087,6 +1132,45 @@
               "document_source_ids": {
                 "minItems": 1
               }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "service_version": {
+                "const": "2.1"
+              },
+              "inventory_state": {
+                "const": "inventory_verified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "release_dependency_authority",
+              "inventory_visual_evidence"
+            ],
+            "properties": {
+              "inventory_visual_evidence": {
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "properties": {
+                    "page_sha256": {
+                      "minItems": 5,
+                      "maxItems": 5
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "release_dependency_authority"
+              ]
             }
           }
         }

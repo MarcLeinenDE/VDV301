@@ -158,6 +158,57 @@ def validate_v10(p, loccheck, pins):
         require(nr["condition_false_or_unknown_fault_allowed"] is False and o["unsupported_response"] is None,n+" V1.0 no false or unsupported fault")
         require(o["automatic_probe_allowed"] is False and o["probe_policy"]==("passive_only" if get else "explicit_opt_in_required"),n+" V1.0 no automatic probes")
 
+
+# V2.1 independent original Table 11 transcription (not derived from V2.0).
+V21_AUTH = {"repository":"VDVde/VDV301","source_tag":"VDV-301-2.1","source_commit":"585e0bea34b64887db4276f1c94d5f3e78f06c66","dependency_closure":[{"file":"IBIS-IP_DeviceManagementService_V2.1.xsd","git_blob":"191b43e01cdaba14b247725689a913c244a67eed"},{"file":"IBIS-IP_common_V2.1.xsd","git_blob":"05977c9f86c7c9dd0b48f36a4a4e9be32e94659e"},{"file":"IBIS-IP_Enumerations_V2.1.xsd","git_blob":"311464690ad60749ed8d326217787e4b8ed0b718"}]}
+V21_VISUAL = [{"source_id":"VDV301-2_BASE_V2.1","artifact_id":9892036202,"artifact_sha256":"263b468f0d5752fa160e7d03e5097482c49e3e56650c8b33d014cc0cf5297030","run_id":33752224704,"render_kind":"local_render_from_pinned_archived_pdf","page_sha256":[{"page":90,"sha256":"e9388d666e25d6005dc6686941f02e2848ed789285e4c6e8c15736b547349f92"},{"page":91,"sha256":"7294899b17521baaf66bc6883ec487e4ff8fe5e09fba1e4de3d47d718c907cd6"},{"page":92,"sha256":"a0653627172a6370cdd0fa6bbb99b2bdac98ea633c898f64c18ca316f57456fc"},{"page":93,"sha256":"a6e3263150cd32f5ae3b5c24dde9c0f3defb28566131f6be41e7e79e9e5b71fc"},{"page":94,"sha256":"c0bfd3d1fcfb224a1334d27e5c957d305374279ed6488953d8a1ee461e3a588c"}]}]
+V21_EXPECTED = {"GetDeviceInformation":{"pages":[91],"req":None,"resp":"DeviceManagementService.GetDeviceInformationResponseStructure","kind":"query","probe":"passive_only"},"SubscribeDeviceInformation":{"pages":[91],"req":"SubscribeRequestStructure","resp":"SubscribeResponseStructure","kind":"subscribe","probe":"explicit_opt_in_required"},"UnsubscribeDeviceInformation":{"pages":[91],"req":"UnsubscribeRequestStructure","resp":"UnsubscribeResponseStructure","kind":"unsubscribe","probe":"explicit_opt_in_required"},"GetDeviceConfiguration":{"pages":[91],"req":None,"resp":"DeviceManagementService.GetDeviceConfigurationResponseStructure","kind":"query","probe":"passive_only"},"SetDeviceConfiguration":{"pages":[91],"req":"DeviceManagementService.SetDeviceConfigurationRequestStructure","resp":"DataAcceptedResponseStructure","kind":"configuration_change","probe":"explicit_opt_in_required"},"SubscribeDeviceConfiguration":{"pages":[91],"req":"SubscribeRequestStructure","resp":"SubscribeResponseStructure","kind":"subscribe","probe":"explicit_opt_in_required"},"UnsubscribeDeviceConfiguration":{"pages":[91],"req":"UnsubscribeRequestStructure","resp":"UnsubscribeResponseStructure","kind":"unsubscribe","probe":"explicit_opt_in_required"},"GetDeviceStatus":{"pages":[91],"req":None,"resp":"DeviceManagementService.GetDeviceStatusResponseStructure","kind":"query","probe":"passive_only"},"SubscribeDeviceStatus":{"pages":[91],"req":"SubscribeRequestStructure","resp":"SubscribeResponseStructure","kind":"subscribe","probe":"explicit_opt_in_required"},"UnsubscribeDeviceStatus":{"pages":[91,92],"req":"UnsubscribeRequestStructure","resp":"UnsubscribeResponseStructure","kind":"unsubscribe","probe":"explicit_opt_in_required"},"GetDeviceErrorMessages":{"pages":[92],"req":None,"resp":"DeviceManagementService.GetDeviceErrorMessagesResponseStructure","kind":"query","probe":"passive_only"},"SubscribeDeviceErrorMessages":{"pages":[92],"req":"SubscribeRequestStructure","resp":"SubscribeResponseStructure","kind":"subscribe","probe":"explicit_opt_in_required"},"UnsubscribeDeviceErrorMessages":{"pages":[92],"req":"UnsubscribeRequestStructure","resp":"UnsubscribeResponseStructure","kind":"unsubscribe","probe":"explicit_opt_in_required"},"RestartDevice":{"pages":[92],"req":None,"resp":"DataAcceptedResponseStructure","kind":"device_control","probe":"explicit_opt_in_required"},"DeactivateDevice":{"pages":[92],"req":None,"resp":"DataAcceptedResponseStructure","kind":"device_control","probe":"explicit_opt_in_required"},"ActivateDevice":{"pages":[92],"req":None,"resp":"DataAcceptedResponseStructure","kind":"device_control","probe":"explicit_opt_in_required"},"GetServiceInformation":{"pages":[92],"req":None,"resp":"DeviceManagementService.GetServiceInformationResponseStructure","kind":"query","probe":"passive_only"},"SubscribeServiceInformation":{"pages":[92],"req":"SubscribeRequestStructure","resp":"SubscribeResponseStructure","kind":"subscribe","probe":"explicit_opt_in_required"},"UnsubscribeServiceInformation":{"pages":[92],"req":"UnsubscribeRequestStructure","resp":"UnsubscribeResponseStructure","kind":"unsubscribe","probe":"explicit_opt_in_required"},"GetServiceStatus":{"pages":[92],"req":None,"resp":"DeviceManagementService.GetServiceStatusResponseStructure","kind":"query","probe":"passive_only"},"SubscribeServiceStatus":{"pages":[92],"req":"SubscribeRequestStructure","resp":"SubscribeResponseStructure","kind":"subscribe","probe":"explicit_opt_in_required"},"UnsubscribeServiceStatus":{"pages":[92],"req":"UnsubscribeRequestStructure","resp":"UnsubscribeResponseStructure","kind":"unsubscribe","probe":"explicit_opt_in_required"},"StartService":{"pages":[92,93],"req":"DeviceManagementService.StartServiceRequestStructure","resp":"DataAcceptedResponseStructure","kind":"service_control","probe":"explicit_opt_in_required"},"StopService":{"pages":[93],"req":"DeviceManagementService.StopServiceRequestStructure","resp":"DataAcceptedResponseStructure","kind":"service_control","probe":"explicit_opt_in_required"},"RestartService":{"pages":[93],"req":"DeviceManagementService.RestartServiceRequestStructure","resp":"DataAcceptedResponseStructure","kind":"service_control","probe":"explicit_opt_in_required"},"GetAllSubdeviceInformation":{"pages":[93],"req":None,"resp":"DeviceManagementService.GetAllSubdeviceInformationResponseStructure","kind":"query","probe":"passive_only"},"SubscribeAllSubdeviceInformation":{"pages":[93],"req":"SubscribeRequestStructure","resp":"SubscribeResponseStructure","kind":"subscribe","probe":"explicit_opt_in_required"},"UnsubscribeAllSubdeviceInformation":{"pages":[93],"req":"UnsubscribeRequestStructure","resp":"UnsubscribeResponseStructure","kind":"unsubscribe","probe":"explicit_opt_in_required"},"GetDeviceStatusInformation":{"pages":[93],"req":None,"resp":"DeviceManagementService.GetDeviceStatusInformationResponseStructure","kind":"query","probe":"passive_only"},"SubscribeDeviceStatusInformation":{"pages":[93],"req":"SubscribeRequestStructure","resp":"SubscribeResponseStructure","kind":"subscribe","probe":"explicit_opt_in_required"},"UnsubscribeDeviceStatusInformation":{"pages":[93],"req":"UnsubscribeRequestStructure","resp":"UnsubscribeResponseStructure","kind":"unsubscribe","probe":"explicit_opt_in_required"},"GetAllSubdeviceStatusInformation":{"pages":[93],"req":None,"resp":"DeviceManagementService.GetAllSubdeviceStatusInformationResponseStructure","kind":"query","probe":"passive_only"},"SubscribeAllSubdeviceStatusInformation":{"pages":[93],"req":"SubscribeRequestStructure","resp":"SubscribeResponseStructure","kind":"subscribe","probe":"explicit_opt_in_required"},"UnsubscribeAllSubdeviceStatusInformation":{"pages":[93],"req":"UnsubscribeRequestStructure","resp":"UnsubscribeResponseStructure","kind":"unsubscribe","probe":"explicit_opt_in_required"},"GetAllSubdeviceErrorMessages":{"pages":[93],"req":None,"resp":"DeviceManagementService.GetAllSubdeviceErrorMessagesResponseStructure","kind":"query","probe":"passive_only"},"SubscribeAllSubdeviceErrorMessages":{"pages":[93,94],"req":"SubscribeRequestStructure","resp":"SubscribeResponseStructure","kind":"subscribe","probe":"explicit_opt_in_required"},"UnsubscribeAllSubdeviceErrorMessages":{"pages":[94],"req":"UnsubscribeRequestStructure","resp":"UnsubscribeResponseStructure","kind":"unsubscribe","probe":"explicit_opt_in_required"},"InstallUpdate":{"pages":[94],"req":"DeviceManagementService.InstallUpdateRequestStructure","resp":"DeviceManagementService.InstallUpdateResponseStructure","kind":"update","probe":"prohibited_automatic"},"RetrieveUpdateState":{"pages":[94],"req":"DeviceManagementService.RetrieveUpdateStateRequestStructure","resp":"DeviceManagementService.RetrieveUpdateStateResponseStructure","kind":"update","probe":"passive_only"},"GetUpdateHistory":{"pages":[94],"req":None,"resp":"DeviceManagementService.GetUpdateHistoryResponseStructure","kind":"update","probe":"passive_only"},"FinalizeUpdate":{"pages":[94],"req":"DeviceManagementService.FinalizeUpdateRequestStructure","resp":"DeviceManagementService.FinalizeUpdateResponseStructure","kind":"update","probe":"prohibited_automatic"},"FinalizeAllPendingUpdates":{"pages":[94],"req":None,"resp":"DataAcceptedResponseStructure","kind":"update","probe":"prohibited_automatic"}}
+V21_GLOBALS = {"DeviceManagementService.GetDeviceInformationResponse":"DeviceManagementService.GetDeviceInformationResponseStructure","DeviceManagementService.GetAllSubdeviceInformationResponse":"DeviceManagementService.GetAllSubdeviceInformationResponseStructure","DeviceManagementService.GetDeviceConfigurationResponse":"DeviceManagementService.GetDeviceConfigurationResponseStructure","DeviceManagementService.SetDeviceConfigurationRequest":"DeviceManagementService.SetDeviceConfigurationRequestStructure","DeviceManagementService.SetDeviceConfigurationResponse":"DataAcceptedResponseStructure","DeviceManagementService.GetDeviceStatusResponse":"DeviceManagementService.GetDeviceStatusResponseStructure","DeviceManagementService.GetDeviceStatusInformationResponse":"DeviceManagementService.GetDeviceStatusInformationResponseStructure","DeviceManagementService.GetAllSubdeviceStatusInformationResponse":"DeviceManagementService.GetAllSubdeviceStatusInformationResponseStructure","DeviceManagementService.GetDeviceErrorMessagesResponse":"DeviceManagementService.GetDeviceErrorMessagesResponseStructure","DeviceManagementService.GetAllSubdeviceErrorMessagesResponse":"DeviceManagementService.GetAllSubdeviceErrorMessagesResponseStructure","DeviceManagementService.GetServiceInformationResponse":"DeviceManagementService.GetServiceInformationResponseStructure","DeviceManagementService.GetServiceStatusResponse":"DeviceManagementService.GetServiceStatusResponseStructure","DeviceManagementService.ActivateDeviceResponse":"DataAcceptedResponseStructure","DeviceManagementService.DeactivateDeviceResponse":"DataAcceptedResponseStructure","DeviceManagementService.RestartDeviceResponse":"DataAcceptedResponseStructure","DeviceManagementService.StartServiceRequest":"DeviceManagementService.StartServiceRequestStructure","DeviceManagementService.RestartServiceRequest":"DeviceManagementService.RestartServiceRequestStructure","DeviceManagementService.StopServiceRequest":"DeviceManagementService.StopServiceRequestStructure","DeviceManagementService.FinalizeAllPendingUpdatesResponse":"DataAcceptedResponseStructure"}
+V21_ENUM_VALUES = ["DataEstimated","FaultData","NoScheduleDataAvailable","DeviceMissing","NoServiceResponse","ImportantDataNotAvailable","DataNotValid","OperationNotSupported"]
+
+def validate_v21(p, loccheck):
+    require(p["inventory_state"]=="inventory_verified","V2.1 independent inventory verified")
+    require(p["release_dependency_authority"]==V21_AUTH,"V2.1 exact official upstream tag and dependency provenance")
+    require(p["inventory_visual_evidence"]==V21_VISUAL,"V2.1 original five rendered inventory page fingerprints")
+    require("legacy_root_authority" not in p and "unsupported_semantics_review" not in p and "supplemental_source_ids" not in p,"V2.1 inventory only; no invented unsupported semantics or inherited support")
+    files=[x["file"] for x in V21_AUTH["dependency_closure"]]
+    for x in V21_AUTH["dependency_closure"]:
+        require(blob(x["file"])==x["git_blob"],"V2.1 exact released dependency blob "+x["file"])
+    tree,common,enums=(ET.parse(ROOT/f).getroot() for f in files)
+    includes=lambda t:{e.get("schemaLocation") for e in t.findall("xs:include",XS)}
+    require(includes(tree)==set(files[1:]) and includes(common)=={files[2]} and not includes(enums),"V2.1 exact dependency route")
+    globals_={e.get("name"):e.get("type") for e in tree.findall("xs:element",XS)}
+    members=tree.findall("xs:group[@name='DeviceManagementServiceGroup']/xs:sequence/xs:element",XS)
+    group={e.get("name"):e.get("type") for e in members}
+    require(globals_==V21_GLOBALS and len(globals_)==19,"V2.1 exact 19 global elements")
+    require(len(members)==len(group)==84,"V2.1 exact 84 group members; not global roots")
+    ct={e.get("name") for e in common.findall("xs:complexType",XS)}
+    types={e.get("name") for e in tree.findall("xs:complexType",XS)}
+    actual=[e.get("value") for e in enums.findall("xs:simpleType[@name='ErrorCodeEnumeration']/xs:restriction/xs:enumeration",XS)]
+    require(actual==V21_ENUM_VALUES,"V2.1 static historical enum includes OperationNotSupported; no response semantics inferred")
+    presence=p["service_presence"]
+    require(presence["obligation"]=="MANDATORY" and len(presence["evidence"])==1,"V2.1 service presence separate from support")
+    pe=presence["evidence"][0];loccheck(pe,p)
+    require(pe["printed_pages"]==[90] and pe["section"]=="7.1 Dienst DeviceManagementService / DeviceManagementService" and pe["table"] is None,"V2.1 original service presence body")
+    require([o["operation"] for o in p["operations"]]==list(V21_EXPECTED),"V2.1 exact 42 Table 11 rows in document order")
+    seen=set()
+    for o in p["operations"]:
+        n=o["operation"];e=V21_EXPECTED[n]
+        loc=o["inventory_locator"];loccheck(loc,p)
+        require(loc["printed_pages"]==e["pages"] and loc["section"]=="7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService" and loc["table"]=="Tabelle 11",n+" V2.1 exact original row page boundaries")
+        req,resp=e["req"],e["resp"]
+        require(o["documented_inventory"]=="present" and o["interaction_role"]=="client_request_provider_immediate_response" and (o["documented_request_type"],o["documented_response_type"])==(req,resp),n+" V2.1 exact PDF message roles")
+        names=[SERVICE+"."+n+"Request",SERVICE+"."+n+"Response"]
+        require(all(k in group for k in names) and [group[k] for k in names]==[req,resp],n+" V2.1 exact group declaration and type, untyped request not a payload structure")
+        require(all(t is None or t in ct or t in types for t in (req,resp)),n+" V2.1 actual named types")
+        seen.update(names)
+        candidates=set(names)
+        require(o["xsd_structure"]=={"service_global_elements":sorted(set(globals_)&candidates),"service_group_members":sorted(candidates),"common_types":sorted(set(t for t in (req,resp) if t in ct))},n+" V2.1 no synthesized global roots or aliases")
+        require(all(globals_[k]==group[k] for k in candidates if k in globals_),n+" V2.1 matching global/group type for actual globals")
+        require(o["operation_kind"]==e["kind"] and o["probe_policy"]==e["probe"] and o["automatic_probe_allowed"] is False,n+" V2.1 lifecycle/safety classification only, no automatic probe")
+        require(o["obligation"]=="UNRESOLVED" and not o["obligation_evidence"] and o["condition"] is None and o["unsupported_response"] is None and o["review_state"]=="inventory_verified_obligation_pending" and "normative_review" not in o and "inventory_language_tracks" not in o,n+" V2.1 normative review pending; no earlier classification copied")
+    require(seen==set(group) and set(globals_)<=seen,"V2.1 complete group coverage and global context")
+
 def validate(m, schema):
     Draft202012Validator(schema).validate(m)
     require(m["policy"]["manufacturer_release_ready"] is False, "pilot is not manufacturer-release ready")
@@ -192,6 +243,11 @@ def validate(m, schema):
             reviewed += len(p["operations"])
             terminal += sum(o["obligation"]!="UNRESOLVED" for o in p["operations"])
             automatic += sum(o["automatic_probe_allowed"] for o in p["operations"])
+            continue
+        if ver == "2.1":
+            validate_v21(p, loccheck)
+            verified += 1
+            total += len(p["operations"])
             continue
         if ver != "2.0":
             require(p["inventory_state"] == "not_started" and not p["operations"] and "supplemental_source_ids" not in p and "unsupported_semantics_review" not in p and "legacy_root_authority" not in p and "inventory_visual_evidence" not in p, "no back- or forward-propagated inventory: " + ver)
@@ -357,7 +413,27 @@ def main():
     def v10_missing_transport_en(x): x["profiles"][j]["operations"][0]["normative_review"]["transport_language_tracks"].pop()
     def v10_missing_arch(x):
         o=next(o for o in x["profiles"][j]["operations"] if o["operation"]=="StopService");o["normative_review"]["review_evidence"]=[e for e in o["normative_review"]["review_evidence"] if e["source_id"]!=ARCH[1]];o["obligation_evidence"]=o["normative_review"]["review_evidence"]
-    for mutate in (v10_missing_normative_en,v10_wrong_peer,v10_reverse_recovery,v10_wrong_stop,v10_later_enum,v10_wrong_common_table,v10_missing_transport_en,v10_missing_arch,missing_language,wrong_en_page,wrong_legacy_root,fake_legacy_service_root,erase_literal,missing_en_visual,v10_backpropagate,wrong_aggregate,wrong_authority,missing_row,unknown_as_mandatory,conditional_without_condition,invented_root,active_probe,incorrect_pin,manufactured_ready,fake_optional,wrong_peer,wrong_transport,invented_unsupported,no_core_evidence,reverse_recovery,unconditional_stop,missing_arch,later_enum,missing_visual_enum):
+
+    k=next(k for k,p in enumerate(m["profiles"]) if p["service_version"]=="2.1")
+    def v21_missing_row(x): x["profiles"][k]["operations"].pop()
+    def v21_fake_global(x):
+        o=next(o for o in x["profiles"][k]["operations"] if o["operation"]=="InstallUpdate")
+        o["xsd_structure"]["service_global_elements"].append(SERVICE+".InstallUpdateRequest")
+    def v21_fake_payload(x):
+        next(o for o in x["profiles"][k]["operations"] if o["operation"]=="FinalizeAllPendingUpdates")["documented_request_type"]=SERVICE+".FinalizeAllPendingUpdatesRequestStructure"
+    def v21_wrong_update_response(x):
+        next(o for o in x["profiles"][k]["operations"] if o["operation"]=="InstallUpdate")["documented_response_type"]="DataAcceptedResponseStructure"
+    def v21_wrong_span(x):
+        next(o for o in x["profiles"][k]["operations"] if o["operation"]=="SubscribeAllSubdeviceErrorMessages")["inventory_locator"]["printed_pages"]=[93]
+    def v21_imported_support(x):
+        o=x["profiles"][k]["operations"][0];o.update(obligation="MANDATORY",obligation_evidence=[o["inventory_locator"]],review_state="obligation_verified",normative_review=copy.deepcopy(row(x)["normative_review"]))
+    def v21_invented_unsupported(x):
+        o=x["profiles"][k]["operations"][0];o["unsupported_response"]={"representation":"OperationNotSupported","evidence":o["inventory_locator"]}
+    def v21_wrong_closure(x): x["profiles"][k]["release_dependency_authority"]["dependency_closure"][2]["git_blob"]="0"*40
+    def v21_missing_visual(x): x["profiles"][k]["inventory_visual_evidence"][0]["page_sha256"].pop()
+    def v21_unsafe_update(x):
+        next(o for o in x["profiles"][k]["operations"] if o["operation"]=="FinalizeAllPendingUpdates")["probe_policy"]="safe_query"
+    for mutate in (v21_missing_row,v21_fake_global,v21_fake_payload,v21_wrong_update_response,v21_wrong_span,v21_imported_support,v21_invented_unsupported,v21_wrong_closure,v21_missing_visual,v21_unsafe_update,v10_missing_normative_en,v10_wrong_peer,v10_reverse_recovery,v10_wrong_stop,v10_later_enum,v10_wrong_common_table,v10_missing_transport_en,v10_missing_arch,missing_language,wrong_en_page,wrong_legacy_root,fake_legacy_service_root,erase_literal,missing_en_visual,v10_backpropagate,wrong_aggregate,wrong_authority,missing_row,unknown_as_mandatory,conditional_without_condition,invented_root,active_probe,incorrect_pin,manufactured_ready,fake_optional,wrong_peer,wrong_transport,invented_unsupported,no_core_evidence,reverse_recovery,unconditional_stop,missing_arch,later_enum,missing_visual_enum):
         bad=copy.deepcopy(m); mutate(bad)
         try:
             with redirect_stdout(io.StringIO()):
@@ -380,7 +456,7 @@ def main():
             require(condition_truth(c,{keys[0]:True}) is None,o["operation"]+" partial conjunction cannot trigger")
         if "any" in c:
             require(condition_truth(c,{keys[0]:True}) is True,o["operation"]+" a confirmed same-provider peer suffices")
-    print("PASSED: independent DMS V1.0 bilingual and V2.0 obligation review; 50 operations, 44 terminal, 6 unresolved, zero automated probes; 34 negative controls")
+    print("PASSED: DMS V2.1 independent official inventory and earlier obligation reviews; 92 operations, 44 terminal, 48 unresolved, zero automated probes; 44 negative controls")
     return 0
 
 if __name__=="__main__":
