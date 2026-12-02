@@ -596,7 +596,9 @@
                   "return_to_normal_and_invalidate_update_id",
                   "finalize_accepted_job",
                   "provide_pending_job_finalization",
-                  "invoke_finalize_all_pending_updates"
+                  "invoke_finalize_all_pending_updates",
+                  "enable_suitable_update_file_transfer_protocol",
+                  "retrieve_update_from_preconfigured_storage"
                 ]
               },
               "evidence": {
@@ -1513,6 +1515,12 @@
                 "COMMON_V2.2",
                 "SMS_V2.2"
               ]
+            },
+            {
+              "const": [
+                "VDV301-2_GC_V2.4",
+                "COMMON_V2.4"
+              ]
             }
           ]
         },
@@ -2012,6 +2020,177 @@
               }
             ]
           }
+        },
+        "v24_context_review": {
+          "const": {
+            "metadata_gap": {
+              "state": "unresolved_initial_metadata_coordination",
+              "initial_optional_fields": [
+                "UpdateID",
+                "UpdateTimestamp",
+                "UpdateURL",
+                "UpdateFileChecksum",
+                "UpdateFileSize"
+              ],
+              "unresolved_fields": [
+                "UpdateID",
+                "UpdateTimestamp"
+              ],
+              "uri_omission": "retrieve_from_preconfigured_storage",
+              "file_transfer": "suitable_protocol_not_http_minimum",
+              "acceptance_returns_identifier": false,
+              "default_generation_authorized": false,
+              "manufacturer_fault_from_missing_metadata_allowed": false,
+              "evidence": [
+                {
+                  "source_id": "DMS_V2.4",
+                  "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+                  "printed_pages": [
+                    15
+                  ],
+                  "section": "2.1 Update of Firmware and Configuration",
+                  "table": null
+                },
+                {
+                  "source_id": "DMS_V2.4",
+                  "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+                  "printed_pages": [
+                    16
+                  ],
+                  "section": "2.1.1 Update Process",
+                  "table": null
+                },
+                {
+                  "source_id": "DMS_V2.4",
+                  "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+                  "printed_pages": [
+                    25
+                  ],
+                  "section": "2.31.1 Request",
+                  "table": "Table 27"
+                },
+                {
+                  "source_id": "DMS_V2.4",
+                  "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+                  "printed_pages": [
+                    25
+                  ],
+                  "section": "2.31.2 Response",
+                  "table": "Table 28"
+                },
+                {
+                  "source_id": "DMS_V2.4",
+                  "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+                  "printed_pages": [
+                    27
+                  ],
+                  "section": "2.32 Data Structures of Operation RetrieveUpdateState",
+                  "table": null
+                },
+                {
+                  "source_id": "DMS_V2.4",
+                  "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+                  "printed_pages": [
+                    28
+                  ],
+                  "section": "2.33.2 Response",
+                  "table": "Tables 34 / 35 / 36"
+                },
+                {
+                  "source_id": "DMS_V2.4",
+                  "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+                  "printed_pages": [
+                    29
+                  ],
+                  "section": "2.34 Data Structures of Operation FinalizeUpdate",
+                  "table": null
+                }
+              ]
+            },
+            "response_types": [
+              "DataAcceptedResponseStructure",
+              "DeviceManagementService.FinalizeUpdateResponseStructure",
+              "DeviceManagementService.GetAllSubdeviceErrorMessagesResponseStructure",
+              "DeviceManagementService.GetAllSubdeviceInformationResponseStructure",
+              "DeviceManagementService.GetAllSubdeviceStatusInformationResponseStructure",
+              "DeviceManagementService.GetDeviceConfigurationResponseStructure",
+              "DeviceManagementService.GetDeviceErrorMessagesResponseStructure",
+              "DeviceManagementService.GetDeviceInformationResponseStructure",
+              "DeviceManagementService.GetDeviceStatusInformationResponseStructure",
+              "DeviceManagementService.GetDeviceStatusResponseStructure",
+              "DeviceManagementService.GetServiceInformationResponseStructure",
+              "DeviceManagementService.GetServiceStatusResponseStructure",
+              "DeviceManagementService.GetUpdateHistoryResponseStructure",
+              "DeviceManagementService.InstallUpdateResponseStructure",
+              "DeviceManagementService.RetrieveUpdateStateResponseStructure",
+              "SubscribeResponseStructure",
+              "UnsubscribeResponseStructure"
+            ],
+            "enum_blob": "2afed8cf23afa91db92b0f043cc5b4ad428b0f25",
+            "operation_error_path": "OperationErrorMessage/ErrorCode",
+            "required_sibling": "Value",
+            "unique_required_unsupported_encoding": false,
+            "automatic_matcher_authorized": false,
+            "evidence": [
+              {
+                "source_id": "COMMON_V2.4",
+                "sha256": "01c233239d6d488dd814e3c9fc2a21841913298ef25442a21ab9208c4120452a",
+                "printed_pages": [
+                  20
+                ],
+                "section": "2.9 DataAcceptedResponse",
+                "table": "Table 9"
+              },
+              {
+                "source_id": "COMMON_V2.4",
+                "sha256": "01c233239d6d488dd814e3c9fc2a21841913298ef25442a21ab9208c4120452a",
+                "printed_pages": [
+                  35,
+                  36
+                ],
+                "section": "2.55 SubscribeResponse",
+                "table": "Table 55"
+              },
+              {
+                "source_id": "COMMON_V2.4",
+                "sha256": "01c233239d6d488dd814e3c9fc2a21841913298ef25442a21ab9208c4120452a",
+                "printed_pages": [
+                  38
+                ],
+                "section": "2.61 UnsubscribeResponse",
+                "table": "Table 61"
+              },
+              {
+                "source_id": "COMMON_V2.4",
+                "sha256": "01c233239d6d488dd814e3c9fc2a21841913298ef25442a21ab9208c4120452a",
+                "printed_pages": [
+                  42
+                ],
+                "section": "3.11 ErrorCodeEnumeration",
+                "table": "Table 75"
+              },
+              {
+                "source_id": "VDV301-2_GC_V2.4",
+                "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+                "printed_pages": [
+                  46,
+                  47
+                ],
+                "section": "4.3.2 / 4.4",
+                "table": null
+              },
+              {
+                "source_id": "VDV301-2_GC_V2.4",
+                "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+                "printed_pages": [
+                  54,
+                  55
+                ],
+                "section": "4.3.2 / 4.4",
+                "table": null
+              }
+            ]
+          }
         }
       },
       "allOf": [
@@ -2283,13 +2462,53 @@
             }
           },
           "else": {
-            "properties": {
-              "operations": {
-                "items": {
-                  "not": {
-                    "required": [
-                      "directional_lifecycle_requirements"
+            "if": {
+              "properties": {
+                "service_version": {
+                  "const": "2.4"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "operations": {
+                  "items": {
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "inventory_optionality": {
+                              "const": "explicit_optional"
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "directional_lifecycle_requirements"
+                          ]
+                        },
+                        "else": {
+                          "not": {
+                            "required": [
+                              "directional_lifecycle_requirements"
+                            ]
+                          }
+                        }
+                      }
                     ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "operations": {
+                  "items": {
+                    "not": {
+                      "required": [
+                        "directional_lifecycle_requirements"
+                      ]
+                    }
                   }
                 }
               }
@@ -2412,7 +2631,9 @@
               "candidate_dependency_authority",
               "candidate_inventory_comparison",
               "inventory_visual_evidence",
-              "inventory_optionality_footnote"
+              "inventory_optionality_footnote",
+              "supplemental_source_ids",
+              "v24_context_review"
             ],
             "properties": {
               "inventory_state": {
@@ -2539,33 +2760,30 @@
                 "minItems": 34,
                 "maxItems": 34,
                 "items": {
+                  "required": [
+                    "normative_review"
+                  ],
                   "properties": {
-                    "obligation": {
-                      "const": "UNRESOLVED"
-                    },
                     "review_state": {
-                      "const": "inventory_verified_obligation_pending"
+                      "enum": [
+                        "obligation_verified",
+                        "obligation_reviewed_unresolved"
+                      ]
                     },
                     "automatic_probe_allowed": {
                       "const": false
                     }
-                  },
-                  "not": {
-                    "required": [
-                      "normative_review"
-                    ]
                   }
                 }
+              },
+              "supplemental_source_ids": {
+                "const": [
+                  "VDV301-2_GC_V2.4",
+                  "COMMON_V2.4"
+                ]
               }
             },
             "allOf": [
-              {
-                "not": {
-                  "required": [
-                    "supplemental_source_ids"
-                  ]
-                }
-              },
               {
                 "not": {
                   "required": [
@@ -2595,6 +2813,13 @@
                 "not": {
                   "required": [
                     "candidate_inventory_comparison"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "v24_context_review"
                   ]
                 }
               }
