@@ -45,3 +45,7 @@ Initial five fields optional; no defined replacement for absent UpdateID/UpdateT
 
 ## Gate
 All 34 V2.4 rows reviewed; 33 resolved. Cumulative 194 recorded, 160 reviewed, 150 terminal, 44 unresolved (10 previously reviewed and 34 V2.3 authority gap). Zero automated probes, no new XSD or XML instance tests, no manufacturer release. Added six negative controls, 109 expected. Full schema and handoff gates pending. No ai-mem update before terminal closure.
+
+## Substantive gate closure
+
+Exact substantive HEAD `029a4a29b2eeb84b5164bd65b0ee673f1017466d`; schema run 46899866508, handoff 46899866631, both SUCCESS. Independently downloaded artifact 15611913736, 96587 bytes, SHA256 `62f5721636c651d0b6b9cff84c251a5b4cab67f10afabb278edca606b0bf5873` matches GitHub digest; CRC PASS. All 26 CSV checks and corresponding status files exit zero. Operation obligation log: 6556 OK assertions including 109 rejected negative controls. Historical findings unchanged. Terminal closure commit records these verified results; final gates and final artifact verification are separate outstanding checks. No ai-mem publication before final gates. Next: DMS pilot closure review, not manufacturer release.
