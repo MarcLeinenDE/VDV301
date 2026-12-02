@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import io
+from itertools import product
 import json
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -47,7 +48,11 @@ def condition_truth(c, facts):
     # Test-only tri-state evaluator. Unknown facts cannot trigger manufacturer fault.
     if "fact" in c:
         actual=facts.get(c["fact"])
-        return None if actual is None else actual==c["equals"]
+        expected=c["equals"]
+        # Do not let Python bool/int equality turn malformed evidence into confirmation.
+        if actual is None or type(actual) is not type(expected):
+            return None
+        return actual==expected
     if "not" in c:
         result=condition_truth(c["not"],facts)
         return None if result is None else not result
@@ -686,6 +691,76 @@ def validate(m, schema):
     require(sdk["source_documents"]["service_operation_obligations"]==MATRIX,"SDK manifest matrix pointer")
     require(sdk["operation_model"]["obligation_pilot_counts"]==m["counts"],"SDK pilot counts")
 
+
+def test_condition_matrix(m):
+    """Test-only independent Boolean completion oracle for current distinct Boolean leaves."""
+    def leaves(expr):
+        if "fact" in expr:
+            return [expr]
+        if "not" in expr:
+            return leaves(expr["not"])
+        return [leaf for child in expr.get("all",expr.get("any",[])) for leaf in leaves(child)]
+
+    def boolean_value(expr, complete):
+        if "fact" in expr:
+            return complete[expr["fact"]]==expr["equals"]
+        if "not" in expr:
+            return not boolean_value(expr["not"],complete)
+        if "all" in expr:
+            return all(boolean_value(child,complete) for child in expr["all"])
+        return any(boolean_value(child,complete) for child in expr["any"])
+
+    expressions=[]
+    for profile in m["profiles"]:
+        for row in profile["operations"]:
+            name=profile["service_version"]+"/"+row["operation"]
+            if row["condition"] is not None:
+                expressions.append((name+"/support",row["condition"]))
+            for duty in row.get("directional_lifecycle_requirements",[]):
+                expressions.append((name+"/"+duty["role"]+"/"+duty["requirement"],duty["condition"]))
+
+    support_count=sum(row["condition"] is not None for profile in m["profiles"] for row in profile["operations"])
+    duty_count=len(expressions)-support_count
+    require(support_count==125 and duty_count==29,"DMS exact condition review coverage: 125 support, 29 directional")
+    partial_cases=null_cases=invalid_cases=0
+    for name,expr in expressions:
+        terms=leaves(expr)
+        keys=[term["fact"] for term in terms]
+        require(len(keys)==len(set(keys)) and all(type(term["equals"]) is bool for term in terms),
+                name+" current Boolean distinct-leaf oracle applicable")
+        for values in product((None,False,True),repeat=len(keys)):
+            partial={key:value for key,value in zip(keys,values) if value is not None}
+            missing=[key for key,value in zip(keys,values) if value is None]
+            completions={boolean_value(expr,{**partial,**dict(zip(missing,fill))})
+                         for fill in product((False,True),repeat=len(missing))}
+            expected=next(iter(completions)) if len(completions)==1 else None
+            if condition_truth(expr,partial) is not expected:
+                raise ValueError(name+" partial Boolean condition mismatch: "+repr(partial))
+            partial_cases+=1
+            if condition_truth(expr,dict(zip(keys,values))) is not expected:
+                raise ValueError(name+" explicit null condition mismatch")
+            null_cases+=1
+            for key in missing:
+                for invalid in (0,1,"true","false"):
+                    if condition_truth(expr,{**partial,key:invalid}) is not expected:
+                        raise ValueError(name+" malformed evidence changed decision: "+key)
+                    invalid_cases+=1
+        require(True,name+" complete tri-state combinations and malformed evidence checked")
+
+    # The schema permits integer and string comparisons; a negation must not
+    # transform ill-typed or absent evidence into a confirmed fact.
+    require(condition_truth({"fact":"test","equals":1},{"test":True}) is None,
+            "test-only typed comparison rejects Boolean as integer evidence")
+    require(condition_truth({"fact":"test","equals":"true"},{"test":True}) is None,
+            "test-only typed comparison rejects Boolean as string evidence")
+    require(condition_truth({"not":{"fact":"test","equals":True}},{"test":0}) is None,
+            "test-only negation preserves malformed evidence as unknown")
+    require(condition_truth({"not":{"fact":"test","equals":True}},{"test":False}) is True,
+            "test-only negation of explicit false is true")
+    require((partial_cases,null_cases,invalid_cases)==(1392,1392,4100),
+            "DMS exhaustive coverage: 1392 partial, 1392 explicit-null, 4100 malformed evidence cases")
+    print("PASSED: DMS condition closure review; 154 expressions; 6884 evaluated evidence combinations, test-only")
+
 def main():
     m=load(MATRIX)
     s=load(SCHEMA)
@@ -878,6 +953,7 @@ def main():
             require(condition_truth(c,{keys[0]:True}) is None,o["operation"]+" partial conjunction cannot trigger")
         if "any" in c:
             require(condition_truth(c,{keys[0]:True}) is True,o["operation"]+" a confirmed same-provider peer suffices")
+    test_condition_matrix(m)
     print("PASSED: independent DMS V2.4 published candidate inventory; 194 operations, 160 normatively reviewed, 150 terminal, 44 unresolved, zero automated probes; 109 negative controls")
     return 0
 
