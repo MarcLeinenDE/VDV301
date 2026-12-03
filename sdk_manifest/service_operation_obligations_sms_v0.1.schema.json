@@ -79,7 +79,8 @@
           "supplemental_source_ids",
           "inventory_state",
           "service_presence",
-          "operations"
+          "operations",
+          "normative_scope_review"
         ],
         "properties": {
           "profile_id": {
@@ -242,7 +243,8 @@
                 "unsupported_response",
                 "probe_policy",
                 "automatic_probe_allowed",
-                "review_state"
+                "review_state",
+                "normative_review"
               ],
               "properties": {
                 "operation": {
@@ -593,13 +595,110 @@
                   ]
                 },
                 "obligation": {
-                  "const": "UNRESOLVED"
+                  "const": "CONDITIONAL"
                 },
                 "condition": {
-                  "const": null
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "fact",
+                        "equals"
+                      ],
+                      "properties": {
+                        "fact": {
+                          "type": "string",
+                          "pattern": "^same_provider\\.same_profile\\.confirmed_support\\.(Get|Subscribe|Unsubscribe)(DeviceStatus|ServiceStatus)$"
+                        },
+                        "equals": {
+                          "const": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "any"
+                      ],
+                      "properties": {
+                        "any": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "fact",
+                              "equals"
+                            ],
+                            "properties": {
+                              "fact": {
+                                "type": "string",
+                                "pattern": "^same_provider\\.same_profile\\.confirmed_support\\.(Get|Subscribe|Unsubscribe)(DeviceStatus|ServiceStatus)$"
+                              },
+                              "equals": {
+                                "const": true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
                 },
                 "obligation_evidence": {
-                  "const": []
+                  "const": [
+                    {
+                      "source_id": "SMS_V2.2",
+                      "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+                      "printed_pages": [
+                        9
+                      ],
+                      "section": "2.1 Operationen SystemMonitoringService",
+                      "table": "Tabelle 1"
+                    },
+                    {
+                      "source_id": "SMS_V2.2",
+                      "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+                      "printed_pages": [
+                        7
+                      ],
+                      "section": "1.1 Aufgaben des Dienstes und die Nutzung",
+                      "table": null
+                    },
+                    {
+                      "source_id": "SMS_V2.2",
+                      "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+                      "printed_pages": [
+                        8
+                      ],
+                      "section": "1.1 Tasks of the Service and its Usage",
+                      "table": null
+                    },
+                    {
+                      "source_id": "VDV301-2_GC_V2.2",
+                      "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+                      "printed_pages": [
+                        40
+                      ],
+                      "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe",
+                      "table": null
+                    },
+                    {
+                      "source_id": "VDV301-2_GC_V2.2",
+                      "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+                      "printed_pages": [
+                        48,
+                        49
+                      ],
+                      "section": "4.1.3 Conventions for Get/Subscribe/Unsubscribe",
+                      "table": null
+                    }
+                  ]
                 },
                 "unsupported_response": {
                   "const": null
@@ -614,13 +713,195 @@
                   "const": false
                 },
                 "review_state": {
-                  "const": "inventory_verified_obligation_pending"
+                  "const": "obligation_verified"
+                },
+                "normative_review": {
+                  "oneOf": [
+                    {
+                      "const": {
+                        "provider_support_assessment": "explicit_same_family_peer_convention",
+                        "reason": "Either confirmed same-family Subscribe or Unsubscribe requires Get under both language tracks.",
+                        "independent_baseline": "UNRESOLVED",
+                        "client_invocation_duty_established": false,
+                        "condition_false_or_unknown_fault_allowed": false
+                      }
+                    },
+                    {
+                      "const": {
+                        "provider_support_assessment": "explicit_same_family_peer_convention",
+                        "reason": "Confirmed opposite subscription operation requires this operation under both language tracks. Get alone establishes a group disjunction, not an individual trigger.",
+                        "independent_baseline": "UNRESOLVED",
+                        "client_invocation_duty_established": false,
+                        "condition_false_or_unknown_fault_allowed": false
+                      }
+                    }
+                  ]
                 }
               }
             },
             "minItems": 6,
             "uniqueItems": true,
             "maxItems": 6
+          },
+          "normative_scope_review": {
+            "const": {
+              "provider_scope": "installed_same_provider_exact_sms_v2.2_profile",
+              "independent_family_baseline": "UNRESOLVED",
+              "purpose_review": "System aggregate device and service information is the documented service purpose; absence of all support is not thereby compliant. No unconditional individual endpoint minimum is established by purpose or unmarked inventory alone.",
+              "minimum_deployment": "UNRESOLVED",
+              "group_support_rules": [
+                {
+                  "data_family": "DeviceStatus",
+                  "trigger": {
+                    "fact": "same_provider.same_profile.confirmed_support.GetDeviceStatus",
+                    "equals": true
+                  },
+                  "required_any": {
+                    "any": [
+                      {
+                        "fact": "same_provider.same_profile.confirmed_support.SubscribeDeviceStatus",
+                        "equals": true
+                      },
+                      {
+                        "fact": "same_provider.same_profile.confirmed_support.UnsubscribeDeviceStatus",
+                        "equals": true
+                      }
+                    ]
+                  },
+                  "individual_get_only_trigger_established": false,
+                  "evidence": [
+                    {
+                      "source_id": "VDV301-2_GC_V2.2",
+                      "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+                      "printed_pages": [
+                        40
+                      ],
+                      "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe",
+                      "table": null
+                    },
+                    {
+                      "source_id": "VDV301-2_GC_V2.2",
+                      "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+                      "printed_pages": [
+                        48,
+                        49
+                      ],
+                      "section": "4.1.3 Conventions for Get/Subscribe/Unsubscribe",
+                      "table": null
+                    },
+                    {
+                      "source_id": "SMS_V2.2",
+                      "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+                      "printed_pages": [
+                        9
+                      ],
+                      "section": "2.1 Operationen SystemMonitoringService",
+                      "table": "Tabelle 1"
+                    }
+                  ]
+                },
+                {
+                  "data_family": "ServiceStatus",
+                  "trigger": {
+                    "fact": "same_provider.same_profile.confirmed_support.GetServiceStatus",
+                    "equals": true
+                  },
+                  "required_any": {
+                    "any": [
+                      {
+                        "fact": "same_provider.same_profile.confirmed_support.SubscribeServiceStatus",
+                        "equals": true
+                      },
+                      {
+                        "fact": "same_provider.same_profile.confirmed_support.UnsubscribeServiceStatus",
+                        "equals": true
+                      }
+                    ]
+                  },
+                  "individual_get_only_trigger_established": false,
+                  "evidence": [
+                    {
+                      "source_id": "VDV301-2_GC_V2.2",
+                      "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+                      "printed_pages": [
+                        40
+                      ],
+                      "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe",
+                      "table": null
+                    },
+                    {
+                      "source_id": "VDV301-2_GC_V2.2",
+                      "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+                      "printed_pages": [
+                        48,
+                        49
+                      ],
+                      "section": "4.1.3 Conventions for Get/Subscribe/Unsubscribe",
+                      "table": null
+                    },
+                    {
+                      "source_id": "SMS_V2.2",
+                      "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+                      "printed_pages": [
+                        9
+                      ],
+                      "section": "2.1 Operationen SystemMonitoringService",
+                      "table": "Tabelle 1"
+                    }
+                  ]
+                }
+              ],
+              "condition_evidence_must_be_independent": true,
+              "false_or_unknown_condition_fault_allowed": false,
+              "evidence": [
+                {
+                  "source_id": "SMS_V2.2",
+                  "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+                  "printed_pages": [
+                    9
+                  ],
+                  "section": "2.1 Operationen SystemMonitoringService",
+                  "table": "Tabelle 1"
+                },
+                {
+                  "source_id": "SMS_V2.2",
+                  "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+                  "printed_pages": [
+                    7
+                  ],
+                  "section": "1.1 Aufgaben des Dienstes und die Nutzung",
+                  "table": null
+                },
+                {
+                  "source_id": "SMS_V2.2",
+                  "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+                  "printed_pages": [
+                    8
+                  ],
+                  "section": "1.1 Tasks of the Service and its Usage",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_GC_V2.2",
+                  "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+                  "printed_pages": [
+                    40
+                  ],
+                  "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_GC_V2.2",
+                  "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+                  "printed_pages": [
+                    48,
+                    49
+                  ],
+                  "section": "4.1.3 Conventions for Get/Subscribe/Unsubscribe",
+                  "table": null
+                }
+              ]
+            }
           }
         }
       },

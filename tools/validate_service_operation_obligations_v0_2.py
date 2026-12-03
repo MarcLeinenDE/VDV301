@@ -4,6 +4,8 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+from itertools import product
+from validate_service_operation_obligations_v0_1 import condition_truth
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -129,6 +131,18 @@ def verify_sms(sms):
             for loc in callback["evidence"]:
                 validate_locator(loc, {"VDV301-2_GC_V2.2"}, pins)
         require(row["probe_policy"] == ("passive_only" if get else "explicit_opt_in_required"), "conservative probe policy")
+        peer = lambda verb: {"fact":"same_provider.same_profile.confirmed_support."+verb+family,"equals":True}
+        expected_condition = {"any":[peer("Subscribe"),peer("Unsubscribe")]} if get else peer("Unsubscribe" if sub else "Subscribe")
+        require(row["condition"] == expected_condition, "exact asymmetric individual peer trigger "+name)
+        require(row["normative_review"]["reason"] == ("Either confirmed same-family Subscribe or Unsubscribe requires Get under both language tracks." if get else "Confirmed opposite subscription operation requires this operation under both language tracks. Get alone establishes a group disjunction, not an individual trigger."), "explicit Get-only disjunction boundary "+name)
+        for loc in row["obligation_evidence"]:
+            validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
+    scope = p["normative_scope_review"]
+    for rule in scope["group_support_rules"]:
+        for loc in rule["evidence"]:
+            validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
+    for loc in scope["evidence"]:
+        validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
     require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
 
 def verify_catalog(cat, dms, sms):
@@ -167,10 +181,53 @@ def verify_pointers(cat, dms):
     require(sdk["source_documents"]["dms_pilot_operation_obligations"] == DMS, "SDK DMS module pointer")
     require(sdk["operation_model"]["obligation_catalog_counts"] == cat["counts"] and sdk["operation_model"]["obligation_pilot_counts"] == dms["counts"], "SDK scoped and aggregate counts")
 
+
+def test_sms_conditions(sms):
+    """Test only: independently enumerate abstract Boolean evidence, not provider evidence ingestion."""
+    partial = nulls = malformed = nonmatching = groups = 0
+    p = sms["profiles"][0]
+    for row in p["operations"]:
+        expr = row["condition"]
+        leaves = expr["any"] if "any" in expr else [expr]
+        keys = [x["fact"] for x in leaves]
+        for values in product((None,False,True),repeat=len(keys)):
+            expected = True if True in values else None if None in values else False
+            facts = {key:value for key,value in zip(keys,values) if value is not None}
+            require(condition_truth(expr,facts) is expected, "partial SMS peer condition")
+            partial += 1
+            require(condition_truth(expr,dict(zip(keys,values))) is expected, "null SMS peer condition")
+            nulls += 1
+            for key,value in zip(keys,values):
+                if value is None:
+                    for invalid in (0,1,"true","false"):
+                        require(condition_truth(expr,{**facts,key:invalid}) is expected, "invalid type cannot trigger")
+                        malformed += 1
+        for wrong in ("other_provider.same_profile.confirmed_support.",
+                      "same_provider.other_profile.confirmed_support.",
+                      "same_provider.other_service.confirmed_support.",
+                      "same_provider.same_profile.inferred_support."):
+            require(condition_truth(expr,{wrong+key.rsplit(".",1)[-1]:True for key in keys}) is None, "nonmatching abstract scope cannot trigger")
+            nonmatching += 1
+        if row["operation_kind"] != "query":
+            require(condition_truth(expr,{"same_provider.same_profile.confirmed_support.Get"+row["data_family"]:True}) is None, "Get-only does not prove individual duty")
+    for rule in p["normative_scope_review"]["group_support_rules"]:
+        trigger,expr = rule["trigger"],rule["required_any"]
+        for g,a,b in product((None,False,True),repeat=3):
+            values = [g,a,b]
+            keys = [trigger["fact"]]+[x["fact"] for x in expr["any"]]
+            facts = {key:value for key,value in zip(keys,values) if value is not None}
+            want = True if a is True or b is True else False if a is False and b is False else None
+            require(condition_truth(trigger,facts) is g and condition_truth(expr,facts) is want, "Get disjunctive family rule")
+            groups += 1
+    require((partial,nulls,malformed,nonmatching,groups)==(30,30,64,24,54), "exact SMS condition coverage")
+    print("PASSED: SMS conditions 30 partial / 30 null / 64 malformed / 24 wrong-key / 54 group combinations; 4 Get-only individual nontrigger checks; test-only")
+
+
 def main():
     cat,dms,sms = load(CATALOG),load(DMS),load(SMS)
     verify_catalog(cat,dms,sms)
     verify_pointers(cat,dms)
+    test_sms_conditions(sms)
     controls = [
         ("unknown service", lambda a,m: a["modules"][1].update(service="UnknownService")),
         ("duplicate module", lambda a,m: a["modules"].append(copy.deepcopy(a["modules"][0]))),
@@ -187,11 +244,18 @@ def main():
         ("invented qualified Subscribe root", lambda a,m: m["profiles"][0]["operations"][1]["request_schema_ref"].update(root="SystemMonitoringService.SubscribeDeviceStatusRequest")),
         ("swapped response family", lambda a,m: m["profiles"][0]["operations"][0].update(immediate_response_schema_ref=copy.deepcopy(m["profiles"][0]["operations"][3]["immediate_response_schema_ref"]))),
         ("wrong HTTP method", lambda a,m: m["profiles"][0]["operations"][1].update(transport_method="GET")),
-        ("premature duty", lambda a,m: m["profiles"][0]["operations"][0].update(obligation="MANDATORY")),
+        ("unproven unconditional duty", lambda a,m: m["profiles"][0]["operations"][0].update(obligation="MANDATORY")),
         ("inferred callback XML ACK", lambda a,m: m["profiles"][0]["operations"][1]["callback_context"].update(xml_ack_requirement="MANDATORY")),
         ("invented callback root", lambda a,m: m["profiles"][0]["operations"][1]["callback_context"].update(payload_schema_ref={"filename":CX,"root":"DataAcceptedResponse","type":"DataAcceptedResponseStructure"})),
         ("unsafe probe", lambda a,m: m["profiles"][0]["operations"][1].update(automatic_probe_allowed=True)),
         ("incorrect generic compositor", lambda a,m: m["profiles"][0]["operations"][2]["response_context"].update(compositor="choice")),
+        ("Get alone individual trigger", lambda a,m: m["profiles"][0]["operations"][1].update(condition={"fact":"same_provider.same_profile.confirmed_support.GetDeviceStatus","equals":True})),
+        ("cross-family peer", lambda a,m: m["profiles"][0]["operations"][0]["condition"]["any"][0].update(fact="same_provider.same_profile.confirmed_support.SubscribeServiceStatus")),
+        ("self peer", lambda a,m: m["profiles"][0]["operations"][1]["condition"].update(fact="same_provider.same_profile.confirmed_support.SubscribeDeviceStatus")),
+        ("wrong evidence scope", lambda a,m: m["profiles"][0]["operations"][2]["condition"].update(fact="other_provider.same_profile.confirmed_support.SubscribeDeviceStatus")),
+        ("invented group conjunction", lambda a,m: m["profiles"][0]["normative_scope_review"]["group_support_rules"][0].update(required_any={"all":[]})),
+        ("waived independent baseline", lambda a,m: m["profiles"][0]["normative_scope_review"].update(independent_family_baseline="OPTIONAL")),
+        ("unproven callback HTTP ACK", lambda a,m: m["profiles"][0]["operations"][1]["callback_context"].update(http_ack_requirement="MANDATORY")),
     ]
     for name, mutate in controls:
         a,m = copy.deepcopy(cat),copy.deepcopy(sms)
@@ -202,7 +266,7 @@ def main():
             print("OK  negative control rejected: "+name)
         else:
             raise ValueError("negative control accepted: "+name)
-    print("PASSED: canonical catalog v0.2; 7 profiles / 200 operations / 160 reviewed / 150 terminal / 50 unresolved; 6 SMS inventory-only rows; 20 negative controls; no probes")
+    print("PASSED: canonical catalog v0.2; 7 profiles / 200 operations / 166 reviewed / 156 terminal / 44 unresolved; 6 SMS conditional rows; 27 negative controls; no probes")
     return 0
 
 if __name__ == "__main__":

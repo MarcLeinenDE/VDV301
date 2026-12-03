@@ -1,0 +1,26 @@
+# Phase C — SMS V2.2 normative support review
+
+Date 2026-12-03. PHASE-C-SMS-V22-OBLIGATION-15. Parent 38a41a66589b650b5127d2790b4a264adfa09fe6, final schema 47078529320 and handoff 47078529292 SUCCESS. Locally verified final archive 15704757675, 99050 bytes, SHA256 336f7f5745d5855704b33accd3022f11084ed58a0d53a7b6f1b05189c3d0d5f8, CRC PASS, 27 CSV and status exits 0, DMS 6870 OK/109 controls/6884 combinations, catalog 20 rejected controls. ai-mem PR #657 merged 5b58d4639ca10a9d829b848967c41cc8a84646c3, F-20261203-325 readback verified; cleanup #659.
+
+## Fresh original body reinspection
+
+Independently rehashed local archives, CRC and relevant PNGs verified, PNG decode checked; visually reopened SMS p7/p8 (archives 15702674237 / 15686880038), pp9–11 (EV-146 archive 9987318510, exact PNG hashes in preparation report), GC p40 and pp48–49 (15686278354 SHA256 9ef7bd2802feadebbe0235e778e440162e4fb231b04b81545b28ebfb008ee126, manifest pin 96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051). No fresh local raw PDF bytes; existing pinned-render verification remains authority. Original SMS §1.1 p7 and p8 service purpose aggregate devices/services, queries all available DMS providers; German generally only one, English only one, not minimum. Table1 p9 six operations unmarked; pp10–11 structures confirm two data families, literal incorrect SystemStatus headings not executable aliases. No unconditional per-operation marker. No DMS duty or device presence inherited.
+
+## Precise interpretation of GC §4.1.3
+
+German p40 Get sentence uses Subscribe- bzw. Unsubscribe-Operation; English p48 expressly uses and/or. Subscribe sentence (DE p40, EN p49) identifies both Unsubscribe and Get for same data; Unsubscribe sentence identifies both Subscribe and Get. On fresh scrutiny the prior SMS GC review's blanket reciprocal Get->both wording is too strong as a literal individual obligation. Preserve that historical report; this review narrows the sufficient individual triggers. For known Get, preserve at-least-one Subscribe/Unsubscribe group expectation as explicit disjunction; no choice of one individual endpoint from Get alone. Once either subscription operation is independently confirmed, the other plus Get are required by the explicit sentences. Neither derived obligation nor XML declaration counts as confirmed support. This is a conservative audit interpretation, not a normative amendment or waiver. Revisit older DMS Get-only interpretations independently per exact release/language before further service expansion, without editing existing 194-row baseline here. Do not silently propagate this interpretation to unreviewed versions.
+
+| Operation | Classification | Sufficient individual support evidence (same provider and exact SMS V2.2 profile) |
+| --- | --- | --- |
+| GetDeviceStatus | CONDITIONAL | SubscribeDeviceStatus OR UnsubscribeDeviceStatus |
+| SubscribeDeviceStatus | CONDITIONAL | UnsubscribeDeviceStatus |
+| UnsubscribeDeviceStatus | CONDITIONAL | SubscribeDeviceStatus |
+| GetServiceStatus | CONDITIONAL | SubscribeServiceStatus OR UnsubscribeServiceStatus |
+| SubscribeServiceStatus | CONDITIONAL | UnsubscribeServiceStatus |
+| UnsubscribeServiceStatus | CONDITIONAL | SubscribeServiceStatus |
+
+Each family separately has Get -> at least one of Subscribe/Unsubscribe; preserve this group rule in structured form. Family support baseline remains unresolved: service purpose is not proof of unconditional individual endpoint duty, nor is no supported operation automatically compliant. Service minimum remains unresolved. Six conditional states represent resolved sufficient individual triggers only, not closure of those independent questions. No forced client invocation; no inference from DMS data family or another service/provider/version. Scope must be established by independent evidence before evaluator; abstract fact-key tests do not implement actual context binding. False or unknown condition cannot yield manufacturer fault. No universal unsupported encoding, no callback XML/HTTP ACK or payload root invented; callback and heartbeat boundaries from prior independent Common/GC review unchanged.
+
+## Implementation and gates
+
+SMS module/schema and catalog/schema amended only for this exact review, preserving DMS module and schema bytes and 109 controls. Separate catalog validator retains 20 prior negative controls (unconditional duty label clarified) and adds seven: Get-only individual trigger, cross-family, self, wrong scope, incorrect group conjunction, waived baseline, invented HTTP ACK. Test-only tri-state evaluator reused, expected 30 partial/30 null/64 malformed/24 wrong-key/54 group combinations, four Get-only nontrigger checks. No executable matcher, XML instance additions, network invocation, or XSD changes. Counts derived: seven profiles, 200 rows, 166 normatively reviewed, 156 terminal individual classifications, 44 unresolved DMS rows; separately unresolved SMS deployment, initial family baseline and callback binding. Historical 192/192 unchanged. Full 27-check gate and depth-2 handoff pending, then state-only terminal closure and final gates. Review DMS wording mismatch as next maintenance block rather than assume earlier rule correct. No manufacturer release or automatic probes.
