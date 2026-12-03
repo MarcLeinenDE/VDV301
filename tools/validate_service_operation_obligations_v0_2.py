@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Phase C catalog and independent SMS inventory gate. No runtime verdict or invocation."""
+from __future__ import annotations
+import copy
+import hashlib
+import json
+from pathlib import Path
+import xml.etree.ElementTree as ET
+from jsonschema import Draft202012Validator
+from jsonschema.exceptions import ValidationError
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG, CAT_SCHEMA = "sdk_manifest/service_operation_obligations_v0.2.json", "sdk_manifest/service_operation_obligations_v0.2.schema.json"
+DMS, DMS_SCHEMA = "sdk_manifest/service_operation_obligations_v0.1.json", "sdk_manifest/service_operation_obligations_v0.1.schema.json"
+SMS, SMS_SCHEMA = "sdk_manifest/service_operation_obligations_sms_v0.1.json", "sdk_manifest/service_operation_obligations_sms_v0.1.schema.json"
+VALIDATOR = "tools/validate_service_operation_obligations_v0_2.py"
+SX, CX, EX = "IBIS-IP_SystemMonitoringService_V2.2.xsd", "IBIS-IP_common_V2.2.xsd", "IBIS-IP_Enumerations_V2.2.xsd"
+NS = {"xs": "http://www.w3.org/2001/XMLSchema"}
+FAMILIES = ("DeviceStatus", "ServiceStatus")
+VERBS = ("Get", "Subscribe", "Unsubscribe")
+EXPECTED_BLOBS = {"IBIS-IP_SystemMonitoringService_V2.2.xsd":"d8d3011965fcf7c5c15ecd6f0d7e917a3f9e6d3c","IBIS-IP_common_V2.2.xsd":"468fee6d177e7185dbcd5d3f90cfb114e29e01ae","IBIS-IP_Enumerations_V2.2.xsd":"2a23b512379b18e8f122ac1272cef8229fb86283"}
+DMS_BLOBS = {DMS: "0a4afc7e362875a083356388c6dcd812b8383ef9", DMS_SCHEMA: "555dbf6b70ceda9d722a01da198de00a688a871e"}
+DISPATCH = {
+    "DeviceManagementService": (DMS, DMS_SCHEMA, "tools/validate_service_operation_obligations_v0_1.py"),
+    "SystemMonitoringService": (SMS, SMS_SCHEMA, VALIDATOR),
+}
+
+def load(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def git_blob(path):
+    raw = (ROOT / path).read_bytes()
+    return hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+
+def validate_schema(data, path):
+    schema = load(path)
+    Draft202012Validator.check_schema(schema)
+    Draft202012Validator(schema).validate(data)
+
+def validate_locator(loc, allowed, pins):
+    require(loc["source_id"] in allowed, "locator outside exact profile sources")
+    require(loc["sha256"] == pins[loc["source_id"]]["expected_sha256"], "locator pin mismatch")
+
+def rows_counts(profiles):
+    rows = [o for p in profiles for o in p["operations"]]
+    require(all(o["obligation"] in {"MANDATORY","OPTIONAL","CONDITIONAL","NOT_APPLICABLE","UNRESOLVED"} for o in rows), "invalid obligation")
+    return dict(profiles=len(profiles),
+                inventories_verified=sum(p["inventory_state"] in ("inventory_verified","structural_inventory_verified") for p in profiles),
+                operations_recorded=len(rows),
+                obligations_terminal=sum(o["obligation"] != "UNRESOLVED" for o in rows),
+                obligations_unresolved=sum(o["obligation"] == "UNRESOLVED" for o in rows),
+                automatic_probes_allowed=sum(o["automatic_probe_allowed"] for o in rows),
+                obligations_reviewed=sum(o["review_state"] in ("obligation_verified","obligation_reviewed_unresolved") for o in rows))
+
+def global_elements(root):
+    return {e.attrib["name"]: e.attrib["type"] for e in root.findall("xs:element", NS)}
+
+def members(root, typename, compositor):
+    t = root.find(f"xs:complexType[@name='{typename}']", NS)
+    require(t is not None, "missing type " + typename)
+    node = t.find("xs:" + compositor, NS)
+    require(node is not None, "wrong compositor " + typename)
+    return [(e.get("name"), e.get("type"), e.get("minOccurs", "1"), e.get("maxOccurs", "1")) for e in node.findall("xs:element", NS)]
+
+def verify_sms(sms):
+    validate_schema(sms, SMS_SCHEMA)
+    p = sms["profiles"][0]
+    require(p["dependency_closure"] == EXPECTED_BLOBS and p["service_xsd_blob"] == EXPECTED_BLOBS[SX], "SMS exact dependency identities")
+    authority = load("sdk_manifest/root_schema_authority_v0.1.json")["classes"]
+    require(all(name in authority["official"] for name in EXPECTED_BLOBS), "SMS exact official authority")
+    for filename, expected in EXPECTED_BLOBS.items():
+        require(git_blob(filename) == expected, "stored blob mismatch " + filename)
+    roots = {f: ET.parse(ROOT / f).getroot() for f in EXPECTED_BLOBS}
+    require({e.get("schemaLocation") for e in roots[SX].findall("xs:include", NS)} == {CX,EX}, "exact SMS includes")
+    group = roots[SX].find("xs:group[@name='SystemMonitoringServiceGroup']/xs:sequence", NS)
+    require(group is not None, "SMS group missing")
+    group_map = {e.attrib["name"]: e.attrib["type"] for e in group.findall("xs:element", NS)}
+    expected_globals = {"SystemMonitoringService.Get"+f+"Response":"SystemMonitoringService.Get"+f+"ResponseStructure" for f in FAMILIES}
+    require(group_map == expected_globals and global_elements(roots[SX]) == expected_globals, "two exact response-only SMS group/globals")
+    common = global_elements(roots[CX])
+    for verb in ("Subscribe", "Unsubscribe"):
+        for suffix in ("Request","Response"):
+            root = verb+suffix
+            require(common.get(root) == root+"Structure", "generic Common root/type " + root)
+    require(members(roots[CX],"IBIS-IP.string","sequence") == [("Value","xs:string","1","1"),("ErrorCode","ErrorCodeEnumeration","0","1")], "exact operation error wrapper")
+    enum = roots[EX].find("xs:simpleType[@name='ErrorCodeEnumeration']/xs:restriction", NS)
+    require(enum is not None and "OperationNotSupported" in {e.get("value") for e in enum.findall("xs:enumeration", NS)}, "selected enum token exists")
+    for verb in ("Subscribe","Unsubscribe"):
+        require(members(roots[CX],verb+"RequestStructure","sequence") == [("Client-IP-Address","IBIS-IP.string","1","1"),("ReplyPort","IBIS-IP.int","0","1"),("ReplyPath","IBIS-IP.string","0","1")], "exact request fields "+verb)
+    require(members(roots[CX],"SubscribeResponseStructure","sequence") == [("Active","IBIS-IP.boolean","0","1"),("Heartbeat","IBIS-IP.duration","0","1"),("OperationErrorMessage","IBIS-IP.string","0","1")], "exact Subscribe response")
+    require(members(roots[CX],"UnsubscribeResponseStructure","sequence") == [("Active","IBIS-IP.boolean","1","1"),("OperationErrorMessage","IBIS-IP.string","0","1")], "exact Unsubscribe response")
+    pins = {x["source_id"]:x for x in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
+    for loc in p["service_presence"]["evidence"]:
+        validate_locator(loc, {"SMS_V2.2"}, pins)
+    require([loc["printed_pages"] for loc in p["service_presence"]["evidence"]] == [[7],[8]], "bilingual scope pages")
+    expected = [v+f for f in FAMILIES for v in VERBS]
+    require([o["operation"] for o in p["operations"]] == expected, "exact six printed Table 1 operations; no SystemStatus alias")
+    for row in p["operations"]:
+        name = row["operation"]
+        verb = next(v for v in VERBS if name.startswith(v))
+        family = name[len(verb):]
+        get, sub = verb == "Get", verb == "Subscribe"
+        root = "SystemMonitoringService."+name+"Response" if get else verb+"Response"
+        req = None if get else {"filename":CX,"root":verb+"Request","type":verb+"RequestStructure"}
+        resp = {"filename":SX if get else CX,"root":root,"type":root+"Structure"}
+        require(row["data_family"] == family and row["operation_kind"] == ("query" if get else "subscribe" if sub else "unsubscribe"), "exact role/data family "+name)
+        require(row["request_schema_ref"] == req and row["immediate_response_schema_ref"] == resp, "exact request/immediate root binding "+name)
+        require(row["documented_request_type"] == (None if get else req["type"]) and row["documented_response_type"] == resp["type"], "exact documented types "+name)
+        require(row["transport_method"] == ("GET" if get else "POST"), "exact HTTP convention "+name)
+        validate_locator(row["inventory_locator"], {"SMS_V2.2"}, pins)
+        require(row["inventory_locator"]["printed_pages"] == [9] and row["inventory_locator"]["section"] == "2.1 Operationen SystemMonitoringService" and row["inventory_locator"]["table"] == "Tabelle 1", "actual Table1 locator")
+        for loc in row["transport_locators"]:
+            validate_locator(loc, {"VDV301-2_GC_V2.2"}, pins)
+        require([loc["printed_pages"] for loc in row["transport_locators"]] == [[35,36],[44,45]], "transport body evidence")
+        require(row["xsd_structure"] == {"service_group_members":[root] if get else [],"service_global_elements":[root] if get else [],"common_types":[] if get else [req["type"],resp["type"]]}, "exact structural linkage "+name)
+        require(row["response_context"]["compositor"] == ("choice" if get else "sequence"), "exact response compositor "+name)
+        if get:
+            data = "SystemMonitoringService."+name+"ResponseData"
+            require(members(roots[SX],root+"Structure","choice") == [(data,data+"Structure","1","1"),("OperationErrorMessage","IBIS-IP.string","1","1")], "exact Get response choice "+name)
+            value = "DeviceSpecificationWithStateList" if family == "DeviceStatus" else "ServiceIdentificationWithStateList"
+            require(members(roots[SX],data+"Structure","sequence") == [("TimeStamp","IBIS-IP.dateTime","1","1"),(value,value+"Structure","1","1")], "exact aggregate data "+name)
+        callback = row["callback_context"]
+        require((callback is not None) == sub, "callback context only for registration "+name)
+        if callback is not None:
+            for loc in callback["evidence"]:
+                validate_locator(loc, {"VDV301-2_GC_V2.2"}, pins)
+        require(row["probe_policy"] == ("passive_only" if get else "explicit_opt_in_required"), "conservative probe policy")
+    require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
+
+def verify_catalog(cat, dms, sms):
+    validate_schema(cat, CAT_SCHEMA)
+    require(cat["policy"] == dms["policy"], "preserved fail-closed policy")
+    for path, digest in DMS_BLOBS.items():
+        require(git_blob(path) == digest, "DMS baseline bytes unchanged " + path)
+    require(dms["counts"] == rows_counts(dms["profiles"]), "DMS derived counts")
+    verify_sms(sms)
+    data = {"DeviceManagementService":dms,"SystemMonitoringService":sms}
+    require([m["service"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
+    profile_ids = set()
+    all_profiles = []
+    for module in cat["modules"]:
+        service = module["service"]
+        require((module["manifest"],module["schema"],module["validator"]) == DISPATCH[service], "exact dispatch paths")
+        profiles = data[service]["profiles"]
+        require(module["profile_ids"] == [p["profile_id"] for p in profiles], "module profile index exact")
+        for p in profiles:
+            require(p["service"] == service and p["profile_id"] not in profile_ids, "unique service/profile identity")
+            profile_ids.add(p["profile_id"])
+            keys = [(o["operation"],o["interaction_role"]) for o in p["operations"]]
+            require(len(keys) == len(set(keys)), "unique operation and role within exact profile")
+            require(all(o["automatic_probe_allowed"] is False for o in p["operations"]), "no automated probes")
+        all_profiles.extend(profiles)
+    require(cat["counts"] == rows_counts(all_profiles), "aggregate counts from all actual rows")
+
+def verify_pointers(cat, dms):
+    state = load("00_START_HERE/CURRENT_STATE.json")
+    sdk = load("sdk_manifest/manifest_v0.1.json")
+    for x in (state["audit"],state["sdk"]):
+        require(x["service_operation_obligation_manifest"] == CATALOG and x["service_operation_obligation_schema"] == CAT_SCHEMA and x["service_operation_obligation_validator"] == VALIDATOR, "canonical catalog pointer")
+        require(x["service_operation_obligation_counts"] == cat["counts"], "canonical aggregate counts")
+        require(x["dms_pilot_obligation_manifest"] == DMS and x["dms_pilot_obligation_counts"] == dms["counts"], "scoped DMS regression pointer")
+    require(sdk["source_documents"]["service_operation_obligations"] == CATALOG and sdk["source_documents"]["service_operation_obligation_schema"] == CAT_SCHEMA, "SDK canonical catalog pointer")
+    require(sdk["source_documents"]["dms_pilot_operation_obligations"] == DMS, "SDK DMS module pointer")
+    require(sdk["operation_model"]["obligation_catalog_counts"] == cat["counts"] and sdk["operation_model"]["obligation_pilot_counts"] == dms["counts"], "SDK scoped and aggregate counts")
+
+def main():
+    cat,dms,sms = load(CATALOG),load(DMS),load(SMS)
+    verify_catalog(cat,dms,sms)
+    verify_pointers(cat,dms)
+    controls = [
+        ("unknown service", lambda a,m: a["modules"][1].update(service="UnknownService")),
+        ("duplicate module", lambda a,m: a["modules"].append(copy.deepcopy(a["modules"][0]))),
+        ("redirected module", lambda a,m: a["modules"][1].update(manifest=DMS)),
+        ("profile index alias", lambda a,m: a["modules"][1]["profile_ids"].append("xsd:SMS@2.3:official")),
+        ("aggregate drift", lambda a,m: a["counts"].update(operations_recorded=194)),
+        ("unsafe release", lambda a,m: a["policy"].update(manufacturer_release_ready=True)),
+        ("minimum SMS presence", lambda a,m: m["profiles"][0]["service_presence"].update(minimum_instances=1)),
+        ("wrong dependency", lambda a,m: m["profiles"][0]["dependency_closure"].update({CX:"0"*40})),
+        ("wrong PDF pin", lambda a,m: m["profiles"][0]["operations"][0]["inventory_locator"].update(sha256="0"*64)),
+        ("missing operation", lambda a,m: m["profiles"][0]["operations"].pop()),
+        ("SystemStatus alias", lambda a,m: m["profiles"][0]["operations"][3].update(operation="GetSystemStatus")),
+        ("invented Get request", lambda a,m: m["profiles"][0]["operations"][0].update(request_schema_ref={"filename":SX,"root":"GetDeviceStatusRequest","type":"GetDeviceStatusRequestStructure"})),
+        ("invented qualified Subscribe root", lambda a,m: m["profiles"][0]["operations"][1]["request_schema_ref"].update(root="SystemMonitoringService.SubscribeDeviceStatusRequest")),
+        ("swapped response family", lambda a,m: m["profiles"][0]["operations"][0].update(immediate_response_schema_ref=copy.deepcopy(m["profiles"][0]["operations"][3]["immediate_response_schema_ref"]))),
+        ("wrong HTTP method", lambda a,m: m["profiles"][0]["operations"][1].update(transport_method="GET")),
+        ("premature duty", lambda a,m: m["profiles"][0]["operations"][0].update(obligation="MANDATORY")),
+        ("inferred callback XML ACK", lambda a,m: m["profiles"][0]["operations"][1]["callback_context"].update(xml_ack_requirement="MANDATORY")),
+        ("invented callback root", lambda a,m: m["profiles"][0]["operations"][1]["callback_context"].update(payload_schema_ref={"filename":CX,"root":"DataAcceptedResponse","type":"DataAcceptedResponseStructure"})),
+        ("unsafe probe", lambda a,m: m["profiles"][0]["operations"][1].update(automatic_probe_allowed=True)),
+        ("incorrect generic compositor", lambda a,m: m["profiles"][0]["operations"][2]["response_context"].update(compositor="choice")),
+    ]
+    for name, mutate in controls:
+        a,m = copy.deepcopy(cat),copy.deepcopy(sms)
+        mutate(a,m)
+        try:
+            verify_catalog(a,dms,m)
+        except (ValueError, ValidationError):
+            print("OK  negative control rejected: "+name)
+        else:
+            raise ValueError("negative control accepted: "+name)
+    print("PASSED: canonical catalog v0.2; 7 profiles / 200 operations / 160 reviewed / 150 terminal / 50 unresolved; 6 SMS inventory-only rows; 20 negative controls; no probes")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

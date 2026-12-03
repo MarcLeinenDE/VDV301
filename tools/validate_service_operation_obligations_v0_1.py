@@ -686,9 +686,9 @@ def validate(m, schema):
     state=load("00_START_HERE/CURRENT_STATE.json")
     sdk=load("sdk_manifest/manifest_v0.1.json")
     for x in (state["audit"],state["sdk"]):
-        require(x["service_operation_obligation_manifest"]==MATRIX,"CURRENT_STATE matrix pointer")
-        require(x["service_operation_obligation_counts"]==m["counts"],"CURRENT_STATE pilot counts")
-    require(sdk["source_documents"]["service_operation_obligations"]==MATRIX,"SDK manifest matrix pointer")
+        require(x["dms_pilot_obligation_manifest"]==MATRIX,"CURRENT_STATE matrix pointer")
+        require(x["dms_pilot_obligation_counts"]==m["counts"],"CURRENT_STATE pilot counts")
+    require(sdk["source_documents"]["dms_pilot_operation_obligations"]==MATRIX,"SDK manifest matrix pointer")
     require(sdk["operation_model"]["obligation_pilot_counts"]==m["counts"],"SDK pilot counts")
 
 

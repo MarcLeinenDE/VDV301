@@ -1,0 +1,539 @@
+{
+  "manifest_version": "0.1",
+  "kind": "service-operation-obligation-module",
+  "service": "SystemMonitoringService",
+  "counts": {
+    "profiles": 1,
+    "inventories_verified": 1,
+    "operations_recorded": 6,
+    "obligations_terminal": 0,
+    "obligations_unresolved": 6,
+    "automatic_probes_allowed": 0,
+    "obligations_reviewed": 0
+  },
+  "profiles": [
+    {
+      "profile_id": "xsd:SystemMonitoringService@2.2:official",
+      "service": "SystemMonitoringService",
+      "service_version": "2.2",
+      "xsd_authority": "official",
+      "service_xsd": "IBIS-IP_SystemMonitoringService_V2.2.xsd",
+      "service_xsd_blob": "d8d3011965fcf7c5c15ecd6f0d7e917a3f9e6d3c",
+      "dependency_closure": {
+        "IBIS-IP_SystemMonitoringService_V2.2.xsd": "d8d3011965fcf7c5c15ecd6f0d7e917a3f9e6d3c",
+        "IBIS-IP_common_V2.2.xsd": "468fee6d177e7185dbcd5d3f90cfb114e29e01ae",
+        "IBIS-IP_Enumerations_V2.2.xsd": "2a23b512379b18e8f122ac1272cef8229fb86283"
+      },
+      "document_source_ids": [
+        "SMS_V2.2"
+      ],
+      "supplemental_source_ids": [
+        "VDV301-2_GC_V2.2",
+        "COMMON_V2.2"
+      ],
+      "inventory_state": "inventory_verified",
+      "service_presence": {
+        "obligation": "UNRESOLVED",
+        "scope": "ibis_ip_system",
+        "maximum_instances": 1,
+        "minimum_instances": null,
+        "evidence": [
+          {
+            "source_id": "SMS_V2.2",
+            "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+            "printed_pages": [
+              7
+            ],
+            "section": "1.1 Aufgaben des Dienstes und die Nutzung",
+            "table": null
+          },
+          {
+            "source_id": "SMS_V2.2",
+            "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+            "printed_pages": [
+              8
+            ],
+            "section": "1.1 Tasks of the Service and its Usage",
+            "table": null
+          }
+        ]
+      },
+      "operations": [
+        {
+          "operation": "GetDeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "data_family": "DeviceStatus",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "SMS_V2.2",
+            "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+            "printed_pages": [
+              9
+            ],
+            "section": "2.1 Operationen SystemMonitoringService",
+            "table": "Tabelle 1"
+          },
+          "inventory_optionality": "unmarked",
+          "documented_request_type": null,
+          "documented_response_type": "SystemMonitoringService.GetDeviceStatusResponseStructure",
+          "transport_method": "GET",
+          "transport_locators": [
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                35,
+                36
+              ],
+              "section": "4.1.1 Verwendung von HTTP-POST und HTTP-GET",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                44,
+                45
+              ],
+              "section": "4.1.1 Use of HTTP-POST and HTTP-GET",
+              "table": null
+            }
+          ],
+          "request_schema_ref": null,
+          "immediate_response_schema_ref": {
+            "filename": "IBIS-IP_SystemMonitoringService_V2.2.xsd",
+            "root": "SystemMonitoringService.GetDeviceStatusResponse",
+            "type": "SystemMonitoringService.GetDeviceStatusResponseStructure"
+          },
+          "xsd_structure": {
+            "service_group_members": [
+              "SystemMonitoringService.GetDeviceStatusResponse"
+            ],
+            "service_global_elements": [
+              "SystemMonitoringService.GetDeviceStatusResponse"
+            ],
+            "common_types": []
+          },
+          "response_context": {
+            "compositor": "choice",
+            "operation_error_path": "OperationErrorMessage/ErrorCode",
+            "mandatory_value_in_error_wrapper": true,
+            "universal_unsupported_encoding_established": false
+          },
+          "callback_context": null,
+          "obligation": "UNRESOLVED",
+          "condition": null,
+          "obligation_evidence": [],
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeDeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "data_family": "DeviceStatus",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "SMS_V2.2",
+            "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+            "printed_pages": [
+              9
+            ],
+            "section": "2.1 Operationen SystemMonitoringService",
+            "table": "Tabelle 1"
+          },
+          "inventory_optionality": "unmarked",
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "transport_method": "POST",
+          "transport_locators": [
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                35,
+                36
+              ],
+              "section": "4.1.1 Verwendung von HTTP-POST und HTTP-GET",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                44,
+                45
+              ],
+              "section": "4.1.1 Use of HTTP-POST and HTTP-GET",
+              "table": null
+            }
+          ],
+          "request_schema_ref": {
+            "filename": "IBIS-IP_common_V2.2.xsd",
+            "root": "SubscribeRequest",
+            "type": "SubscribeRequestStructure"
+          },
+          "immediate_response_schema_ref": {
+            "filename": "IBIS-IP_common_V2.2.xsd",
+            "root": "SubscribeResponse",
+            "type": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_group_members": [],
+            "service_global_elements": [],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "response_context": {
+            "compositor": "sequence",
+            "operation_error_path": "OperationErrorMessage/ErrorCode",
+            "mandatory_value_in_error_wrapper": true,
+            "universal_unsupported_encoding_established": false
+          },
+          "callback_context": {
+            "state": "documented_notification_unresolved_binding",
+            "payload_schema_ref": null,
+            "http_ack_requirement": "UNRESOLVED",
+            "xml_ack_requirement": "UNRESOLVED",
+            "heartbeat": "optional_nonzero_if_offered",
+            "evidence": [
+              {
+                "source_id": "VDV301-2_GC_V2.2",
+                "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+                "printed_pages": [
+                  40,
+                  41
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe",
+                "table": null
+              }
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "condition": null,
+          "obligation_evidence": [],
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeDeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "data_family": "DeviceStatus",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "SMS_V2.2",
+            "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+            "printed_pages": [
+              9
+            ],
+            "section": "2.1 Operationen SystemMonitoringService",
+            "table": "Tabelle 1"
+          },
+          "inventory_optionality": "unmarked",
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "transport_method": "POST",
+          "transport_locators": [
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                35,
+                36
+              ],
+              "section": "4.1.1 Verwendung von HTTP-POST und HTTP-GET",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                44,
+                45
+              ],
+              "section": "4.1.1 Use of HTTP-POST and HTTP-GET",
+              "table": null
+            }
+          ],
+          "request_schema_ref": {
+            "filename": "IBIS-IP_common_V2.2.xsd",
+            "root": "UnsubscribeRequest",
+            "type": "UnsubscribeRequestStructure"
+          },
+          "immediate_response_schema_ref": {
+            "filename": "IBIS-IP_common_V2.2.xsd",
+            "root": "UnsubscribeResponse",
+            "type": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_group_members": [],
+            "service_global_elements": [],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "response_context": {
+            "compositor": "sequence",
+            "operation_error_path": "OperationErrorMessage/ErrorCode",
+            "mandatory_value_in_error_wrapper": true,
+            "universal_unsupported_encoding_established": false
+          },
+          "callback_context": null,
+          "obligation": "UNRESOLVED",
+          "condition": null,
+          "obligation_evidence": [],
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "GetServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "query",
+          "data_family": "ServiceStatus",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "SMS_V2.2",
+            "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+            "printed_pages": [
+              9
+            ],
+            "section": "2.1 Operationen SystemMonitoringService",
+            "table": "Tabelle 1"
+          },
+          "inventory_optionality": "unmarked",
+          "documented_request_type": null,
+          "documented_response_type": "SystemMonitoringService.GetServiceStatusResponseStructure",
+          "transport_method": "GET",
+          "transport_locators": [
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                35,
+                36
+              ],
+              "section": "4.1.1 Verwendung von HTTP-POST und HTTP-GET",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                44,
+                45
+              ],
+              "section": "4.1.1 Use of HTTP-POST and HTTP-GET",
+              "table": null
+            }
+          ],
+          "request_schema_ref": null,
+          "immediate_response_schema_ref": {
+            "filename": "IBIS-IP_SystemMonitoringService_V2.2.xsd",
+            "root": "SystemMonitoringService.GetServiceStatusResponse",
+            "type": "SystemMonitoringService.GetServiceStatusResponseStructure"
+          },
+          "xsd_structure": {
+            "service_group_members": [
+              "SystemMonitoringService.GetServiceStatusResponse"
+            ],
+            "service_global_elements": [
+              "SystemMonitoringService.GetServiceStatusResponse"
+            ],
+            "common_types": []
+          },
+          "response_context": {
+            "compositor": "choice",
+            "operation_error_path": "OperationErrorMessage/ErrorCode",
+            "mandatory_value_in_error_wrapper": true,
+            "universal_unsupported_encoding_established": false
+          },
+          "callback_context": null,
+          "obligation": "UNRESOLVED",
+          "condition": null,
+          "obligation_evidence": [],
+          "unsupported_response": null,
+          "probe_policy": "passive_only",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "SubscribeServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "subscribe",
+          "data_family": "ServiceStatus",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "SMS_V2.2",
+            "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+            "printed_pages": [
+              9
+            ],
+            "section": "2.1 Operationen SystemMonitoringService",
+            "table": "Tabelle 1"
+          },
+          "inventory_optionality": "unmarked",
+          "documented_request_type": "SubscribeRequestStructure",
+          "documented_response_type": "SubscribeResponseStructure",
+          "transport_method": "POST",
+          "transport_locators": [
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                35,
+                36
+              ],
+              "section": "4.1.1 Verwendung von HTTP-POST und HTTP-GET",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                44,
+                45
+              ],
+              "section": "4.1.1 Use of HTTP-POST and HTTP-GET",
+              "table": null
+            }
+          ],
+          "request_schema_ref": {
+            "filename": "IBIS-IP_common_V2.2.xsd",
+            "root": "SubscribeRequest",
+            "type": "SubscribeRequestStructure"
+          },
+          "immediate_response_schema_ref": {
+            "filename": "IBIS-IP_common_V2.2.xsd",
+            "root": "SubscribeResponse",
+            "type": "SubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_group_members": [],
+            "service_global_elements": [],
+            "common_types": [
+              "SubscribeRequestStructure",
+              "SubscribeResponseStructure"
+            ]
+          },
+          "response_context": {
+            "compositor": "sequence",
+            "operation_error_path": "OperationErrorMessage/ErrorCode",
+            "mandatory_value_in_error_wrapper": true,
+            "universal_unsupported_encoding_established": false
+          },
+          "callback_context": {
+            "state": "documented_notification_unresolved_binding",
+            "payload_schema_ref": null,
+            "http_ack_requirement": "UNRESOLVED",
+            "xml_ack_requirement": "UNRESOLVED",
+            "heartbeat": "optional_nonzero_if_offered",
+            "evidence": [
+              {
+                "source_id": "VDV301-2_GC_V2.2",
+                "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+                "printed_pages": [
+                  40,
+                  41
+                ],
+                "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe",
+                "table": null
+              }
+            ]
+          },
+          "obligation": "UNRESOLVED",
+          "condition": null,
+          "obligation_evidence": [],
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        },
+        {
+          "operation": "UnsubscribeServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operation_kind": "unsubscribe",
+          "data_family": "ServiceStatus",
+          "documented_inventory": "present",
+          "inventory_locator": {
+            "source_id": "SMS_V2.2",
+            "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+            "printed_pages": [
+              9
+            ],
+            "section": "2.1 Operationen SystemMonitoringService",
+            "table": "Tabelle 1"
+          },
+          "inventory_optionality": "unmarked",
+          "documented_request_type": "UnsubscribeRequestStructure",
+          "documented_response_type": "UnsubscribeResponseStructure",
+          "transport_method": "POST",
+          "transport_locators": [
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                35,
+                36
+              ],
+              "section": "4.1.1 Verwendung von HTTP-POST und HTTP-GET",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                44,
+                45
+              ],
+              "section": "4.1.1 Use of HTTP-POST and HTTP-GET",
+              "table": null
+            }
+          ],
+          "request_schema_ref": {
+            "filename": "IBIS-IP_common_V2.2.xsd",
+            "root": "UnsubscribeRequest",
+            "type": "UnsubscribeRequestStructure"
+          },
+          "immediate_response_schema_ref": {
+            "filename": "IBIS-IP_common_V2.2.xsd",
+            "root": "UnsubscribeResponse",
+            "type": "UnsubscribeResponseStructure"
+          },
+          "xsd_structure": {
+            "service_group_members": [],
+            "service_global_elements": [],
+            "common_types": [
+              "UnsubscribeRequestStructure",
+              "UnsubscribeResponseStructure"
+            ]
+          },
+          "response_context": {
+            "compositor": "sequence",
+            "operation_error_path": "OperationErrorMessage/ErrorCode",
+            "mandatory_value_in_error_wrapper": true,
+            "universal_unsupported_encoding_established": false
+          },
+          "callback_context": null,
+          "obligation": "UNRESOLVED",
+          "condition": null,
+          "obligation_evidence": [],
+          "unsupported_response": null,
+          "probe_policy": "explicit_opt_in_required",
+          "automatic_probe_allowed": false,
+          "review_state": "inventory_verified_obligation_pending"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "kind",
+    "service",
+    "counts",
+    "profiles"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "0.1"
+    },
+    "kind": {
+      "const": "service-operation-obligation-module"
+    },
+    "service": {
+      "const": "SystemMonitoringService"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profiles",
+        "inventories_verified",
+        "operations_recorded",
+        "obligations_terminal",
+        "obligations_unresolved",
+        "automatic_probes_allowed",
+        "obligations_reviewed"
+      ],
+      "properties": {
+        "profiles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inventories_verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operations_recorded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligations_terminal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligations_unresolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "automatic_probes_allowed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligations_reviewed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile_id",
+          "service",
+          "service_version",
+          "xsd_authority",
+          "service_xsd",
+          "service_xsd_blob",
+          "dependency_closure",
+          "document_source_ids",
+          "supplemental_source_ids",
+          "inventory_state",
+          "service_presence",
+          "operations"
+        ],
+        "properties": {
+          "profile_id": {
+            "const": "xsd:SystemMonitoringService@2.2:official"
+          },
+          "service": {
+            "const": "SystemMonitoringService"
+          },
+          "service_version": {
+            "const": "2.2"
+          },
+          "xsd_authority": {
+            "const": "official"
+          },
+          "service_xsd": {
+            "const": "IBIS-IP_SystemMonitoringService_V2.2.xsd"
+          },
+          "service_xsd_blob": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "dependency_closure": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "IBIS-IP_SystemMonitoringService_V2.2.xsd",
+              "IBIS-IP_common_V2.2.xsd",
+              "IBIS-IP_Enumerations_V2.2.xsd"
+            ],
+            "properties": {
+              "IBIS-IP_SystemMonitoringService_V2.2.xsd": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              },
+              "IBIS-IP_common_V2.2.xsd": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              },
+              "IBIS-IP_Enumerations_V2.2.xsd": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              }
+            }
+          },
+          "document_source_ids": {
+            "const": [
+              "SMS_V2.2"
+            ]
+          },
+          "supplemental_source_ids": {
+            "const": [
+              "VDV301-2_GC_V2.2",
+              "COMMON_V2.2"
+            ]
+          },
+          "inventory_state": {
+            "const": "inventory_verified"
+          },
+          "service_presence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "obligation",
+              "scope",
+              "maximum_instances",
+              "minimum_instances",
+              "evidence"
+            ],
+            "properties": {
+              "obligation": {
+                "const": "UNRESOLVED"
+              },
+              "scope": {
+                "const": "ibis_ip_system"
+              },
+              "maximum_instances": {
+                "const": 1
+              },
+              "minimum_instances": {
+                "const": null
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "sha256",
+                    "printed_pages",
+                    "section",
+                    "table"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "printed_pages": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "section": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "table": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "minItems": 2,
+                "uniqueItems": true,
+                "maxItems": 2
+              }
+            }
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "operation",
+                "interaction_role",
+                "operation_kind",
+                "data_family",
+                "documented_inventory",
+                "inventory_locator",
+                "inventory_optionality",
+                "documented_request_type",
+                "documented_response_type",
+                "transport_method",
+                "transport_locators",
+                "request_schema_ref",
+                "immediate_response_schema_ref",
+                "xsd_structure",
+                "response_context",
+                "callback_context",
+                "obligation",
+                "condition",
+                "obligation_evidence",
+                "unsupported_response",
+                "probe_policy",
+                "automatic_probe_allowed",
+                "review_state"
+              ],
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "interaction_role": {
+                  "const": "client_request_provider_immediate_response"
+                },
+                "operation_kind": {
+                  "enum": [
+                    "query",
+                    "subscribe",
+                    "unsubscribe"
+                  ]
+                },
+                "data_family": {
+                  "enum": [
+                    "DeviceStatus",
+                    "ServiceStatus"
+                  ]
+                },
+                "documented_inventory": {
+                  "const": "present"
+                },
+                "inventory_locator": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "sha256",
+                    "printed_pages",
+                    "section",
+                    "table"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "printed_pages": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "section": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "table": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "inventory_optionality": {
+                  "const": "unmarked"
+                },
+                "documented_request_type": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "documented_response_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "transport_method": {
+                  "enum": [
+                    "GET",
+                    "POST"
+                  ]
+                },
+                "transport_locators": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source_id",
+                      "sha256",
+                      "printed_pages",
+                      "section",
+                      "table"
+                    ],
+                    "properties": {
+                      "source_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "printed_pages": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                      },
+                      "section": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "table": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 2,
+                  "uniqueItems": true,
+                  "maxItems": 2
+                },
+                "request_schema_ref": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "filename",
+                        "root",
+                        "type"
+                      ],
+                      "properties": {
+                        "filename": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "root": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "immediate_response_schema_ref": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "filename",
+                    "root",
+                    "type"
+                  ],
+                  "properties": {
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "root": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "xsd_structure": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "service_group_members",
+                    "service_global_elements",
+                    "common_types"
+                  ],
+                  "properties": {
+                    "service_group_members": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    },
+                    "service_global_elements": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    },
+                    "common_types": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    }
+                  }
+                },
+                "response_context": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "compositor",
+                    "operation_error_path",
+                    "mandatory_value_in_error_wrapper",
+                    "universal_unsupported_encoding_established"
+                  ],
+                  "properties": {
+                    "compositor": {
+                      "enum": [
+                        "choice",
+                        "sequence"
+                      ]
+                    },
+                    "operation_error_path": {
+                      "const": "OperationErrorMessage/ErrorCode"
+                    },
+                    "mandatory_value_in_error_wrapper": {
+                      "const": true
+                    },
+                    "universal_unsupported_encoding_established": {
+                      "const": false
+                    }
+                  }
+                },
+                "callback_context": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "state",
+                        "payload_schema_ref",
+                        "http_ack_requirement",
+                        "xml_ack_requirement",
+                        "heartbeat",
+                        "evidence"
+                      ],
+                      "properties": {
+                        "state": {
+                          "const": "documented_notification_unresolved_binding"
+                        },
+                        "payload_schema_ref": {
+                          "const": null
+                        },
+                        "http_ack_requirement": {
+                          "const": "UNRESOLVED"
+                        },
+                        "xml_ack_requirement": {
+                          "const": "UNRESOLVED"
+                        },
+                        "heartbeat": {
+                          "const": "optional_nonzero_if_offered"
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "source_id",
+                              "sha256",
+                              "printed_pages",
+                              "section",
+                              "table"
+                            ],
+                            "properties": {
+                              "source_id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "sha256": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              },
+                              "printed_pages": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                },
+                                "minItems": 1,
+                                "uniqueItems": true
+                              },
+                              "section": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "table": {
+                                "oneOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "minItems": 1,
+                          "uniqueItems": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "obligation": {
+                  "const": "UNRESOLVED"
+                },
+                "condition": {
+                  "const": null
+                },
+                "obligation_evidence": {
+                  "const": []
+                },
+                "unsupported_response": {
+                  "const": null
+                },
+                "probe_policy": {
+                  "enum": [
+                    "passive_only",
+                    "explicit_opt_in_required"
+                  ]
+                },
+                "automatic_probe_allowed": {
+                  "const": false
+                },
+                "review_state": {
+                  "const": "inventory_verified_obligation_pending"
+                }
+              }
+            },
+            "minItems": 6,
+            "uniqueItems": true,
+            "maxItems": 6
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 1
+    }
+  }
+}
