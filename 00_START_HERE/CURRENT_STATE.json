@@ -854,7 +854,7 @@
       "CE-023": "V2.3_scope_confirmed_corrupt_duplicate_NetexMode_table_current_standard_2026-10-06"
     },
     "deep_read_pass_2_status": "frozen_complete",
-    "next_project_phase": "service_operation_capability_matrix_sms_v22_transfer",
+    "next_project_phase": "service_operation_capability_matrix_sms_v22_obligations",
     "common_v2_4_deep_read_report": "docs/pdf_xsd_semantic_audit/deep_read/COMMON_V2.4.md",
     "common_v2_4_source_freeze": "docs/pdf_xsd_semantic_audit/deep_read/COMMON_V2.4_FRESH_2026-09-03.md",
     "common_v2_4_authority": {
@@ -1950,7 +1950,7 @@
     "known_issues_runtime_mapping_not_applicable_count": 114,
     "sdk_audit_completion_roadmap": "docs/pdf_xsd_semantic_audit/SDK_AUDIT_COMPLETION_ROADMAP_2026-09-21.md",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "sms_v22_inventory_transfer_gate_pending",
+    "service_operation_capability_matrix_state": "sms_v22_inventory_transfer_complete",
     "service_operation_capability_matrix_origin": "field_test_frozen_legacy_VDV301_ServiceTool_2026-09-21",
     "service_operation_capability_matrix_rule": "Do not derive manufacturer findings from unsupported operations until exact service-version obligation is normatively resolved as MANDATORY/OPTIONAL/CONDITIONAL/NOT_APPLICABLE; XSD operation inventory alone is insufficient authority for obligation.",
     "service_operation_capability_matrix_pilot": "DeviceManagementService",
@@ -2036,16 +2036,19 @@
       "obligations_reviewed": 160
     },
     "service_operation_obligation_latest_report": "docs/pdf_xsd_semantic_audit/PHASE_C_SMS_V22_SHARED_MODEL_INVENTORY_2026-12-03.md",
-    "service_operation_obligation_latest_gate_run_id": 47032752734,
+    "service_operation_obligation_latest_gate_run_id": 47076558668,
     "service_operation_obligation_latest_gate_evidence": {
-      "head_sha": "d666382a65de15ed976605f4cfd830660a9c13c3",
-      "schema_run_id": 47032752734,
-      "handoff_run_id": 47032752641,
-      "artifact_id": 15683149937,
-      "sha256": "a2f5e5b2fbc38f630e4cb51edba6bcdc224547474855ebb3536d860f4ac3269e",
-      "checks_passed": 26,
+      "head_sha": "2d61c343bb0c8f0cea8a164a24a67915fc0adc32",
+      "schema_run_id": 47076558668,
+      "handoff_run_id": 47076558530,
+      "artifact_id": 15704154301,
+      "sha256": "a380a951ec1ed7e23fb6a163dda69e39ba9f25ed95eec5ee36724b0dbb38bf10",
+      "checks_passed": 27,
       "operation_inventory_assertions": 6870,
-      "negative_controls": 109
+      "negative_controls": 129,
+      "dms_negative_controls": 109,
+      "catalog_negative_controls": 20,
+      "dms_condition_evidence_combinations": 6884
     },
     "dms_pilot_obligation_manifest": "sdk_manifest/service_operation_obligations_v0.1.json",
     "dms_pilot_obligation_counts": {
@@ -2135,7 +2138,7 @@
     "runtime_mapping_not_applicable_count": 114,
     "runtime_mapping_latest_gate_run_id": "46173086777",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "sms_v22_inventory_transfer_gate_pending",
+    "service_operation_capability_matrix_state": "sms_v22_inventory_transfer_complete",
     "diagnostic_goal": "For triggered findings, report PASS/FAIL strictly from the selected XSD, then add verified explanatory context: exact profile, finding classification, source attribution, rationale/disproof, provider expectation, version history, source locators, and clear separation between conformance failure and known VDV artifact issue.",
     "runtime_mapping_phase_a_closure_report": "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_PHASE_A_CLOSURE_2026-09-25.md",
     "source_locator_manifest": "audit_registry/finding_source_locators_v0.1.json",
@@ -2184,7 +2187,7 @@
       "automatic_probes_allowed": 0,
       "obligations_reviewed": 160
     },
-    "service_operation_obligation_latest_gate_run_id": 47032752734,
+    "service_operation_obligation_latest_gate_run_id": 47076558668,
     "dms_pilot_obligation_manifest": "sdk_manifest/service_operation_obligations_v0.1.json",
     "dms_pilot_obligation_counts": {
       "profiles": 6,
@@ -2197,7 +2200,7 @@
     }
   },
   "next_actions": [
-    "PHASE-C-SMS-V22-TRANSFER-14: verify exact HEAD full schema and depth-2 handoff gates, independently download/hash/CRC result artifact, all 27 checks/status files, preserved DMS 6870 OK /109 negative controls/6884 evidence combinations and new catalog 20 rejected mutation controls. If any failure, repair without weakening assertions. Verify DMS manifest/schema unchanged and only its three pointer assertions redirected to scoped module fields. Close inventory transfer only by allowed CURRENT_STATE and SDK summary commit, verify final gates/artifact, then reviewed ai-mem milestone. Next independent SMS normative obligation review (6 rows currently pending; minimum SMS deployment and callback XML ACK not established); distinguish installed provider duties from system presence and same-family conditions. No XSD edits, automatic/live probes or manufacturer release."
+    "Verify final full schema and depth-2 handoff gates and independently verify final result archive on the exact SMS V2.2 inventory transfer closure HEAD (27 checks, DMS 6870 OK /109 negative controls/6884 evidence combinations, catalog 20 rejected mutation controls); publish reviewed ai-mem milestone. Then begin independent normative SMS V2.2 obligation review of six operations. Use pinned SMS/GC/Common original-source reports; distinguish installed provider duties from system deployment, same-family support conditions, callback binding/ACK unknown and optional heartbeat. Preserve exact DMS module and schema bytes, 44 DMS unresolved, one canonical catalog, fail-closed safety. No XSD edits, automatic/live probes or manufacturer release; full and final gates."
   ],
   "source_locator_progress": {
     "locator_entry_count": 192,
@@ -2275,41 +2278,12 @@
       "docs/pdf_xsd_semantic_audit/validation_backlog.md",
       "docs/superbranch_status.md"
     ],
-    "work_cycle_state": "gate_pending",
-    "pending_gate": true,
-    "latest_completed_full_gate_run_id": 47032752734,
+    "work_cycle_state": "terminal_clean",
+    "pending_gate": false,
+    "latest_completed_full_gate_run_id": 47076558668,
     "latest_completed_full_gate_status": "success",
-    "latest_handoff_check_before_finalization_run_id": 47032752641,
-    "resume_instruction": "PHASE-C-SMS-V22-TRANSFER-14: verify exact HEAD full schema and depth-2 handoff gates, independently download/hash/CRC result artifact, all 27 checks/status files, preserved DMS 6870 OK /109 negative controls/6884 evidence combinations and new catalog 20 rejected mutation controls. If any failure, repair without weakening assertions. Verify DMS manifest/schema unchanged and only its three pointer assertions redirected to scoped module fields. Close inventory transfer only by allowed CURRENT_STATE and SDK summary commit, verify final gates/artifact, then reviewed ai-mem milestone. Next independent SMS normative obligation review (6 rows currently pending; minimum SMS deployment and callback XML ACK not established); distinguish installed provider duties from system presence and same-family conditions. No XSD edits, automatic/live probes or manufacturer release.",
-    "active_finding": "PHASE-C-SMS-V22-TRANSFER-14",
-    "pending_block": "SMS V2.2 independent original inventory and shared model transfer",
-    "active_step": "Verified final SMS source render and bilingual scope. Implemented v0.2 canonical modular catalog and independent SMS six-row structural inventory; preserved DMS module and schema bytes, redirected three DMS pointer assertions, added full-gate catalog specialization and 20 mutation controls. All six SMS normative rows remain pending. Full/final gates required.",
-    "next_step": "PHASE-C-SMS-V22-TRANSFER-14: verify exact HEAD full schema and depth-2 handoff gates, independently download/hash/CRC result artifact, all 27 checks/status files, preserved DMS 6870 OK /109 negative controls/6884 evidence combinations and new catalog 20 rejected mutation controls. If any failure, repair without weakening assertions. Verify DMS manifest/schema unchanged and only its three pointer assertions redirected to scoped module fields. Close inventory transfer only by allowed CURRENT_STATE and SDK summary commit, verify final gates/artifact, then reviewed ai-mem milestone. Next independent SMS normative obligation review (6 rows currently pending; minimum SMS deployment and callback XML ACK not established); distinguish installed provider duties from system presence and same-family conditions. No XSD edits, automatic/live probes or manufacturer release.",
-    "recovery_instruction": "PHASE-C-SMS-V22-TRANSFER-14: verify exact HEAD full schema and depth-2 handoff gates, independently download/hash/CRC result artifact, all 27 checks/status files, preserved DMS 6870 OK /109 negative controls/6884 evidence combinations and new catalog 20 rejected mutation controls. If any failure, repair without weakening assertions. Verify DMS manifest/schema unchanged and only its three pointer assertions redirected to scoped module fields. Close inventory transfer only by allowed CURRENT_STATE and SDK summary commit, verify final gates/artifact, then reviewed ai-mem milestone. Next independent SMS normative obligation review (6 rows currently pending; minimum SMS deployment and callback XML ACK not established); distinguish installed provider duties from system presence and same-family conditions. No XSD edits, automatic/live probes or manufacturer release.",
-    "evidence_refs": [
-      "docs/pdf_xsd_semantic_audit/PHASE_C_SMS_V22_TRANSFER_PREPARATION_2026-12-03.md",
-      "tools/pdf_render_request_v0.1.json",
-      "DMS terminal parent a6d65f4147d3fadfd9134f883e9a1946d5dc2b56 / schema 47035396072 SUCCESS / handoff 47035396063 SUCCESS / artifact 15684648336 SHA256 372279db4ebc363fcc7e1bdbab6d2aad11f97aecfdc6091a3fb45e91a99fc045",
-      "ai-mem PR 651 merged / F-20261203-324",
-      "EV-146 run 34026822637 / artifact 9987318510 SHA256 181ff01b16dae43ec2826299e6f14717aef1668d66491b6051ae07661ee607f6",
-      "VDVde/VDV301 tag VDV-301-2.2 tree f283697124750d12189b960b302b399769bad530",
-      "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_SMS_001_2026-11-27.md",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_SMS_V22_COMMON_SOURCE_REVIEW_2026-12-03.md",
-      "SMS render 47036651701 SUCCESS / artifact 15686880038 SHA256 557fd20fe2efe9845a97accfd4ad4d80df4098ff7f8a3eb223ddf1be984a5c55",
-      "Handoff 47036651643 SUCCESS exact HEAD 9b095eb3df733d5bf8796d5ac42bfc490b9879ed",
-      "Common render 46592328474 / artifact 15459876490 SHA256 a2ec6b33a141cb67edb25789d0e8a86c0e4bb3119ad1ae0cc5c3d4ebd01b136a",
-      "GC source pin 96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_SMS_V22_GC_SOURCE_REVIEW_2026-12-03.md",
-      "GC render 47037406140 SUCCESS / job 144016954235 / artifact 15686278354 SHA256 9ef7bd2802feadebbe0235e778e440162e4fb231b04b81545b28ebfb008ee126",
-      "Handoff 47037406331 SUCCESS exact parent 7605a8a5b043197896efbc563d9ec4f93560ca42",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_SMS_V22_SHARED_MODEL_INVENTORY_2026-12-03.md",
-      "sdk_manifest/service_operation_obligations_v0.2.json",
-      "sdk_manifest/service_operation_obligations_v0.2.schema.json",
-      "sdk_manifest/service_operation_obligations_sms_v0.1.json",
-      "sdk_manifest/service_operation_obligations_sms_v0.1.schema.json",
-      "tools/validate_service_operation_obligations_v0_2.py",
-      "SMS final render 47074154750 / handoff 47074154747 SUCCESS on 7773c3567761cf84559bf8268322d891f62b1450 / archive 15702674237 SHA256 800568990ddc9c4f5325f54d51619bae5cbd84c2eed09901e76cf47e0541f259"
-    ]
+    "latest_handoff_check_before_finalization_run_id": 47076558530,
+    "resume_instruction": "Verify final full schema and depth-2 handoff gates and independently verify final result archive on the exact SMS V2.2 inventory transfer closure HEAD (27 checks, DMS 6870 OK /109 negative controls/6884 evidence combinations, catalog 20 rejected mutation controls); publish reviewed ai-mem milestone. Then begin independent normative SMS V2.2 obligation review of six operations. Use pinned SMS/GC/Common original-source reports; distinguish installed provider duties from system deployment, same-family support conditions, callback binding/ACK unknown and optional heartbeat. Preserve exact DMS module and schema bytes, 44 DMS unresolved, one canonical catalog, fail-closed safety. No XSD edits, automatic/live probes or manufacturer release; full and final gates."
   },
   "scope_boundary_progress": {
     "policy": "docs/pdf_xsd_semantic_audit/VERSION_SCOPE_BOUNDARY_POLICY.md",
