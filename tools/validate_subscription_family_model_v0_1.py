@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""Catalog-wide subscription family audit gate; synthetic fixtures only.
+
+No actual evidence ingestion, provider applicability decision, live requests,
+manufacturer verdict, or XSD override. Legacy row conditions remain traceable;
+the catalog group model distinguishes direct clauses and conditional closure.
+"""
+from __future__ import annotations
+
+import copy
+from itertools import product
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+from jsonschema.exceptions import ValidationError
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = "sdk_manifest/subscription_family_model_v0.1.json"
+SCHEMA = "sdk_manifest/subscription_family_model_v0.1.schema.json"
+VALIDATOR = "tools/validate_subscription_family_model_v0_1.py"
+POINTER = dict(manifest=MODEL, schema=SCHEMA, validator=VALIDATOR,
+               semantics="canonical_group_model_legacy_conditions_retained_for_provenance")
+VERBS = ("Get", "Subscribe", "Unsubscribe")
+FIELDS = ("provider", "profile", "service", "family", "role", "operation")
+ROLE = "client_request_provider_immediate_response"
+BASE = ("DeviceInformation", "DeviceConfiguration", "DeviceStatus",
+        "DeviceErrorMessages", "ServiceInformation", "ServiceStatus")
+ADDED = ("AllSubdeviceInformation", "DeviceStatusInformation",
+         "AllSubdeviceStatusInformation", "AllSubdeviceErrorMessages")
+NEW = tuple(f for f in BASE if f != "DeviceConfiguration") + ADDED
+INTEGRATION = ("DeviceInformation", "AllSubdeviceInformation", "DeviceStatus",
+               "DeviceStatusInformation", "AllSubdeviceStatusInformation",
+               "DeviceErrorMessages", "AllSubdeviceErrorMessages",
+               "ServiceInformation", "ServiceStatus")
+DMS = "xsd:DeviceManagementService@"
+SMS = "xsd:SystemMonitoringService@2.2:official"
+EXPECTED = {
+    DMS+"1.0:official": BASE, DMS+"2.0:official": BASE,
+    DMS+"2.1:official": BASE+ADDED, DMS+"2.2:official": NEW,
+    DMS+"2.3:integration": INTEGRATION, DMS+"2.4:candidate": NEW,
+    SMS: ("DeviceStatus", "ServiceStatus"),
+}
+UNPAIRED = {
+    DMS+"2.1:official": {"GetUpdateHistory": "CONDITIONAL"},
+    DMS+"2.2:official": {"GetDeviceConfiguration": "UNRESOLVED", "GetUpdateHistory": "OPTIONAL"},
+    DMS+"2.3:integration": {"GetDeviceConfiguration": "UNRESOLVED", "GetUpdateHistory": "UNRESOLVED"},
+    DMS+"2.4:candidate": {"GetDeviceConfiguration": "UNRESOLVED", "GetUpdateHistory": "OPTIONAL"},
+}
+CORE_OLD = set(BASE) - {"DeviceErrorMessages"}
+CORE_NEW = {"DeviceInformation", "DeviceStatus", "ServiceStatus"}
+CONVENTION = {
+    DMS+"1.0:official": [("VDV301-2_V1.0_DE", [35,36]), ("VDV301-2_V1.0_EN", [36])],
+    DMS+"2.0:official": [("VDV301-2_BASE_V2.0", [52])],
+    DMS+"2.1:official": [("VDV301-2_BASE_V2.1", [53])],
+    DMS+"2.2:official": [("VDV301-2_GC_V2.2", [40]), ("VDV301-2_GC_V2.2", [48,49])],
+    DMS+"2.4:candidate": [("VDV301-2_GC_V2.4", [44]), ("VDV301-2_GC_V2.4", [52,53])],
+    SMS: [("VDV301-2_GC_V2.2", [40]), ("VDV301-2_GC_V2.2", [48,49])],
+}
+CLAUSES = [
+    {"trigger":"Get","required_any":["Subscribe","Unsubscribe"]},
+    {"trigger":"Subscribe","required_all":["Get","Unsubscribe"]},
+    {"trigger":"Unsubscribe","required_all":["Get","Subscribe"]},
+]
+POLICY = {
+    "direct_clauses_are_documented_operation_existence": True,
+    "provider_support_application": "conditional_audit_inference_requires_independent_applicability",
+    "default_provider_applicability": "UNRESOLVED",
+    "legacy_group_conditions": "historical_inferences_not_standalone_group_evaluation",
+    "closure_does_not_create_support_observation": True,
+    "independent_baseline_preserved": True,
+    "all_false_is_not_overall_compliance": True,
+    "unknown_or_conflict_is_not_non_support": True,
+    "manufacturer_verdict_allowed": False,
+    "automatic_probe_allowed": False,
+    "callback_ack_inferred": False,
+    "xsd_override_allowed": False,
+}
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def load(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+def verify_model(model, profiles, pins, schema):
+    Draft202012Validator(schema).validate(model)
+    require(model["policy"] == POLICY and model["direct_clauses"] == CLAUSES, "exact rule and safety semantics")
+    require(model["conditional_closure"] == "all_three_equal_if_all_three_clauses_apply_to_same_provider_support", "conditional closure only")
+    require(model["evidence_scope"] == list(FIELDS), "exact scope dimensions")
+    require([p["profile_id"] for p in profiles] == list(EXPECTED), "exact source profile list")
+    require([p["profile_id"] for p in model["profiles"]] == list(EXPECTED), "exact model profile list")
+
+    def locator(loc):
+        require(loc is not None and loc["source_id"] in pins, "registered original locator")
+        require(loc["sha256"] == pins[loc["source_id"]]["expected_sha256"], "exact source pin")
+
+    for m, p in zip(model["profiles"], profiles):
+        pid = p["profile_id"]
+        rows = {r["operation"]:r for r in p["operations"]}
+        require(len(rows) == len(p["operations"]), "unique operation keys")
+        require(m["service"] == p["service"] and m["xsd_authority"] == p["xsd_authority"], "no authority/service relabel")
+        excluded = pid == DMS+"2.3:integration"
+        families = [n[3:] for n in rows if n.startswith("Get") and all(v+n[3:] in rows for v in VERBS)]
+        require(families == list(EXPECTED[pid]), "exact previously body-reviewed family inventory or structural exclusion")
+        unpaired = [r for n,r in rows.items() if n.startswith("Get") and n[3:] not in families]
+        require({r["operation"]:r["obligation"] for r in unpaired} == UNPAIRED.get(pid,{}), "independent unpaired Get scope")
+        require(m["unpaired_gets"] == [{"operation":r["operation"],"retained_obligation":r["obligation"],"inventory_locator":r["inventory_locator"]} for r in unpaired], "no invented Get partners")
+        require(m["scope_state"] == ("UNRESOLVED_AUTHORITY" if excluded else "DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL"), "authority/application boundary")
+        if excluded:
+            require(m["groups"] == [] and m["convention_evidence"] == [] and m["excluded_structural_families"] == families, "integration never obtains normative rule")
+            require(all(r["obligation"] == "UNRESOLVED" for r in rows.values()), "integration obligations unchanged")
+            continue
+        require(m["excluded_structural_families"] == [], "no undisclosed exclusion")
+        require([g["data_family"] for g in m["groups"]] == families, "no missing, duplicate or invented group")
+        locs = [l for l in rows["SubscribeDeviceStatus"]["obligation_evidence"] if "Get/Subscribe/Unsubscribe" in l["section"]]
+        require(m["convention_evidence"] == locs, "source-backed direct rule")
+        require([(l["source_id"],l["printed_pages"]) for l in locs] == CONVENTION[pid], "exact bilingual convention pages")
+        for l in locs:
+            locator(l)
+        core = CORE_OLD if pid in (DMS+"1.0:official",DMS+"2.0:official",DMS+"2.1:official") else set() if pid == SMS else CORE_NEW
+        for g in m["groups"]:
+            f = g["data_family"]
+            ops = {v:rows[v+f] for v in VERBS}
+            require(g["operations"] == {v:v+f for v in VERBS}, "no operation/family alias")
+            require(g["interaction_role"] == ROLE and all(r["interaction_role"] == ROLE for r in ops.values()), "exact immediate role, not callback")
+            require(all(r["documented_inventory"] == "present" and r["automatic_probe_allowed"] is False for r in ops.values()), "documented operations, no probes")
+            require(g["inventory_evidence"] == [ops[v]["inventory_locator"] for v in VERBS], "exact printed inventory evidence")
+            for l in g["inventory_evidence"]:
+                locator(l)
+            mandatory = f in core
+            require((ops["Get"]["obligation"] == "MANDATORY") == mandatory, "independent core baseline")
+            require(g["independent_get_baseline"] == ("MANDATORY" if mandatory else "NOT_ESTABLISHED_BY_THIS_MODEL"), "no baseline promotion/waiver")
+            require(g["baseline_evidence"] == (ops["Get"]["obligation_evidence"] if mandatory else []), "preserve independent duty evidence")
+            for l in g["baseline_evidence"]:
+                locator(l)
+
+def fixture_resolve(observations, target):
+    """Synthetic matching only; an origin string is not real proof of provenance."""
+    values = {e["support"] for e in observations
+              if all(e.get(k) == target[k] for k in FIELDS)
+              and e.get("origin") == "independent" and type(e.get("support")) is bool}
+    if len(values) == 2:
+        return ("CONFLICT", None)
+    if len(values) == 1:
+        return ("OBSERVED", next(iter(values)))
+    return ("UNKNOWN", None)
+
+def fixture_evaluate(model, group, values, applicable):
+    """Separate direct triggers, conditional consequence, observation and baseline.
+
+    Applicability is an explicit synthetic input, never inferred from support,
+    inventory, a mandatory Get, or the absence of an observation.
+    """
+    g, s, u = (values[v] for v in VERBS)
+    baseline = "NOT_ESTABLISHED"
+    if group["independent_get_baseline"] == "MANDATORY":
+        baseline = "OBSERVED" if g is True else "OBSERVED_ABSENT" if g is False else "UNKNOWN"
+    result = dict(observed=values.copy(), baseline=baseline, direct=[], closure_required=[],
+                  relation="APPLICABILITY_UNRESOLVED", manufacturer_verdict=None)
+    if applicable is False:
+        result["relation"] = "NOT_APPLICABLE"
+    if applicable is not True:
+        return result
+    for clause in model["direct_clauses"]:
+        if values[clause["trigger"]] is True:
+            result["direct"].append(clause)
+    if any(v is True for v in values.values()):
+        result["closure_required"] = list(VERBS)
+    completions = [x for x in product((False,True),repeat=3)
+                   if all(a is None or a is b for a,b in zip((g,s,u),x))]
+    def satisfies(x):
+        a,b,c = x
+        return (not a or b or c) and (not b or (a and c)) and (not c or (a and b))
+    valid = sum(satisfies(x) for x in completions)
+    result["relation"] = "INCONSISTENT" if valid == 0 else "SATISFIED_RELATION_ONLY" if valid == len(completions) else "UNDETERMINED"
+    return result
+
+def test_fixtures(model, profiles, condition_truth):
+    counts = dict(application=0, wrong_scope=0, malformed=0, conflict=0, nonindependent=0, legacy=0)
+    byid = {p["profile_id"]:p for p in profiles}
+    dms_triggers = sms_nontriggers = 0
+    for p in model["profiles"]:
+        rows = {r["operation"]:r for r in byid[p["profile_id"]]["operations"]}
+        for group in p["groups"]:
+            targets = [dict(provider="fixture-A", profile=p["profile_id"], service=p["service"],
+                            family=group["data_family"], role=ROLE, operation=group["operations"][v]) for v in VERBS]
+            for values in product((True,False,None),repeat=3):
+                ev = [dict(t,origin="independent",support=x) for t,x in zip(targets,values) if x is not None]
+                observed = {v:fixture_resolve(ev,t)[1] for v,t in zip(VERBS,targets)}
+                require(tuple(observed.values()) == values, "independent observation roundtrip")
+                for applicable in (True,False,None):
+                    result = fixture_evaluate(model,group,observed,applicable)
+                    require(result["observed"] == observed and result["manufacturer_verdict"] is None, "no invented support/verdict")
+                    known = {x for x in values if x is not None}
+                    expected = ("INCONSISTENT" if len(known)==2 else
+                                "SATISFIED_RELATION_ONLY" if None not in values else "UNDETERMINED") if applicable is True else (
+                                "NOT_APPLICABLE" if applicable is False else "APPLICABILITY_UNRESOLVED")
+                    require(result["relation"] == expected, "independent relation oracle")
+                    direct = []
+                    if applicable is True:
+                        if values[0] is True: direct.append(CLAUSES[0])
+                        if values[1] is True: direct.append(CLAUSES[1])
+                        if values[2] is True: direct.append(CLAUSES[2])
+                    require(result["direct"] == direct, "direct disjunction versus reverse conjunction")
+                    require(result["closure_required"] == (list(VERBS) if applicable is True and True in values else []), "conditional logical consequence only")
+                    baseline = ("OBSERVED" if values[0] is True else "OBSERVED_ABSENT" if values[0] is False else "UNKNOWN") if group["independent_get_baseline"]=="MANDATORY" else "NOT_ESTABLISHED"
+                    require(result["baseline"] == baseline, "independent baseline unaffected by group applicability")
+                    counts["application"] += 1
+            for t in targets:
+                for k in FIELDS:
+                    e = dict(t,origin="independent",support=True)
+                    e[k] = "wrong:"+t[k]
+                    require(all(fixture_resolve([e],x)==("UNKNOWN",None) for x in targets), "scope mismatch "+k)
+                    counts["wrong_scope"] += 1
+                for v in (0,1,"true","false",None,[],{}):
+                    require(fixture_resolve([dict(t,origin="independent",support=v)],t)==("UNKNOWN",None), "strict Boolean")
+                    counts["malformed"] += 1
+                for origin in ("inferred","schema","inventory","normative_duty"):
+                    require(fixture_resolve([dict(t,origin=origin,support=True)],t)==("UNKNOWN",None), "not independent")
+                    counts["nonindependent"] += 1
+                ev = [dict(t,origin="independent",support=x) for x in (True,False)]
+                require(fixture_resolve(ev,t)==("CONFLICT",None), "conflict not silently selected or erased")
+                counts["conflict"] += 1
+            facts = {"same_provider.same_profile.confirmed_support."+group["operations"]["Get"]:True}
+            for v in VERBS[1:]:
+                val = condition_truth(rows[group["operations"][v]]["condition"],facts)
+                if p["profile_id"] == SMS:
+                    require(val is None,"historical SMS nontrigger")
+                    sms_nontriggers += 1
+                else:
+                    require(val is True,"historical DMS trigger")
+                    dms_triggers += 1
+                counts["legacy"] += 1
+    require(counts == dict(application=3402,wrong_scope=756,malformed=882,conflict=126,nonindependent=504,legacy=84), "exact coverage")
+    require((dms_triggers,sms_nontriggers)==(80,4), "historical discrepancy retained")
+    print("PASSED: subscription family fixture checks",sum(counts.values()),counts,"; no provider verdict")
+
+def validate_subscription_family_model(cat, dms, sms, condition_truth):
+    require(cat["subscription_family_model"] == POINTER, "canonical group model catalog pointer")
+    state, sdk = load("00_START_HERE/CURRENT_STATE.json"), load("sdk_manifest/manifest_v0.1.json")
+    for section in ("audit","sdk"):
+        require(state[section]["subscription_family_model"] == POINTER, "state group model pointer")
+    require(sdk["operation_model"]["subscription_family_model"] == POINTER, "SDK group model pointer")
+    model, schema = load(MODEL), load(SCHEMA)
+    Draft202012Validator.check_schema(schema)
+    profiles = dms["profiles"]+sms["profiles"]
+    pins = {x["source_id"]:x for x in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
+    verify_model(model,profiles,pins,schema)
+    test_fixtures(model,profiles,condition_truth)
+    controls = [
+        ("direct Get conjunction",lambda x:x["direct_clauses"][0].update(required_any=["Subscribe"])),
+        ("closure unconditional",lambda x:x.update(conditional_closure="unconditional")),
+        ("automatic applicability",lambda x:x["policy"].update(default_provider_applicability="TRUE")),
+        ("derived support",lambda x:x["policy"].update(closure_does_not_create_support_observation=False)),
+        ("manufacturer release",lambda x:x["policy"].update(manufacturer_verdict_allowed=True)),
+        ("missing family",lambda x:x["profiles"][0]["groups"].pop()),
+        ("duplicate family",lambda x:x["profiles"][0]["groups"].append(copy.deepcopy(x["profiles"][0]["groups"][0]))),
+        ("cross family operation",lambda x:x["profiles"][0]["groups"][0]["operations"].update(Subscribe="SubscribeServiceStatus")),
+        ("wrong role",lambda x:x["profiles"][0]["groups"][0].update(interaction_role="callback")),
+        ("candidate promoted",lambda x:x["profiles"][5].update(xsd_authority="official")),
+        ("integration rule",lambda x:x["profiles"][4]["groups"].append(copy.deepcopy(x["profiles"][0]["groups"][0]))),
+        ("invented history group",lambda x:x["profiles"][2]["groups"].append(dict(x["profiles"][2]["groups"][0],data_family="UpdateHistory"))),
+        ("removed unpaired Get",lambda x:x["profiles"][3]["unpaired_gets"].pop()),
+        ("baseline waived",lambda x:x["profiles"][0]["groups"][0].update(independent_get_baseline="NOT_ESTABLISHED_BY_THIS_MODEL")),
+        ("baseline invented",lambda x:x["profiles"][6]["groups"][0].update(independent_get_baseline="MANDATORY")),
+        ("wrong original pin",lambda x:x["profiles"][0]["convention_evidence"][0].update(sha256="0"*64)),
+        ("wrong original page",lambda x:x["profiles"][0]["convention_evidence"][0].update(printed_pages=[34])),
+        ("baseline source removed",lambda x:x["profiles"][0]["groups"][0]["baseline_evidence"].pop()),
+    ]
+    for name, mutate in controls:
+        trial = copy.deepcopy(model)
+        mutate(trial)
+        try:
+            verify_model(trial,profiles,pins,schema)
+        except (ValueError,ValidationError):
+            print("OK  subscription model negative control rejected:",name)
+        else:
+            raise ValueError("subscription model negative control accepted: "+name)
+    print("PASSED: canonical subscription model; 42 documented families / 9 excluded integration families / 5 documented unpaired Gets; 18 rejected controls; historical rows preserved")

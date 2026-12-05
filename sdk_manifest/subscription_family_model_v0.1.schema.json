@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "kind",
+    "state",
+    "policy",
+    "direct_clauses",
+    "conditional_closure",
+    "evidence_scope",
+    "profiles"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "0.1"
+    },
+    "kind": {
+      "const": "subscription-family-rule-model"
+    },
+    "state": {
+      "const": "conditional_audit_model_not_manufacturer_release"
+    },
+    "policy": {
+      "const": {
+        "direct_clauses_are_documented_operation_existence": true,
+        "provider_support_application": "conditional_audit_inference_requires_independent_applicability",
+        "default_provider_applicability": "UNRESOLVED",
+        "legacy_group_conditions": "historical_inferences_not_standalone_group_evaluation",
+        "closure_does_not_create_support_observation": true,
+        "independent_baseline_preserved": true,
+        "all_false_is_not_overall_compliance": true,
+        "unknown_or_conflict_is_not_non_support": true,
+        "manufacturer_verdict_allowed": false,
+        "automatic_probe_allowed": false,
+        "callback_ack_inferred": false,
+        "xsd_override_allowed": false
+      }
+    },
+    "direct_clauses": {
+      "const": [
+        {
+          "trigger": "Get",
+          "required_any": [
+            "Subscribe",
+            "Unsubscribe"
+          ]
+        },
+        {
+          "trigger": "Subscribe",
+          "required_all": [
+            "Get",
+            "Unsubscribe"
+          ]
+        },
+        {
+          "trigger": "Unsubscribe",
+          "required_all": [
+            "Get",
+            "Subscribe"
+          ]
+        }
+      ]
+    },
+    "conditional_closure": {
+      "const": "all_three_equal_if_all_three_clauses_apply_to_same_provider_support"
+    },
+    "evidence_scope": {
+      "const": [
+        "provider",
+        "profile",
+        "service",
+        "family",
+        "role",
+        "operation"
+      ]
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile_id",
+          "service",
+          "xsd_authority",
+          "scope_state",
+          "convention_evidence",
+          "groups",
+          "excluded_structural_families",
+          "unpaired_gets"
+        ],
+        "properties": {
+          "profile_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "service": {
+            "enum": [
+              "DeviceManagementService",
+              "SystemMonitoringService"
+            ]
+          },
+          "xsd_authority": {
+            "enum": [
+              "official",
+              "candidate",
+              "integration"
+            ]
+          },
+          "scope_state": {
+            "enum": [
+              "UNRESOLVED_AUTHORITY",
+              "DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL"
+            ]
+          },
+          "convention_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_id",
+                "sha256",
+                "printed_pages",
+                "section",
+                "table"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "printed_pages": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "table": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "data_family",
+                "interaction_role",
+                "operations",
+                "inventory_evidence",
+                "independent_get_baseline",
+                "baseline_evidence"
+              ],
+              "properties": {
+                "data_family": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "interaction_role": {
+                  "const": "client_request_provider_immediate_response"
+                },
+                "operations": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "Get",
+                    "Subscribe",
+                    "Unsubscribe"
+                  ],
+                  "properties": {
+                    "Get": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "Subscribe": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "Unsubscribe": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "inventory_evidence": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source_id",
+                      "sha256",
+                      "printed_pages",
+                      "section",
+                      "table"
+                    ],
+                    "properties": {
+                      "source_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "printed_pages": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "section": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "table": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "independent_get_baseline": {
+                  "enum": [
+                    "MANDATORY",
+                    "NOT_ESTABLISHED_BY_THIS_MODEL"
+                  ]
+                },
+                "baseline_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source_id",
+                      "sha256",
+                      "printed_pages",
+                      "section",
+                      "table"
+                    ],
+                    "properties": {
+                      "source_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "printed_pages": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "section": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "table": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "excluded_structural_families": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "unpaired_gets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "operation",
+                "retained_obligation",
+                "inventory_locator"
+              ],
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "retained_obligation": {
+                  "enum": [
+                    "MANDATORY",
+                    "OPTIONAL",
+                    "CONDITIONAL",
+                    "UNRESOLVED",
+                    "NOT_APPLICABLE"
+                  ]
+                },
+                "inventory_locator": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "source_id",
+                        "sha256",
+                        "printed_pages",
+                        "section",
+                        "table"
+                      ],
+                      "properties": {
+                        "source_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "printed_pages": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "integer",
+                            "minimum": 1
+                          }
+                        },
+                        "section": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "table": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

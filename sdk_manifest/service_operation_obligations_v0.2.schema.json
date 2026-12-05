@@ -8,7 +8,8 @@
     "state",
     "policy",
     "counts",
-    "modules"
+    "modules",
+    "subscription_family_model"
   ],
   "properties": {
     "manifest_version": {
@@ -118,6 +119,14 @@
       },
       "minItems": 1,
       "uniqueItems": true
+    },
+    "subscription_family_model": {
+      "const": {
+        "manifest": "sdk_manifest/subscription_family_model_v0.1.json",
+        "schema": "sdk_manifest/subscription_family_model_v0.1.schema.json",
+        "validator": "tools/validate_subscription_family_model_v0_1.py",
+        "semantics": "canonical_group_model_legacy_conditions_retained_for_provenance"
+      }
     }
   }
 }

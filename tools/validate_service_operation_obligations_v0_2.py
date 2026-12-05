@@ -6,6 +6,7 @@ import hashlib
 import json
 from itertools import product
 from validate_service_operation_obligations_v0_1 import condition_truth
+from validate_subscription_family_model_v0_1 import validate_subscription_family_model
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -228,6 +229,7 @@ def main():
     verify_catalog(cat,dms,sms)
     verify_pointers(cat,dms)
     test_sms_conditions(sms)
+    validate_subscription_family_model(cat,dms,sms,condition_truth)
     controls = [
         ("unknown service", lambda a,m: a["modules"][1].update(service="UnknownService")),
         ("duplicate module", lambda a,m: a["modules"].append(copy.deepcopy(a["modules"][0]))),

@@ -1,0 +1,3358 @@
+{
+  "manifest_version": "0.1",
+  "kind": "subscription-family-rule-model",
+  "state": "conditional_audit_model_not_manufacturer_release",
+  "policy": {
+    "direct_clauses_are_documented_operation_existence": true,
+    "provider_support_application": "conditional_audit_inference_requires_independent_applicability",
+    "default_provider_applicability": "UNRESOLVED",
+    "legacy_group_conditions": "historical_inferences_not_standalone_group_evaluation",
+    "closure_does_not_create_support_observation": true,
+    "independent_baseline_preserved": true,
+    "all_false_is_not_overall_compliance": true,
+    "unknown_or_conflict_is_not_non_support": true,
+    "manufacturer_verdict_allowed": false,
+    "automatic_probe_allowed": false,
+    "callback_ack_inferred": false,
+    "xsd_override_allowed": false
+  },
+  "direct_clauses": [
+    {
+      "trigger": "Get",
+      "required_any": [
+        "Subscribe",
+        "Unsubscribe"
+      ]
+    },
+    {
+      "trigger": "Subscribe",
+      "required_all": [
+        "Get",
+        "Unsubscribe"
+      ]
+    },
+    {
+      "trigger": "Unsubscribe",
+      "required_all": [
+        "Get",
+        "Subscribe"
+      ]
+    }
+  ],
+  "conditional_closure": "all_three_equal_if_all_three_clauses_apply_to_same_provider_support",
+  "evidence_scope": [
+    "provider",
+    "profile",
+    "service",
+    "family",
+    "role",
+    "operation"
+  ],
+  "profiles": [
+    {
+      "profile_id": "xsd:DeviceManagementService@1.0:official",
+      "service": "DeviceManagementService",
+      "xsd_authority": "official",
+      "scope_state": "DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL",
+      "convention_evidence": [
+        {
+          "source_id": "VDV301-2_V1.0_DE",
+          "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+          "printed_pages": [
+            35,
+            36
+          ],
+          "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe",
+          "table": null
+        },
+        {
+          "source_id": "VDV301-2_V1.0_EN",
+          "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+          "printed_pages": [
+            36
+          ],
+          "section": "6.1.3 Conventions for Get/Subscribe/Unsubscribe",
+          "table": null
+        }
+      ],
+      "groups": [
+        {
+          "data_family": "DeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceInformation",
+            "Subscribe": "SubscribeDeviceInformation",
+            "Unsubscribe": "UnsubscribeDeviceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                43,
+                44
+              ],
+              "section": "5.2.1.1 Start der Dienste der Fahrzeugbetriebsfunktionen",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                45
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                47,
+                49
+              ],
+              "section": "5.3 Beispiel eines Systemstarts in IBIS-IP",
+              "table": "Abbildung 3"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                19
+              ],
+              "section": "3.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                44
+              ],
+              "section": "7.2.1.3.2 DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                46,
+                48
+              ],
+              "section": "7.3 Example of a System Start in IBIS-IP",
+              "table": "Figure 4"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                62
+              ],
+              "section": "9.3.1 Operations of DeviceManagementService",
+              "table": "Table 30"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceConfiguration",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceConfiguration",
+            "Subscribe": "SubscribeDeviceConfiguration",
+            "Unsubscribe": "UnsubscribeDeviceConfiguration"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                43,
+                44
+              ],
+              "section": "5.2.1.1 Start der Dienste der Fahrzeugbetriebsfunktionen",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                45
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                47,
+                49
+              ],
+              "section": "5.3 Beispiel eines Systemstarts in IBIS-IP",
+              "table": "Abbildung 3"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                19
+              ],
+              "section": "3.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                44
+              ],
+              "section": "7.2.1.3.2 DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                46,
+                48
+              ],
+              "section": "7.3 Example of a System Start in IBIS-IP",
+              "table": "Figure 4"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                62
+              ],
+              "section": "9.3.1 Operations of DeviceManagementService",
+              "table": "Table 30"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceStatus",
+            "Subscribe": "SubscribeDeviceStatus",
+            "Unsubscribe": "UnsubscribeDeviceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                43,
+                44
+              ],
+              "section": "5.2.1.1 Start der Dienste der Fahrzeugbetriebsfunktionen",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                45
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                47,
+                49
+              ],
+              "section": "5.3 Beispiel eines Systemstarts in IBIS-IP",
+              "table": "Abbildung 3"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                19
+              ],
+              "section": "3.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                44
+              ],
+              "section": "7.2.1.3.2 DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                46,
+                48
+              ],
+              "section": "7.3 Example of a System Start in IBIS-IP",
+              "table": "Figure 4"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                36,
+                37
+              ],
+              "section": "4.3.1 Konventionen für Zustände",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                48
+              ],
+              "section": "5.3.2.3 Verbindungsaufbau mit den veröffentlichten Diensten und Ausführung fachlicher Aufgaben",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                37
+              ],
+              "section": "6.3.1 Conventions for States",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                47
+              ],
+              "section": "7.3.2.3 Establish Connection with the published Services and Execution of functional Tasks",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                63
+              ],
+              "section": "9.3.1 Operations of DeviceManagementService",
+              "table": "Table 30"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceErrorMessages",
+            "Subscribe": "SubscribeDeviceErrorMessages",
+            "Unsubscribe": "UnsubscribeDeviceErrorMessages"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                55
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "ServiceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceInformation",
+            "Subscribe": "SubscribeServiceInformation",
+            "Unsubscribe": "UnsubscribeServiceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                56
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                56
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                56
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                43,
+                44
+              ],
+              "section": "5.2.1.1 Start der Dienste der Fahrzeugbetriebsfunktionen",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                45
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                47,
+                49
+              ],
+              "section": "5.3 Beispiel eines Systemstarts in IBIS-IP",
+              "table": "Abbildung 3"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                19
+              ],
+              "section": "3.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                44
+              ],
+              "section": "7.2.1.3.2 DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                46,
+                48
+              ],
+              "section": "7.3 Example of a System Start in IBIS-IP",
+              "table": "Figure 4"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                56
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                63
+              ],
+              "section": "9.3.1 Operations of DeviceManagementService",
+              "table": "Table 30"
+            }
+          ]
+        },
+        {
+          "data_family": "ServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceStatus",
+            "Subscribe": "SubscribeServiceStatus",
+            "Unsubscribe": "UnsubscribeServiceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                56
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                56
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                56
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                43,
+                44
+              ],
+              "section": "5.2.1.1 Start der Dienste der Fahrzeugbetriebsfunktionen",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                45
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                47,
+                49
+              ],
+              "section": "5.3 Beispiel eines Systemstarts in IBIS-IP",
+              "table": "Abbildung 3"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                19
+              ],
+              "section": "3.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                44
+              ],
+              "section": "7.2.1.3.2 DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                46,
+                48
+              ],
+              "section": "7.3 Example of a System Start in IBIS-IP",
+              "table": "Figure 4"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                36,
+                37
+              ],
+              "section": "4.3.1 Konventionen für Zustände",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                48
+              ],
+              "section": "5.3.2.3 Verbindungsaufbau mit den veröffentlichten Diensten und Ausführung fachlicher Aufgaben",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                37
+              ],
+              "section": "6.3.1 Conventions for States",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                47
+              ],
+              "section": "7.3.2.3 Establish Connection with the published Services and Execution of functional Tasks",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_V1.0_DE",
+              "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+              "printed_pages": [
+                56
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService",
+              "table": "Tabelle 6"
+            },
+            {
+              "source_id": "VDV301-2_V1.0_EN",
+              "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+              "printed_pages": [
+                63,
+                64
+              ],
+              "section": "9.3.1 Operations of DeviceManagementService",
+              "table": "Table 30"
+            }
+          ]
+        }
+      ],
+      "excluded_structural_families": [],
+      "unpaired_gets": []
+    },
+    {
+      "profile_id": "xsd:DeviceManagementService@2.0:official",
+      "service": "DeviceManagementService",
+      "xsd_authority": "official",
+      "scope_state": "DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL",
+      "convention_evidence": [
+        {
+          "source_id": "VDV301-2_BASE_V2.0",
+          "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+          "printed_pages": [
+            52
+          ],
+          "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+          "table": null
+        }
+      ],
+      "groups": [
+        {
+          "data_family": "DeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceInformation",
+            "Subscribe": "SubscribeDeviceInformation",
+            "Unsubscribe": "UnsubscribeDeviceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                14
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                70,
+                71
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceConfiguration",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceConfiguration",
+            "Subscribe": "SubscribeDeviceConfiguration",
+            "Unsubscribe": "UnsubscribeDeviceConfiguration"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                14
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                70,
+                71
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceStatus",
+            "Subscribe": "SubscribeDeviceStatus",
+            "Unsubscribe": "UnsubscribeDeviceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90,
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                14
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                101,
+                102
+              ],
+              "section": "7.3 Dienst SystemManagementService / SystemManagementService",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                90
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceErrorMessages",
+            "Subscribe": "SubscribeDeviceErrorMessages",
+            "Unsubscribe": "UnsubscribeDeviceErrorMessages"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "ServiceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceInformation",
+            "Subscribe": "SubscribeServiceInformation",
+            "Unsubscribe": "UnsubscribeServiceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                14
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                70,
+                71
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ]
+        },
+        {
+          "data_family": "ServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceStatus",
+            "Subscribe": "SubscribeServiceStatus",
+            "Unsubscribe": "UnsubscribeServiceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                14
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                101,
+                102
+              ],
+              "section": "7.3 Dienst SystemManagementService / SystemManagementService",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                80
+              ],
+              "section": "5.3.2.3 Example of the startup of an IBIS-IP system",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                54,
+                55
+              ],
+              "section": "4.3.1 Konventionen für Zustände / Conventions for States",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.0",
+              "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11 / Table 11"
+            }
+          ]
+        }
+      ],
+      "excluded_structural_families": [],
+      "unpaired_gets": []
+    },
+    {
+      "profile_id": "xsd:DeviceManagementService@2.1:official",
+      "service": "DeviceManagementService",
+      "xsd_authority": "official",
+      "scope_state": "DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL",
+      "convention_evidence": [
+        {
+          "source_id": "VDV301-2_BASE_V2.1",
+          "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+          "printed_pages": [
+            53
+          ],
+          "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe / Conventions for Get/Subscribe/Unsubscribe",
+          "table": null
+        }
+      ],
+      "groups": [
+        {
+          "data_family": "DeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceInformation",
+            "Subscribe": "SubscribeDeviceInformation",
+            "Unsubscribe": "UnsubscribeDeviceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                15
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                71,
+                72
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                78,
+                79
+              ],
+              "section": "5.3.2.3 Verbindungsaufbau mit den veröffentlichten Diensten und Ausführung fachlicher Aufgaben",
+              "table": "Abbildung 5"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                80,
+                81
+              ],
+              "section": "5.3.2.3 Establish Connection with the published Services and Execution of functional Tasks",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                96,
+                97
+              ],
+              "section": "7.1.3 Data Structure of Operation GetDeviceInformation",
+              "table": "Tables 12 / 13"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceConfiguration",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceConfiguration",
+            "Subscribe": "SubscribeDeviceConfiguration",
+            "Unsubscribe": "UnsubscribeDeviceConfiguration"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                15
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                71,
+                72
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                78,
+                79
+              ],
+              "section": "5.3.2.3 Verbindungsaufbau mit den veröffentlichten Diensten und Ausführung fachlicher Aufgaben",
+              "table": "Abbildung 5"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                80,
+                81
+              ],
+              "section": "5.3.2.3 Establish Connection with the published Services and Execution of functional Tasks",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                97,
+                98
+              ],
+              "section": "7.1.6 Data Structure of Operation GetDeviceConfiguration",
+              "table": "Tables 14 / 15"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceStatus",
+            "Subscribe": "SubscribeDeviceStatus",
+            "Unsubscribe": "UnsubscribeDeviceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91,
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                15
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                71,
+                72
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                78,
+                79
+              ],
+              "section": "5.3.2.3 Verbindungsaufbau mit den veröffentlichten Diensten und Ausführung fachlicher Aufgaben",
+              "table": "Abbildung 5"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                80,
+                81
+              ],
+              "section": "5.3.2.3 Establish Connection with the published Services and Execution of functional Tasks",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                99
+              ],
+              "section": "7.1.10 Data Structure of Operation GetDeviceStatus",
+              "table": "Tables 17 / 18"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                55,
+                56
+              ],
+              "section": "4.3.1 Konventionen für Zustände / Conventions for States",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                91
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceErrorMessages",
+            "Subscribe": "SubscribeDeviceErrorMessages",
+            "Unsubscribe": "UnsubscribeDeviceErrorMessages"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "ServiceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceInformation",
+            "Subscribe": "SubscribeServiceInformation",
+            "Unsubscribe": "UnsubscribeServiceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                15
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                71,
+                72
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                78,
+                79
+              ],
+              "section": "5.3.2.3 Verbindungsaufbau mit den veröffentlichten Diensten und Ausführung fachlicher Aufgaben",
+              "table": "Abbildung 5"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                80,
+                81
+              ],
+              "section": "5.3.2.3 Establish Connection with the published Services and Execution of functional Tasks",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                101
+              ],
+              "section": "7.1.19 Data Structure of Operation GetServiceInformation",
+              "table": "Tables 21 / 22"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ]
+        },
+        {
+          "data_family": "ServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceStatus",
+            "Subscribe": "SubscribeServiceStatus",
+            "Unsubscribe": "UnsubscribeServiceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                15
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP / Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                71,
+                72
+              ],
+              "section": "5.2.1.3.2 Abfrage der DeviceManagementServices / DeviceManagementServices Request",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                78,
+                79
+              ],
+              "section": "5.3.2.3 Verbindungsaufbau mit den veröffentlichten Diensten und Ausführung fachlicher Aufgaben",
+              "table": "Abbildung 5"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                80,
+                81
+              ],
+              "section": "5.3.2.3 Establish Connection with the published Services and Execution of functional Tasks",
+              "table": "Figure 6"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                102
+              ],
+              "section": "7.1.22 Data Structure of Operation GetServiceStatus",
+              "table": "Tables 23 / 24"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                55,
+                56
+              ],
+              "section": "4.3.1 Konventionen für Zustände / Conventions for States",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                92
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ]
+        },
+        {
+          "data_family": "AllSubdeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetAllSubdeviceInformation",
+            "Subscribe": "SubscribeAllSubdeviceInformation",
+            "Unsubscribe": "UnsubscribeAllSubdeviceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "DeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceStatusInformation",
+            "Subscribe": "SubscribeDeviceStatusInformation",
+            "Unsubscribe": "UnsubscribeDeviceStatusInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "AllSubdeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetAllSubdeviceStatusInformation",
+            "Subscribe": "SubscribeAllSubdeviceStatusInformation",
+            "Unsubscribe": "UnsubscribeAllSubdeviceStatusInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "AllSubdeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetAllSubdeviceErrorMessages",
+            "Subscribe": "SubscribeAllSubdeviceErrorMessages",
+            "Unsubscribe": "UnsubscribeAllSubdeviceErrorMessages"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                93,
+                94
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            },
+            {
+              "source_id": "VDV301-2_BASE_V2.1",
+              "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+              "printed_pages": [
+                94
+              ],
+              "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+              "table": "Tabelle 11"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        }
+      ],
+      "excluded_structural_families": [],
+      "unpaired_gets": [
+        {
+          "operation": "GetUpdateHistory",
+          "retained_obligation": "CONDITIONAL",
+          "inventory_locator": {
+            "source_id": "VDV301-2_BASE_V2.1",
+            "sha256": "685fdca55dbb4f525390bad6bdbb00700be78a408dc4c2fa770b094edf4afe0a",
+            "printed_pages": [
+              94
+            ],
+            "section": "7.1.1 Operationen des DeviceManagementService / Operations of DeviceManagementService",
+            "table": "Tabelle 11"
+          }
+        }
+      ]
+    },
+    {
+      "profile_id": "xsd:DeviceManagementService@2.2:official",
+      "service": "DeviceManagementService",
+      "xsd_authority": "official",
+      "scope_state": "DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL",
+      "convention_evidence": [
+        {
+          "source_id": "VDV301-2_GC_V2.2",
+          "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+          "printed_pages": [
+            40
+          ],
+          "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe",
+          "table": null
+        },
+        {
+          "source_id": "VDV301-2_GC_V2.2",
+          "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+          "printed_pages": [
+            48,
+            49
+          ],
+          "section": "4.1.3 Conventions for Get/Subscribe/Unsubscribe",
+          "table": null
+        }
+      ],
+      "groups": [
+        {
+          "data_family": "DeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceInformation",
+            "Subscribe": "SubscribeDeviceInformation",
+            "Unsubscribe": "UnsubscribeDeviceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                9
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                13
+              ],
+              "section": "1.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                54,
+                55
+              ],
+              "section": "5.2 Das Konzept des Systemstarts",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                60
+              ],
+              "section": "5.2.1 Start of the Services",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                17
+              ],
+              "section": "2.2 Data Structures of Operation GetDeviceInformation",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceStatus",
+            "Subscribe": "SubscribeDeviceStatus",
+            "Unsubscribe": "UnsubscribeDeviceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                9
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                13
+              ],
+              "section": "1.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                36
+              ],
+              "section": "4.1.1.2 Operationsaufrufe mit HTTP-GET",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                45
+              ],
+              "section": "4.1.1.2 Operations with HTTP-GET",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                54,
+                55
+              ],
+              "section": "5.2 Das Konzept des Systemstarts",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceErrorMessages",
+            "Subscribe": "SubscribeDeviceErrorMessages",
+            "Unsubscribe": "UnsubscribeDeviceErrorMessages"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "ServiceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceInformation",
+            "Subscribe": "SubscribeServiceInformation",
+            "Unsubscribe": "UnsubscribeServiceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14,
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "ServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceStatus",
+            "Subscribe": "SubscribeServiceStatus",
+            "Unsubscribe": "UnsubscribeServiceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                9
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                13
+              ],
+              "section": "1.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                41,
+                42
+              ],
+              "section": "4.3.1 Konventionen für Zustände",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.2",
+              "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+              "printed_pages": [
+                49,
+                50
+              ],
+              "section": "4.3.1 Conventions for States",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                21
+              ],
+              "section": "2.16.2 Response",
+              "table": "Tables 12 / 13"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ]
+        },
+        {
+          "data_family": "AllSubdeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetAllSubdeviceInformation",
+            "Subscribe": "SubscribeAllSubdeviceInformation",
+            "Unsubscribe": "UnsubscribeAllSubdeviceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "DeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceStatusInformation",
+            "Subscribe": "SubscribeDeviceStatusInformation",
+            "Unsubscribe": "UnsubscribeDeviceStatusInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "AllSubdeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetAllSubdeviceStatusInformation",
+            "Subscribe": "SubscribeAllSubdeviceStatusInformation",
+            "Unsubscribe": "UnsubscribeAllSubdeviceStatusInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "AllSubdeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetAllSubdeviceErrorMessages",
+            "Subscribe": "SubscribeAllSubdeviceErrorMessages",
+            "Unsubscribe": "UnsubscribeAllSubdeviceErrorMessages"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.2",
+              "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+              "printed_pages": [
+                15
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        }
+      ],
+      "excluded_structural_families": [],
+      "unpaired_gets": [
+        {
+          "operation": "GetDeviceConfiguration",
+          "retained_obligation": "UNRESOLVED",
+          "inventory_locator": {
+            "source_id": "DMS_V2.2",
+            "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+            "printed_pages": [
+              14
+            ],
+            "section": "2 Operations of DeviceManagementService",
+            "table": "Tabelle/Table 1"
+          }
+        },
+        {
+          "operation": "GetUpdateHistory",
+          "retained_obligation": "OPTIONAL",
+          "inventory_locator": {
+            "source_id": "DMS_V2.2",
+            "sha256": "72cef70072e5f586ba57e7886657b1808a87ec7a6c4f39a519263105eb83f97e",
+            "printed_pages": [
+              15,
+              16
+            ],
+            "section": "2 Operations of DeviceManagementService",
+            "table": "Tabelle/Table 1"
+          }
+        }
+      ]
+    },
+    {
+      "profile_id": "xsd:DeviceManagementService@2.3:integration",
+      "service": "DeviceManagementService",
+      "xsd_authority": "integration",
+      "scope_state": "UNRESOLVED_AUTHORITY",
+      "convention_evidence": [],
+      "groups": [],
+      "excluded_structural_families": [
+        "DeviceInformation",
+        "AllSubdeviceInformation",
+        "DeviceStatus",
+        "DeviceStatusInformation",
+        "AllSubdeviceStatusInformation",
+        "DeviceErrorMessages",
+        "AllSubdeviceErrorMessages",
+        "ServiceInformation",
+        "ServiceStatus"
+      ],
+      "unpaired_gets": [
+        {
+          "operation": "GetDeviceConfiguration",
+          "retained_obligation": "UNRESOLVED",
+          "inventory_locator": null
+        },
+        {
+          "operation": "GetUpdateHistory",
+          "retained_obligation": "UNRESOLVED",
+          "inventory_locator": null
+        }
+      ]
+    },
+    {
+      "profile_id": "xsd:DeviceManagementService@2.4:candidate",
+      "service": "DeviceManagementService",
+      "xsd_authority": "candidate",
+      "scope_state": "DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL",
+      "convention_evidence": [
+        {
+          "source_id": "VDV301-2_GC_V2.4",
+          "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+          "printed_pages": [
+            44
+          ],
+          "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe",
+          "table": null
+        },
+        {
+          "source_id": "VDV301-2_GC_V2.4",
+          "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+          "printed_pages": [
+            52,
+            53
+          ],
+          "section": "4.1.3 Conventions for Get/Subscribe/Unsubscribe",
+          "table": null
+        }
+      ],
+      "groups": [
+        {
+          "data_family": "DeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceInformation",
+            "Subscribe": "SubscribeDeviceInformation",
+            "Unsubscribe": "UnsubscribeDeviceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                9
+              ],
+              "section": "1 Dienst DeviceManagementService — Aufgaben des Dienstes und die Nutzung",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                10
+              ],
+              "section": "1 DeviceManagementService — Tasks of the Service and its Usage",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                12
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                16
+              ],
+              "section": "1.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                59
+              ],
+              "section": "5.2.1 Start der Dienste",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                64
+              ],
+              "section": "5.2.1 Start of the Services",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceStatus",
+            "Subscribe": "SubscribeDeviceStatus",
+            "Unsubscribe": "UnsubscribeDeviceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                9
+              ],
+              "section": "1 Dienst DeviceManagementService — Aufgaben des Dienstes und die Nutzung",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                10
+              ],
+              "section": "1 DeviceManagementService — Tasks of the Service and its Usage",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                12
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                16
+              ],
+              "section": "1.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                40
+              ],
+              "section": "4.1.1.2 Operationsaufrufe mit HTTP-GET",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                49
+              ],
+              "section": "4.1.1.2 Operation Calls with HTTP-GET",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ]
+        },
+        {
+          "data_family": "DeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceErrorMessages",
+            "Subscribe": "SubscribeDeviceErrorMessages",
+            "Unsubscribe": "UnsubscribeDeviceErrorMessages"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                13
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "ServiceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceInformation",
+            "Subscribe": "SubscribeServiceInformation",
+            "Unsubscribe": "UnsubscribeServiceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "ServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceStatus",
+            "Subscribe": "SubscribeServiceStatus",
+            "Unsubscribe": "UnsubscribeServiceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "MANDATORY",
+          "baseline_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                9
+              ],
+              "section": "1 Dienst DeviceManagementService — Aufgaben des Dienstes und die Nutzung",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                10
+              ],
+              "section": "1 DeviceManagementService — Tasks of the Service and its Usage",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                12
+              ],
+              "section": "1.1 Anforderungen an Geräte in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                16
+              ],
+              "section": "1.1 Requirements on Devices in IBIS-IP",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                46
+              ],
+              "section": "4.3.1 Konventionen für Zustände",
+              "table": null
+            },
+            {
+              "source_id": "VDV301-2_GC_V2.4",
+              "sha256": "048f805fe3ddc894556899a94e36ec1b5d93eea31b8cdc5a88fac5ad87235e4d",
+              "printed_pages": [
+                54
+              ],
+              "section": "4.3.1 Conventions for States",
+              "table": null
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ]
+        },
+        {
+          "data_family": "AllSubdeviceInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetAllSubdeviceInformation",
+            "Subscribe": "SubscribeAllSubdeviceInformation",
+            "Unsubscribe": "UnsubscribeAllSubdeviceInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "DeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceStatusInformation",
+            "Subscribe": "SubscribeDeviceStatusInformation",
+            "Unsubscribe": "UnsubscribeDeviceStatusInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "AllSubdeviceStatusInformation",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetAllSubdeviceStatusInformation",
+            "Subscribe": "SubscribeAllSubdeviceStatusInformation",
+            "Unsubscribe": "UnsubscribeAllSubdeviceStatusInformation"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "AllSubdeviceErrorMessages",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetAllSubdeviceErrorMessages",
+            "Subscribe": "SubscribeAllSubdeviceErrorMessages",
+            "Unsubscribe": "UnsubscribeAllSubdeviceErrorMessages"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            },
+            {
+              "source_id": "DMS_V2.4",
+              "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+              "printed_pages": [
+                14
+              ],
+              "section": "2 Operations of DeviceManagementService",
+              "table": "Tabelle/Table 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        }
+      ],
+      "excluded_structural_families": [],
+      "unpaired_gets": [
+        {
+          "operation": "GetDeviceConfiguration",
+          "retained_obligation": "UNRESOLVED",
+          "inventory_locator": {
+            "source_id": "DMS_V2.4",
+            "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+            "printed_pages": [
+              13
+            ],
+            "section": "2 Operations of DeviceManagementService",
+            "table": "Tabelle/Table 1"
+          }
+        },
+        {
+          "operation": "GetUpdateHistory",
+          "retained_obligation": "OPTIONAL",
+          "inventory_locator": {
+            "source_id": "DMS_V2.4",
+            "sha256": "347b9d5684b653d241370884a0163b0154c3028df23ad9cc61318275de1b17fd",
+            "printed_pages": [
+              15
+            ],
+            "section": "2 Operations of DeviceManagementService",
+            "table": "Tabelle/Table 1"
+          }
+        }
+      ]
+    },
+    {
+      "profile_id": "xsd:SystemMonitoringService@2.2:official",
+      "service": "SystemMonitoringService",
+      "xsd_authority": "official",
+      "scope_state": "DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL",
+      "convention_evidence": [
+        {
+          "source_id": "VDV301-2_GC_V2.2",
+          "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+          "printed_pages": [
+            40
+          ],
+          "section": "4.1.3 Konvention zu Get/Subscribe/Unsubscribe",
+          "table": null
+        },
+        {
+          "source_id": "VDV301-2_GC_V2.2",
+          "sha256": "96cf4a146e0c7bfc12eb21a5701d73ed3c570d7689c9f738450cc783206af051",
+          "printed_pages": [
+            48,
+            49
+          ],
+          "section": "4.1.3 Conventions for Get/Subscribe/Unsubscribe",
+          "table": null
+        }
+      ],
+      "groups": [
+        {
+          "data_family": "DeviceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetDeviceStatus",
+            "Subscribe": "SubscribeDeviceStatus",
+            "Unsubscribe": "UnsubscribeDeviceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "SMS_V2.2",
+              "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+              "printed_pages": [
+                9
+              ],
+              "section": "2.1 Operationen SystemMonitoringService",
+              "table": "Tabelle 1"
+            },
+            {
+              "source_id": "SMS_V2.2",
+              "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+              "printed_pages": [
+                9
+              ],
+              "section": "2.1 Operationen SystemMonitoringService",
+              "table": "Tabelle 1"
+            },
+            {
+              "source_id": "SMS_V2.2",
+              "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+              "printed_pages": [
+                9
+              ],
+              "section": "2.1 Operationen SystemMonitoringService",
+              "table": "Tabelle 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        },
+        {
+          "data_family": "ServiceStatus",
+          "interaction_role": "client_request_provider_immediate_response",
+          "operations": {
+            "Get": "GetServiceStatus",
+            "Subscribe": "SubscribeServiceStatus",
+            "Unsubscribe": "UnsubscribeServiceStatus"
+          },
+          "inventory_evidence": [
+            {
+              "source_id": "SMS_V2.2",
+              "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+              "printed_pages": [
+                9
+              ],
+              "section": "2.1 Operationen SystemMonitoringService",
+              "table": "Tabelle 1"
+            },
+            {
+              "source_id": "SMS_V2.2",
+              "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+              "printed_pages": [
+                9
+              ],
+              "section": "2.1 Operationen SystemMonitoringService",
+              "table": "Tabelle 1"
+            },
+            {
+              "source_id": "SMS_V2.2",
+              "sha256": "996f639a81cb91ad20a8e78b6213e7c85d41ff0ec42caba4208d6c4652b140f4",
+              "printed_pages": [
+                9
+              ],
+              "section": "2.1 Operationen SystemMonitoringService",
+              "table": "Tabelle 1"
+            }
+          ],
+          "independent_get_baseline": "NOT_ESTABLISHED_BY_THIS_MODEL",
+          "baseline_evidence": []
+        }
+      ],
+      "excluded_structural_families": [],
+      "unpaired_gets": []
+    }
+  ]
+}
