@@ -1,6 +1,6 @@
 {
   "state_schema_version": "0.1",
-  "date": "2026-11-29",
+  "date": "2026-12-05",
   "canonical_branch": "dev/schema-integration",
   "workflow_mode": "full_gate_on_canonical_changes_plus_handoff_check_on_every_push",
   "project_phase": "service_operation_capability_matrix",
@@ -854,7 +854,7 @@
       "CE-023": "V2.3_scope_confirmed_corrupt_duplicate_NetexMode_table_current_standard_2026-10-06"
     },
     "deep_read_pass_2_status": "frozen_complete",
-    "next_project_phase": "service_operation_capability_matrix_dms_subscription_rule_reassessment",
+    "next_project_phase": "service_operation_capability_matrix_next_independent_service",
     "common_v2_4_deep_read_report": "docs/pdf_xsd_semantic_audit/deep_read/COMMON_V2.4.md",
     "common_v2_4_source_freeze": "docs/pdf_xsd_semantic_audit/deep_read/COMMON_V2.4_FRESH_2026-09-03.md",
     "common_v2_4_authority": {
@@ -1950,7 +1950,7 @@
     "known_issues_runtime_mapping_not_applicable_count": 114,
     "sdk_audit_completion_roadmap": "docs/pdf_xsd_semantic_audit/SDK_AUDIT_COMPLETION_ROADMAP_2026-09-21.md",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "sms_v22_obligations_complete",
+    "service_operation_capability_matrix_state": "subscription_family_model_validated",
     "service_operation_capability_matrix_origin": "field_test_frozen_legacy_VDV301_ServiceTool_2026-09-21",
     "service_operation_capability_matrix_rule": "Do not derive manufacturer findings from unsupported operations until exact service-version obligation is normatively resolved as MANDATORY/OPTIONAL/CONDITIONAL/NOT_APPLICABLE; XSD operation inventory alone is insufficient authority for obligation.",
     "service_operation_capability_matrix_pilot": "DeviceManagementService",
@@ -2035,21 +2035,25 @@
       "automatic_probes_allowed": 0,
       "obligations_reviewed": 166
     },
-    "service_operation_obligation_latest_report": "docs/pdf_xsd_semantic_audit/PHASE_C_SMS_V22_OBLIGATION_REVIEW_2026-12-03.md",
-    "service_operation_obligation_latest_gate_run_id": 47111449199,
+    "service_operation_obligation_latest_report": "docs/pdf_xsd_semantic_audit/PHASE_C_SUBSCRIPTION_FAMILY_MODEL_IMPLEMENTATION_2026-12-05.md",
+    "service_operation_obligation_latest_gate_run_id": 47491310424,
     "service_operation_obligation_latest_gate_evidence": {
-      "head_sha": "e2d6d9edfbcd11ae7502179ba71d35cc5595aaed",
-      "schema_run_id": 47111449199,
-      "handoff_run_id": 47111449299,
-      "artifact_id": 15722191510,
-      "sha256": "f5d74a45010c6aaed049ad7c8e3b775564d4c818f95a722fc1e59e9b44b4e811",
+      "head_sha": "006c313fabdffa52c96e55c0746fbb11b17b347a",
+      "schema_run_id": 47491310424,
+      "handoff_run_id": 47491310412,
+      "artifact_id": 15920234096,
+      "sha256": "7b3a2149b0e1cc857b38aa7b71c283af5227379bb22e799699fbfb1162e18382",
+      "artifact_size_bytes": 99634,
       "checks_passed": 27,
+      "status_files_passed": 27,
       "operation_inventory_assertions": 6870,
-      "negative_controls": 136,
+      "negative_controls": 154,
       "dms_negative_controls": 109,
       "catalog_negative_controls": 27,
       "dms_condition_evidence_combinations": 6884,
-      "sms_condition_evidence_combinations": 206
+      "sms_condition_evidence_combinations": 206,
+      "subscription_family_fixture_checks": 5754,
+      "subscription_family_negative_controls": 18
     },
     "dms_pilot_obligation_manifest": "sdk_manifest/service_operation_obligations_v0.1.json",
     "dms_pilot_obligation_counts": {
@@ -2145,7 +2149,7 @@
     "runtime_mapping_not_applicable_count": 114,
     "runtime_mapping_latest_gate_run_id": "46173086777",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "sms_v22_obligations_complete",
+    "service_operation_capability_matrix_state": "subscription_family_model_validated",
     "diagnostic_goal": "For triggered findings, report PASS/FAIL strictly from the selected XSD, then add verified explanatory context: exact profile, finding classification, source attribution, rationale/disproof, provider expectation, version history, source locators, and clear separation between conformance failure and known VDV artifact issue.",
     "runtime_mapping_phase_a_closure_report": "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_PHASE_A_CLOSURE_2026-09-25.md",
     "source_locator_manifest": "audit_registry/finding_source_locators_v0.1.json",
@@ -2194,7 +2198,7 @@
       "automatic_probes_allowed": 0,
       "obligations_reviewed": 166
     },
-    "service_operation_obligation_latest_gate_run_id": 47111449199,
+    "service_operation_obligation_latest_gate_run_id": 47491310424,
     "dms_pilot_obligation_manifest": "sdk_manifest/service_operation_obligations_v0.1.json",
     "dms_pilot_obligation_counts": {
       "profiles": 6,
@@ -2213,7 +2217,7 @@
     }
   },
   "next_actions": [
-    "PHASE-C-DMS-SUBSCRIPTION-RULE-REASSESSMENT-16: inspect exact HEAD full schema-audit and depth-2 handoff gates for new canonical subscription family model; verify actual catalog log contains 5754 fixture checks and 18 rejected model mutations plus original DMS/SMS regression, download and independently verify ZIP/CRC/hash/CSV/status files. Repair any failed gate before terminal closure. Preserve 42 documented groups, nine excluded integration groups, five documented unpaired Gets and separate baseline; no provider verdict or runtime matcher. After successful full gate, terminal closure only state and SDK summary, final full/handoff gates and independent archive verification, then checked ai-mem PR. No new service expansion or probes before closure."
+    "Verify final full schema and depth-2 handoff gates and independently download/hash/CRC final result archive on the exact shared subscription family model closure HEAD (27 checks; DMS 6870 OK /109 controls/6884 combinations; SMS 206; catalog 27 controls; shared family 5754 fixtures/18 controls). Then publish reviewed ai-mem milestone for PHASE-C-DMS-SUBSCRIPTION-RULE-REASSESSMENT-16. Only after final gates and memory sync, select the next independent unreviewed service/profile from the actual generated canonical profile inventory; verify exact publication and XSD authority, inventory and immediate/callback roles, extend catalog specialization and shared family model only when independently evidenced. Preserve 42 documented groups, 9 V2.3 excluded, 5 documented unpaired Gets, 21 independent Get baselines, historical rows and separate provider applicability UNRESOLVED. No inherited support, manufacturer verdict, XSD edits, automatic/live probes or callback ACK assumptions."
   ],
   "source_locator_progress": {
     "locator_entry_count": 192,
@@ -2291,39 +2295,12 @@
       "docs/pdf_xsd_semantic_audit/validation_backlog.md",
       "docs/superbranch_status.md"
     ],
-    "work_cycle_state": "gate_pending",
-    "pending_gate": true,
-    "latest_completed_full_gate_run_id": 47111449199,
+    "work_cycle_state": "terminal_clean",
+    "pending_gate": false,
+    "latest_completed_full_gate_run_id": 47491310424,
     "latest_completed_full_gate_status": "success",
-    "latest_handoff_check_before_finalization_run_id": 47111449299,
-    "resume_instruction": "PHASE-C-DMS-SUBSCRIPTION-RULE-REASSESSMENT-16: inspect exact HEAD full schema-audit and depth-2 handoff gates for new canonical subscription family model; verify actual catalog log contains 5754 fixture checks and 18 rejected model mutations plus original DMS/SMS regression, download and independently verify ZIP/CRC/hash/CSV/status files. Repair any failed gate before terminal closure. Preserve 42 documented groups, nine excluded integration groups, five documented unpaired Gets and separate baseline; no provider verdict or runtime matcher. After successful full gate, terminal closure only state and SDK summary, final full/handoff gates and independent archive verification, then checked ai-mem PR. No new service expansion or probes before closure.",
-    "active_finding": "PHASE-C-DMS-SUBSCRIPTION-RULE-REASSESSMENT-16",
-    "pending_block": "DMS version-specific subscription rule and SMS logical closure backcheck",
-    "active_step": "Implemented catalog-linked canonical subscription family group model and strict schema; added reusable fixture validator invoked by existing catalog gate and workflow triggers. Historical DMS/SMS rows unchanged; expected 5754 fixture checks and 18 model mutation controls; gates pending.",
-    "next_step": "PHASE-C-DMS-SUBSCRIPTION-RULE-REASSESSMENT-16: inspect exact HEAD full schema-audit and depth-2 handoff gates for new canonical subscription family model; verify actual catalog log contains 5754 fixture checks and 18 rejected model mutations plus original DMS/SMS regression, download and independently verify ZIP/CRC/hash/CSV/status files. Repair any failed gate before terminal closure. Preserve 42 documented groups, nine excluded integration groups, five documented unpaired Gets and separate baseline; no provider verdict or runtime matcher. After successful full gate, terminal closure only state and SDK summary, final full/handoff gates and independent archive verification, then checked ai-mem PR. No new service expansion or probes before closure.",
-    "recovery_instruction": "PHASE-C-DMS-SUBSCRIPTION-RULE-REASSESSMENT-16: inspect exact HEAD full schema-audit and depth-2 handoff gates for new canonical subscription family model; verify actual catalog log contains 5754 fixture checks and 18 rejected model mutations plus original DMS/SMS regression, download and independently verify ZIP/CRC/hash/CSV/status files. Repair any failed gate before terminal closure. Preserve 42 documented groups, nine excluded integration groups, five documented unpaired Gets and separate baseline; no provider verdict or runtime matcher. After successful full gate, terminal closure only state and SDK summary, final full/handoff gates and independent archive verification, then checked ai-mem PR. No new service expansion or probes before closure.",
-    "evidence_refs": [
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DMS_SUBSCRIPTION_RULE_REASSESSMENT_PREPARATION_2026-12-04.md",
-      "tools/pdf_render_request_v0.1.json",
-      "sdk_manifest/service_operation_obligations_v0.1.json",
-      "sdk_manifest/service_operation_obligations_sms_v0.1.json",
-      "SMS terminal 9b478523a4c085b7b116c004a87f21a200c8b68e / schema 47396445140 SUCCESS / handoff 47396445322 SUCCESS / artifact 15876015022 SHA256 e6eb42e204750048ac4f436a7363fd73b626aea949e5922d8480eb5d7ed98b95",
-      "ai-mem PR 673 merged / F-20261204-326",
-      "Pinned original render archives 15421165680, 15686278354, 15604417046; old raw archive 9892036202 HTTP404",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DMS_SUBSCRIPTION_RULE_REASSESSMENT_V10_AND_BOUNDARY_2026-12-04.md",
-      "V1.0 DE render 47397538859 / archive 15876986139 SHA256 a41692e4cfc217279f3530dbcd96e544ca12b986a265ae5f30d2232664c18639; handoff 47397538918 SUCCESS",
-      "V1.0 EN archives 15421165680 / 15405202414, DMS V2.2 15457512113, DMS V2.4 15497077129 independently verified; pages and hashes in review report",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DMS_SUBSCRIPTION_RULE_REASSESSMENT_V20_2026-12-04.md",
-      "V2.0 render 47420352116 / artifact 15884814306 SHA256 685fa41c1fbaf2a62760160beb7706d2821dce0c1e27121b1b59856c5f5c93a8 / handoff 47420352051 SUCCESS",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DMS_SUBSCRIPTION_RULE_REASSESSMENT_V21_2026-12-04.md",
-      "V2.1 render 47428815263 / artifact 15890502273 SHA256 e021aad39e3a417f9381677e883ab0795407e5e3e7a66383f0422945c30fb7f6 / handoff 47428815353 SUCCESS",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DMS_SUBSCRIPTION_RULE_REASSESSMENT_CONSOLIDATION_2026-12-04.md",
-      "GC V2.4 render 47430301250 / artifact 15890873146 SHA256 df3f5ec705a9c9ddc27be799ded0131ecc84c00c36b5717618cd567eae01f747 / handoff 47430301184 SUCCESS",
-      "sdk_manifest/subscription_family_model_v0.1.json",
-      "sdk_manifest/subscription_family_model_v0.1.schema.json",
-      "tools/validate_subscription_family_model_v0_1.py",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_SUBSCRIPTION_FAMILY_MODEL_IMPLEMENTATION_2026-12-05.md"
-    ]
+    "latest_handoff_check_before_finalization_run_id": 47491310412,
+    "resume_instruction": "Verify final full schema and depth-2 handoff gates and independently download/hash/CRC final result archive on the exact shared subscription family model closure HEAD (27 checks; DMS 6870 OK /109 controls/6884 combinations; SMS 206; catalog 27 controls; shared family 5754 fixtures/18 controls). Then publish reviewed ai-mem milestone for PHASE-C-DMS-SUBSCRIPTION-RULE-REASSESSMENT-16. Only after final gates and memory sync, select the next independent unreviewed service/profile from the actual generated canonical profile inventory; verify exact publication and XSD authority, inventory and immediate/callback roles, extend catalog specialization and shared family model only when independently evidenced. Preserve 42 documented groups, 9 V2.3 excluded, 5 documented unpaired Gets, 21 independent Get baselines, historical rows and separate provider applicability UNRESOLVED. No inherited support, manufacturer verdict, XSD edits, automatic/live probes or callback ACK assumptions."
   },
   "scope_boundary_progress": {
     "policy": "docs/pdf_xsd_semantic_audit/VERSION_SCOPE_BOUNDARY_POLICY.md",
