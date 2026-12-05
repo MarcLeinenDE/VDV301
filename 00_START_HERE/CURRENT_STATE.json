@@ -854,7 +854,7 @@
       "CE-023": "V2.3_scope_confirmed_corrupt_duplicate_NetexMode_table_current_standard_2026-10-06"
     },
     "deep_read_pass_2_status": "frozen_complete",
-    "next_project_phase": "service_operation_capability_matrix_door_v21_transfer",
+    "next_project_phase": "service_operation_capability_matrix_next_independent_service",
     "common_v2_4_deep_read_report": "docs/pdf_xsd_semantic_audit/deep_read/COMMON_V2.4.md",
     "common_v2_4_source_freeze": "docs/pdf_xsd_semantic_audit/deep_read/COMMON_V2.4_FRESH_2026-09-03.md",
     "common_v2_4_authority": {
@@ -2036,24 +2036,26 @@
       "obligations_reviewed": 174
     },
     "service_operation_obligation_latest_report": "docs/pdf_xsd_semantic_audit/PHASE_C_DOOR_V21_CATALOG_INTEGRATION_2026-12-05.md",
-    "service_operation_obligation_latest_gate_run_id": 47491310424,
+    "service_operation_obligation_latest_gate_run_id": 47543459785,
     "service_operation_obligation_latest_gate_evidence": {
-      "head_sha": "006c313fabdffa52c96e55c0746fbb11b17b347a",
-      "schema_run_id": 47491310424,
-      "handoff_run_id": 47491310412,
-      "artifact_id": 15920234096,
-      "sha256": "7b3a2149b0e1cc857b38aa7b71c283af5227379bb22e799699fbfb1162e18382",
-      "artifact_size_bytes": 99634,
+      "head_sha": "dd5994c2e3e2c12a9e282fdc2f2387edb982474f",
+      "schema_run_id": 47543459785,
+      "handoff_run_id": 47543459776,
+      "artifact_id": 15942890371,
+      "sha256": "13a243a8bf281ff6e4cec0f1faf27ca957670b03144132a2186a55f92feffba7",
+      "artifact_size_bytes": 99923,
       "checks_passed": 27,
       "status_files_passed": 27,
       "operation_inventory_assertions": 6870,
-      "negative_controls": 154,
+      "negative_controls": 179,
       "dms_negative_controls": 109,
       "catalog_negative_controls": 27,
       "dms_condition_evidence_combinations": 6884,
       "sms_condition_evidence_combinations": 206,
-      "subscription_family_fixture_checks": 5754,
-      "subscription_family_negative_controls": 18
+      "subscription_family_fixture_checks": 6024,
+      "subscription_family_negative_controls": 21,
+      "door_negative_controls": 22,
+      "door_no_legacy_trigger_checks": 4
     },
     "dms_pilot_obligation_manifest": "sdk_manifest/service_operation_obligations_v0.1.json",
     "dms_pilot_obligation_counts": {
@@ -2149,7 +2151,7 @@
     "runtime_mapping_not_applicable_count": 114,
     "runtime_mapping_latest_gate_run_id": "46173086777",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "subscription_family_model_validated",
+    "service_operation_capability_matrix_state": "door_v21_transfer_validated",
     "diagnostic_goal": "For triggered findings, report PASS/FAIL strictly from the selected XSD, then add verified explanatory context: exact profile, finding classification, source attribution, rationale/disproof, provider expectation, version history, source locators, and clear separation between conformance failure and known VDV artifact issue.",
     "runtime_mapping_phase_a_closure_report": "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_PHASE_A_CLOSURE_2026-09-25.md",
     "source_locator_manifest": "audit_registry/finding_source_locators_v0.1.json",
@@ -2198,7 +2200,7 @@
       "automatic_probes_allowed": 0,
       "obligations_reviewed": 174
     },
-    "service_operation_obligation_latest_gate_run_id": 47491310424,
+    "service_operation_obligation_latest_gate_run_id": 47543459785,
     "dms_pilot_obligation_manifest": "sdk_manifest/service_operation_obligations_v0.1.json",
     "dms_pilot_obligation_counts": {
       "profiles": 6,
@@ -2238,7 +2240,7 @@
     }
   },
   "next_actions": [
-    "PHASE-C-DOOR-V21-TRANSFER-17: inspect actual exact HEAD full schema-audit-validation and depth-2 handoff gates for new Door module/catalog/shared group extension. Expect 8/208/174/156/52/0 counts, 44 documented groups, 6024 shared fixtures plus 4 no-legacy-trigger checks, 22 Door and 21 group negative controls, 27 existing catalog controls; independently verify actual ZIP digest/size/CRC, all check/status files and actual logs; repair failures while pending. Original last Base archive 15936357444 verified all 14 PNGs, §5.1.2 confirms distinct functional task/address and independent versioning. Eight reviewed unresolved individual duties, two conditional groups, no global roots/unsupported enum/ACK inferred; no XSD change. DMS/SMS bytes preserved. Do not credit terminal until full gate, then finalize only state and SDK summary, verify final full and handoff gates/archive, reviewed ai-mem milestone. SDK-TOOL-001 provider-first / SDK-CLIENT-001 deferred; no auto probes or live tests."
+    "Verify final full schema and depth-2 handoff gates and independently download/hash/CRC final result archive for the exact Door V2.1 closure HEAD (27 checks/status files; DMS 6870 OK /109 controls/6884 combinations; SMS 206; catalog 27 controls; shared family 6024 fixtures/21 controls; Door 22 controls; 179 total controls). Then publish reviewed ai-mem milestone for PHASE-C-DOOR-V21-TRANSFER-17. After final gates and memory sync, select PassengerCountingService V2.1 as next independent profile from the actual generated canonical inventory (PCS V1.0 separate historical profile, same exact Common/Enum V1.0 dependency version as Door but no inferred identical operation or duty; user-reported version-selection use case and historical PCS-001 motivate sequencing). Verify exact upstream release tag and source body, inventory, roles and normative scope; extend catalog/group model only when independently evidenced. Preserve 8/39 profiles, 208 operations/174 reviewed/156 individually classified/52 unresolved, 44 documented groups, 9 V2.3 excluded, 5 documented unpaired Gets, 21 independent Get baselines, all 192 historical IDs, no inherited support, manufacturer verdict, XSD changes, automatic/live probes, callback ACK assumptions or deferred simulator implementation. SDK-TOOL-001 provider-first / SDK-CLIENT-001 later."
   ],
   "source_locator_progress": {
     "locator_entry_count": 192,
@@ -2316,47 +2318,12 @@
       "docs/pdf_xsd_semantic_audit/validation_backlog.md",
       "docs/superbranch_status.md"
     ],
-    "work_cycle_state": "gate_pending",
-    "pending_gate": true,
-    "latest_completed_full_gate_run_id": 47491310424,
+    "work_cycle_state": "terminal_clean",
+    "pending_gate": false,
+    "latest_completed_full_gate_run_id": 47543459785,
     "latest_completed_full_gate_status": "success",
-    "latest_handoff_check_before_finalization_run_id": 47491310412,
-    "resume_instruction": "PHASE-C-DOOR-V21-TRANSFER-17: inspect actual exact HEAD full schema-audit-validation and depth-2 handoff gates for new Door module/catalog/shared group extension. Expect 8/208/174/156/52/0 counts, 44 documented groups, 6024 shared fixtures plus 4 no-legacy-trigger checks, 22 Door and 21 group negative controls, 27 existing catalog controls; independently verify actual ZIP digest/size/CRC, all check/status files and actual logs; repair failures while pending. Original last Base archive 15936357444 verified all 14 PNGs, §5.1.2 confirms distinct functional task/address and independent versioning. Eight reviewed unresolved individual duties, two conditional groups, no global roots/unsupported enum/ACK inferred; no XSD change. DMS/SMS bytes preserved. Do not credit terminal until full gate, then finalize only state and SDK summary, verify final full and handoff gates/archive, reviewed ai-mem milestone. SDK-TOOL-001 provider-first / SDK-CLIENT-001 deferred; no auto probes or live tests.",
-    "active_finding": "PHASE-C-DOOR-V21-TRANSFER-17",
-    "pending_block": "DoorStateService V2.1 canonical catalog and subscription-family integration full gate",
-    "active_step": "Final Base source archive verified and original pp19–26,32,38–40,60–61 read. Added exact Door 8-operation module and two conditional shared groups; all individual duties reviewed unresolved, no synthetic root or support. Substantive gate pending.",
-    "next_step": "PHASE-C-DOOR-V21-TRANSFER-17: inspect actual exact HEAD full schema-audit-validation and depth-2 handoff gates for new Door module/catalog/shared group extension. Expect 8/208/174/156/52/0 counts, 44 documented groups, 6024 shared fixtures plus 4 no-legacy-trigger checks, 22 Door and 21 group negative controls, 27 existing catalog controls; independently verify actual ZIP digest/size/CRC, all check/status files and actual logs; repair failures while pending. Original last Base archive 15936357444 verified all 14 PNGs, §5.1.2 confirms distinct functional task/address and independent versioning. Eight reviewed unresolved individual duties, two conditional groups, no global roots/unsupported enum/ACK inferred; no XSD change. DMS/SMS bytes preserved. Do not credit terminal until full gate, then finalize only state and SDK summary, verify final full and handoff gates/archive, reviewed ai-mem milestone. SDK-TOOL-001 provider-first / SDK-CLIENT-001 deferred; no auto probes or live tests.",
-    "recovery_instruction": "PHASE-C-DOOR-V21-TRANSFER-17: inspect actual exact HEAD full schema-audit-validation and depth-2 handoff gates for new Door module/catalog/shared group extension. Expect 8/208/174/156/52/0 counts, 44 documented groups, 6024 shared fixtures plus 4 no-legacy-trigger checks, 22 Door and 21 group negative controls, 27 existing catalog controls; independently verify actual ZIP digest/size/CRC, all check/status files and actual logs; repair failures while pending. Original last Base archive 15936357444 verified all 14 PNGs, §5.1.2 confirms distinct functional task/address and independent versioning. Eight reviewed unresolved individual duties, two conditional groups, no global roots/unsupported enum/ACK inferred; no XSD change. DMS/SMS bytes preserved. Do not credit terminal until full gate, then finalize only state and SDK summary, verify final full and handoff gates/archive, reviewed ai-mem milestone. SDK-TOOL-001 provider-first / SDK-CLIENT-001 deferred; no auto probes or live tests.",
-    "evidence_refs": [
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DOOR_V21_TRANSFER_PREPARATION_2026-12-05.md",
-      "Verified terminal shared group model 16849c1a544df7159e71000f3bc4be313d0f0ea8 / final schema 47503726452 SUCCESS / final handoff 47503726471 SUCCESS / archive 15925922219 SHA256 f3bdea9d5ba18bf79664c1896ac97955c03722f3353bc03cf43aeca32c35be65",
-      "ai-mem F-20261205-327 / PR 688 merged d4f10a57ef8ae200cfa7d6fe38f7976e93a37b0b",
-      "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_DRDOOR21_001_2026-11-16.md",
-      "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_DRDOOR21_002_2026-11-17.md",
-      "tools/pdf_render_request_v0.1.json",
-      "Door preparation ca2a737f pinned render 47504865065 SUCCESS / handoff 47504865056 SUCCESS; independent archive/body review pending",
-      "docs/pdf_xsd_semantic_audit/SDK_AUDIT_COMPLETION_ROADMAP_2026-09-21.md#deferred-mandatory-sdk-requirement--sdk-client-001-client-side-conformance-and-realistic-service-simulation",
-      "Planning checkpoint 36442d665adff41da2989f680509c815dd24b9a0 / handoff 47505100907 SUCCESS",
-      "docs/pdf_xsd_semantic_audit/SDK_AUDIT_COMPLETION_ROADMAP_2026-09-21.md#mandatory-product-baseline--sdk-tool-001-provider-first-successor-to-the-legacy-vdv301-tool",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DOOR_V21_ORIGINAL_INVENTORY_REVIEW_2026-12-05.md",
-      "Door render archive 15926022683 SHA256 37d55e04b0c4d1d5464c0acf3338492e9828f7159a0033d6344ad5f23e8aa893 / original render 47504865065 SUCCESS / parent handoff 47505276552 SUCCESS",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DOOR_V21_COMMON_V10_SOURCE_REVIEW_2026-12-05.md",
-      "Common V1.0 render 47505655589 SUCCESS / handoff 47505655588 SUCCESS / archive 15927145558 SHA256 06904c9933c4ab9baabda2c20f243658989cdc18b06421734337b916a1922787",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DOOR_V21_COMMON_V10_TYPES_AND_REVISION_REVIEW_2026-12-05.md",
-      "Common V1.0 render 47508879799 SUCCESS / handoff 47508879802 SUCCESS / archive 15928280291 SHA256 e64e544dc91a1e81eada9e21df707ba9e26e8a65aaf4b08a9905bf7e49a1f701",
-      "Base V2.1 render 47428815263 / archive 15890502273 SHA256 e021aad39e3a417f9381677e883ab0795407e5e3e7a66383f0422945c30fb7f6 / p53 reopened",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DOOR_V21_REFERENCE_BOUNDARY_2026-12-05.md",
-      "Door render 47525469034 SUCCESS / handoff 47525469054 SUCCESS / archive 15935231502 SHA256 e4d5312d49fe294bf05980203d23ac303656df573c0f93bd7a91f227d93033e4",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DOOR_V21_REFERENCED_COMMON_V21_REVIEW_2026-12-05.md",
-      "Common V2.1 render 47526200271 SUCCESS / handoff 47526200251 SUCCESS / archive 15935163567 SHA256 b8f9247a17071308de2a76d039a16b6955364d191040b4369b00753faf7bf70e",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DOOR_V21_BASE_CONVENTIONS_REVIEW_2026-12-05.md",
-      "Base V2.1 render 47528045443 SUCCESS / handoff 47528045497 SUCCESS / archive 15935921984 SHA256 f10e673a1aec16db68ae3dc26106a8542639d494c049b06c7819f3122123db95",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_DOOR_V21_CATALOG_INTEGRATION_2026-12-05.md",
-      "sdk_manifest/service_operation_obligations_door_v0.1.json",
-      "sdk_manifest/service_operation_obligations_door_v0.1.schema.json",
-      "tools/validate_service_operation_obligations_door_v0_1.py",
-      "Base render 47529275886 SUCCESS / handoff 47529275840 SUCCESS / archive 15936357444 SHA256 f7cae54326865ab3ecf77562881b6c6f5b784d81cb7446d4863c58b826a15e3a"
-    ]
+    "latest_handoff_check_before_finalization_run_id": 47543459776,
+    "resume_instruction": "Verify final full schema and depth-2 handoff gates and independently download/hash/CRC final result archive for the exact Door V2.1 closure HEAD (27 checks/status files; DMS 6870 OK /109 controls/6884 combinations; SMS 206; catalog 27 controls; shared family 6024 fixtures/21 controls; Door 22 controls; 179 total controls). Then publish reviewed ai-mem milestone for PHASE-C-DOOR-V21-TRANSFER-17. After final gates and memory sync, select PassengerCountingService V2.1 as next independent profile from the actual generated canonical inventory (PCS V1.0 separate historical profile, same exact Common/Enum V1.0 dependency version as Door but no inferred identical operation or duty; user-reported version-selection use case and historical PCS-001 motivate sequencing). Verify exact upstream release tag and source body, inventory, roles and normative scope; extend catalog/group model only when independently evidenced. Preserve 8/39 profiles, 208 operations/174 reviewed/156 individually classified/52 unresolved, 44 documented groups, 9 V2.3 excluded, 5 documented unpaired Gets, 21 independent Get baselines, all 192 historical IDs, no inherited support, manufacturer verdict, XSD changes, automatic/live probes, callback ACK assumptions or deferred simulator implementation. SDK-TOOL-001 provider-first / SDK-CLIENT-001 later."
   },
   "scope_boundary_progress": {
     "policy": "docs/pdf_xsd_semantic_audit/VERSION_SCOPE_BOUNDARY_POLICY.md",
