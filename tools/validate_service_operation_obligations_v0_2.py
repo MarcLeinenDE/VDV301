@@ -7,6 +7,7 @@ import json
 from itertools import product
 from validate_service_operation_obligations_v0_1 import condition_truth
 from validate_subscription_family_model_v0_1 import validate_subscription_family_model
+from validate_service_operation_obligations_door_v0_1 import DOOR, DOOR_SCHEMA, DOOR_VALIDATOR, verify_door, test_door_negative_controls
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -26,6 +27,7 @@ DMS_BLOBS = {DMS: "0a4afc7e362875a083356388c6dcd812b8383ef9", DMS_SCHEMA: "555db
 DISPATCH = {
     "DeviceManagementService": (DMS, DMS_SCHEMA, "tools/validate_service_operation_obligations_v0_1.py"),
     "SystemMonitoringService": (SMS, SMS_SCHEMA, VALIDATOR),
+    "DoorStateService": (DOOR, DOOR_SCHEMA, DOOR_VALIDATOR),
 }
 
 def load(path):
@@ -146,14 +148,16 @@ def verify_sms(sms):
         validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
     require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
 
-def verify_catalog(cat, dms, sms):
+def verify_catalog(cat, dms, sms, door):
     validate_schema(cat, CAT_SCHEMA)
     require(cat["policy"] == dms["policy"], "preserved fail-closed policy")
     for path, digest in DMS_BLOBS.items():
         require(git_blob(path) == digest, "DMS baseline bytes unchanged " + path)
     require(dms["counts"] == rows_counts(dms["profiles"]), "DMS derived counts")
     verify_sms(sms)
-    data = {"DeviceManagementService":dms,"SystemMonitoringService":sms}
+    verify_door(door)
+    require(git_blob(SMS) == "90a86a55fff8ec9408b3e5ac6ab4c63622892b60" and git_blob(SMS_SCHEMA) == "76b1cf315e8cee73cb9d3e1e8102420c48bae77f", "SMS baseline bytes unchanged")
+    data = {"DeviceManagementService":dms,"SystemMonitoringService":sms,"DoorStateService":door}
     require([m["service"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
     profile_ids = set()
     all_profiles = []
@@ -225,11 +229,12 @@ def test_sms_conditions(sms):
 
 
 def main():
-    cat,dms,sms = load(CATALOG),load(DMS),load(SMS)
-    verify_catalog(cat,dms,sms)
+    cat,dms,sms,door = load(CATALOG),load(DMS),load(SMS),load(DOOR)
+    verify_catalog(cat,dms,sms,door)
     verify_pointers(cat,dms)
     test_sms_conditions(sms)
-    validate_subscription_family_model(cat,dms,sms,condition_truth)
+    validate_subscription_family_model(cat,dms,sms,door,condition_truth)
+    test_door_negative_controls(door)
     controls = [
         ("unknown service", lambda a,m: a["modules"][1].update(service="UnknownService")),
         ("duplicate module", lambda a,m: a["modules"].append(copy.deepcopy(a["modules"][0]))),
@@ -263,12 +268,12 @@ def main():
         a,m = copy.deepcopy(cat),copy.deepcopy(sms)
         mutate(a,m)
         try:
-            verify_catalog(a,dms,m)
+            verify_catalog(a,dms,m,door)
         except (ValueError, ValidationError):
             print("OK  negative control rejected: "+name)
         else:
             raise ValueError("negative control accepted: "+name)
-    print("PASSED: canonical catalog v0.2; 7 profiles / 200 operations / 166 reviewed / 156 terminal / 44 unresolved; 6 SMS conditional rows; 27 negative controls; no probes")
+    print("PASSED: canonical catalog v0.2; 8 profiles / 208 operations / 174 reviewed / 156 terminal / 52 unresolved; 6 SMS conditional rows; 27 negative controls; no probes")
     return 0
 
 if __name__ == "__main__":

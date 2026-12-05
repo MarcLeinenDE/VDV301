@@ -1,0 +1,823 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "kind",
+    "service",
+    "counts",
+    "profiles"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "0.1"
+    },
+    "kind": {
+      "const": "service-operation-obligations"
+    },
+    "service": {
+      "const": "DoorStateService"
+    },
+    "counts": {
+      "const": {
+        "profiles": 1,
+        "inventories_verified": 1,
+        "operations_recorded": 8,
+        "obligations_terminal": 0,
+        "obligations_unresolved": 8,
+        "automatic_probes_allowed": 0,
+        "obligations_reviewed": 8
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile_id",
+          "service",
+          "service_version",
+          "xsd_authority",
+          "service_xsd",
+          "service_xsd_blob",
+          "dependency_closure",
+          "document_source_ids",
+          "supplemental_source_ids",
+          "inventory_state",
+          "service_presence",
+          "operations",
+          "normative_scope_review"
+        ],
+        "properties": {
+          "profile_id": {
+            "const": "xsd:DoorStateService@2.1:official"
+          },
+          "service": {
+            "type": "string"
+          },
+          "service_version": {
+            "type": "string"
+          },
+          "xsd_authority": {
+            "const": "official"
+          },
+          "service_xsd": {
+            "type": "string"
+          },
+          "service_xsd_blob": {
+            "type": "string"
+          },
+          "dependency_closure": {
+            "const": {
+              "IBIS-IP_DoorStateService_V2.1.xsd": "abff0f3960e2ec7a9caaa9ddeb6efff8f4183805",
+              "IBIS-IP_common_V1.0.xsd": "194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c",
+              "IBIS-IP_Enumerations_V1.0.xsd": "a9bea5bc73003ed91ded8519db06c32c4067831d"
+            }
+          },
+          "document_source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supplemental_source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inventory_state": {
+            "const": "inventory_verified"
+          },
+          "service_presence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "obligation",
+              "scope",
+              "minimum_instances",
+              "maximum_instances",
+              "multiple_instances_explicitly_permitted",
+              "evidence"
+            ],
+            "properties": {
+              "obligation": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "minimum_instances": {
+                "type": "null"
+              },
+              "maximum_instances": {
+                "type": "null"
+              },
+              "multiple_instances_explicitly_permitted": {
+                "type": "boolean"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "sha256",
+                    "printed_pages",
+                    "section",
+                    "table"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "printed_pages": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "section": {
+                      "type": "string"
+                    },
+                    "table": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "minItems": 3
+              }
+            }
+          },
+          "operations": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "operation",
+                "interaction_role",
+                "operation_kind",
+                "data_family",
+                "documented_inventory",
+                "inventory_locator",
+                "detail_locator",
+                "inventory_optionality",
+                "literal_inventory_name",
+                "documented_request_type",
+                "documented_response_type",
+                "transport_method",
+                "transport_locators",
+                "request_schema_ref",
+                "immediate_response_schema_ref",
+                "xsd_structure",
+                "response_context",
+                "callback_context",
+                "selection_parameters",
+                "obligation",
+                "condition",
+                "obligation_evidence",
+                "unsupported_response",
+                "probe_policy",
+                "automatic_probe_allowed",
+                "review_state",
+                "normative_review"
+              ],
+              "properties": {
+                "operation": {
+                  "type": "string"
+                },
+                "interaction_role": {
+                  "const": "client_request_provider_immediate_response"
+                },
+                "operation_kind": {
+                  "enum": [
+                    "query",
+                    "subscribe",
+                    "unsubscribe",
+                    "retrieve"
+                  ]
+                },
+                "data_family": {
+                  "type": "string"
+                },
+                "documented_inventory": {
+                  "const": "present"
+                },
+                "inventory_locator": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "sha256",
+                    "printed_pages",
+                    "section",
+                    "table"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "printed_pages": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "section": {
+                      "type": "string"
+                    },
+                    "table": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "detail_locator": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "sha256",
+                    "printed_pages",
+                    "section",
+                    "table"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "printed_pages": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "section": {
+                      "type": "string"
+                    },
+                    "table": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "inventory_optionality": {
+                  "const": "unmarked"
+                },
+                "literal_inventory_name": {
+                  "type": "string"
+                },
+                "documented_request_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "documented_response_type": {
+                  "type": "string"
+                },
+                "transport_method": {
+                  "type": "string"
+                },
+                "transport_locators": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source_id",
+                      "sha256",
+                      "printed_pages",
+                      "section",
+                      "table"
+                    ],
+                    "properties": {
+                      "source_id": {
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "printed_pages": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "section": {
+                        "type": "string"
+                      },
+                      "table": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "request_schema_ref": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "filename",
+                        "root",
+                        "type",
+                        "declaration_scope"
+                      ],
+                      "properties": {
+                        "filename": {
+                          "enum": [
+                            "IBIS-IP_DoorStateService_V2.1.xsd",
+                            "IBIS-IP_common_V1.0.xsd"
+                          ]
+                        },
+                        "root": {
+                          "type": "null"
+                        },
+                        "type": {
+                          "type": "string"
+                        },
+                        "declaration_scope": {
+                          "const": "group_local_type_only"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "immediate_response_schema_ref": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "filename",
+                    "root",
+                    "type",
+                    "declaration_scope"
+                  ],
+                  "properties": {
+                    "filename": {
+                      "enum": [
+                        "IBIS-IP_DoorStateService_V2.1.xsd",
+                        "IBIS-IP_common_V1.0.xsd"
+                      ]
+                    },
+                    "root": {
+                      "type": "null"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "declaration_scope": {
+                      "const": "group_local_type_only"
+                    }
+                  }
+                },
+                "xsd_structure": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "service_group_members",
+                    "service_global_elements",
+                    "common_types",
+                    "get_request_default_anytype"
+                  ],
+                  "properties": {
+                    "service_group_members": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "service_global_elements": {
+                      "type": "array",
+                      "items": {},
+                      "maxItems": 0
+                    },
+                    "common_types": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 2
+                    },
+                    "get_request_default_anytype": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "response_context": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "compositor",
+                    "operation_error_path",
+                    "mandatory_value_in_error_wrapper",
+                    "operation_not_supported_enum_allowed",
+                    "universal_unsupported_encoding_established"
+                  ],
+                  "properties": {
+                    "compositor": {
+                      "type": "string"
+                    },
+                    "operation_error_path": {
+                      "type": "string"
+                    },
+                    "mandatory_value_in_error_wrapper": {
+                      "type": "boolean"
+                    },
+                    "operation_not_supported_enum_allowed": {
+                      "type": "boolean"
+                    },
+                    "universal_unsupported_encoding_established": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "callback_context": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "change_notification_documented",
+                        "payload_schema_ref",
+                        "http_ack_requirement",
+                        "xml_ack_requirement",
+                        "heartbeat_member_in_immediate_response",
+                        "delivery_interval",
+                        "evidence"
+                      ],
+                      "properties": {
+                        "change_notification_documented": {
+                          "type": "boolean"
+                        },
+                        "payload_schema_ref": {
+                          "type": "null"
+                        },
+                        "http_ack_requirement": {
+                          "type": "string"
+                        },
+                        "xml_ack_requirement": {
+                          "type": "string"
+                        },
+                        "heartbeat_member_in_immediate_response": {
+                          "type": "boolean"
+                        },
+                        "delivery_interval": {
+                          "type": "string"
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "source_id",
+                              "sha256",
+                              "printed_pages",
+                              "section",
+                              "table"
+                            ],
+                            "properties": {
+                              "source_id": {
+                                "type": "string"
+                              },
+                              "sha256": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{64}$"
+                              },
+                              "printed_pages": {
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                }
+                              },
+                              "section": {
+                                "type": "string"
+                              },
+                              "table": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          },
+                          "minItems": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "selection_parameters": {
+                  "enum": [
+                    [],
+                    [
+                      "DoorID"
+                    ]
+                  ]
+                },
+                "obligation": {
+                  "const": "UNRESOLVED"
+                },
+                "condition": {
+                  "const": null
+                },
+                "obligation_evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source_id",
+                      "sha256",
+                      "printed_pages",
+                      "section",
+                      "table"
+                    ],
+                    "properties": {
+                      "source_id": {
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "printed_pages": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "section": {
+                        "type": "string"
+                      },
+                      "table": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "unsupported_response": {
+                  "const": null
+                },
+                "probe_policy": {
+                  "const": "passive_only"
+                },
+                "automatic_probe_allowed": {
+                  "const": false
+                },
+                "review_state": {
+                  "const": "obligation_reviewed_unresolved"
+                },
+                "normative_review": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "independent_baseline",
+                    "group_application",
+                    "client_invocation_duty_established",
+                    "condition_false_or_unknown_fault_allowed"
+                  ],
+                  "properties": {
+                    "independent_baseline": {
+                      "type": "string"
+                    },
+                    "group_application": {
+                      "type": "string"
+                    },
+                    "client_invocation_duty_established": {
+                      "type": "boolean"
+                    },
+                    "condition_false_or_unknown_fault_allowed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "normative_scope_review": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "provider_scope",
+              "independent_family_baseline",
+              "minimum_deployment",
+              "documented_family_model",
+              "group_applicability",
+              "condition_evidence_must_be_independent",
+              "false_or_unknown_condition_fault_allowed",
+              "discovery_publication",
+              "selected_dependency_version",
+              "documentary_reference_target",
+              "documentary_reference_explicit_edition",
+              "evidence"
+            ],
+            "properties": {
+              "provider_scope": {
+                "type": "string"
+              },
+              "independent_family_baseline": {
+                "type": "string"
+              },
+              "minimum_deployment": {
+                "type": "string"
+              },
+              "documented_family_model": {
+                "type": "string"
+              },
+              "group_applicability": {
+                "const": "UNRESOLVED"
+              },
+              "condition_evidence_must_be_independent": {
+                "const": true
+              },
+              "false_or_unknown_condition_fault_allowed": {
+                "const": false
+              },
+              "discovery_publication": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "protocol_label",
+                  "txt_required",
+                  "txt_optional",
+                  "srv_fields",
+                  "evidence"
+                ],
+                "properties": {
+                  "protocol_label": {
+                    "type": "string"
+                  },
+                  "txt_required": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "txt_optional": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "srv_fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "source_id",
+                        "sha256",
+                        "printed_pages",
+                        "section",
+                        "table"
+                      ],
+                      "properties": {
+                        "source_id": {
+                          "type": "string"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "printed_pages": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "integer",
+                            "minimum": 1
+                          }
+                        },
+                        "section": {
+                          "type": "string"
+                        },
+                        "table": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    },
+                    "minItems": 2
+                  }
+                }
+              },
+              "selected_dependency_version": {
+                "type": "string"
+              },
+              "documentary_reference_target": {
+                "type": "string"
+              },
+              "documentary_reference_explicit_edition": {
+                "type": "boolean"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "sha256",
+                    "printed_pages",
+                    "section",
+                    "table"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "printed_pages": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "section": {
+                      "type": "string"
+                    },
+                    "table": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "minItems": 1
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 1
+    }
+  }
+}
