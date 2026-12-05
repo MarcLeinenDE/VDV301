@@ -226,9 +226,22 @@ Hard rule:
 
 A response such as 404 / OperationNotSupported must never become a manufacturer finding solely from the response itself. The exact service/version operation obligation must be resolved first.
 
+## Mandatory product baseline — SDK-TOOL-001: provider-first successor to the legacy VDV301 tool
+
+Explicit project-owner clarification, 2026-12-05. **Required future product capability; not implemented.** The product goal is not only an SDK or a collection of validation rules: a usable VDV301 field-test application must be built on the SDK, with a functional scope at least equivalent to the frozen legacy VDV301 tool, or improved. The SDK is the shared validation/execution authority; the application must use its public contracts rather than implement a parallel validator.
+
+Required delivery sequence (does not reorder the active audit or existing Phase A–G work):
+
+1. Complete the remaining audit, exact profile/operation knowledge and existing gates.
+2. Implement and validate the primary SDK execution direction: **simulated/controlled client tests real service provider**. Complete the planned resolver, operation support/obligation, safe execution, protocol/payload validation and diagnostics as applicable.
+3. Build the user-facing successor tool on that SDK and verify the provider-testing functionality against the actual legacy tool baseline. First independently inventory the frozen legacy tool's functionality and practical workflows from accessible source, executable, documentation and/or recorded field evidence. Make a traceable feature-parity and acceptance matrix, with legacy behavior, successor implementation, test evidence, improvements and explicit unresolved items. A claim of functional parity requires actual evidence, not merely a list of intended features. Do not copy legacy defects, obsolete assumptions, unsafe probes or incorrect version routing. Any genuinely incompatible legacy feature must be documented and explicitly resolved rather than silently dropped. UI framework, packaging, implementation language and exact feature list are deferred; this note does not assert that the legacy feature inventory has already been completed.
+4. **Only after the primary SDK direction and the provider-testing successor tool have been implemented and successfully accepted** begin SDK-CLIENT-001 (simulated provider tests real client), including realistic mock data and multi-version scenarios. No parallel provider-simulator implementation now. This ordering is mandatory, not a choice between equal-priority initial features.
+
+The later product acceptance gate must include the verified functional comparison, practical end-to-end workflows and regression evidence. Existing XML/XSD authority, source attribution, version boundaries, explicit authorization for live/device tests and manufacturer-protection rules remain unchanged. No implementation, new device tests, new simulator, dependency installation or XSD changes are authorized by recording this requirement. Do not interrupt the active DoorStateService audit.
+
 ## Deferred mandatory SDK requirement — SDK-CLIENT-001: client-side conformance and realistic service simulation
 
-Recorded 2026-12-05 from the project owner's explicit field-use requirement. **Status: required capability, deferred; no implementation or device testing authorized now.** This is a later SDK/testkit development requirement, not a normative audit finding or a new item in the frozen 192-finding baseline. Keep the existing audit and provider-side SDK development order. Begin design/implementation only after the remaining audit and existing SDK functionality work and have been validated, with a separate user-approved implementation step. Do not divert Phase C or pre-empt Phase D/E.
+Recorded 2026-12-05 from the project owner's explicit field-use requirement. **Status: required capability, deferred; no implementation or device testing authorized now.** This is a later SDK/testkit development requirement, not a normative audit finding or a new item in the frozen 192-finding baseline. Keep the existing audit and provider-side SDK development order. Begin design/implementation only after the primary simulated-client SDK direction and the provider-testing successor tool under SDK-TOOL-001 have been implemented and successfully accepted, with a separate user-approved implementation step. Do not divert Phase C or pre-empt Phase D/E. Simulated providers are explicitly the second, later direction.
 
 ### Field motivation and scope
 
