@@ -38,6 +38,7 @@ SMS = "xsd:SystemMonitoringService@2.2:official"
 DOOR = "xsd:DoorStateService@2.1:official"
 PCS = "xsd:PassengerCountingService@2.1:official"
 PCS10 = "xsd:PassengerCountingService@1.0:official"
+SYSMGMT = "xsd:SystemManagementService@1.0:official"
 EXPECTED = {
     DMS+"1.0:official": BASE, DMS+"2.0:official": BASE,
     DMS+"2.1:official": BASE+ADDED, DMS+"2.2:official": NEW,
@@ -46,6 +47,7 @@ EXPECTED = {
     DOOR: ("DoorOpenStates", "DoorOperationStates"),
     PCS: ("AllData", "CountingState"),
     PCS10: ("AllData",),
+    SYSMGMT: ("DeviceStatus", "ServiceStatus"),
 }
 UNPAIRED = {
     DMS+"2.1:official": {"GetUpdateHistory": "CONDITIONAL"},
@@ -65,6 +67,7 @@ CONVENTION = {
     DOOR: [("VDV301-2_BASE_V2.1", [53])],
     PCS: [("VDV301-2_BASE_V2.1", [53])],
     PCS10: [("VDV301-2_V1.0_DE", [35,36]), ("VDV301-2_V1.0_EN", [36])],
+    SYSMGMT: [("VDV301-2_V1.0_DE", [35,36]), ("VDV301-2_V1.0_EN", [36])],
 }
 CLAUSES = [
     {"trigger":"Get","required_any":["Subscribe","Unsubscribe"]},
@@ -128,7 +131,7 @@ def verify_model(model, profiles, pins, schema):
         require([(l["source_id"],l["printed_pages"]) for l in locs] == CONVENTION[pid], "exact bilingual convention pages")
         for l in locs:
             locator(l)
-        core = CORE_OLD if pid in (DMS+"1.0:official",DMS+"2.0:official",DMS+"2.1:official") else set() if pid in (SMS,DOOR,PCS,PCS10) else CORE_NEW
+        core = CORE_OLD if pid in (DMS+"1.0:official",DMS+"2.0:official",DMS+"2.1:official") else set() if pid in (SMS,DOOR,PCS,PCS10,SYSMGMT) else CORE_NEW
         for g in m["groups"]:
             f = g["data_family"]
             ops = {v:rows[v+f] for v in VERBS}
@@ -189,7 +192,7 @@ def fixture_evaluate(model, group, values, applicable):
 def test_fixtures(model, profiles, condition_truth):
     counts = dict(application=0, wrong_scope=0, malformed=0, conflict=0, nonindependent=0, legacy=0)
     byid = {p["profile_id"]:p for p in profiles}
-    dms_triggers = sms_nontriggers = door_unresolved = pcs_no_legacy = pcs10_no_legacy = 0
+    dms_triggers = sms_nontriggers = door_unresolved = pcs_no_legacy = pcs10_no_legacy = sysmgmt_no_legacy = 0
     for p in model["profiles"]:
         rows = {r["operation"]:r for r in byid[p["profile_id"]]["operations"]}
         for group in p["groups"]:
@@ -239,6 +242,11 @@ def test_fixtures(model, profiles, condition_truth):
                     require(row["condition"] is None and row["obligation"] == "UNRESOLVED", "Door has no standalone legacy trigger")
                     door_unresolved += 1
                     continue
+                if p["profile_id"] == SYSMGMT:
+                    row = rows[group["operations"][v]]
+                    require(row["condition"] is None and row["obligation"] == "UNRESOLVED", "SystemManagement has no standalone legacy trigger")
+                    sysmgmt_no_legacy += 1
+                    continue
                 if p["profile_id"] == PCS10:
                     row = rows[group["operations"][v]]
                     require(row["condition"] is None and row["obligation"] == "UNRESOLVED", "PCS V1.0 has no standalone legacy trigger")
@@ -257,11 +265,11 @@ def test_fixtures(model, profiles, condition_truth):
                     require(val is True,"historical DMS trigger")
                     dms_triggers += 1
                 counts["legacy"] += 1
-    require(counts == dict(application=3807,wrong_scope=846,malformed=987,conflict=141,nonindependent=564,legacy=84), "exact coverage")
-    require((dms_triggers,sms_nontriggers,door_unresolved,pcs_no_legacy,pcs10_no_legacy)==(80,4,4,4,2), "historical discrepancy retained; no standalone Door trigger")
+    require(counts == dict(application=3969,wrong_scope=882,malformed=1029,conflict=147,nonindependent=588,legacy=84), "exact coverage")
+    require((dms_triggers,sms_nontriggers,door_unresolved,pcs_no_legacy,pcs10_no_legacy,sysmgmt_no_legacy)==(80,4,4,4,2,4), "historical discrepancy retained; no standalone Door trigger")
     print("PASSED: subscription family fixture checks",sum(counts.values()),counts,"; no provider verdict")
 
-def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, condition_truth):
+def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, condition_truth):
     require(cat["subscription_family_model"] == POINTER, "canonical group model catalog pointer")
     state, sdk = load("00_START_HERE/CURRENT_STATE.json"), load("sdk_manifest/manifest_v0.1.json")
     for section in ("audit","sdk"):
@@ -269,7 +277,7 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, conditio
     require(sdk["operation_model"]["subscription_family_model"] == POINTER, "SDK group model pointer")
     model, schema = load(MODEL), load(SCHEMA)
     Draft202012Validator.check_schema(schema)
-    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]
+    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]
     pins = {x["source_id"]:x for x in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
     verify_model(model,profiles,pins,schema)
     test_fixtures(model,profiles,condition_truth)
@@ -292,19 +300,24 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, conditio
         ("wrong original pin",lambda x:x["profiles"][0]["convention_evidence"][0].update(sha256="0"*64)),
         ("wrong original page",lambda x:x["profiles"][0]["convention_evidence"][0].update(printed_pages=[34])),
         ("baseline source removed",lambda x:x["profiles"][0]["groups"][0]["baseline_evidence"].pop()),
-        ("Door invented Retrieve group",lambda x:x["profiles"][-3]["groups"].append(dict(x["profiles"][-3]["groups"][0],data_family="SpecificDoorOpenState"))),
-        ("Door invented independent baseline",lambda x:x["profiles"][-3]["groups"][0].update(independent_get_baseline="MANDATORY")),
-        ("Door copied OpenState inventory locator",lambda x:x["profiles"][-3]["groups"][1]["inventory_evidence"].__setitem__(1,x["profiles"][-3]["groups"][0]["inventory_evidence"][1])),
+        ("Door invented Retrieve group",lambda x:x["profiles"][7]["groups"].append(dict(x["profiles"][7]["groups"][0],data_family="SpecificDoorOpenState"))),
+        ("Door invented independent baseline",lambda x:x["profiles"][7]["groups"][0].update(independent_get_baseline="MANDATORY")),
+        ("Door copied OpenState inventory locator",lambda x:x["profiles"][7]["groups"][1]["inventory_evidence"].__setitem__(1,x["profiles"][7]["groups"][0]["inventory_evidence"][1])),
     ]
     controls += [
-        ("PCS invented Retrieve group",lambda x:x["profiles"][-2]["groups"].append(dict(x["profiles"][-2]["groups"][0],data_family="SpecificDoorData"))),
-        ("PCS invented mandatory baseline",lambda x:x["profiles"][-2]["groups"][1].update(independent_get_baseline="MANDATORY")),
-        ("PCS cross-family operation",lambda x:x["profiles"][-2]["groups"][1]["operations"].update(Subscribe="SubscribeAllData")),
+        ("PCS invented Retrieve group",lambda x:x["profiles"][8]["groups"].append(dict(x["profiles"][8]["groups"][0],data_family="SpecificDoorData"))),
+        ("PCS invented mandatory baseline",lambda x:x["profiles"][8]["groups"][1].update(independent_get_baseline="MANDATORY")),
+        ("PCS cross-family operation",lambda x:x["profiles"][8]["groups"][1]["operations"].update(Subscribe="SubscribeAllData")),
     ]
     controls += [
-        ("PCS V1.0 invented CountingState group",lambda x:x["profiles"][-1]["groups"].append(dict(x["profiles"][-1]["groups"][0],data_family="CountingState"))),
-        ("PCS V1.0 invented baseline",lambda x:x["profiles"][-1]["groups"][0].update(independent_get_baseline="MANDATORY")),
-        ("PCS V1.0 later convention substituted",lambda x:x["profiles"][-1].update(convention_evidence=x["profiles"][-2]["convention_evidence"])),
+        ("PCS V1.0 invented CountingState group",lambda x:x["profiles"][9]["groups"].append(dict(x["profiles"][9]["groups"][0],data_family="CountingState"))),
+        ("PCS V1.0 invented baseline",lambda x:x["profiles"][9]["groups"][0].update(independent_get_baseline="MANDATORY")),
+        ("PCS V1.0 later convention substituted",lambda x:x["profiles"][9].update(convention_evidence=x["profiles"][8]["convention_evidence"])),
+    ]
+    controls += [
+        ("SystemManagement invented independent baseline",lambda x:x["profiles"][10]["groups"][0].update(independent_get_baseline="MANDATORY")),
+        ("SystemManagement successor alias",lambda x:x["profiles"][10].update(profile_id=SMS)),
+        ("SystemManagement cross-family operation",lambda x:x["profiles"][10]["groups"][1]["operations"].update(Subscribe="SubscribeDeviceStatus")),
     ]
     for name, mutate in controls:
         trial = copy.deepcopy(model)
@@ -315,4 +328,4 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, conditio
             print("OK  subscription model negative control rejected:",name)
         else:
             raise ValueError("subscription model negative control accepted: "+name)
-    print("PASSED: canonical subscription model; 47 documented families / 9 excluded integration families / 5 documented unpaired Gets; 27 rejected controls; historical rows preserved")
+    print("PASSED: canonical subscription model; 49 documented families / 9 excluded integration families / 5 documented unpaired Gets; 30 rejected controls; historical rows preserved")
