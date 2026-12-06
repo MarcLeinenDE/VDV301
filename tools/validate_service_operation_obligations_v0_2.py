@@ -9,6 +9,7 @@ from validate_service_operation_obligations_v0_1 import condition_truth
 from validate_subscription_family_model_v0_1 import validate_subscription_family_model
 from validate_service_operation_obligations_door_v0_1 import DOOR, DOOR_SCHEMA, DOOR_VALIDATOR, verify_door, test_door_negative_controls
 from validate_service_operation_obligations_pcs_v0_1 import PCS, PCS_SCHEMA, PCS_VALIDATOR, verify_pcs, test_pcs_negative_controls
+from validate_service_operation_obligations_pcs_v10_v0_1 import PCS10, PCS10_SCHEMA, PCS10_VALIDATOR, verify_pcs10, test_pcs10_negative_controls
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -26,10 +27,11 @@ VERBS = ("Get", "Subscribe", "Unsubscribe")
 EXPECTED_BLOBS = {"IBIS-IP_SystemMonitoringService_V2.2.xsd":"d8d3011965fcf7c5c15ecd6f0d7e917a3f9e6d3c","IBIS-IP_common_V2.2.xsd":"468fee6d177e7185dbcd5d3f90cfb114e29e01ae","IBIS-IP_Enumerations_V2.2.xsd":"2a23b512379b18e8f122ac1272cef8229fb86283"}
 DMS_BLOBS = {DMS: "0a4afc7e362875a083356388c6dcd812b8383ef9", DMS_SCHEMA: "555dbf6b70ceda9d722a01da198de00a688a871e"}
 DISPATCH = {
-    "DeviceManagementService": (DMS, DMS_SCHEMA, "tools/validate_service_operation_obligations_v0_1.py"),
-    "SystemMonitoringService": (SMS, SMS_SCHEMA, VALIDATOR),
-    "DoorStateService": (DOOR, DOOR_SCHEMA, DOOR_VALIDATOR),
-    "PassengerCountingService": (PCS, PCS_SCHEMA, PCS_VALIDATOR),
+    DMS: ("DeviceManagementService", DMS_SCHEMA, "tools/validate_service_operation_obligations_v0_1.py"),
+    SMS: ("SystemMonitoringService", SMS_SCHEMA, VALIDATOR),
+    DOOR: ("DoorStateService", DOOR_SCHEMA, DOOR_VALIDATOR),
+    PCS: ("PassengerCountingService", PCS_SCHEMA, PCS_VALIDATOR),
+    PCS10: ("PassengerCountingService", PCS10_SCHEMA, PCS10_VALIDATOR),
 }
 
 def load(path):
@@ -150,7 +152,7 @@ def verify_sms(sms):
         validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
     require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
 
-def verify_catalog(cat, dms, sms, door, pcs):
+def verify_catalog(cat, dms, sms, door, pcs, pcs10):
     validate_schema(cat, CAT_SCHEMA)
     require(cat["policy"] == dms["policy"], "preserved fail-closed policy")
     for path, digest in DMS_BLOBS.items():
@@ -159,16 +161,19 @@ def verify_catalog(cat, dms, sms, door, pcs):
     verify_sms(sms)
     verify_door(door)
     verify_pcs(pcs)
+    verify_pcs10(pcs10)
+    require(git_blob(PCS) == "07c71f26f5f3734bf3c51ede1381387db26c2316" and git_blob(PCS_SCHEMA) == "600e55e9f710ae0987dce553276f626907ed232a" and git_blob(PCS_VALIDATOR) == "5bcbf1efe403226915218265b39ec4a3978a5023", "PCS V2.1 baseline bytes unchanged")
     require(git_blob(DOOR) == "6b4eabbc63b731c788c7af33522e4d8992c6cd98" and git_blob(DOOR_SCHEMA) == "3e1385fd23fb90b9cada7fd941323f477a441b92", "Door baseline bytes unchanged")
     require(git_blob(SMS) == "90a86a55fff8ec9408b3e5ac6ab4c63622892b60" and git_blob(SMS_SCHEMA) == "76b1cf315e8cee73cb9d3e1e8102420c48bae77f", "SMS baseline bytes unchanged")
-    data = {"DeviceManagementService":dms,"SystemMonitoringService":sms,"DoorStateService":door,"PassengerCountingService":pcs}
-    require([m["service"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
+    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10}
+    require([m["manifest"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
     profile_ids = set()
     all_profiles = []
     for module in cat["modules"]:
         service = module["service"]
-        require((module["manifest"],module["schema"],module["validator"]) == DISPATCH[service], "exact dispatch paths")
-        profiles = data[service]["profiles"]
+        key = module["manifest"]
+        require((service,module["schema"],module["validator"]) == DISPATCH[key], "exact dispatch paths and service")
+        profiles = data[key]["profiles"]
         require(module["profile_ids"] == [p["profile_id"] for p in profiles], "module profile index exact")
         for p in profiles:
             require(p["service"] == service and p["profile_id"] not in profile_ids, "unique service/profile identity")
@@ -233,14 +238,17 @@ def test_sms_conditions(sms):
 
 
 def main():
-    cat,dms,sms,door,pcs = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS)
-    verify_catalog(cat,dms,sms,door,pcs)
+    cat,dms,sms,door,pcs,pcs10 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10)
+    verify_catalog(cat,dms,sms,door,pcs,pcs10)
     verify_pointers(cat,dms)
     test_sms_conditions(sms)
-    validate_subscription_family_model(cat,dms,sms,door,pcs,condition_truth)
+    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,condition_truth)
     test_door_negative_controls(door)
     test_pcs_negative_controls(pcs)
+    test_pcs10_negative_controls(pcs10)
     controls = [
+        ("PCS profile swapped", lambda a,m: a["modules"][-1].update(profile_ids=a["modules"][-2]["profile_ids"])),
+        ("PCS module redirected", lambda a,m: a["modules"][-1].update(manifest=PCS)),
         ("unknown service", lambda a,m: a["modules"][1].update(service="UnknownService")),
         ("duplicate module", lambda a,m: a["modules"].append(copy.deepcopy(a["modules"][0]))),
         ("redirected module", lambda a,m: a["modules"][1].update(manifest=DMS)),
@@ -273,12 +281,12 @@ def main():
         a,m = copy.deepcopy(cat),copy.deepcopy(sms)
         mutate(a,m)
         try:
-            verify_catalog(a,dms,m,door,pcs)
+            verify_catalog(a,dms,m,door,pcs,pcs10)
         except (ValueError, ValidationError):
             print("OK  negative control rejected: "+name)
         else:
             raise ValueError("negative control accepted: "+name)
-    print("PASSED: canonical catalog v0.2; 9 profiles / 218 operations / 184 reviewed / 161 terminal / 57 unresolved; 6 SMS conditional rows; 27 negative controls; no probes")
+    print("PASSED: canonical catalog v0.2; 10 profiles / 223 operations / 189 reviewed / 161 terminal / 62 unresolved; 6 SMS conditional rows; 29 negative controls; no probes")
     return 0
 
 if __name__ == "__main__":
