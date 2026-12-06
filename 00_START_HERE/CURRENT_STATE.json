@@ -1950,7 +1950,7 @@
     "known_issues_runtime_mapping_not_applicable_count": 114,
     "sdk_audit_completion_roadmap": "docs/pdf_xsd_semantic_audit/SDK_AUDIT_COMPLETION_ROADMAP_2026-09-21.md",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "pcs_v10_transfer_gate_pending",
+    "service_operation_capability_matrix_state": "subscription_family_model_validated",
     "service_operation_capability_matrix_origin": "field_test_frozen_legacy_VDV301_ServiceTool_2026-09-21",
     "service_operation_capability_matrix_rule": "Do not derive manufacturer findings from unsupported operations until exact service-version obligation is normatively resolved as MANDATORY/OPTIONAL/CONDITIONAL/NOT_APPLICABLE; XSD operation inventory alone is insufficient authority for obligation.",
     "service_operation_capability_matrix_pilot": "DeviceManagementService",
@@ -2036,28 +2036,30 @@
       "obligations_reviewed": 189
     },
     "service_operation_obligation_latest_report": "docs/pdf_xsd_semantic_audit/PHASE_C_PCS_V10_CATALOG_INTEGRATION_2026-12-06.md",
-    "service_operation_obligation_latest_gate_run_id": 47573373454,
+    "service_operation_obligation_latest_gate_run_id": 47640783757,
     "service_operation_obligation_latest_gate_evidence": {
-      "head_sha": "816f268d8822a02c75836a9233e91c0e5c3eafc7",
-      "schema_run_id": 47573373454,
-      "handoff_run_id": 47573373513,
-      "artifact_id": 15955385629,
-      "sha256": "981a157a7a1d66f2f47cefa9b74a2caba57bac3a566d9fa0183a53d656033e8f",
-      "artifact_size_bytes": 100261,
+      "head_sha": "627ca56f8cf1080d6534b78ae0a8f65bafffb60d",
+      "schema_run_id": 47640783757,
+      "handoff_run_id": 47640783758,
+      "artifact_id": 15983629238,
+      "sha256": "ef039f0723c3bab94542a89a51844ffab1bf1b32decdb0c8b721b33cb1d93621",
+      "artifact_size_bytes": 100595,
       "checks_passed": 27,
       "status_files_passed": 27,
       "operation_inventory_assertions": 6870,
-      "negative_controls": 212,
+      "negative_controls": 249,
       "dms_negative_controls": 109,
-      "catalog_negative_controls": 27,
+      "catalog_negative_controls": 29,
       "dms_condition_evidence_combinations": 6884,
       "sms_condition_evidence_combinations": 206,
-      "subscription_family_fixture_checks": 6294,
-      "subscription_family_negative_controls": 24,
+      "subscription_family_fixture_checks": 6429,
+      "subscription_family_negative_controls": 27,
       "door_negative_controls": 22,
       "door_no_legacy_trigger_checks": 4,
       "pcs_negative_controls": 30,
-      "pcs_no_legacy_trigger_checks": 4
+      "pcs_no_legacy_trigger_checks": 4,
+      "pcs_v10_negative_controls": 32,
+      "pcs_v10_no_legacy_trigger_checks": 2
     },
     "dms_pilot_obligation_manifest": "sdk_manifest/service_operation_obligations_v0.1.json",
     "dms_pilot_obligation_counts": {
@@ -2153,7 +2155,7 @@
     "runtime_mapping_not_applicable_count": 114,
     "runtime_mapping_latest_gate_run_id": "46173086777",
     "source_locator_completeness_state": "complete",
-    "service_operation_capability_matrix_state": "pcs_v10_transfer_gate_pending",
+    "service_operation_capability_matrix_state": "pcs_v10_transfer_validated",
     "diagnostic_goal": "For triggered findings, report PASS/FAIL strictly from the selected XSD, then add verified explanatory context: exact profile, finding classification, source attribution, rationale/disproof, provider expectation, version history, source locators, and clear separation between conformance failure and known VDV artifact issue.",
     "runtime_mapping_phase_a_closure_report": "docs/pdf_xsd_semantic_audit/RUNTIME_MAPPING_PHASE_A_CLOSURE_2026-09-25.md",
     "source_locator_manifest": "audit_registry/finding_source_locators_v0.1.json",
@@ -2202,7 +2204,7 @@
       "automatic_probes_allowed": 0,
       "obligations_reviewed": 189
     },
-    "service_operation_obligation_latest_gate_run_id": 47573373454,
+    "service_operation_obligation_latest_gate_run_id": 47640783757,
     "dms_pilot_obligation_manifest": "sdk_manifest/service_operation_obligations_v0.1.json",
     "dms_pilot_obligation_counts": {
       "profiles": 6,
@@ -2242,7 +2244,7 @@
     }
   },
   "next_actions": [
-    "PHASE-C-PCS-V10-TRANSFER-19: inspect exact HEAD full schema-audit-validation and handoff-integrity gates, repair any failures while pending. Independently download/hash/CRC actual result ZIP, verify 27 CSV/status rows, 249 rejected controls (DMS109 catalog29 shared27 Door22 PCS V2.1 30 PCS V1.0 32), 6429 shared fixtures and two PCS V1.0 no-legacy checks, 10 profiles/223 operations/189 reviewed/161 classified/62 unresolved/47 groups, no automatic probes, preserved 192 historic IDs and XSD/prior module bytes. Finalize only after full gate; final full/handoff gates and archive verify, then reviewed ai-mem PR. No new runtime or XSD changes."
+    "Verify final full schema and depth-2 handoff gates and independently download/hash/CRC final result archive for exact PCS V1.0 closure HEAD: 27 checks/status files, DMS 6870 OK /109 controls/6884 combinations, SMS 206, catalog29, group6429 fixtures/27 controls, Door22, PCS V2.1 30, PCS V1.0 32, 249 total controls, two V1.0 no-legacy standalone checks; PCS-001 five V2.1 response contexts unchanged. Then publish reviewed ai-mem milestone for PHASE-C-PCS-V10-TRANSFER-19. Next independently inspect SystemManagementService V1.0 (xsd:SystemManagementService@1.0:official exists in generated inventory), original EN 2014 aggregate and DE 2016 Base contexts and historical root packaging; do not inherit SystemMonitoringService V2.2 semantics or presume service equivalence. Determine original authority and applicable inventory/obligations before transfer. Preserve 10/39 profiles,223 operations,189 reviewed,161 individually classified,62 unresolved,47 documented groups,9 excluded integration families,5 documented unpaired Gets,192 historic records,zero automatic probes, no unsupported aliases, live action, callback ACK assumptions, XSD changes or SDK implementation. SDK-TOOL-001 provider-first / SDK-CLIENT-001 later."
   ],
   "source_locator_progress": {
     "locator_entry_count": 192,
@@ -2320,37 +2322,12 @@
       "docs/pdf_xsd_semantic_audit/validation_backlog.md",
       "docs/superbranch_status.md"
     ],
-    "work_cycle_state": "gate_pending",
-    "pending_gate": true,
-    "latest_completed_full_gate_run_id": 47573373454,
+    "work_cycle_state": "terminal_clean",
+    "pending_gate": false,
+    "latest_completed_full_gate_run_id": 47640783757,
     "latest_completed_full_gate_status": "success",
-    "latest_handoff_check_before_finalization_run_id": 47573373513,
-    "resume_instruction": "PHASE-C-PCS-V10-TRANSFER-19: inspect exact HEAD full schema-audit-validation and handoff-integrity gates, repair any failures while pending. Independently download/hash/CRC actual result ZIP, verify 27 CSV/status rows, 249 rejected controls (DMS109 catalog29 shared27 Door22 PCS V2.1 30 PCS V1.0 32), 6429 shared fixtures and two PCS V1.0 no-legacy checks, 10 profiles/223 operations/189 reviewed/161 classified/62 unresolved/47 groups, no automatic probes, preserved 192 historic IDs and XSD/prior module bytes. Finalize only after full gate; final full/handoff gates and archive verify, then reviewed ai-mem PR. No new runtime or XSD changes.",
-    "active_finding": "PHASE-C-PCS-V10-TRANSFER-19",
-    "pending_block": "PassengerCountingService V1.0 independent historical authority and obligation transfer",
-    "active_step": "Added independent PCS V1.0 module/schema/validator, exact manifest-keyed catalog dispatch with V2.1 pins, one AllData shared group, new profile-isolation and safety mutations; full gate pending.",
-    "next_step": "PHASE-C-PCS-V10-TRANSFER-19: inspect exact HEAD full schema-audit-validation and handoff-integrity gates, repair any failures while pending. Independently download/hash/CRC actual result ZIP, verify 27 CSV/status rows, 249 rejected controls (DMS109 catalog29 shared27 Door22 PCS V2.1 30 PCS V1.0 32), 6429 shared fixtures and two PCS V1.0 no-legacy checks, 10 profiles/223 operations/189 reviewed/161 classified/62 unresolved/47 groups, no automatic probes, preserved 192 historic IDs and XSD/prior module bytes. Finalize only after full gate; final full/handoff gates and archive verify, then reviewed ai-mem PR. No new runtime or XSD changes.",
-    "recovery_instruction": "PHASE-C-PCS-V10-TRANSFER-19: inspect exact HEAD full schema-audit-validation and handoff-integrity gates, repair any failures while pending. Independently download/hash/CRC actual result ZIP, verify 27 CSV/status rows, 249 rejected controls (DMS109 catalog29 shared27 Door22 PCS V2.1 30 PCS V1.0 32), 6429 shared fixtures and two PCS V1.0 no-legacy checks, 10 profiles/223 operations/189 reviewed/161 classified/62 unresolved/47 groups, no automatic probes, preserved 192 historic IDs and XSD/prior module bytes. Finalize only after full gate; final full/handoff gates and archive verify, then reviewed ai-mem PR. No new runtime or XSD changes.",
-    "evidence_refs": [
-      "docs/pdf_xsd_semantic_audit/PHASE_C_PCS_V10_ORIGINAL_INVENTORY_REVIEW_2026-12-06.md",
-      "PCS V2.1 final HEAD 58f1c96dc8644cb34f4df2da4b6a24ac2e1c43ce / schema 47573651753 / handoff 47573651744 / artifact 15955895215",
-      "ai-mem F-20261205-329 PR717 merge 77256e56f644b63ec0cd5294786262c4be1ee37e / cleanup 718",
-      "EV-155 34447583426 artifact 10140238171 SHA256 48e3f7ad728660a342124d42976f8a1c88670c06b5ba3a63f7475b462653f633",
-      "EN 2014 render 46014266727 artifact 15205211510 SHA256 9abb4f636999f6f9331311f7f0ebc96477b49642705571a5303b4af5b779e392",
-      "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_PCS_002_2026-11-27.md",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_PCS_V10_COMMON_AND_BASE_PREPARATION_2026-12-06.md",
-      "tools/pdf_render_request_v0.1.json",
-      "Render reuse artifacts 15421165680,15884814306,13225488128,15927145558,15928280291,15953464095",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_PCS_V10_HISTORICAL_COMMON_REVIEW_2026-12-06.md",
-      "EN render 47622673869 SUCCESS / handoff 47622673853 SUCCESS / artifact 15975902713 SHA256 90df1fb6717a2560686370acdb938f650116186ae0d5eeadcab9c64ba9934f57",
-      "DE 2016 archive 15876986139 SHA256 a41692e4cfc217279f3530dbcd96e544ca12b986a265ae5f30d2232664c18639",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_PCS_V10_BASE_AND_OBLIGATION_REVIEW_2026-12-06.md",
-      "DE render 47623055387 SUCCESS / handoff 47623055489 SUCCESS / artifact 15976636462 SHA256 ece56349de182adb1ec1164c3fadcb994b868d091a44d37a56f1d9d7bfcb5acf",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_PCS_V10_CATALOG_INTEGRATION_2026-12-06.md",
-      "sdk_manifest/service_operation_obligations_pcs_v10_v0.1.json",
-      "sdk_manifest/service_operation_obligations_pcs_v10_v0.1.schema.json",
-      "tools/validate_service_operation_obligations_pcs_v10_v0_1.py"
-    ]
+    "latest_handoff_check_before_finalization_run_id": 47640783758,
+    "resume_instruction": "Verify final full schema and depth-2 handoff gates and independently download/hash/CRC final result archive for exact PCS V1.0 closure HEAD: 27 checks/status files, DMS 6870 OK /109 controls/6884 combinations, SMS 206, catalog29, group6429 fixtures/27 controls, Door22, PCS V2.1 30, PCS V1.0 32, 249 total controls, two V1.0 no-legacy standalone checks; PCS-001 five V2.1 response contexts unchanged. Then publish reviewed ai-mem milestone for PHASE-C-PCS-V10-TRANSFER-19. Next independently inspect SystemManagementService V1.0 (xsd:SystemManagementService@1.0:official exists in generated inventory), original EN 2014 aggregate and DE 2016 Base contexts and historical root packaging; do not inherit SystemMonitoringService V2.2 semantics or presume service equivalence. Determine original authority and applicable inventory/obligations before transfer. Preserve 10/39 profiles,223 operations,189 reviewed,161 individually classified,62 unresolved,47 documented groups,9 excluded integration families,5 documented unpaired Gets,192 historic records,zero automatic probes, no unsupported aliases, live action, callback ACK assumptions, XSD changes or SDK implementation. SDK-TOOL-001 provider-first / SDK-CLIENT-001 later."
   },
   "scope_boundary_progress": {
     "policy": "docs/pdf_xsd_semantic_audit/VERSION_SCOPE_BOUNDARY_POLICY.md",
