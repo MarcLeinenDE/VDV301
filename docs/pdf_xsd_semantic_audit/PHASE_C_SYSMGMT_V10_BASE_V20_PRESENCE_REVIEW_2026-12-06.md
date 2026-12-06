@@ -20,7 +20,7 @@ Artifact 16000190115, 3944770 bytes, SHA256 56ea004bb5ee82b7baab4f6ce17747ec1de8
 |71|5e0a9b26134f3342c473e28100d9d9a160c57900959103e4781c15e12d9c85e1|
 |72|0187b87b38e9a3f79f70a272583ab3e70fef63d5cd0d33bb4631c363df5aa267|
 |76|0f94a1308ddf23a88c683bbbdb6d7bb0dc07fd1a3bdc1c80d51dc66218a10291|
-|77|85bdf757caadec57c46b8783f9c235d1d53e34a4624762090dc7b52cb6c1c3f2|
+|77|85bdf757caadec57c46b8783f9c235d1d53e34a3624762090dc7b52cb6c1c3f2|
 |78|95f69ffc2db0f316ef83c5bf5fb5d69cf39360d5e4d9416792a3463b94ac09ef|
 |79|309beb2a7ca3421c71bb265c23068a08c0f061486ec0cf3cd080b2f75640603b|
 |80|f579f46d822c319b6ee31a3a362b84d231604586adec4fff34d3e45ccc0e9065|
@@ -43,3 +43,5 @@ Cumulative SystemManagement transfer preparation: 24 distinct archives, 181 veri
 - The V2.0 static-assignment exception is directly verified now. V2.1 previous DMS report indicates parallel exception on p69; verify its own actual original independently. Earlier V1.0 EN/DE exactly-one statements previously verified, but their immediately preceding scope and any analogous omission exception must also be checked before declaring original-edition boundary. Do not retroject later permission automatically.
 
 Next: pinned Base V2.1 original pp53–58,68–74,77–81,114–115 (navigation targets, actual visible locators control). Then revisit original EN/DE system-start introduction pages as needed to establish exception boundary. Complete six operation duties and two conditional families separately; then independent module/catalog/shared model. Counts unchanged 10/39,223/189/161/62,47 groups,192 IDs,0 automatic probes. No XSD, aliases, runtime, catalog, finding changes; no new XML tests. Full gates and ai-mem after accepted milestone.
+
+Evidence transcription correction: the initial report commit a9d23175ab0f34b51098365e37df58e81aa9b66e contained a one-character typo in the p77 PNG SHA256 row. Rechecked against the verified archive render_manifest.json and corrected above. Source image, archive, actual visual assessment, counts and classification unchanged. V2.1 renderer already requested on that parent; no duplicate run needed.
