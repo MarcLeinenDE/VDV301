@@ -1,0 +1,30 @@
+# Phase C — CIS V2.0 publication boundary and partial selected Common review
+
+2026-12-07. PHASE-C-CIS-V20-TRANSFER-24. Parent 83d19ea5d5565ab7cc38f02e9ce476e0b9d70a4f. Handoff47822532326 and renderer47822532424 SUCCESS.
+
+## Independent archive verification
+
+- CIS archive16060454504: 586524 bytes, locally computed SHA256 9d542eb8f0638a7243f499e0464049e6768965bb7790f54db1df46732953cd9b matches GitHub metadata. Source CIS_V2.0 pin d4a4a0ab89b1dfbf47a2d69e5bd73ec511bb515fff0c147794087ed0ebbecf3d /810529 bytes /run33736316368 /25 physical pages /160dpi. Six PNGs pp1–6 individually verified; actual visual pp3–4 only.
+- Common archive16016203311: 2393030 bytes, SHA256 1325213a6a30980dd1d6f2ca539a9b516f3e3e1e4d0b1e6a5145c4ee322aa399 matches previously independently verified digest. 14 PNGs pp16–18,22–25,28,30,32,34–37.
+- Common archive16017687170: 129714 bytes, SHA256 ee6052251f18f7ee8a20836f1f20576f9a9c5920043ca36395a1a85bc3bc5086 matches previously independently verified digest. One PNG p26.
+- Both Common manifests identify COMMON_V2.0, https://www.vdv.de/301-2-1-sds-v-2-0.pdfx, SHA256 23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088 /946088 bytes /pin33279811315 /45 physical pages /160dpi. All three ZIP CRC clean, all 21 PNGs independently checked for size/hash/full decode and dimensions. Actual new Common visual pp16,28,30,32,34–37 (eight), other seven technically checked only. No raw PDF rehashed locally. Cumulative CIS V2.0 four archives,40 technical PNG entries,27 distinct actual visual page pairs (17+2+8).
+
+## Publication identity
+
+Actual CIS p3 VDV-Schrift301-2-3, CustomerInformationService V2.0, 02/2018 (copyright year 2015 is not edition date). p4 German foreword explains separation from VDV301-2 so service updates may be made independently; general technical principles and base services remain in 301-2. Explanations in German and English, technical operations and structures in English only. Not a separate convenience translation as EN2014; no transfer of historical translation disclaimer. English foreword literally calls it PassengerInformationService, while German foreword, title and actual operation inventory consistently identify CustomerInformationService. Retain as documentary wording observation, not an alternative service identifier or new finding. No edition named in foreword. Prior p12 Base section6 vs p22 bibliography Interface Specification V1.0 and unspecified Common edition retained; no inferred exclusive Base publication choice. Common pages visibly carry 02/2018 footer. Actual Common front matter still needed.
+
+## Selected Common/Enum exact body comparison (partial)
+
+Fresh selected Common blob8608e3dcd665c197c34da7f6ec6af5a3758da164 and Enum27e3c183b00381d959622d13c10543123af8eef6; exact selected V2.0 as verified in both upstream release tags. Actual Common p16 §2.8 Table8 Connection: mandatory StopRef, ConnectionRef, ConnectionType; optional DisplayContent, Platform, ConnectionState, TransportMode, ExpectedDepartureTime and ScheduledDepartureTime, all match selected names/types/cardinality. Do not retain historical V1.0 misspelling or mandatory DisplayContent in this route. p16 §2.9 Table9 two ordinary 1:1 rows vs selected exclusive Choice DataAcceptedResponseData or OperationErrorMessage; established DRCOM10-002 explicitly covers Common V2.0 (canonical registry re-read). §2.10 Table10 TimeStamp/DataAccepted required, ErrorCode/ErrorInformation optional; match. DataAcceptedResponse does not establish CIS callback ACK requirement.
+- p28 §2.53 Table53 StopSequence StopPoint2:* matches selected; not request count/range. §§2.54–2.55 Tables54–55 SubscribeRequest mandatory Client-IP-Address, optional ReplyPort/Reply-Path vs selected ReplyPath (CE-025), SubscribeResponse exclusive Active or OperationErrorMessage, no Heartbeat. Acknowledgement refers to immediate subscription registration.
+- p30 §§2.60–2.61 Tables60–61 Unsubscribe corresponding same exact shape and spelling mismatch; §2.62 Table62 VehicleTypeRef1:1 and Name0:*; §2.63 Table63 ViaPointRef1:1, PlaceRef0:1, PlaceName/PlaceShortName0:*, ViaPointDisplayPriority0:1, match selected.
+- p32 Tables65–66 ConnectionState (ConnectionBroken, ConnectionOK, NoInformationAvailable) and ConnectionType (Interchange, ProtectedConnection) match exact selected values.
+- p34 Tables75–76 ErrorCode seven values DataEstimated, FaultData, NoScheduleDataAvailable, DeviceMissing, NoServiceResponse, ImportantDataNotAvailable, DataNotValid; ExitSide both/left/right/unknown match. No OperationNotSupported.
+- p35 Table81 LocationState AfterStop/AtStop/BetweenStop/BeforeStop same selected set, different printed order not a value mismatch.
+- p36 Tables83–84 RouteDeviation onroute/offroute/unknown and RouteDirection Forward/Backward/Clockwise/Counterclockwise/Other match; selected V2.0 includes latter unlike V1.0. Table85 service enum identity not individual support evidence.
+- p37 Table90 VehicleMode Air/bus/coach/ferry/metro/rail/tram/underground vs selected lowercase air, established CE-007; no case-folding.
+- No new executable instance tests, registry changes, callbacks or unsupported response inference.
+
+## Next bounded request
+
+Request selected COMMON_V2.0 physical pp3–15,19–21,27,29,31,33,38–41 (24 pages) for actual front matter, primitive wrappers, Announcement/AdditionalAnnouncement, Destination/DisplayContent/LineInformation, StopInformation/TripInformation, DoorOpenState and relevant history. Verify actual page content rather than deriving table numbers from gaps; inspect further missing pages if necessary. Reuse earlier verified pp22 and26 if relevant (LineInformation/SpecificPoint location to confirm). Independent Base2.0 and2.1 convention, role/architecture and active AllData duty disproof still pending. No individual classification accepted or inherited. Preserve existing 192 findings and exact version scope. Accepted14/39,266/232/163/103,59 groups,0 probes unchanged. No catalog/SDK/XSD/registry/runtime/live changes. Full gates and checked ai-mem milestone after transfer.
