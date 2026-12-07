@@ -1,0 +1,25 @@
+# Phase C — CustomerInformationService V1.0: independent authority and original inventory preparation
+
+2026-12-07. PHASE-C-CIS-V10-TRANSFER-23. Parent 8d7e25752016ed417e0e044a1599eb980de8ad2a. Previous SDS V2.0 terminal schema 47781817256 and handoff 47781817493 SUCCESS; final artifact16043065797 /101737 bytes locally hashed 1ac337e0f5f9d248dbad9003ad0032e3ba0f0e75b81d9e51c8e29213acfd16a9; ZIP CRC clean, 27 CSV exit codes and 27 status files all zero, exact expected catalog/fixture/control counts verified. ai-mem F-20261207-333 PR806 merged e00745857783cc9e9179f1ddfac64628581d690c; cleanup issue807. This is a new bounded profile audit, not a normative transfer yet.
+
+## Independent official selected schema route
+
+Actual full contents and Git blob IDs fetched from working parent and VDVde/VDV301 release tag VDV-301-1.0; identical for all three selected files:
+
+|File|Git blob|
+|---|---|
+|IBIS-IP_CustomerInformationService_V1.0.xsd|7a95fc03c06c8c84d078bf06d18ef5873a15c215|
+|IBIS-IP_common_V1.0.xsd|194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c|
+|IBIS-IP_Enumerations_V1.0.xsd|a9bea5bc73003ed91ded8519db06c32c4067831d|
+
+Service includes Common and Enum; Common includes Enum; Enum has no includes. All official per root authority and selected tag. Actual standalone service schema contains zero global elements, no operation group, one VehicleInformationGroup with seven local fields (RouteDeviation mandatory; DoorState, InPanic, VehicleStopRequested, ExitSide, MovingDirectionForward, VehicleMode optional), nineteen named complex types. Eight named Get response/data pairs and RetrievePartialStopSequence request/response/data. Distinguish structural type inventory from operations documented by PDF and from required endpoint support. No automatically inferred Get request root or generic Common root. No instance execution.
+
+Structural candidates (not a PDF operations inventory): GetAllData, GetCurrentAnnouncement, GetCurrentConnectionInformation, GetCurrentDisplayContent, GetCurrentStopPoint, GetCurrentStopIndex, GetTripData, GetVehicleData; RetrievePartialStopSequence. Each of the nine response types has exclusive data or OperationErrorMessage. AllData mandatory TimeStamp, VehicleRef, DefaultLanguage, TripInformation 1:2, CurrentStopIndex and VehicleInformationGroup. TripData TripInformation 1:1; VehicleData TimeStamp/VehicleRef/group; Retrieve mandatory StartingStopIndex and NumberOfStopPoints IBIS-IP.int wrappers, response data TimeStamp and StopSequence. Neither SpeakerActive nor StopInformationActive occurs in selected group. No extrapolation of V1.1 findings to V1.0.
+
+Separate historical official aggregate IBIS_IP_V1.0.xsd, tag VDV-301-1.0 blob41289eaed2674a169fdf77a10a2eff293c76d5c4: ten actual global CIS elements (eight Get responses, RetrievePartialStopSequence request and response), ten matching local members of CustomerInformationServiceOperations group. Historical root map schema_profiles/VDV-301-1.0-root-map.csv blob bd86594156578a04a75990388beb00162c011e2e confirms ten entries. Do not equate aggregate provenance with standalone roots or generate additional adapters; later Common/Enum versions not substituted.
+
+## Source and version boundary
+
+Prior CIS-001 original review documents V1.1 published PDF but no matching official release XSD; untagged working snapshot is not normative and differs in fields. CIS-003 confirmed later-edition PDF label mismatch not inherited. Earlier CIS provenance documents are historical, not current authority. Relevant historical pinned sources freshly read from canonical pin registry: VDV301-2_V1.0_DE 2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75 /1790447 bytes /86 pages /run33752224704; VDV301-2_V1.0_EN e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7 /2403598 bytes /run37895410420; COMMON_V1.0 a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf /892769 bytes /run33275626001. Need verify original-body coverage separately; historical Base may describe architecture but not contain CIS service detail. No body/page locator presumed from TOC or other service's section numbering. Request DE pp3–8 navigation only via existing pinned visual fallback; after verified bytes and visible pages select actual body pages. Then EN independently, selected Common types/transport/roles/duty scope; if historical source lacks inventory, explicitly document authority gap rather than invent operations. V1.1 or later documents not substituted for historical V1.0.
+
+Especially distinguish subscription registration immediate response, callback data payload, transport acknowledgement and any explicit XML acknowledgement requirement. No DataAcceptedResponse callback ACK or empty HTTP200 normative claim absent original source support. Historical findings and scope remain frozen. No catalog/SDK/runtime/XSD/registry changes, no live actions or automatic probes. Accepted 13/39,241/207/163/78,51 groups,192 IDs,0 probes unchanged. Full gates and checked ai-mem milestone only after transfer.
