@@ -1,0 +1,51 @@
+# Phase C — SystemDocumentationService V1.0: independent historical DE architecture and operation-role review
+
+2026-12-07. PHASE-C-SDS-V10-TRANSFER-21. Parent 4778592f85bd02dcde68277063bd03a8751d59c3; renderer 47731534778 and handoff 47731534767 SUCCESS on exact parent.
+
+## Independent original evidence
+
+Artifact 16021704166, 3861282 bytes, independently computed SHA256 240b29eb3773c0dd01936533c57fe395b89ee8ac6f8447bf4b9918abb2dfeffa matches GitHub metadata; ZIP CRC clean. Manifest VDV301-2_V1.0_DE, official URL https://www.vdv.de/301-2sds-v1-0.pdfx, SHA256 2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75 /1790447 bytes matches canonical pin; evidence run 33752224704, 86 physical pages. All 19 requested PNG entries independently matched SHA256, byte length, dimensions 1323x1871 and fully decoded. All 19 actual pages visually read via lossless paired images and single p49. Printed and physical numbers agree, footer 07/2016. Raw PDF not locally rehashed.
+
+|Page|Bytes|PNG SHA256|
+|---|---:|---|
+|29|198020|e19905b3cf9aab3528554a2b9c95f9695cf1df4f2cd62a1501075d06523980e6|
+|30|219527|9b680bcccf7cc652db8da56315ca24e9539b19eaebc839e7290c45ffe0ac2fa5|
+|31|151535|e8670f371af428e40dc97b1843602feffd29bbc6e18e5f5e20c26ebb70e35914|
+|32|170329|63e78fe8ac609970f8e230d5af27a9aaeb0b363afd1c6150a90f36a144e210d5|
+|33|183831|8f462867398e2c7f462b16a0f782f7d47546712bce3bfb3be4f88d300601b308|
+|34|185256|8a7563f9b19edaf643c85063c8e242fa4b5803f952e18c50fb231c020f5d0d15|
+|35|149280|04b6346b1c330063a1f734e45c8ee2495c1e3cabd0cac44d24a8a14c3b7cd271|
+|36|234281|abb0c63be136a8f0b38fb68ee32ff3fac8ba6b95fd1106e104013e02c90be2e1|
+|39|259519|024d24a9cb302330f66b66f5502ad50f02ab4cbb04e59b8bad3e8efffe27f8db|
+|40|320219|1ad0e6e69901004142019dc60be20ceafd1765970bc6622cd791386a316a10c9|
+|41|241227|19b77e04e34f8070ded02e3647f454af54dc4f4f8ca600070590864ae85c5856|
+|42|167756|5ffcef035cb5301f06c76ffea1fffb5090daf043865845ac66db83dcfd2db479|
+|43|239390|8cdef0a5b683c35c1476b566b9c81af2fbe44603f6287c8756756af873d02610|
+|44|256928|cb70cf7319c4f5ea5a90bdc88fe657174d7df9354e49643b7af0c65615d53bbe|
+|45|272230|08955e5ac0139e49ceceb3142622e404240b6e3ee93a149d1a318e7ae382e2a1|
+|46|219130|e70336104686f431cfc619dee78cd4e6bedbffe2c6f3c78a09345b3f7aa6da9d|
+|47|219127|2201de8d85d81a16c5c4308c3aa348de90863cbc0f156602a084e16bd76515b6|
+|48|261148|8fc252236e6a18222df80627a067c49a7223e9db4e622ca5d73a007575f3134f|
+|49|239383|f2eaf13d6ba0d6531de79c1e85938734dfbc482d8ff122070bb0901734d0f446|
+
+SDS-specific cumulative twelve distinct archives, 130 verified PNG entries / distinct source-page pairs, 127 actual visual views (four repeated EN service pages), 123 distinct visually inspected source-page pairs. No extra visual credit from prior other-service reviews.
+
+## Actual DE general conventions
+
+- pp29–30 §4.1.1 HTTP POST when data are supplied and HTTP GET when none; all Get operations GET. Combined with independently reviewed SDS Table23 and actual §§7.2.2–7, GetSystemConfiguration bodyless GET; Subscribe/Unsubscribe, both Store operations and parameterized RetrieveLogMessages POST. Method alone not a safety classification. Get and read-only parameterized Retrieve passive only; Store and lifecycle calls state-changing, require explicit opt-in, no automatic probes.
+- pp31–33 §§4.1.2.1.1–5 Set, Get, Subscribe, Unsubscribe and Retrieve naming and functional distinction. p33 §4.1.2.1.5 states specific information retrieval depends on parameters and is not intended for subscription. Its boxed example expressly names RetrieveLogMessages and contains the parenthetical normative wording "IBIS-IP verlangt die letzten 10". Preserve this as genuine contextual requirement evidence, not merely an arbitrary illustrative number; scope and applicability require independent review. It does NOT establish an unconditional provider operation minimum, universal retention cap, exactly-ten response regardless of available entries, ordering or selected XML count/range constraint by itself. The adjacent general without-parameter clause must not override the actual SDS request's mandatory InformationType and NumberOfEntries. Compare EN literal example and later bilingual Base passages before deciding whether a scoped behavioral obligation can be represented. This refines, not silently discards, the preceding EN review's treatment of the example.
+- pp34–35 List and DMS control/validation conventions, distinct roles. pp35–36 §4.1.3 direct clauses corroborate EN: Get => Subscribe OR Unsubscribe; Subscribe => Get AND Unsubscribe; Unsubscribe => Get AND Subscribe. One documented SDS SystemConfiguration triplet only. Conditional closure under independently established applicability per existing shared model; do not infer observed support or unconditional applicability from the inventory. p36 §4.1.4 distinguishes bodyless current Get and parameterized Retrieve, no contrary missing-body grant. §4.1.5 activation/deactivation and §4.2 UDP separate. §4.3.1 begins service states. DE pp37–38 not in this render; no new visual claim for error/naming clauses there.
+
+## Actual DE startup architecture and provider evidence
+
+- p39 §5.1.1 Systemkonfiguration muss vorliegen: system configuration identifies participating devices and required services/versions; DMS per-device presence implicit in listed device; configuration creator responsible for consistency. Explicit provider-side sentence names SDS and GetSystemConfiguration as means of provisioning system configuration. This is stronger direct operation evidence than an inventory row or example. The immediately following sentence states storage format/location may be manufacturer-specific but contents are accessible and changeable through an SDS interface. This is positive evidence for a functional configuration-change duty, but does not explicitly name StoreSystemConfiguration in that paragraph. Review actual operation contract and later/EN counterparts; do not automatically classify Store as mandatory or optional, or authorize invocation.
+- p40 §5.1.2 continuation assigns SDS information about devices and required services/versions; separate special singleton SystemManagement. §5.1.3 client dependencies are implementation-defined, not omission permission. pp41–43 §5.1.4 functional identity exchanged especially at system start between SystemManagement and SDS; technical identity via DNS-SD; general parallel-version capability explicitly excepts SystemManagement. Do not equate that exception with universal prohibition of SDS parallel versions outside stated architecture.
+- pp43–44 §5.2 and §5.2.1.1 two-stage startup, automatic start of base-service kinds then centrally controlled start. p44 explicit exactly one SDS on exactly one device and no further SDS in the described system after all devices and automatic base services have started; one DMS per device, one SystemManagement separately. Manufacturer/device-specific autostart determines host. Corresponding historical DE introductory body lacks the explicit later static-assignment exception; negative comparison limited to checked corresponding passages, not exhaustive absence across publication. §5.2.1.2 DNS-SD publication fields do not independently establish endpoint support.
+- p45 §5.2.1.3.1 Abfrage der Systemkonfiguration: SystemManagement as CLIENT first requests configuration from SDS and receives functional system description before DMS queries, identity matching and further start commands (§§5.2.1.3.2–4). p46 §5.2.2.1 starts further services through DMS StartService after configuration available. §5.2.2.3 recommends knowledge of system state to subscribers generally, not SDS subscribe duty.
+- pp47–48 §§5.3/5.3.1.1–3 example SDS on device B, historical SystemManagement on A, both automatically started; p48 §5.3.1.3 explicitly names SDS/GetSystemConfiguration when SDS is discovered. p49 actual Abbildung 3 "Beispielhafter Startup eines IBIS-IP-Systems" visualizes this call. §5.3.2.3 periodic queries target DMS; example Service Y subscribes to historical SystemManagement, NOT SDS. Diagram no explicit callback ACK, interval or additional SDS subscription support evidence.
+- Direct DE p39 §5.1.1 plus general DE p45 and EN p44 procedure and both concrete examples support scoped GetSystemConfiguration provider-duty candidate in centrally managed historical startup. EN p39 was omitted in previous render; its direct §7.1.1 wording still requires actual inspection, not extrapolation from DE. Base2.0/2.1 static-assignment exception must remain distinct from operation support of an existing provider. Assess independently whether architecture applicability, provider/profile/family/interaction-role prerequisites and shared closure can be represented in current canonical condition model. Do not copy previous SystemManagement all-unresolved decision. No final duty classification yet.
+- Both Store operations have explicit immediate DataAcceptedResponseStructure contracts in earlier DE/EN body; no inferred callback ACK. Functional editability and last-ten Retrieve wording retained as evidence candidates, not a new identity, new executable test or universal unsupported diagnostic. No additional finding IDs, aliases, XSD modifications, live invocation or probes.
+
+## Next bounded step
+
+Request Base V2.0 pp49–51,60–65,73–75 (12 pages), pin fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37 /2374295 bytes, evidence run33752224704. These navigation targets fill earlier SystemManagement archive 16000190115 gaps; reacquire and independently hash/CRC/decode its 19 entries and visibly reread relevant pp52–56,66–72,76–80 rather than rendering duplicate pages. Exact earlier report was freshly read, but not counted as new SDS visual evidence. Confirm actual bilingual §5.1.1 provider naming/editability, Retrieve last-ten wording, static assignment exception and startup Get, then equivalent Base V2.1 and missing EN p39 as needed. If old artifact unavailable, explicitly request missing pages. Accepted counts unchanged 11/39,229/195/161/68,49 groups,192 IDs,0 automatic probes; six SDS rows evidence-only. No XSD/catalog/registry/runtime changes. Full gates and checked ai-mem milestone only after accepted transfer.
