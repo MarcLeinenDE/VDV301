@@ -26,6 +26,7 @@ ROOTS = [S+".Get"+f+"Response" for f in FAMILIES]+[S+".RetrievePartialStopSequen
 INVENTORY_PAGES = [[10],[10],[10],[10],[10],[10],[10,11],[11],[11],[11],[11],[11],[11],[11],[11],[11],[11],[11],[11],[12],[12],[12],[12],[12],[12]]
 DETAIL_PAGES = [[13,14],[14],[14],[15],[15],[15],[15,16],[16],[16],[16,17],[17],[17],[17],[17],[18],[18],[18],[18],[18,19],[19],[19],[20],[20],[21],[21]]
 COMMON_ROOTS = ["SubscribeRequest","SubscribeResponse","UnsubscribeRequest","UnsubscribeResponse","DataAcceptedResponse"]
+ENUM_GLOBALS = [{"root":"RailSubmode","type":"RailSubmodeEnumeration","default_value":"unknown"},{"root":"CoachSubmode","type":"CoachSubmodeEnumeration","default_value":"unknown"},{"root":"MetroSubmode","type":"MetroSubmodeEnumeration","default_value":"unknown"},{"root":"BusSubmode","type":"BusSubmodeEnumeration","default_value":"unknown"},{"root":"TramSubmode","type":"TramSubmodeEnumeration","default_value":"unknown"},{"root":"WaterSubmode","type":"WaterSubmodeEnumeration","default_value":"unknown"},{"root":"AirSubmode","type":"AirSubmodeEnumeration","default_value":"unknown"},{"root":"TelecabinSubmode","type":"TelecabinSubmodeEnumeration","default_value":"unknown"},{"root":"FunicularSubmode","type":"FunicularSubmodeEnumeration","default_value":"unknown"},{"root":"TaxiSubmode","type":"TaxiSubmodeEnumeration","default_value":"unknown"},{"root":"SelfDriveSubmode","type":"SelfDriveSubmodeEnumeration","default_value":"unknown"}]
 DATA_NAMES = ("AllData","CurrentAnnouncementData","CurrentConnectionInformationData","CurrentDisplayContentData","CurrentStopPointData","CurrentStopIndexData","TripData","VehicleData")
 CHILD_NAMES = ("AllData","CurrentAnnouncementData","CurrentConnectionData","CurrentDisplayContentData","CurrentStopPointData","CurrentStopIndexData","TripData","VehicleData")
 ERRORS = ["DataEstimated","FaultData","NoScheduleDataAvailable","DeviceMissing","NoServiceResponse","ImportantDataNotAvailable","DataNotValid","OperationNotSupported"]
@@ -69,9 +70,10 @@ def verify_cis22(data):
     require(all(f in load("sdk_manifest/root_schema_authority_v0.1.json")["classes"]["official"] for f in BLOBS),"official route")
     s,c,e=(ET.parse(ROOT/f).getroot() for f in (SX,CX,EX))
     require({n.get("schemaLocation") for n in s.findall("xs:include",NS)}=={CX,EX} and {n.get("schemaLocation") for n in c.findall("xs:include",NS)}=={EX} and not e.findall("xs:include",NS),"exact closure")
-    require([n.get("name") for n in s.findall("xs:element",NS)]==ROOTS and [n.get("name") for n in c.findall("xs:element",NS)]==COMMON_ROOTS and not e.findall("xs:element",NS),"exact service and Common globals")
+    require([n.get("name") for n in s.findall("xs:element",NS)]==ROOTS and [n.get("name") for n in c.findall("xs:element",NS)]==COMMON_ROOTS,"exact service and Common globals")
     require([(n.get("name"),n.get("type")) for n in s.findall("xs:element",NS)]==[(n,n+"Structure") for n in ROOTS],"exact global types")
     require([(n.get("name"),n.get("type")) for n in c.findall("xs:element",NS)]==[(n,n+"Structure") for n in COMMON_ROOTS],"exact Common root types")
+    require([dict(root=n.get("name"),type=n.get("type"),default_value=n.get("default")) for n in e.findall("xs:element",NS)]==ENUM_GLOBALS,"exact eleven NeTEx submode global elements and defaults")
     require([n.get("name") for n in s.findall("xs:group",NS)]==["CustomerInformationServiceOperations","VehicleInformationGroup"],"exact service operation and data groups")
     operation_group=s.find("xs:group[@name='CustomerInformationServiceOperations']/xs:sequence",NS)
     require(operation_group is not None and [(n.get("name"),n.get("type")) for n in operation_group.findall("xs:element",NS)]==[(n,n+"Structure") for n in ROOTS],"exact local operation group declarations")
@@ -121,6 +123,7 @@ def verify_cis22(data):
     require(packaging["original_service_globals"]==packaging["original_service_group_members"]==ROOTS and packaging["selected_release_tags"]==["VDV-301-2.2"] and not packaging["generic_common_root_adapter_inferred"],"exact selected packaging; no synthetic root")
     require(packaging["current_connection_cardinality"]=="0:*" and packaging["current_display_content_cardinality"]=="1:*" and packaging["selected_vehicle_group_members"]==[n.get("name") for n in group.findall("xs:element",NS)],"exact reviewed changes")
     require(packaging["selected_common_globals"]==COMMON_ROOTS and packaging["all_data_trip_information_cardinality"]=="0:2" and packaging["global_display_content_cardinality"]=="0:*" and packaging["global_display_content_after_vehicle_group"] and packaging["netex_mode_optional_choices"],"exact V2.2 changes")
+    require(packaging["selected_enumeration_globals"]==ENUM_GLOBALS,"exact enumeration globals, not CIS operations")
     all_data=p["normative_scope_review"]["all_data_functional_review"]
     require(all_data["evidence"]==loc(CIS,[9],"1.2") and all_data["named_operations"]==["GetAllData","SubscribeAllData"] and all_data["full_data_provision_documented"] and all_data["single_family_often_sufficient_documented"] and all_data["partial_data_for_less_capable_clients_documented"] and not any(all_data[k] for k in ("individual_mandatory_baseline_established","disjunctive_support_baseline_established","permission_to_omit_partial_families_established","independent_full_data_role_predicate_established")),"positive AllData evidence, no inferred minimum or omission permission")
     pins={q["source_id"]:q["expected_sha256"] for q in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
@@ -231,14 +234,15 @@ def test_cis22_negative_controls(data):
         ("optional unsubscribe Active",lambda p:p["operations"][2]["response_context"].update(active_cardinality="0:1")),
         ("unsupported matcher promoted",lambda p:p["operations"][0]["response_context"].update(universal_unsupported_encoding_established=True)),
     ]
-    require(len(controls)==56,"exact CIS V2.2 negative control inventory")
+    controls += [("enumeration global erased",lambda p:p["selected_packaging_review"]["selected_enumeration_globals"].pop()),("enumeration default changed",lambda p:p["selected_packaging_review"]["selected_enumeration_globals"][0].update(default_value="undefined"))]
+    require(len(controls)==58,"exact CIS V2.2 negative control inventory")
     for name,mutate in controls:
         trial=copy.deepcopy(data)
         mutate(trial["profiles"][0])
         try: verify_cis22(trial)
         except (ValueError,ValidationError): print("OK  CIS V2.2 negative control rejected:",name)
         else: raise ValueError("CIS V2.2 negative control accepted: "+name)
-    print("PASSED: CIS V2.2 25 reviewed unresolved operations; 19 named service types; 10 service globals and local group members; 56 rejected controls; no probes")
+    print("PASSED: CIS V2.2 25 reviewed unresolved operations; 19 named service types; 10 service globals and local group members; 5 Common globals; 11 Enum globals; 58 rejected controls; no probes")
 
 if __name__=="__main__":
     data=load(CIS22)
