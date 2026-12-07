@@ -12,6 +12,7 @@ from validate_service_operation_obligations_pcs_v0_1 import PCS, PCS_SCHEMA, PCS
 from validate_service_operation_obligations_pcs_v10_v0_1 import PCS10, PCS10_SCHEMA, PCS10_VALIDATOR, verify_pcs10, test_pcs10_negative_controls
 from validate_service_operation_obligations_sysmgmt_v10_v0_1 import SYSMGMT, SYSMGMT_SCHEMA, SYSMGMT_VALIDATOR, verify_sysmgmt, test_sysmgmt_negative_controls
 from validate_service_operation_obligations_sds_v10_v0_1 import SDS10, SDS10_SCHEMA, SDS10_VALIDATOR, verify_sds10, test_sds10_conditions, test_sds10_negative_controls
+from validate_service_operation_obligations_sds_v20_v0_1 import SDS20, SDS20_SCHEMA, SDS20_VALIDATOR, verify_sds20, test_sds20_conditions, test_sds20_negative_controls
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -36,6 +37,7 @@ DISPATCH = {
     PCS10: ("PassengerCountingService", PCS10_SCHEMA, PCS10_VALIDATOR),
     SYSMGMT: ("SystemManagementService", SYSMGMT_SCHEMA, SYSMGMT_VALIDATOR),
     SDS10: ("SystemDocumentationService", SDS10_SCHEMA, SDS10_VALIDATOR),
+    SDS20: ("SystemDocumentationService", SDS20_SCHEMA, SDS20_VALIDATOR),
 }
 
 def load(path):
@@ -156,7 +158,7 @@ def verify_sms(sms):
         validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
     require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
 
-def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10):
+def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20):
     validate_schema(cat, CAT_SCHEMA)
     require(cat["policy"] == dms["policy"], "preserved fail-closed policy")
     for path, digest in DMS_BLOBS.items():
@@ -168,12 +170,14 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10):
     verify_pcs10(pcs10)
     verify_sysmgmt(sysmgmt)
     verify_sds10(sds10)
+    verify_sds20(sds20)
+    require(git_blob(SDS10)=="f741254c5b8812665cd1db010b45a81d41da03c4" and git_blob(SDS10_SCHEMA)=="c757cd079f1a6d6f2d7824bd097e5aa54db97a98" and git_blob(SDS10_VALIDATOR)=="e8bf232e78dc5d32f249aa41f3e7b6b9b94d7370","SDS V1.0 baseline bytes unchanged")
     require(git_blob(SYSMGMT)=="efe98fa0c63c6420b5c77e2e2ac0638cd5222bf4" and git_blob(SYSMGMT_SCHEMA)=="e6aef78133debd8d82d576c1db5a95901390e60a" and git_blob(SYSMGMT_VALIDATOR)=="7db999958201c20cbef6f6320f2b78d5af8b92c9", "SystemManagement V1.0 baseline bytes unchanged")
     require(git_blob(PCS10)=="413eba73290199eccac30b12457a610203448d9f" and git_blob(PCS10_SCHEMA)=="f0fbaad0161cf6fd68aefac034503f92c138471b" and git_blob(PCS10_VALIDATOR)=="5e062c23ffc6d076ef8c0fcff7c8dce89e30820d", "PCS V1.0 baseline bytes unchanged")
     require(git_blob(PCS) == "07c71f26f5f3734bf3c51ede1381387db26c2316" and git_blob(PCS_SCHEMA) == "600e55e9f710ae0987dce553276f626907ed232a" and git_blob(PCS_VALIDATOR) == "5bcbf1efe403226915218265b39ec4a3978a5023", "PCS V2.1 baseline bytes unchanged")
     require(git_blob(DOOR) == "6b4eabbc63b731c788c7af33522e4d8992c6cd98" and git_blob(DOOR_SCHEMA) == "3e1385fd23fb90b9cada7fd941323f477a441b92", "Door baseline bytes unchanged")
     require(git_blob(SMS) == "90a86a55fff8ec9408b3e5ac6ab4c63622892b60" and git_blob(SMS_SCHEMA) == "76b1cf315e8cee73cb9d3e1e8102420c48bae77f", "SMS baseline bytes unchanged")
-    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10}
+    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20}
     require([m["manifest"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
     profile_ids = set()
     all_profiles = []
@@ -246,18 +250,22 @@ def test_sms_conditions(sms):
 
 
 def main():
-    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10)
-    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10)
+    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20)
+    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20)
     verify_pointers(cat,dms)
     test_sms_conditions(sms)
-    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,condition_truth)
+    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,condition_truth)
     test_door_negative_controls(door)
     test_pcs_negative_controls(pcs)
     test_pcs10_negative_controls(pcs10)
     test_sysmgmt_negative_controls(sysmgmt)
     test_sds10_conditions(sds10)
     test_sds10_negative_controls(sds10)
+    test_sds20_conditions(sds20)
+    test_sds20_negative_controls(sds20)
     controls = [
+        ("SDS V2.0 profile swapped", lambda a,m: a["modules"][7].update(profile_ids=a["modules"][6]["profile_ids"])),
+        ("SDS V2.0 redirected", lambda a,m: a["modules"][7].update(manifest=SDS10)),
         ("PCS profile swapped", lambda a,m: a["modules"][4].update(profile_ids=a["modules"][3]["profile_ids"])),
         ("PCS module redirected", lambda a,m: a["modules"][4].update(manifest=PCS)),
         ("SystemManagement profile swapped", lambda a,m: a["modules"][5].update(profile_ids=a["modules"][1]["profile_ids"])),
@@ -296,12 +304,12 @@ def main():
         a,m = copy.deepcopy(cat),copy.deepcopy(sms)
         mutate(a,m)
         try:
-            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10)
+            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20)
         except (ValueError, ValidationError):
             print("OK  negative control rejected: "+name)
         else:
             raise ValueError("negative control accepted: "+name)
-    print("PASSED: canonical catalog v0.2; 12 profiles / 235 operations / 201 reviewed / 162 terminal / 73 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 1 conditional / 5 reviewed unresolved; 33 negative controls; no probes")
+    print("PASSED: canonical catalog v0.2; 13 profiles / 241 operations / 207 reviewed / 163 terminal / 78 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 35 negative controls; no probes")
     return 0
 
 if __name__ == "__main__":
