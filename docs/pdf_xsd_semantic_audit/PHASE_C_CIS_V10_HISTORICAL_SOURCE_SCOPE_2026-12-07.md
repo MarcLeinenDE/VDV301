@@ -1,0 +1,15 @@
+# Phase C — CIS V1.0 historical publication-scope navigation
+
+2026-12-07. PHASE-C-CIS-V10-TRANSFER-23. Parent 9b7634c96897dd3bbc604caed3318658b393b6e0. Handoff 47784070859 and pinned renderer 47784070786 SUCCESS.
+
+## German original scope
+
+Reacquired artifact 16043637651, 875695 bytes, independently computed SHA256 40c958c718a91a1d6fc0a09b18920d804695a3b9f249423c2340da6749cbe0aa matches GitHub metadata; ZIP CRC clean. Manifest identifies VDV301-2_V1.0_DE, official source SHA256 2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75, 1790447 bytes, 86 pages, pin run33752224704, 160dpi. All six PNGs pp3–8 checked individually for size/hash/full decode/dimensions 1323x1871. Visually opened pp3,7,8; pp4–6 technically checked only, navigation text inspected.
+
+Printed p3 confirms Basisdienste V1.0, 07/2016. Original p7 preface explicitly explains that the earlier combined 301-2 Version 1.0 was split into individual service publications and that the current base document covers technical foundations and the three basic services DeviceManagementService, SystemManagementService and SystemDocumentationService. This is publication-scope evidence, not an inventory or a universal proof of absence of every CIS reference. Printed p8 is TOC navigation, not a normative body locator. Do not treat German and English V1.0 source IDs as automatically equivalent editions or require a German mirror of a table from the older combined English publication.
+
+## English source recovery
+
+Reacquired original first-pin proposal artifact11599922558 (run37895410420), 656880 bytes SHA256 62307805577ad921e891c98f2a93de5f78ba67101c6876b1c55111a4b9113858, matches GitHub metadata, CRC clean. Proposal source identity/hash/size matches now canonical EN pin e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7 /2403598 bytes; 135 physical pages. Three PNGs 66–68 individually hash/full-decode checked, 1191x1684; not visually read for CIS in this block, not CIS inventory authority. Original proposal status remains historical, the current pin registry independently supplies authority. No raw PDF embedded in this archive. Direct local official English URL retrieval attempted but failed; no local raw PDF rehash or new local rendering claimed. Canonical existing renderer remains the retrieval route. Request EN physical pages 1–16 for cover/contents navigation, with 90–105 exploratory body range (not presumed CIS scope; must check printed sections and tables). Registry lists separate CIS V1.1 and later publications, no separate registered CIS V1.0 PDF. This establishes a registry limitation, not universal nonexistence of a historical German CIS V1.0 source. The English combined publication must be independently checked; no V1.1 substitution or inherited duties.
+
+Accepted 13/39 profiles,241/207/163/78,51 groups,192 IDs,0 automatic probes unchanged. No PDF operation inventory or normative duty yet. No XSD/catalog/registry/runtime modifications, no new finding IDs, aliases, XML instance tests or live actions. Full gates and checked ai-mem milestone after transfer.
