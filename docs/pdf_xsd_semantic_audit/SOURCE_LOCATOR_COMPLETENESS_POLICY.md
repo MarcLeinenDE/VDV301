@@ -12,6 +12,10 @@ For a PDF-backed claim this requires, where the source actually exposes them:
 - **actual visible body table/figure identifier** when the claim is located in a table/figure;
 - a point summary identifying the exact conflicting field/value/cardinality.
 
+### Visible revision-marking guard
+
+For material claims about active documented values, definitions or operations, explicitly check visible deletion/revision markings (including strikethrough), typography, legend and local context. Text extraction may preserve deleted strings without their semantic markings. A struck-out or expressly deleted entry is not an active documented value solely because its string is present. Compare the active documented set with the exact selected XSD, verify the actual history and adjacent versions, and record the disproof. XSD rejection alone never proves a PDF defect. If markings are ambiguous, leave attribution unresolved. CE-004 is the regression example; historical IDs/evidence are preserved.
+
 ### Hard body-locator rule
 
 The canonical locator is taken from the **visible document body on the cited byte-pinned page**.

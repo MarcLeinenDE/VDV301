@@ -4,7 +4,7 @@
   "state": "complete",
   "source_semantic_registry": {
     "path": "audit_registry/finding_semantic_classification_v0.1.json",
-    "git_blob": "df95d37a3cd9e4849b08f136bac3fd328ef4566c",
+    "git_blob": "819382b8be565f9b50cd4dc400b23c35d8778ca3",
     "finding_count": 192
   },
   "policy": {
@@ -1261,16 +1261,64 @@
           "version": "Enumerations V2.2-V2.3",
           "authority": "official_release",
           "xsd_profile": "IBIS-IP_Enumerations_V2.2.xsd",
-          "note": "The stale ServiceNameEnumeration table begins in V2.2; the official V2.3 Common dependency route reuses the exact Enumerations V2.2 pool."
+          "note": "Examined non-defect context only: deleted old names visibly struck out in both publications; no affected defect or runtime scope."
         },
         {
           "version": "Enumerations V2.4",
           "authority": "candidate_integration",
           "xsd_profile": "IBIS-IP_Enumerations_V2.4.xsd",
-          "note": "The official V2.4 PDF still carries the stale names; the selected V2.4 XSD is candidate/integration authority only."
+          "note": "Examined non-defect context only: official PDF marks both deleted values struck through; selected candidate XSD omits them. Not official release authority."
         }
       ],
       "coverage": [
+        {
+          "version": "2.1",
+          "authority": "official_release",
+          "coverage_status": "complete",
+          "scope_role": "predecessor_control_not_affected",
+          "pdf_locators": [
+            {
+              "source_id": "COMMON_V2.1",
+              "document_title": "VDV 301-2-1 Common Data Structures and Enumerations",
+              "document_version": "2.1",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-1-sds-v2-1-commonstructure-enums.pdfx",
+              "sha256": "a6a22ce5670df81302ed2c54e661abc87e1314449f9bc22d41eae437839aed32",
+              "printed_pages": [
+                38
+              ],
+              "section": "3.21 ServiceNameEnumeration",
+              "table": "Table 85 Description of ServiceNameEnumeration",
+              "point_summary": "Both old names unstruck, SystemMonitoringService absent. Original PNG SHA256 6f1877bb43ad66122bceb39a31827fc8a7b65b6b046c9c09f744634898f14f04"
+            },
+            {
+              "source_id": "COMMON_V2.1",
+              "document_title": "VDV 301-2-1 Common Data Structures and Enumerations",
+              "document_version": "2.1",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-1-sds-v2-1-commonstructure-enums.pdfx",
+              "sha256": "a6a22ce5670df81302ed2c54e661abc87e1314449f9bc22d41eae437839aed32",
+              "printed_pages": [
+                41
+              ],
+              "section": "4.3 Version 2.1 / 4.3.1 Funktionale Erweiterungen / Functional Upgrade",
+              "table": null,
+              "point_summary": "Bilingual V2.1 history lists six added services. Original PNG SHA256 524527bf1d61f594470018beea165297f2818c59ed869d47a168e618936e65fd"
+            }
+          ],
+          "xsd_locators": [
+            {
+              "file": "IBIS-IP_Enumerations_V2.1.xsd",
+              "git_blob": "311464690ad60749ed8d326217787e4b8ed0b718",
+              "authority_detail": "Exact official VDV-301-2.1 release, upstream match",
+              "component_kind": "simpleType",
+              "component": "ServiceNameEnumeration",
+              "xpath_hint": "/xs:schema/xs:simpleType[@name='ServiceNameEnumeration']",
+              "point_summary": "Both old names present; SystemMonitoringService absent."
+            }
+          ],
+          "coverage_note": "Predecessor control, not affected. Active PDF values agree with selected XSD."
+        },
         {
           "version": "2.2",
           "authority": "official_release",
@@ -1284,12 +1332,25 @@
               "url": "https://www.vdv.de/301-2-1-sdes-v2-2-commonstructure-enums.pdfx",
               "sha256": "85168c2012e81a9a2186c98859f04f959d783b5e33b631104a1b90b29fceb203",
               "printed_pages": [
-                40,
+                40
+              ],
+              "section": "3.21 ServiceNameEnumeration",
+              "table": "Table 86 Description of ServiceNameEnumeration",
+              "point_summary": "Both removed old names visibly struck through; SystemMonitoringService active. Not a stale active value list. Original PNG SHA256 a4b7143f3826b712495090be32e10b468bb85902d815c854548786001831256f"
+            },
+            {
+              "source_id": "COMMON_V2.2",
+              "document_title": "VDV 301-2-1 Common Data Structures and Enumerations",
+              "document_version": "2.2",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-1-sdes-v2-2-commonstructure-enums.pdfx",
+              "sha256": "85168c2012e81a9a2186c98859f04f959d783b5e33b631104a1b90b29fceb203",
+              "printed_pages": [
                 49
               ],
-              "section": "3.21 ServiceNameEnumeration; 4.4 Version 2.2",
-              "table": "Table 86 Description of ServiceNameEnumeration",
-              "point_summary": "The V2.2 table still lists SystemDocumentationService and SystemManagementService together with SystemMonitoringService, while the V2.2 history states that the two old values were deleted and SystemMonitoringService added."
+              "section": "4.4 Version 2.2 / 4.4.1 Funktionale Erweiterungen / Functional Upgrade",
+              "table": null,
+              "point_summary": "Bilingual history explicitly deletes SystemDocumentationService and SystemManagementService and adds SystemMonitoringService. Original PNG SHA256 a55c63420176afb8e90e183b95b24ae7f15a4b058cf5abd176173a006da0ea9e"
             }
           ],
           "xsd_locators": [
@@ -1304,7 +1365,8 @@
               "point_summary": "Official Enumerations V2.2 contains SystemMonitoringService and omits SystemDocumentationService and SystemManagementService."
             }
           ],
-          "coverage_note": "V2.2 is the first confirmed affected official profile. The stale PDF names are XSD-invalid and are not aliases."
+          "coverage_note": "Visible deletion marks and exact selected XSD agree; CE-004 defect premise refuted. No runtime scope.",
+          "scope_role": "examined_context_non_defect"
         },
         {
           "version": "2.3",
@@ -1319,12 +1381,25 @@
               "url": "https://www.vdv.de/301-2-1-sdes-v2-3-commonstructure-enums.pdfx",
               "sha256": "d59620b22e7f6d3e47ad0dabdac5ce4b6e8ec5d2965fb68a95003ded8dd4986b",
               "printed_pages": [
-                41,
+                41
+              ],
+              "section": "3.21 ServiceNameEnumeration",
+              "table": "Table 86 Description of ServiceNameEnumeration",
+              "point_summary": "Both removed old names visibly struck through; SystemMonitoringService active. Not a stale active value list. Original PNG SHA256 062632088cac366a14d61e15423db7eccec03a190cae9d47519fac14ae72a25d"
+            },
+            {
+              "source_id": "COMMON_V2.3",
+              "document_title": "VDV 301-2-1 Common Data Structures and Enumerations",
+              "document_version": "2.3",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-1-sdes-v2-3-commonstructure-enums.pdfx",
+              "sha256": "d59620b22e7f6d3e47ad0dabdac5ce4b6e8ec5d2965fb68a95003ded8dd4986b",
+              "printed_pages": [
                 50
               ],
-              "section": "3.21 ServiceNameEnumeration; inherited 4.4 Version 2.2 history",
-              "table": "Table 86 Description of ServiceNameEnumeration",
-              "point_summary": "The V2.3 table still lists both removed service names. Its retained V2.2 history records their deletion and the addition of SystemMonitoringService."
+              "section": "4.4 Version 2.2 / 4.4.1 Funktionale Erweiterungen / Functional Upgrade",
+              "table": null,
+              "point_summary": "Bilingual history explicitly deletes SystemDocumentationService and SystemManagementService and adds SystemMonitoringService. Original PNG SHA256 0c5cbda8242cad1ec22e51ca9371963af04b8738110c6738fe7e27ef7392033e"
             }
           ],
           "xsd_locators": [
@@ -1339,7 +1414,8 @@
               "point_summary": "The exact enumeration pool used by official Common V2.3 contains SystemMonitoringService and omits both stale names."
             }
           ],
-          "coverage_note": "Official V2.3 inherits the affected documentation while its exact dependency route keeps the V2.2 enumeration boundary."
+          "coverage_note": "Visible deletion marks and exact selected XSD agree; CE-004 defect premise refuted. No runtime scope.",
+          "scope_role": "examined_context_non_defect"
         },
         {
           "version": "2.4",
@@ -1354,12 +1430,25 @@
               "url": "https://www.vdv.de/301-2-1-sde-v2-4-commonstructure-enums.pdfx",
               "sha256": "01c233239d6d488dd814e3c9fc2a21841913298ef25442a21ab9208c4120452a",
               "printed_pages": [
-                44,
+                44
+              ],
+              "section": "3.21 ServiceNameEnumeration",
+              "table": "Table 85 Description of ServiceNameEnumeration",
+              "point_summary": "Both removed old names visibly struck through; SystemMonitoringService active. Not a stale active value list. Original PNG SHA256 b87e88407da9f8b0472de5ad6efe7c916c4033e190e210d56f94cd1177056052"
+            },
+            {
+              "source_id": "COMMON_V2.4",
+              "document_title": "VDV 301-2-1 Common Data Structures and Enumerations",
+              "document_version": "2.4",
+              "publication_authority": "official_publication",
+              "url": "https://www.vdv.de/301-2-1-sde-v2-4-commonstructure-enums.pdfx",
+              "sha256": "01c233239d6d488dd814e3c9fc2a21841913298ef25442a21ab9208c4120452a",
+              "printed_pages": [
                 53
               ],
-              "section": "3.21 ServiceNameEnumeration; inherited 4.4 Version 2.2 history",
-              "table": "Table 85 Description of ServiceNameEnumeration",
-              "point_summary": "The V2.4 table still lists both removed service names. The retained V2.2 history records their deletion and the addition of SystemMonitoringService."
+              "section": "4.4 Version 2.2 / 4.4.1 Funktionale Erweiterungen / Functional Upgrade",
+              "table": null,
+              "point_summary": "Bilingual history explicitly deletes SystemDocumentationService and SystemManagementService and adds SystemMonitoringService. Original PNG SHA256 acd7ea98e1392f915c783c4d2b67ef2fc440ea81fbedacc859366998da2f5490"
             }
           ],
           "xsd_locators": [
@@ -1374,7 +1463,8 @@
               "point_summary": "Selected V2.4 candidate/integration enumeration contains SystemMonitoringService and omits SystemDocumentationService and SystemManagementService."
             }
           ],
-          "coverage_note": "Candidate/integration XSD is executable authority only when explicitly selected. The stale PDF names remain invalid under that selected profile and are not aliases."
+          "coverage_note": "Visible deletion marks and exact selected XSD agree; CE-004 defect premise refuted. No runtime scope.",
+          "scope_role": "examined_context_non_defect"
         }
       ],
       "supporting_evidence": [
@@ -1384,7 +1474,8 @@
         "docs/pdf_xsd_semantic_audit/deep_read/COMMON_V2.4_FRESH_2026-09-03.md §FR-COM24-012",
         "docs/pdf_xsd_semantic_audit/FINDING_REVALIDATION_CE_2026-09-03.md",
         "EV-120 / EV-121 / EV-122 / EV-124",
-        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVALIDATION_COMPLETE_40_2026-09-30.md"
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVALIDATION_COMPLETE_40_2026-09-30.md",
+        "docs/pdf_xsd_semantic_audit/CORRECTION_CE004_VISUAL_DELETION_MARKS_2026-12-08.md"
       ]
     },
     {

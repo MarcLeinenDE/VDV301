@@ -41,6 +41,8 @@ Every substantive PDF/XSD finding must pass the following steps where applicable
 
 ### 1. Original-source verification
 
+For material claims about active documented values, definitions or operations, explicitly check visible deletion/revision markings (including strikethrough), typography, legend and local context. Text extraction may preserve deleted strings without their semantic markings. A struck-out or expressly deleted entry is not an active documented value solely because its string is present. Compare the active documented set with the exact selected XSD, verify the actual history and adjacent versions, and record the disproof. XSD rejection alone never proves a PDF defect. If markings are ambiguous, leave attribution unresolved. CE-004 is the regression example; historical IDs/evidence are preserved.
+
 Inspect the visible original PDF page, preferably from byte-pinned source material. Verify surrounding rows, headings, footnotes, grouping and page context, not only an extracted line.
 
 If only native text/OCR is available and layout can affect meaning, do not promote the finding beyond a review-required state.

@@ -64,6 +64,10 @@ For any PDF-backed claim where layout or location matters, inspect the **visible
 
 Text extraction/OCR/search may locate a page, but they are not the locator authority when visible layout is material.
 
+#### Visible revision-marking guard
+
+For material claims about active documented values, definitions or operations, explicitly check visible deletion/revision markings (including strikethrough), typography, legend and local context. Text extraction may preserve deleted strings without their semantic markings. A struck-out or expressly deleted entry is not an active documented value solely because its string is present. Compare the active documented set with the exact selected XSD, verify the actual history and adjacent versions, and record the disproof. XSD rejection alone never proves a PDF defect. If markings are ambiguous, leave attribution unresolved. CE-004 is the regression example; historical IDs/evidence are preserved.
+
 #### Mandatory visual-render fallback
 
 If the interactive/live PDF renderer returns a cache miss or otherwise cannot render the required page, immediately switch to the deterministic fallback renderer:

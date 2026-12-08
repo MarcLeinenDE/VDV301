@@ -1047,31 +1047,48 @@ def main() -> int:
 
     ce004 = loc_by.get("CE-004")
     if ce004:
+        source = by["CE-004"]
         require(
-            [c["version"] for c in ce004["coverage"]]
-            == ["2.2", "2.3", "2.4"],
-            "CE-004 covers V2.2, V2.3 and V2.4 in sequence",
+            source["defect_assessment"] == "non_defect"
+            and source["primary_issue_kind"] == "intentional_design_misread"
+            and source["sdk_behavior"] == "no_runtime_diagnostic"
+            and source["runtime_match"] == {"state": "not_applicable", "candidate_triggers": []}
+            and "CE-004" not in runtime_by,
+            "CE-004 refuted PDF defect has no runtime advisory",
         )
         expected = {
-            "2.2": ([40, 49], "Table 86"),
-            "2.3": ([41, 50], "Table 86"),
-            "2.4": ([44, 53], "Table 85"),
+            "2.1": (38, 41, "Table 85", "unstruck", "predecessor_control_not_affected"),
+            "2.2": (40, 49, "Table 86", "struck through", "examined_context_non_defect"),
+            "2.3": (41, 50, "Table 86", "struck through", "examined_context_non_defect"),
+            "2.4": (44, 53, "Table 85", "struck through", "examined_context_non_defect"),
         }
+        require(
+            [c["version"] for c in ce004["coverage"]] == list(expected),
+            "CE-004 retains predecessor and three examined non-defect editions",
+        )
         for c in ce004["coverage"]:
-            p = c["pdf_locators"][0]
-            pages, table = expected[c["version"]]
+            table_page, history_page, table, mark, role = expected[c["version"]]
+            require(c.get("scope_role") == role, f"CE-004 {c['version']} context not affected")
+            require(len(c["pdf_locators"]) == 2, f"CE-004 {c['version']} separate table and history locators")
+            p, history = c["pdf_locators"]
             require(
-                p["printed_pages"] == pages,
-                f"CE-004 {c['version']} pins verified table/history pages",
+                p["printed_pages"] == [table_page]
+                and p["section"] == "3.21 ServiceNameEnumeration"
+                and table in p.get("table", "")
+                and mark in p["point_summary"]
+                and "Original PNG SHA256 " in p["point_summary"],
+                f"CE-004 {c['version']} records visible active/deleted marking",
             )
             require(
-                "3.21 ServiceNameEnumeration" in p["section"],
-                f"CE-004 {c['version']} pins section 3.21 ServiceNameEnumeration",
+                history["printed_pages"] == [history_page]
+                and ("4.3.1" if c["version"] == "2.1" else "4.4.1") in history["section"]
+                and "Original PNG SHA256 " in history["point_summary"],
+                f"CE-004 {c['version']} independent history locator",
             )
-            require(
-                table in p.get("table", ""),
-                f"CE-004 {c['version']} pins verified ServiceName table number",
-            )
+        require(
+            ce004["coverage"][-1]["authority"] == "candidate_integration",
+            "CE-004 V2.4 remains candidate authority",
+        )
 
     ce020 = loc_by.get("CE-020")
     if ce020:
