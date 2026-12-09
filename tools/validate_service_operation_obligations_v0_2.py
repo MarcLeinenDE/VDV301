@@ -16,6 +16,7 @@ from validate_service_operation_obligations_sds_v20_v0_1 import SDS20, SDS20_SCH
 from validate_service_operation_obligations_cis_v10_v0_1 import CIS10, CIS10_SCHEMA, CIS10_VALIDATOR, verify_cis10, test_cis10_negative_controls
 from validate_service_operation_obligations_cis_v20_v0_1 import CIS20, CIS20_SCHEMA, CIS20_VALIDATOR, verify_cis20, test_cis20_negative_controls
 from validate_service_operation_obligations_cis_v22_v0_1 import CIS22, CIS22_SCHEMA, CIS22_VALIDATOR, verify_cis22, test_cis22_negative_controls
+from validate_service_operation_obligations_cis_v23_v0_1 import CIS23, CIS23_SCHEMA, CIS23_VALIDATOR, verify_cis23, test_cis23_negative_controls
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -44,6 +45,7 @@ DISPATCH = {
     CIS10: ("CustomerInformationService", CIS10_SCHEMA, CIS10_VALIDATOR),
     CIS20: ("CustomerInformationService", CIS20_SCHEMA, CIS20_VALIDATOR),
     CIS22: ("CustomerInformationService", CIS22_SCHEMA, CIS22_VALIDATOR),
+    CIS23: ("CustomerInformationService", CIS23_SCHEMA, CIS23_VALIDATOR),
 }
 
 def load(path):
@@ -164,7 +166,7 @@ def verify_sms(sms):
         validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
     require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
 
-def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22):
+def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23):
     validate_schema(cat, CAT_SCHEMA)
     require(cat["policy"] == dms["policy"], "preserved fail-closed policy")
     for path, digest in DMS_BLOBS.items():
@@ -180,6 +182,8 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     verify_cis10(cis10)
     verify_cis20(cis20)
     verify_cis22(cis22)
+    verify_cis23(cis23)
+    require(git_blob(CIS22)=="6ca1a1aa4aa02ab03829ba9c107f7704104bbeae" and git_blob(CIS22_SCHEMA)=="94ef4ca8e84e3401d519628de4e8f395e1c58687" and git_blob(CIS22_VALIDATOR)=="a30f488abedc452fe4d147520297e5f8afc33b3c","CIS V2.2 baseline bytes unchanged")
     require(git_blob(CIS20)=="a244f8b3fbacd06cb28e96295b2e12dffc6fc809" and git_blob(CIS20_SCHEMA)=="6bf8b05b9a942d85ecfd6b77840d7ba315f593e3" and git_blob(CIS20_VALIDATOR)=="089874bff96350e08c2a41f9e862c1e124a3124a","CIS V2.0 baseline bytes unchanged")
     require(git_blob(CIS10)=="48e25826029015c6b592aedf33545dbfc658b872" and git_blob(CIS10_SCHEMA)=="4ff08827699f9188b0bcdc8e4eb4364e4118c7da" and git_blob(CIS10_VALIDATOR)=="ae811afc5e802788986edd270d402b52cc099eaa","CIS V1.0 baseline bytes unchanged")
     require(git_blob(SDS20)=="5fb811a9c7fda8476e47ae7466cd4fd1d7c8eacc" and git_blob(SDS20_SCHEMA)=="016f9fc7ef8fc4a631a055428a6c8a6d058a0e34" and git_blob(SDS20_VALIDATOR)=="e48dfb8ed990b222d8b917c139af544ec0d849ee","SDS V2.0 baseline bytes unchanged")
@@ -189,7 +193,7 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     require(git_blob(PCS) == "07c71f26f5f3734bf3c51ede1381387db26c2316" and git_blob(PCS_SCHEMA) == "600e55e9f710ae0987dce553276f626907ed232a" and git_blob(PCS_VALIDATOR) == "5bcbf1efe403226915218265b39ec4a3978a5023", "PCS V2.1 baseline bytes unchanged")
     require(git_blob(DOOR) == "6b4eabbc63b731c788c7af33522e4d8992c6cd98" and git_blob(DOOR_SCHEMA) == "3e1385fd23fb90b9cada7fd941323f477a441b92", "Door baseline bytes unchanged")
     require(git_blob(SMS) == "90a86a55fff8ec9408b3e5ac6ab4c63622892b60" and git_blob(SMS_SCHEMA) == "76b1cf315e8cee73cb9d3e1e8102420c48bae77f", "SMS baseline bytes unchanged")
-    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22}
+    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23}
     require([m["manifest"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
     profile_ids = set()
     all_profiles = []
@@ -262,11 +266,11 @@ def test_sms_conditions(sms):
 
 
 def main():
-    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22)
-    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22)
+    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23)
+    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23)
     verify_pointers(cat,dms)
     test_sms_conditions(sms)
-    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,condition_truth)
+    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,condition_truth)
     test_door_negative_controls(door)
     test_pcs_negative_controls(pcs)
     test_pcs10_negative_controls(pcs10)
@@ -278,7 +282,10 @@ def main():
     test_cis10_negative_controls(cis10)
     test_cis20_negative_controls(cis20)
     test_cis22_negative_controls(cis22)
+    test_cis23_negative_controls(cis23)
     controls = [
+        ("CIS V2.3 profile swapped", lambda a,m: a["modules"][11].update(profile_ids=a["modules"][10]["profile_ids"])),
+        ("CIS V2.3 redirected", lambda a,m: a["modules"][11].update(manifest=CIS22)),
         ("CIS V2.2 profile swapped", lambda a,m: a["modules"][10].update(profile_ids=a["modules"][9]["profile_ids"])),
         ("CIS V2.2 redirected", lambda a,m: a["modules"][10].update(manifest=CIS20)),
         ("CIS V2.0 profile swapped", lambda a,m: a["modules"][9].update(profile_ids=a["modules"][8]["profile_ids"])),
@@ -325,12 +332,12 @@ def main():
         a,m = copy.deepcopy(cat),copy.deepcopy(sms)
         mutate(a,m)
         try:
-            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22)
+            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23)
         except (ValueError, ValidationError):
             print("OK  negative control rejected: "+name)
         else:
             raise ValueError("negative control accepted: "+name)
-    print("PASSED: canonical catalog v0.2; 16 profiles / 316 operations / 282 reviewed / 163 terminal / 153 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0 and V2.2 reviewed unresolved; 41 negative controls; no probes")
+    print("PASSED: canonical catalog v0.2; 17 profiles / 341 operations / 307 reviewed / 163 terminal / 178 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 43 negative controls; no probes")
     return 0
 
 if __name__ == "__main__":
