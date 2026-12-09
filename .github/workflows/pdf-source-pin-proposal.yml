@@ -49,6 +49,11 @@ jobs:
           import os
           source_id=os.environ['SOURCE_ID']
           sources=[s for s in catalog['sources'] if s['source_id']==source_id]
+          if not sources and source_id == 'VDV3003_2020_10':
+              supplemental=json.loads(Path('audit_registry/cis_v23_supplementary_sources_v0.1.json').read_text())
+              sources=[s for s in supplemental['sources'] if s['source_id']==source_id and s['media_type']=='application/pdf' and s['state']=='UNPINNED_DISCOVERY_ONLY']
+              assert len(sources)==1
+              assert sources[0]['official_url']=='https://www.vdv.de/3003-mdes-cis-tool.pdfx'
           assert len(sources)==1
           source=sources[0]
           assert source['official_url'].startswith('https://www.vdv.de/')
