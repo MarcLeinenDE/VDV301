@@ -336,6 +336,7 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
     pins = {x["source_id"]:x for x in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
     verify_model(model,profiles,pins,schema)
     require(sum(len(p["groups"]) for p in model["profiles"])==83 and sum(len(p["excluded_structural_families"]) for p in model["profiles"])==17, "derived documented and excluded family counts")
+    require(sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]!="UNRESOLVED_AUTHORITY")==5 and sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]=="UNRESOLVED_AUTHORITY")==2, "five documented and two structural unpaired Gets preserved")
     test_fixtures(model,profiles,condition_truth)
     controls = [
         ("direct Get conjunction",lambda x:x["direct_clauses"][0].update(required_any=["Subscribe"])),
@@ -427,4 +428,4 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
             print("OK  subscription model negative control rejected:",name)
         else:
             raise ValueError("subscription model negative control accepted: "+name)
-    print("PASSED: canonical subscription model; 83 documented families / 17 excluded structural families / 5 historical unpaired Gets; 62 rejected controls; historical rows preserved")
+    print("PASSED: canonical subscription model; 83 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 62 rejected controls; historical rows preserved")
