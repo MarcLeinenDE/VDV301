@@ -40,6 +40,22 @@ KEYS = re.compile(
 )
 
 
+# Independent searches across stored literal text, never a support verdict.
+OPS = tuple(verb + family for family in FAMILIES[:-1] for verb in ("Get", "Subscribe", "Unsubscribe")) + ("RetrievePartialStopSequence",)
+OP_NAMES = re.compile(r"\b(?:" + "|".join(OPS) + r")\b", re.IGNORECASE)
+DUTY = re.compile(r"\b(?:mandatory|optional|required|supported|support|subscribe|unsubscribe|callback|heartbeat|acknowledg\w*|must|shall)\b|verpflicht\w*|unterstütz\w*|muss|pflicht", re.IGNORECASE)
+TARGET_ROWS = {
+    "Deckblatt": {5, 6, 7, 8},
+    "Overview CIS": set(range(5, 15)),
+    "OP AllData": {1, 2, 3, 4, 5, 6, 67},
+    "OP CurrentStopPoint": {1, 2, 3, 4, 5, 6, 38},
+    "OP TripData": {1, 2, 3, 4, 5, 6, 43},
+    "OP PartialStopSequence": {1, 2, 3, 4, 5, 6, 39},
+    "GDC DisplayContentRef": {24, 47},
+    "DisplayContentRef": {24, 47},
+}
+
+
 def check_url(url):
     u = urllib.parse.urlsplit(url)
     if u.scheme != "https" or u.hostname not in {"www.vdv.de", "vdv.de"} or u.username or u.password:
@@ -129,6 +145,12 @@ def inspect(data):
             match_count = 0
             literals = formulas = cells = 0
             family_hits = {name: 0 for name in FAMILIES}
+            target_cells = []
+            operation_name_hits = []
+            duty_hits = []
+            duty_count = op_count = 0
+            sheet_name = sh.attrib["name"]
+            target_rows = TARGET_ROWS.get(sheet_name, {1, 2, 3, 4, 5, 6} if sheet_name.startswith("OP ") else set())
             for c in root.iter(NS + "c"):
                 cells += 1
                 addr = c.attrib.get("r", "")
@@ -143,6 +165,11 @@ def inspect(data):
                     value = "".join(t.text or "" for t in c.iter(NS + "t"))
                 elif typ == "str" and v is not None:
                     value = v.text or ""
+                elif typ in (None, "n", "b") and v is not None and v.text is not None:
+                    row_match = re.search(r"\d+$", addr)
+                    if row_match and int(row_match.group()) in target_rows:
+                        target_cells.append({"cell": addr, "stored_scalar": v.text, "type": typ or "n", "style": c.attrib.get("s")})
+                    continue
                 else:
                     continue
                 value = value.strip()
@@ -153,6 +180,18 @@ def inspect(data):
                     if family.lower() in value.lower():
                         family_hits[family] += 1
                 row = re.search(r"\d+$", addr)
+                if row and int(row.group()) in target_rows:
+                    target_cells.append({"cell": addr, "literal": value[:1200], "literal_length": len(value), "truncated": len(value) > 1200, "style": c.attrib.get("s")})
+                found_ops = list(dict.fromkeys(m.group(0) for m in OP_NAMES.finditer(value)))
+                if found_ops:
+                    op_count += 1
+                    if len(operation_name_hits) < 60:
+                        operation_name_hits.append({"cell": addr, "names": found_ops})
+                found_duty = list(dict.fromkeys(m.group(0) for m in DUTY.finditer(value)))
+                if found_duty:
+                    duty_count += 1
+                    if len(duty_hits) < 60:
+                        duty_hits.append({"cell": addr, "keywords": found_duty, "literal_length": len(value)})
                 label = short_literal(value)
                 if row and int(row.group()) <= 12 and len(header) < 18 and label is not None:
                     header.append({"cell": addr, "literal": label, "style": c.attrib.get("s")})
@@ -177,6 +216,13 @@ def inspect(data):
                 "keyword_match_count": match_count,
                 "first_keyword_locators": matches,
                 "family_text_hit_counts": family_hits,
+                "targeted_rows": sorted(target_rows),
+                "targeted_literal_and_scalar_cells": target_cells,
+                "exact_operation_name_match_cells": op_count,
+                "exact_operation_name_locators": operation_name_hits,
+                "duty_transport_match_cells": duty_count,
+                "duty_transport_locators": duty_hits,
+                "duty_transport_locator_limit": 60,
                 "merge_count": len(list(root.iter(NS + "mergeCell"))),
                 "hyperlink_count_not_followed": len(list(root.iter(NS + "hyperlink"))),
             })
