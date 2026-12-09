@@ -47,6 +47,7 @@ CIS10 = "xsd:CustomerInformationService@1.0:official"
 CIS20 = "xsd:CustomerInformationService@2.0:official"
 CIS22 = "xsd:CustomerInformationService@2.2:official"
 CIS23 = "xsd:CustomerInformationService@2.3:official"
+CIS24 = "xsd:CustomerInformationService@2.4:candidate"
 EXPECTED = {
     DMS+"1.0:official": BASE, DMS+"2.0:official": BASE,
     DMS+"2.1:official": BASE+ADDED, DMS+"2.2:official": NEW,
@@ -62,6 +63,7 @@ EXPECTED = {
     CIS20: ("AllData", "CurrentAnnouncement", "CurrentConnectionInformation", "CurrentDisplayContent", "CurrentStopPoint", "CurrentStopIndex", "TripData", "VehicleData"),
     CIS22: ("AllData", "CurrentAnnouncement", "CurrentConnectionInformation", "CurrentDisplayContent", "CurrentStopPoint", "CurrentStopIndex", "TripData", "VehicleData"),
     CIS23: ("AllData", "CurrentAnnouncement", "CurrentConnectionInformation", "CurrentDisplayContent", "CurrentStopPoint", "CurrentStopIndex", "TripData", "VehicleData"),
+    CIS24: ("AllData", "CurrentAnnouncement", "CurrentConnectionInformation", "CurrentDisplayContent", "CurrentStopPoint", "CurrentStopIndex", "TripData", "VehicleData"),
 }
 UNPAIRED = {
     DMS+"2.1:official": {"GetUpdateHistory": "CONDITIONAL"},
@@ -133,6 +135,15 @@ def verify_model(model, profiles, pins, schema):
         rows = {r["operation"]:r for r in p["operations"]}
         require(len(rows) == len(p["operations"]), "unique operation keys")
         require(m["service"] == p["service"] and m["xsd_authority"] == p["xsd_authority"], "no authority/service relabel")
+        if pid == CIS24:
+            # Candidate has only structural Get/Retrieve rows, not documented triplets.
+            families = list(EXPECTED[pid])
+            require(list(rows) == ["Get"+f for f in families]+["RetrievePartialStopSequence"], "exact CIS V2.4 structural rows")
+            require(p["inventory_state"]=="structural_inventory_verified" and p["document_source_ids"]==[], "CIS V2.4 documentary gap")
+            require(m["scope_state"]=="UNRESOLVED_AUTHORITY" and m["groups"]==[] and m["convention_evidence"]==[] and m["unpaired_gets"]==[] and m["excluded_structural_families"]==families, "CIS V2.4 exclusion only; no documented triplet or unpaired Get credit")
+            require(all(r["obligation"]=="UNRESOLVED" and r["condition"] is None and r["documented_inventory"]=="unverified" and r["inventory_locator"] is None and r["automatic_probe_allowed"] is False for r in rows.values()), "CIS V2.4 no normative trigger")
+            require([f["data_family"] for f in p["subscription_hypotheses"]["families"]]==families and p["subscription_hypotheses"]["state"]=="context_only_not_counted", "CIS V2.4 hypotheses separate")
+            continue
         excluded = pid == DMS+"2.3:integration"
         families = [n[3:] for n in rows if n.startswith("Get") and all(v+n[3:] in rows for v in VERBS)]
         require(families == list(EXPECTED[pid]), "exact previously body-reviewed family inventory or structural exclusion")
@@ -313,7 +324,7 @@ def test_fixtures(model, profiles, condition_truth):
     print("PASSED: CIS V2.3",cis23_no_legacy,"standalone nontrigger checks")
     print("PASSED: subscription family fixture checks",sum(counts.values()),counts,"; no provider verdict")
 
-def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, condition_truth):
+def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, condition_truth):
     require(cat["subscription_family_model"] == POINTER, "canonical group model catalog pointer")
     state, sdk = load("00_START_HERE/CURRENT_STATE.json"), load("sdk_manifest/manifest_v0.1.json")
     for section in ("audit","sdk"):
@@ -321,9 +332,10 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
     require(sdk["operation_model"]["subscription_family_model"] == POINTER, "SDK group model pointer")
     model, schema = load(MODEL), load(SCHEMA)
     Draft202012Validator.check_schema(schema)
-    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]
+    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]
     pins = {x["source_id"]:x for x in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
     verify_model(model,profiles,pins,schema)
+    require(sum(len(p["groups"]) for p in model["profiles"])==83 and sum(len(p["excluded_structural_families"]) for p in model["profiles"])==17, "derived documented and excluded family counts")
     test_fixtures(model,profiles,condition_truth)
     controls = [
         ("direct Get conjunction",lambda x:x["direct_clauses"][0].update(required_any=["Subscribe"])),
@@ -397,7 +409,15 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
         ("CIS V2.3 historical convention substituted",lambda x:x["profiles"][16].update(convention_evidence=x["profiles"][15]["convention_evidence"])),
         ("CIS V2.3 copied inventory locator",lambda x:x["profiles"][16]["groups"][7]["inventory_evidence"].__setitem__(0,x["profiles"][16]["groups"][0]["inventory_evidence"][0])),
     ]
-    require(len(controls)==56,"exact group negative control inventory")
+    controls += [
+        ("CIS V2.4 invented group",lambda x:x["profiles"][17]["groups"].append(copy.deepcopy(x["profiles"][16]["groups"][0]))),
+        ("CIS V2.4 authority promoted",lambda x:x["profiles"][17].update(xsd_authority="official")),
+        ("CIS V2.4 exclusion removed",lambda x:x["profiles"][17]["excluded_structural_families"].pop()),
+        ("CIS V2.4 fabricated applicable scope",lambda x:x["profiles"][17].update(scope_state="DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL")),
+        ("CIS V2.4 inherited convention",lambda x:x["profiles"][17].update(convention_evidence=x["profiles"][16]["convention_evidence"])),
+        ("CIS V2.4 structural Get credited as documented",lambda x:x["profiles"][17]["unpaired_gets"].append({"operation":"GetAllData","retained_obligation":"UNRESOLVED","inventory_locator":None})),
+    ]
+    require(len(controls)==62,"exact group negative control inventory")
     for name, mutate in controls:
         trial = copy.deepcopy(model)
         mutate(trial)
@@ -407,4 +427,4 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
             print("OK  subscription model negative control rejected:",name)
         else:
             raise ValueError("subscription model negative control accepted: "+name)
-    print("PASSED: canonical subscription model; 83 documented families / 9 excluded integration families / 5 documented unpaired Gets; 56 rejected controls; historical rows preserved")
+    print("PASSED: canonical subscription model; 83 documented families / 17 excluded structural families / 5 historical unpaired Gets; 62 rejected controls; historical rows preserved")
