@@ -1,0 +1,28 @@
+name: CIS V2.3 static supplementary workbook inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/schema-integration]
+    paths:
+      - '.github/workflows/cis-v23-supplementary-workbook.yml'
+      - 'tools/inspect_cis_tool_v23.py'
+      - 'audit_registry/cis_v23_supplementary_sources_v0.1.json'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static read-only official workbook inventory
+        run: python tools/inspect_cis_tool_v23.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cis-v23-workbook-static-inventory
+          path: audit-cis-workbook/workbook_inventory.json
+          retention-days: 90
+          if-no-files-found: error
