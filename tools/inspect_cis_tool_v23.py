@@ -44,6 +44,18 @@ KEYS = re.compile(
 OPS = tuple(verb + family for family in FAMILIES[:-1] for verb in ("Get", "Subscribe", "Unsubscribe")) + ("RetrievePartialStopSequence",)
 OP_NAMES = re.compile(r"\b(?:" + "|".join(OPS) + r")\b", re.IGNORECASE)
 DUTY = re.compile(r"\b(?:mandatory|optional|required|supported|support|subscribe|unsubscribe|callback|heartbeat|acknowledg\w*|must|shall)\b|verpflicht\w*|unterstütz\w*|muss|pflicht", re.IGNORECASE)
+# Widen the disproof search for obligation and transport wording without
+# treating absence of a match as proof. Retain the previous scan unchanged.
+ADDITIONAL_DUTY = re.compile(
+    r"obligator\w*|erforder\w*|zwing\w*|notwendig\w*|müssen|"
+    r"\bsoll(?:te|ten|en)?\b|\bdarf\b|\bdürfen\b|"
+    r"\b(?:necessary|obligatory|should|may|needs?|needed|HTTP|ACK|POST|"
+    r"notification|registration|operation|operations)\b|"
+    r"\b(?:has|have)\s+to\b|abonn\w*|quitt\w*|bestätig\w*|rückmeld\w*",
+    re.IGNORECASE,
+)
+MAX_CONTEXT_CELLS = 500
+MAX_CONTEXT_LENGTH = 1600
 TARGET_ROWS = {
     "Deckblatt": {5, 6, 7, 8},
     "Overview CIS": set(range(5, 15)),
@@ -130,6 +142,7 @@ def inspect(data):
                 for si in xml(z, "xl/sharedStrings.xml").findall(NS + "si")
             ]
         sheets = []
+        context_total = 0
         for sh in wb.find(NS + "sheets"):
             rel = targets[sh.attrib[REL + "id"]]
             if rel.get("TargetMode") == "External":
@@ -149,6 +162,8 @@ def inspect(data):
             operation_name_hits = []
             duty_hits = []
             duty_count = op_count = 0
+            literal_rows = {}
+            context_hits = []
             sheet_name = sh.attrib["name"]
             target_rows = TARGET_ROWS.get(sheet_name, {1, 2, 3, 4, 5, 6} if sheet_name.startswith("OP ") else set())
             for c in root.iter(NS + "c"):
@@ -187,7 +202,21 @@ def inspect(data):
                     op_count += 1
                     if len(operation_name_hits) < 60:
                         operation_name_hits.append({"cell": addr, "names": found_ops})
+                if row:
+                    literal_rows.setdefault(int(row.group()), []).append((addr, value))
                 found_duty = list(dict.fromkeys(m.group(0) for m in DUTY.finditer(value)))
+                additional = list(dict.fromkeys(m.group(0) for m in ADDITIONAL_DUTY.finditer(value)))
+                if found_duty or additional or found_ops:
+                    context_total += 1
+                    if context_total > MAX_CONTEXT_CELLS:
+                        raise RuntimeError("Context export bound exceeded; refine targeted review")
+                    context_hits.append({
+                        "cell": addr, "previous_duty_terms": found_duty,
+                        "additional_terms": additional, "exact_operation_names": found_ops,
+                        "literal": value[:MAX_CONTEXT_LENGTH], "literal_length": len(value),
+                        "truncated": len(value) > MAX_CONTEXT_LENGTH,
+                        "style": c.attrib.get("s"),
+                    })
                 if found_duty:
                     duty_count += 1
                     if len(duty_hits) < 60:
@@ -204,6 +233,13 @@ def inspect(data):
                             "style": c.attrib.get("s"),
                             "literal_length": len(value),
                         })
+            for hit in context_hits:
+                row_number = int(re.search(r"\d+$", hit["cell"]).group())
+                hit["same_row_short_labels"] = [
+                    {"cell": addr, "literal": value}
+                    for addr, value in literal_rows.get(row_number, [])
+                    if addr != hit["cell"] and len(value) <= 72
+                ][:12]
             sheets.append({
                 "name": sh.attrib["name"],
                 "state": sh.attrib.get("state", "visible"),
@@ -223,6 +259,7 @@ def inspect(data):
                 "duty_transport_match_cells": duty_count,
                 "duty_transport_locators": duty_hits,
                 "duty_transport_locator_limit": 60,
+                "bounded_duty_contexts": context_hits,
                 "merge_count": len(list(root.iter(NS + "mergeCell"))),
                 "hyperlink_count_not_followed": len(list(root.iter(NS + "hyperlink"))),
             })
@@ -235,6 +272,9 @@ def inspect(data):
             "connection_parts_not_opened": sum(n == "xl/connections.xml" for n in names),
             "defined_name_count_not_evaluated": len(list(wb.iter(NS + "definedName"))),
             "sheets": sheets,
+            "bounded_duty_context_total": context_total,
+            "bounded_duty_context_limit": MAX_CONTEXT_CELLS,
+            "bounded_duty_context_max_literal_length": MAX_CONTEXT_LENGTH,
         }
 
 
