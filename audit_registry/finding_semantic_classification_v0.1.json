@@ -8791,6 +8791,12 @@
       "service": "Common / InternationalTextType",
       "version_scope": [
         {
+          "version": "Common V1.0",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_common_V1.0.xsd",
+          "note": "Historical VDV 301-2 V1.0 EN Jan2014 p113 §11.17 T202 and DE July2016 p73 §8.17 T52 show Value/Language IBIS-IP.string/IBIS-IP.language; exact selected official Common blob 194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c lines708/709 declares direct xs:string/xs:language. Focused 9/9 controls PASS run48478407443. May2017 separate Common PDF has no own member table; omission is not a correction."
+        },
+        {
           "version": "Common V2.0",
           "authority": "official_release",
           "xsd_profile": "IBIS-IP_common_V2.0.xsd",
@@ -8852,34 +8858,46 @@
         },
         {
           "type": "technical_inference",
-          "note": "Original V1.0 PDF 36-page body/TOC has no standalone InternationalTextType definition table, though p7 §1.1 Table1 references the type and exact official V1.0 XSD already declares xs:string/xs:language; V1.0 is a noncomparable predecessor, not a corrected historical PDF."
+          "note": "The separate 05/2017 COMMON_V1.0 36-page publication lacks its own InternationalTextType member table (p7 reference and p11 unrelated Table17); this document-specific observation remains true, but does not exclude historical V1.0 because the independently verified 01/2014 EN and 07/2016 DE aggregate publications both explicitly define the conflicting wrappers. No exact released V1.1 schema inferred."
         },
         {
           "type": "xml_schema_semantics",
           "note": "Exact selected XSD determines child nesting; PDF wrapper-type label cannot create alternative content model or compatibility alias; keep strict INVALID for nested PDF-derived wrapper content."
+        },
+        {
+          "type": "official_pdf_explicit",
+          "note": "Historical V1.0 EN p113 T202 and DE p73 T52 independently visibly verified in runs48472026868/48473257658, artifacts16366821088/16365799061. Both explicitly name IBIS-IP.string/IBIS-IP.language for mandatory Value/Language."
+        },
+        {
+          "type": "official_xsd_explicit",
+          "note": "Historical V1.0 direct primitives and separately declared wrappers confirmed in exact official Common/Enumerations blobs; exact selected profile unchanged."
+        },
+        {
+          "type": "executable_validation",
+          "note": "Exact V1.0 Common 194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c and Enumerations a9bea5bc73003ed91ded8519db06c32c4067831d (official VDV-301-1.0 and VDV-301-2.0 tags and branch identical); schema-audit-validation run48478407443 job148919570552 exact ff20ddc1b9293883ad4c43d1a98648da4e16651b PASS 9/9, five VALID and four INVALID; all negatives SCHEMAV_CVC_TYPE_3_1_2 including independent Value/Language and BeaconPoint.Desciption context. Handoff48478407436 SUCCESS. Synthetic type-test roots only."
         }
       ],
       "diagnostic": {
         "de": {
-          "title": "Common V2.0–V2.4: InternationalTextType-PDF nennt Wrapper statt XSD-Primitiven",
-          "short": "Die fünf Common-PDFs nennen IBIS-IP.string/IBIS-IP.language; alle ausgewählten XSDs verlangen direkt xs:string/xs:language.",
-          "long": "Die offiziellen Common-PDFs V2.0–V2.4 zeigen in §1.17 Tabelle17 für InternationalTextType.Value und Language die komplexen Wrapper-Typen IBIS-IP.string und IBIS-IP.language. Die jeweils exakt ausgewählte Common-XSD definiert dagegen direkt xs:string bzw. xs:language. Die benannten IBIS-IP-Wrapper enthalten eine eigene Value-Verschachtelung und optional ErrorCode; wortgetreu nach PDF verschachteltes XML ist daher schemaungültig. V1.0 hat noch keine vergleichbare InternationalTextType-Typdefinitionstabelle in der PDF, obwohl die XSD die direkten Primitiven bereits definiert. V2.0–V2.3 sind historische offizielle XSDs, V2.4 ist nur eine explizit ausgewählte Candidate-/Integrations-XSD. Die separate V2.3-PR30-Autoritätskollision CE-020 bleibt unabhängig.",
+          "title": "Common V1.0–V2.4: InternationalTextType-PDF nennt Wrapper statt XSD-Primitiven",
+          "short": "Historische V1.0-Gesamtausgaben und fünf Common-PDFs V2.0–V2.4 nennen IBIS-IP.string/IBIS-IP.language; die ausgewählten XSDs verlangen direkt xs:string/xs:language.",
+          "long": "Die historischen Gesamtausgaben VDV 301-2 V1.0 EN (01/2014, S. 113, Tabelle 202) und DE (07/2016, S. 73, Tabelle 52) sowie die Common-PDFs V2.0–V2.4 (§1.17 Tabelle 17) zeigen für InternationalTextType.Value und Language die komplexen Wrapper IBIS-IP.string und IBIS-IP.language. Die jeweils exakt ausgewählte Common-XSD definiert dagegen direkt xs:string bzw. xs:language. Die Wrapper enthalten eine eigene Value-Verschachtelung und optional ErrorCode; wortgetreu nach PDF verschachteltes XML ist schemaungültig. Die separate Common-Ausgabe 05/2017 enthält keine eigene Typdefinitionstabelle; dies widerlegt die älteren Fundstellen nicht. V1.0 sowie V2.0–V2.3 sind offizielle XSDs, V2.4 bleibt ausdrücklich Candidate-/Integrations-XSD. CE-020 (PR30) bleibt unabhängig.",
           "recommendation": "Den genauen ausgewählten XSD-Typ je Version verwenden und Value/Language mit direktem Textinhalt schreiben. Wrapper-artige Verschachtelungen strikt als XSD-INVALID behandeln; keinen Alias, keine automatische Konvertierung und keine Änderung an historischen XSDs einführen."
         },
         "en": {
-          "title": "Common V2.0–V2.4: InternationalTextType PDF names wrappers instead of XSD primitives",
-          "short": "All five Common PDFs show IBIS-IP.string/IBIS-IP.language; exact selected XSDs require direct xs:string/xs:language.",
-          "long": "Original Common PDF V2.0–V2.4 §1.17 Table17 types InternationalTextType.Value and Language as complex wrapper types IBIS-IP.string and IBIS-IP.language. Each exact selected Common XSD instead declares these members directly as xs:string and xs:language. The wrapper types contain their own nested Value and optional ErrorCode, so XML with literal PDF-derived wrapper nesting is schema INVALID. V1.0 has no separately comparable InternationalTextType type table in its PDF although its XSD already defines primitive members. Official historical XSDs govern V2.0–V2.3; selected V2.4 XSD remains candidate/integration only. The V2.3 PR30 authority collision CE-020 remains separate.",
+          "title": "Common V1.0–V2.4: InternationalTextType PDF names wrappers instead of XSD primitives",
+          "short": "Historical V1.0 aggregate publications and five Common V2.0–V2.4 PDFs name IBIS-IP.string/IBIS-IP.language; selected XSDs require direct xs:string/xs:language.",
+          "long": "Historical VDV 301-2 V1.0 EN (Jan2014, p113 Table202) and DE (July2016, p73 Table52) and Common V2.0–V2.4 PDFs (§1.17 Table17) name complex IBIS-IP.string and IBIS-IP.language wrappers for InternationalTextType.Value and Language. Each exact selected Common XSD instead declares direct xs:string and xs:language. Separate wrappers contain their own nested Value and optional ErrorCode, so literal PDF-derived nested XML is XSD INVALID. The separate May2017 Common publication has no own member table; its omission does not negate the historical aggregate sources. V1.0 and V2.0–V2.3 are official XSDs; selected V2.4 remains candidate/integration only. CE-020 (PR30) is separate.",
           "recommendation": "Use direct Value/Language text under exactly the selected XSD. Keep PDF-derived wrapper nesting INVALID; add no aliases, silent structural conversion, schema edits or independent runtime acceptance."
         }
       },
       "runtime_match": {
         "state": "reviewed",
         "candidate_triggers": [
-          "Selected Common official_release V2.0–V2.3 or explicitly selected Common V2.4 candidate_integration XSD reports INVALID for InternationalTextType.Value/Language with nested IBIS-IP wrapper structure.",
+          "Selected Common official_release V1.0 or V2.0–V2.3, or explicitly selected Common V2.4 candidate_integration XSD reports INVALID for InternationalTextType.Value/Language with nested IBIS-IP wrapper structure.",
           "InternationalTextType.Value is nested as IBIS-IP.string's Value instead of direct xs:string.",
           "InternationalTextType.Language is nested as IBIS-IP.language's Value instead of direct xs:language.",
-          "Decorate an existing XSD INVALID only. V1.0 has no comparable PDF type table; CE-020 is an independent V2.3 PR30 authority-collision finding; matcher not implemented."
+          "Decorate an existing XSD INVALID only for the specific InternationalTextType nested-child conflict. Historical V1.0 EN/DE originals establish the documentation mismatch; May2017 standalone omission is contextual. CE-020 is independent; matcher not implemented."
         ]
       },
       "source_references": [
@@ -8911,9 +8929,19 @@
           "kind": "other",
           "reference": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_DRCOM20_001_2026-11-12.md",
           "note": "Five original PDF/XSD version lanes V2.0–V2.4, V1.0 noncomparable predecessor, exact source/PNG hashes, candidate XSD qualification and independent CE-020 boundary."
+        },
+        {
+          "kind": "other",
+          "reference": "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_BACKCHECK_DRCOM20_001_V10_2026-12-10.md",
+          "note": "Bilingual V1.0 lower-boundary correction and executable controls."
+        },
+        {
+          "kind": "evidence",
+          "reference": "schema-audit-validation run48478407443 job148919570552",
+          "note": "V1.0 9/9 exact-authority synthetic instance controls; all four negatives simple-type child-content rejection."
         }
       ],
-      "notes": "2026-11-12 source/body/boundary revalidation extends former V2.0-only semantic/runtime scope to Common V2.0–V2.4. V1.0 predecessor has no standalone PDF type table, no inferred corrected source. Official PDF V2.4 vs selected candidate/integration XSD treated separately, upstream PR31 still open. CE-020 remains distinct PR30 authority gap. Existing strict XSD invalid and reviewed_not_implemented advisory only; no schema/runtime edits. Historical earlier reports preserved."
+      "notes": "2026-11-12 source/body/boundary revalidation extends former V2.0-only semantic/runtime scope to Common V2.0–V2.4. V1.0 predecessor has no standalone PDF type table, no inferred corrected source. Official PDF V2.4 vs selected candidate/integration XSD treated separately, upstream PR31 still open. CE-020 remains distinct PR30 authority gap. Existing strict XSD invalid and reviewed_not_implemented advisory only; no schema/runtime edits. Historical earlier reports preserved. 2026-12-10 explicit lower-boundary backcheck supersedes the earlier V1.0 noncomparable-predecessor inference, not the standalone May2017 observation. Same ID, six affected schema lanes, historical EN/DE original proof and executable evidence. Existing strict invalid-only advisory remains reviewed_not_implemented; no source blame change, alias, conversion or runtime implementation."
     },
     {
       "finding_id": "DRCOM21-001",
