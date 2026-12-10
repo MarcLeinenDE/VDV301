@@ -75,6 +75,7 @@ on:
       - 'tools/validate_tvs_v24_ev115.py'
       - 'tools/validate_drcom20_001_v10.py'
       - 'tools/validate_jis_v10_candidate_a.py'
+      - 'tools/validate_jis_v10_candidate_b.py'
       - '.github/workflows/schema-audit-validation.yml'
 
 permissions:
@@ -100,6 +101,9 @@ jobs:
 
       - name: JIS V1.0 candidate A exact-authority instance controls
         run: python tools/validate_jis_v10_candidate_a.py
+
+      - name: JIS V1.0 candidate B exact-authority instance controls
+        run: python tools/validate_jis_v10_candidate_b.py
 
       - name: Run audit checks
         shell: bash
