@@ -9,8 +9,8 @@
   },
   "active_sdk_consumption": false,
   "counts": {
-    "supplemental_records": 4,
-    "executable_confirmed": 4,
+    "supplemental_records": 5,
+    "executable_confirmed": 5,
     "context_verified": 0,
     "implemented": 0
   },
@@ -779,6 +779,225 @@
       "reports": [
         "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_CANDIDATE_D_EVIDENCE_PREPARATION_2026-12-10.md",
         "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_CANDIDATE_D_DISPOSITION_2026-12-10.md"
+      ]
+    },
+    {
+      "finding_id": "JIS-010",
+      "service": "JourneyInformationService",
+      "operation": "RetrieveSpecificBlockInformation",
+      "state": "executable_confirmed",
+      "defect_assessment": "confirmed_pdf_defect",
+      "normative_authority": "selected_xsd",
+      "primary_issue_kind": "wrong_type_reference",
+      "version_scope": [
+        {
+          "version": "V1.0",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_JourneyInformationService_V1.0.xsd + IBIS-IP_common_V1.0.xsd + IBIS-IP_Enumerations_V1.0.xsd"
+        }
+      ],
+      "claim": {
+        "root": "JourneyInformationService.RetrieveSpecificBlockInformationResponse",
+        "pdf_element": "SpecificBlockInformationData",
+        "xsd_element": "SpecificBlockInformationData",
+        "pdf_type": "JourneyInformationService.Data",
+        "xsd_type": "JourneyInformationService.DataContent",
+        "comparison_root": "JourneyInformationService.GetAllDataResponse",
+        "comparison_element": "AllData",
+        "comparison_role": "same payload type only; not affected source locus"
+      },
+      "source_locators": [
+        {
+          "source_id": "VDV301-2_V1.0_EN",
+          "language": "en",
+          "url": "https://www.vdv.de/301-2ses.pdfx",
+          "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+          "printed_page": 75,
+          "section": "9.6.9.2 Response",
+          "tables": [
+            58
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 48348229312,
+          "artifact_id": 16308460274,
+          "archive_sha256": "32359ff65aa23265877084472b68da34f1f473ef53dad03bb06694272a70f7ea",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_CANDIDATE_E_DISPOSITION_2026-12-10.md"
+        },
+        {
+          "source_id": "JIS_V1.0",
+          "language": "de",
+          "url": "https://www.vdv.de/301-2-6sds-v1-0.pdfx",
+          "sha256": "424181b4932e18b6ac059843fa3978fdcc07a9c6acb553f9fbe8b71ef583da73",
+          "printed_page": 14,
+          "section": "1.10.2 Response",
+          "tables": [
+            10
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 48341520982,
+          "artifact_id": 16304086981,
+          "archive_sha256": "21cf6a35f031c5fa54928ef94f6cd5bc1b41ce0810b56589b471179d2ab01e77",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_CANDIDATE_E_DISPOSITION_2026-12-10.md"
+        }
+      ],
+      "comparison_source_locators": [
+        {
+          "source_id": "VDV301-2_V1.0_EN",
+          "language": "en",
+          "url": "https://www.vdv.de/301-2ses.pdfx",
+          "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+          "printed_page": 73,
+          "section": "9.6.2.2 Response",
+          "tables": [
+            50,
+            51
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 48348229312,
+          "artifact_id": 16308460274,
+          "archive_sha256": "32359ff65aa23265877084472b68da34f1f473ef53dad03bb06694272a70f7ea",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_EN_SOURCE_REVIEW_2026-12-09.md",
+          "role": "correct GetAllData type reference and payload definition"
+        },
+        {
+          "source_id": "JIS_V1.0",
+          "language": "de",
+          "url": "https://www.vdv.de/301-2-6sds-v1-0.pdfx",
+          "sha256": "424181b4932e18b6ac059843fa3978fdcc07a9c6acb553f9fbe8b71ef583da73",
+          "printed_page": 12,
+          "section": "1.3.2 Response",
+          "tables": [
+            2,
+            3
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 48341520982,
+          "artifact_id": 16304086981,
+          "archive_sha256": "21cf6a35f031c5fa54928ef94f6cd5bc1b41ce0810b56589b471179d2ab01e77",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_DE_SOURCE_REVIEW_2026-12-09.md",
+          "role": "correct GetAllData type reference and payload definition"
+        }
+      ],
+      "xsd_locators": [
+        {
+          "file": "IBIS-IP_JourneyInformationService_V1.0.xsd",
+          "git_blob": "8c303db5a9c0548d66b90174d9c329d33092ad24",
+          "ref": "VDV-301-2.0",
+          "line_hint": "101–107",
+          "component": "JourneyInformationService.RetrieveSpecificBlockInformationResponseStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='JourneyInformationService.RetrieveSpecificBlockInformationResponseStructure']/xs:choice/xs:element[@name='SpecificBlockInformationData']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_JourneyInformationService_V1.0.xsd",
+          "git_blob": "8c303db5a9c0548d66b90174d9c329d33092ad24",
+          "ref": "VDV-301-2.0",
+          "line_hint": "44–58",
+          "component": "JourneyInformationService.DataContent",
+          "xpath": "/xs:schema/xs:complexType[@name='JourneyInformationService.DataContent']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_common_V1.0.xsd",
+          "git_blob": "194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c",
+          "ref": "VDV-301-2.0",
+          "line_hint": "639–656",
+          "component": "TripSequenceStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='TripSequenceStructure']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_Enumerations_V1.0.xsd",
+          "git_blob": "a9bea5bc73003ed91ded8519db06c32c4067831d",
+          "ref": "VDV-301-2.0",
+          "line_hint": "ErrorCodeEnumeration",
+          "component": "ErrorCodeEnumeration",
+          "xpath": "/xs:schema/xs:simpleType[@name='ErrorCodeEnumeration']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_JourneyInformationService_V1.0.xsd",
+          "git_blob": "1ee4d7aeb15f3269c5335313be9e214bdb519d2e",
+          "ref": "VDV-301-1.0",
+          "line_hint": "59–64",
+          "component": "JourneyInformationService.RetrieveSpecificBlockInformationResponseStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='JourneyInformationService.RetrieveSpecificBlockInformationResponseStructure']/xs:choice/xs:element[@name='SpecificBlockInformationData']",
+          "selected": false
+        },
+        {
+          "file": "IBIS_IP_V1.0.xsd",
+          "git_blob": "41289eaed2674a169fdf77a10a2eff293c76d5c4",
+          "ref": "VDV-301-1.0",
+          "line_hint": "46,79",
+          "component": "JourneyInformationService.RetrieveSpecificBlockInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='JourneyInformationService.RetrieveSpecificBlockInformationResponse']",
+          "selected": false
+        }
+      ],
+      "boundary": {
+        "state": "verified",
+        "predecessor": "No earlier independently established JIS publication in prior catalogue review; not a universal absence claim.",
+        "first": "EN January 2014 aggregate V1.0 p75 T58",
+        "last": "DE July 2016 standalone V1.0 p14 T10",
+        "successor": "No separate later JIS version established; exact same selected JIS blob in VDV-301-2.0/2.1/2.2/2.3/master at review. Both actual publications affected, no correction date established. No fresh exhaustive catalogue lookup.",
+        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_CANDIDATE_E_DISPOSITION_2026-12-10.md"
+      },
+      "deduplication": "All 192 historical semantic entries and JIS-006/007/008/009 searched by exact operation, type names, root and generic wrong_type_reference/wrong_structure_reference. Reviewed matched issue titles/loci (including JIS-004/005, CIS-005, TKT-003/005/007, DRCOM20-001, DR3012/DR3012V20 and TSD); none covers the actual block response declaration. JIS-008 is comparable type-name issue at distinct root/choice/type. 06a correctly describes GetAllData payload, not T58/T10 literal. One issue in two publications, not an additional finding on GetAllData.",
+      "disproof": "Fresh reopened EN p75 T58 and DE p14 T10 show active row a SpecificBlockInformationData and qualified type +JourneyInformationService.Data. Both refer in prose to correct GetAllData payload (EN p73 T50/51, DE p12 T2/3, freshly reopened), which makes intended structure identifiable but not literal missing Content a valid named XSD type. Earlier DE review and candidate E prep incorrectly claimed DE DataContent; corrected explicitly without erasing historical text. Ordinary XML without xsi:type validates; explicit nonexistent type fails. GetAllData contrast not affected source and outer response/choice names are distinct.",
+      "executable_evidence": {
+        "head": "2afd7386c4cf13a8648a2013dfd0d82982f4a819",
+        "schema_run": 48519190170,
+        "job_id": 149057137528,
+        "handoff_run": 48519190073,
+        "artifact_id": 16390008528,
+        "validator": "tools/validate_jis_v10_candidate_e.py",
+        "result": "success",
+        "valid": 8,
+        "invalid": 6,
+        "errors": [
+          "SCHEMAV_CVC_ELT_4_2"
+        ]
+      },
+      "diagnostic": {
+        "de": {
+          "title": "JIS V1.0: falscher Typverweis der SpecificBlockInformationData-Antwort im PDF",
+          "short": "SpecificBlockInformationData ist der korrekte Elementname; sein Typ ist JourneyInformationService.DataContent, nicht JourneyInformationService.Data.",
+          "long": "EN Tabelle 58 und DE Tabelle 10 nennen JourneyInformationService.Data als Typ. Die jeweiligen Querverweise auf GetAllData führen zur korrekten gemeinsamen Nutzdatenstruktur DataContent. Die XSD verlangt für die Blockantwort das Element SpecificBlockInformationData; GetAllData verwendet dagegen AllData. Normales konformes XML ohne xsi:type bleibt gültig. Nur das tatsächlich angegebene nicht auflösbare PDF-xsi:type erzeugt den hier nachgewiesenen Typauflösungsfehler.",
+          "recommendation": "SpecificBlockInformationData beibehalten; falls xsi:type ausdrücklich angegeben wird, JourneyInformationService.DataContent verwenden. Kein Alias, keine automatische Korrektur, kein Vertauschen der Antwortoperationen. Das XSD-INVALID bleibt verbindlich."
+        },
+        "en": {
+          "title": "JIS V1.0: incorrect SpecificBlockInformationData response type reference in the PDF",
+          "short": "SpecificBlockInformationData is the correct element; its type is JourneyInformationService.DataContent, not JourneyInformationService.Data.",
+          "long": "English Table 58 and German Table 10 name JourneyInformationService.Data as the type. Their cross-references to GetAllData point to the correct shared payload DataContent. The XSD requires SpecificBlockInformationData for the block response, whereas GetAllData uses AllData. Ordinary conformant XML without xsi:type remains valid. Only an actually supplied unresolved PDF xsi:type produces the demonstrated type resolution error.",
+          "recommendation": "Retain SpecificBlockInformationData; if xsi:type is explicitly supplied, use JourneyInformationService.DataContent. Do not normalize, accept aliases or interchange response operations. XSD INVALID remains authoritative."
+        }
+      },
+      "sdk_disposition": {
+        "state": "reviewed_not_implemented",
+        "activation_class": "xsd_invalid_advisory",
+        "required_precondition": "xsd_result_invalid",
+        "result_effect": "decorate_existing_invalid",
+        "profile_scope": [
+          {
+            "version": "V1.0",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_JourneyInformationService_V1.0.xsd + IBIS-IP_common_V1.0.xsd + IBIS-IP_Enumerations_V1.0.xsd"
+          }
+        ],
+        "triggers": [
+          "Exact official JIS V1.0 selected; root JourneyInformationService.RetrieveSpecificBlockInformationResponse; direct SpecificBlockInformationData choice has explicit xsi:type resolving to literal nonexistent no-namespace type JourneyInformationService.Data; SCHEMAV_CVC_ELT_4_2 at /JourneyInformationService.RetrieveSpecificBlockInformationResponse/SpecificBlockInformationData with matching unresolved-type error."
+        ],
+        "nontriggers": [
+          "Valid XSD response without xsi:type or with correct explicit type",
+          "GetAllDataResponse, including contrast wrong xsi:type (not affected source locus)",
+          "Wrong choice element or missing TripSequence",
+          "Unrelated xsi:type failure, other profile/root, documentation type label alone"
+        ],
+        "active_sdk_consumption": false
+      },
+      "reports": [
+        "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_CANDIDATE_E_EVIDENCE_PREPARATION_2026-12-10.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_CANDIDATE_E_DISPOSITION_2026-12-10.md"
       ]
     }
   ]
