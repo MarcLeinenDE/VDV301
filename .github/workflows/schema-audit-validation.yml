@@ -71,6 +71,7 @@ on:
       - 'tools/validate_sms_v22_ev116.py'
       - 'tools/validate_tvs_v24_ev115.py'
       - 'tools/validate_drcom20_001_v10.py'
+      - 'tools/validate_jis_v10_candidate_a.py'
       - '.github/workflows/schema-audit-validation.yml'
 
 permissions:
@@ -93,6 +94,9 @@ jobs:
 
       - name: DRCOM20-001 V1.0 exact-authority lower-boundary controls
         run: python tools/validate_drcom20_001_v10.py
+
+      - name: JIS V1.0 candidate A exact-authority instance controls
+        run: python tools/validate_jis_v10_candidate_a.py
 
       - name: Run audit checks
         shell: bash
