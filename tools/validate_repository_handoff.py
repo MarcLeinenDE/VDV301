@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 import argparse,json,subprocess
+from validate_supplemental_findings_v0_1 import check as check_supplemental_findings
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 MARKER="<!-- NON_CANONICAL_CONTINUATION_DOCUMENT -->"
@@ -61,6 +62,10 @@ def main():
     req("validate_repository_handoff.py" in full,"full workflow runs handoff validator"); req("validate_finding_version_boundaries_v0_1.py" in full,"full workflow runs boundary validator"); req(hw.is_file(),"handoff-integrity workflow exists")
     hand=hw.read_text(encoding="utf-8"); req("push:" in hand and "dev/schema-integration" in hand and "validate_repository_handoff.py --handoff-only" in hand,"handoff workflow covers every canonical push")
     req(state["audit"].get("next_project_phase")!="legacy_finding_revalidation","stale next-project-phase pointer removed"); req("40 existing locator findings" not in state["audit"].get("latest_source_locator_rule",""),"stale visible-body freeze pointer removed")
+    try:
+        check_supplemental_findings(ROOT, state)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        raise SystemExit("FAIL: supplemental findings: " + str(exc)) from exc
     print("PASSED: repository handoff state is self-contained and internally consistent")
     return 0
 if __name__=="__main__": raise SystemExit(main())

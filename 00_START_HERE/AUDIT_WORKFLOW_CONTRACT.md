@@ -262,6 +262,8 @@ Examples of reusable failure patterns:
 
 The canonical semantic inventory contains 192 findings.
 
+Post-freeze independent findings are recorded separately under the explicit [Supplemental finding policy v0.1](../docs/pdf_xsd_semantic_audit/SUPPLEMENTAL_FINDING_POLICY_V0.1_2026-12-10.md). The historical 192-ID inventory remains unchanged; supplemental evidence, counts and reviewed but inactive SDK dispositions are versioned separately, referenced by CURRENT_STATE and checked by the existing gates. No automatic SDK promotion or new historical progress credit.
+
 Progress is credited by unique finding identity only.
 
 - revalidation of an existing complete finding: no new point;
