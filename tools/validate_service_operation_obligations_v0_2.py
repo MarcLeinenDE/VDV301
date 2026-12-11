@@ -20,6 +20,7 @@ from validate_service_operation_obligations_cis_v23_v0_1 import CIS23, CIS23_SCH
 from validate_service_operation_obligations_cis_v24_v0_1 import CIS24, CIS24_SCHEMA, CIS24_VALIDATOR, verify_cis24, test_cis24_negative_controls
 from validate_service_operation_obligations_jis_v10_v0_1 import JIS10, JIS10_SCHEMA, JIS10_VALIDATOR, verify_jis10, test_jis10_negative_controls
 from validate_service_operation_obligations_bls_v10_v0_1 import BLS10, BLS10_SCHEMA, BLS10_VALIDATOR, verify_bls10, test_bls10_negative_controls, test_bls10_instances
+from validate_service_operation_obligations_dls_v10_v0_1 import DLS10, DLS10_SCHEMA, DLS10_VALIDATOR, verify_dls10, test_dls10_negative_controls, test_dls10_instances
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -52,6 +53,7 @@ DISPATCH = {
     CIS24: ("CustomerInformationService", CIS24_SCHEMA, CIS24_VALIDATOR),
     JIS10: ("JourneyInformationService", JIS10_SCHEMA, JIS10_VALIDATOR),
     BLS10: ("BeaconLocationService", BLS10_SCHEMA, BLS10_VALIDATOR),
+    DLS10: ("DistanceLocationService", DLS10_SCHEMA, DLS10_VALIDATOR),
 }
 
 def load(path):
@@ -172,7 +174,7 @@ def verify_sms(sms):
         validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
     require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
 
-def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10):
+def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10):
     validate_schema(cat, CAT_SCHEMA)
     require(cat["policy"] == dms["policy"], "preserved fail-closed policy")
     for path, digest in DMS_BLOBS.items():
@@ -192,6 +194,8 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     verify_cis24(cis24)
     verify_jis10(jis10)
     verify_bls10(bls10)
+    verify_dls10(dls10)
+    require(git_blob(DLS10)=="fd8fa07ee873bb7e7443221531b9fda07321207e" and git_blob(DLS10_SCHEMA)=="a3a90248c732db5ade5c3c624a076c7e0e5c86ac" and git_blob(DLS10_VALIDATOR)=="9d294e22cfca924bf016df9c5dd9d07d6df4adb1","accepted DLS V1.0 staging bytes unchanged")
     require(git_blob(BLS10)=="6aeb037ee37ceb9aea4a785a48c9390bf5ef7cbf" and git_blob(BLS10_SCHEMA)=="e85e1b09028e3a88ffd06a66dc42af950d406080" and git_blob(BLS10_VALIDATOR)=="2aaf9c5333cf6ebcddee35e72f80634f8f42da19","accepted BLS V1.0 staging bytes unchanged")
     require(git_blob(CIS24)=="4130255431b8e68b974f2b546463055ad6e9ba66" and git_blob(CIS24_SCHEMA)=="ca78448dd1dcbea9f58308a98031a2ad6ecc4aed" and git_blob(CIS24_VALIDATOR)=="c72bb3f4526085353e145d012a1a6b41dd088e2a","CIS V2.4 baseline bytes unchanged")
     require(git_blob(JIS10)=="a84ab74ca04f2de0c1dfe5fbda614945b2bd286b" and git_blob(JIS10_SCHEMA)=="14920a87b05dcde6451c53040c90ba877120d8ce" and git_blob(JIS10_VALIDATOR)=="5f11efbe5d22c752f9f7960ff97acf663905dbdb","accepted JIS V1.0 staging bytes unchanged")
@@ -206,7 +210,7 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     require(git_blob(PCS) == "07c71f26f5f3734bf3c51ede1381387db26c2316" and git_blob(PCS_SCHEMA) == "600e55e9f710ae0987dce553276f626907ed232a" and git_blob(PCS_VALIDATOR) == "5bcbf1efe403226915218265b39ec4a3978a5023", "PCS V2.1 baseline bytes unchanged")
     require(git_blob(DOOR) == "6b4eabbc63b731c788c7af33522e4d8992c6cd98" and git_blob(DOOR_SCHEMA) == "3e1385fd23fb90b9cada7fd941323f477a441b92", "Door baseline bytes unchanged")
     require(git_blob(SMS) == "90a86a55fff8ec9408b3e5ac6ab4c63622892b60" and git_blob(SMS_SCHEMA) == "76b1cf315e8cee73cb9d3e1e8102420c48bae77f", "SMS baseline bytes unchanged")
-    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23,CIS24:cis24,JIS10:jis10,BLS10:bls10}
+    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23,CIS24:cis24,JIS10:jis10,BLS10:bls10,DLS10:dls10}
     require([m["manifest"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
     profile_ids = set()
     all_profiles = []
@@ -279,11 +283,11 @@ def test_sms_conditions(sms):
 
 
 def main():
-    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23),load(CIS24),load(JIS10),load(BLS10)
-    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10)
+    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23),load(CIS24),load(JIS10),load(BLS10),load(DLS10)
+    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10)
     verify_pointers(cat,dms)
     test_sms_conditions(sms)
-    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,condition_truth)
+    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,condition_truth)
     test_door_negative_controls(door)
     test_pcs_negative_controls(pcs)
     test_pcs10_negative_controls(pcs10)
@@ -300,10 +304,18 @@ def main():
     test_jis10_negative_controls(jis10)
     test_bls10_negative_controls(bls10)
     test_bls10_instances()
+    test_dls10_negative_controls(dls10)
+    test_dls10_instances()
     controls = [
+        ("DLS profile swapped", lambda a,m: a["modules"][15].update(profile_ids=a["modules"][14]["profile_ids"])),
+        ("DLS redirected", lambda a,m: a["modules"][15].update(manifest=BLS10)),
+        ("DLS missing module", lambda a,m: a["modules"].pop(15)),
+        ("DLS fabricated addressed operation", lambda a,m: a["counts"].update(operations_recorded=381,obligations_unresolved=218)),
+        ("DLS fabricated normative operation credit", lambda a,m: a["counts"].update(obligations_reviewed=338)),
+        ("DLS inventory not counted", lambda a,m: a["counts"].update(inventories_verified=20)),
         ("BLS profile swapped", lambda a,m: a["modules"][14].update(profile_ids=a["modules"][13]["profile_ids"])),
         ("BLS redirected", lambda a,m: a["modules"][14].update(manifest=JIS10)),
-        ("BLS missing module", lambda a,m: a["modules"].pop()),
+        ("BLS missing module", lambda a,m: a["modules"].pop(14)),
         ("BLS invented terminal credit", lambda a,m: a["counts"].update(obligations_terminal=166,obligations_unresolved=214)),
         ("JIS profile swapped", lambda a,m: a["modules"][13].update(profile_ids=a["modules"][12]["profile_ids"])),
         ("JIS redirected", lambda a,m: a["modules"][13].update(manifest=CIS24)),
@@ -357,17 +369,17 @@ def main():
         ("waived independent baseline", lambda a,m: m["profiles"][0]["normative_scope_review"].update(independent_family_baseline="OPTIONAL")),
         ("unproven callback HTTP ACK", lambda a,m: m["profiles"][0]["operations"][1]["callback_context"].update(http_ack_requirement="MANDATORY")),
     ]
-    require(len(controls)==55, "exact catalog negative control inventory")
+    require(len(controls)==61, "exact catalog negative control inventory")
     for name, mutate in controls:
         a,m = copy.deepcopy(cat),copy.deepcopy(sms)
         mutate(a,m)
         try:
-            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10)
+            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10)
         except (ValueError, ValidationError):
             print("OK  negative control rejected: "+name)
         else:
             raise ValueError("negative control accepted: "+name)
-    print("PASSED: canonical catalog v0.2; 20 profiles / 380 operations / 337 reviewed / 163 terminal / 217 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 9 CIS V2.4 structural authority-gap rows only; 27 JIS V1.0 reviewed unresolved; 3 BLS V1.0 reviewed unresolved; 55 negative controls; no probes")
+    print("PASSED: canonical catalog v0.2; 21 profiles / 380 operations / 337 reviewed / 163 terminal / 217 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 9 CIS V2.4 structural authority-gap rows only; 27 JIS V1.0 reviewed unresolved; 3 BLS V1.0 reviewed unresolved; DLS V1.0 verified UDP with zero addressed operations; 61 negative controls; no probes")
     return 0
 
 if __name__ == "__main__":
