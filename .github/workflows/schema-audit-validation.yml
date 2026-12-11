@@ -79,6 +79,7 @@ on:
       - 'tools/validate_jis_v10_candidate_c.py'
       - 'tools/validate_jis_v10_candidate_d.py'
       - 'tools/validate_jis_v10_candidate_e.py'
+      - 'tools/validate_common_unsignedint_errorcode.py'
       - '.github/workflows/schema-audit-validation.yml'
 
 permissions:
@@ -116,6 +117,9 @@ jobs:
 
       - name: JIS V1.0 candidate E exact-authority instance controls
         run: python tools/validate_jis_v10_candidate_e.py
+
+      - name: Common unsignedInt ErrorCode exact-authority instance controls
+        run: python tools/validate_common_unsignedint_errorcode.py
 
       - name: Run audit checks
         shell: bash
