@@ -49,11 +49,16 @@ jobs:
           import os
           source_id=os.environ['SOURCE_ID']
           sources=[s for s in catalog['sources'] if s['source_id']==source_id]
-          if not sources and source_id == 'VDV3003_2020_10':
-              supplemental=json.loads(Path('audit_registry/cis_v23_supplementary_sources_v0.1.json').read_text())
+          auxiliary={
+              'VDV3003_2020_10': ('audit_registry/cis_v23_supplementary_sources_v0.1.json','https://www.vdv.de/3003-mdes-cis-tool.pdfx'),
+              'VDV3002_2016_10': ('audit_registry/jis_v10_supplementary_sources_v0.1.json','https://www.vdv.de/3002-mds.pdfx'),
+          }
+          if not sources and source_id in auxiliary:
+              registry, official_url = auxiliary[source_id]
+              supplemental=json.loads(Path(registry).read_text())
               sources=[s for s in supplemental['sources'] if s['source_id']==source_id and s['media_type']=='application/pdf' and s['state'] in ('UNPINNED_DISCOVERY_ONLY','REVIEWED_PIN_PENDING_EXACT_BYTE_REPEAT')]
               assert len(sources)==1
-              assert sources[0]['official_url']=='https://www.vdv.de/3003-mdes-cis-tool.pdfx'
+              assert sources[0]['official_url']==official_url
           assert len(sources)==1
           source=sources[0]
           assert source['official_url'].startswith('https://www.vdv.de/')
@@ -61,7 +66,7 @@ jobs:
           data=urllib.request.urlopen(request,timeout=120).read()
           assert data.startswith(b'%PDF-')
           sha=hashlib.sha256(data).hexdigest()
-          repeat = source_id == 'VDV3003_2020_10' and source.get('state') == 'REVIEWED_PIN_PENDING_EXACT_BYTE_REPEAT'
+          repeat = source_id in auxiliary and source.get('state') == 'REVIEWED_PIN_PENDING_EXACT_BYTE_REPEAT'
           if repeat:
               if sha != source['expected_sha256'] or len(data) != source['expected_size_bytes']:
                   raise SystemExit('SOURCE_CHANGED_SINCE_AUDIT: auxiliary PDF repeat mismatch')
