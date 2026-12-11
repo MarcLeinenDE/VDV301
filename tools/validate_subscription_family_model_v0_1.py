@@ -48,6 +48,7 @@ CIS20 = "xsd:CustomerInformationService@2.0:official"
 CIS22 = "xsd:CustomerInformationService@2.2:official"
 CIS23 = "xsd:CustomerInformationService@2.3:official"
 CIS24 = "xsd:CustomerInformationService@2.4:candidate"
+JIS10 = "xsd:JourneyInformationService@1.0:official"
 EXPECTED = {
     DMS+"1.0:official": BASE, DMS+"2.0:official": BASE,
     DMS+"2.1:official": BASE+ADDED, DMS+"2.2:official": NEW,
@@ -64,6 +65,7 @@ EXPECTED = {
     CIS22: ("AllData", "CurrentAnnouncement", "CurrentConnectionInformation", "CurrentDisplayContent", "CurrentStopPoint", "CurrentStopIndex", "TripData", "VehicleData"),
     CIS23: ("AllData", "CurrentAnnouncement", "CurrentConnectionInformation", "CurrentDisplayContent", "CurrentStopPoint", "CurrentStopIndex", "TripData", "VehicleData"),
     CIS24: ("AllData", "CurrentAnnouncement", "CurrentConnectionInformation", "CurrentDisplayContent", "CurrentStopPoint", "CurrentStopIndex", "TripData", "VehicleData"),
+    JIS10: ("AllData", "CurrentBlockRef"),
 }
 UNPAIRED = {
     DMS+"2.1:official": {"GetUpdateHistory": "CONDITIONAL"},
@@ -90,6 +92,7 @@ CONVENTION = {
     CIS20: [("VDV301-2_BASE_V2.0", [52]), ("VDV301-2_BASE_V2.1", [53])],
     CIS22: [("VDV301-2_GC_V2.2", [40]), ("VDV301-2_GC_V2.2", [48,49])],
     CIS23: [("VDV301-2_GC_V2.3", [40]), ("VDV301-2_GC_V2.3", [48,49])],
+    JIS10: [("VDV301-2_V1.0_DE", [35,36]), ("VDV301-2_V1.0_EN", [36])],
 }
 CLAUSES = [
     {"trigger":"Get","required_any":["Subscribe","Unsubscribe"]},
@@ -162,7 +165,7 @@ def verify_model(model, profiles, pins, schema):
         require([(l["source_id"],l["printed_pages"]) for l in locs] == CONVENTION[pid], "exact bilingual convention pages")
         for l in locs:
             locator(l)
-        core = CORE_OLD if pid in (DMS+"1.0:official",DMS+"2.0:official",DMS+"2.1:official") else set() if pid in (SMS,DOOR,PCS,PCS10,SYSMGMT,SDS10,SDS20,CIS10,CIS20,CIS22,CIS23) else CORE_NEW
+        core = CORE_OLD if pid in (DMS+"1.0:official",DMS+"2.0:official",DMS+"2.1:official") else set() if pid in (SMS,DOOR,PCS,PCS10,SYSMGMT,SDS10,SDS20,CIS10,CIS20,CIS22,CIS23,JIS10) else CORE_NEW
         for g in m["groups"]:
             f = g["data_family"]
             ops = {v:rows[v+f] for v in VERBS}
@@ -174,6 +177,8 @@ def verify_model(model, profiles, pins, schema):
                 locator(l)
             if pid in (CIS10,CIS20,CIS22,CIS23):
                 require(all(ops[v]["obligation"]=="UNRESOLVED" and ops[v]["condition"] is None for v in VERBS),"CIS no independent legacy baseline")
+            if pid == JIS10:
+                require(all(ops[v]["obligation"]=="UNRESOLVED" and ops[v]["condition"] is None for v in VERBS),"JIS no independent legacy baseline")
             # SDS independent scoped conditional duty is retained in the row, not promoted to an unconditional baseline here.
             if pid in (SDS10,SDS20):
                 require(ops["Get"]["obligation"]=="CONDITIONAL" and ops["Get"]["condition"]==(SDS10_CONDITION if pid==SDS10 else SDS20_CONDITION), "independent SDS Get condition retained")
@@ -229,7 +234,7 @@ def fixture_evaluate(model, group, values, applicable):
 def test_fixtures(model, profiles, condition_truth):
     counts = dict(application=0, wrong_scope=0, malformed=0, conflict=0, nonindependent=0, legacy=0)
     byid = {p["profile_id"]:p for p in profiles}
-    dms_triggers = sms_nontriggers = door_unresolved = pcs_no_legacy = pcs10_no_legacy = sysmgmt_no_legacy = sds10_no_legacy = sds20_no_legacy = cis10_no_legacy = cis20_no_legacy = cis22_no_legacy = cis23_no_legacy = 0
+    dms_triggers = sms_nontriggers = door_unresolved = pcs_no_legacy = pcs10_no_legacy = sysmgmt_no_legacy = sds10_no_legacy = sds20_no_legacy = cis10_no_legacy = cis20_no_legacy = cis22_no_legacy = cis23_no_legacy = jis10_no_legacy = 0
     for p in model["profiles"]:
         rows = {r["operation"]:r for r in byid[p["profile_id"]]["operations"]}
         for group in p["groups"]:
@@ -281,6 +286,10 @@ def test_fixtures(model, profiles, condition_truth):
                     elif p["profile_id"] == CIS22: cis22_no_legacy += 1
                     else: cis23_no_legacy += 1
                     continue
+                if p["profile_id"] == JIS10:
+                    require(rows[group["operations"][v]]["condition"] is None and rows[group["operations"][v]]["obligation"]=="UNRESOLVED","JIS no standalone peer trigger")
+                    jis10_no_legacy += 1
+                    continue
                 if p["profile_id"] == DOOR:
                     row = rows[group["operations"][v]]
                     require(row["condition"] is None and row["obligation"] == "UNRESOLVED", "Door has no standalone legacy trigger")
@@ -316,15 +325,17 @@ def test_fixtures(model, profiles, condition_truth):
                     require(val is True,"historical DMS trigger")
                     dms_triggers += 1
                 counts["legacy"] += 1
-    require(counts == dict(application=6723,wrong_scope=1494,malformed=1743,conflict=249,nonindependent=996,legacy=84), "exact coverage")
+    require(counts == dict(application=6885,wrong_scope=1530,malformed=1785,conflict=255,nonindependent=1020,legacy=84), "exact coverage")
     require((dms_triggers,sms_nontriggers,door_unresolved,pcs_no_legacy,pcs10_no_legacy,sysmgmt_no_legacy,sds10_no_legacy,sds20_no_legacy,cis10_no_legacy,cis20_no_legacy,cis22_no_legacy,cis23_no_legacy)==(80,4,4,4,2,4,2,2,16,16,16,16), "historical discrepancy retained; no standalone Door trigger")
+    require(jis10_no_legacy==4,"JIS standalone nontrigger coverage")
+    print("PASSED: JIS V1.0",jis10_no_legacy,"standalone nontrigger checks")
     print("PASSED: CIS V1.0",cis10_no_legacy,"standalone nontrigger checks")
     print("PASSED: CIS V2.0",cis20_no_legacy,"standalone nontrigger checks")
     print("PASSED: CIS V2.2",cis22_no_legacy,"standalone nontrigger checks")
     print("PASSED: CIS V2.3",cis23_no_legacy,"standalone nontrigger checks")
     print("PASSED: subscription family fixture checks",sum(counts.values()),counts,"; no provider verdict")
 
-def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, condition_truth):
+def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, condition_truth):
     require(cat["subscription_family_model"] == POINTER, "canonical group model catalog pointer")
     state, sdk = load("00_START_HERE/CURRENT_STATE.json"), load("sdk_manifest/manifest_v0.1.json")
     for section in ("audit","sdk"):
@@ -332,10 +343,10 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
     require(sdk["operation_model"]["subscription_family_model"] == POINTER, "SDK group model pointer")
     model, schema = load(MODEL), load(SCHEMA)
     Draft202012Validator.check_schema(schema)
-    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]
+    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]+jis10["profiles"]
     pins = {x["source_id"]:x for x in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
     verify_model(model,profiles,pins,schema)
-    require(sum(len(p["groups"]) for p in model["profiles"])==83 and sum(len(p["excluded_structural_families"]) for p in model["profiles"])==17, "derived documented and excluded family counts")
+    require(sum(len(p["groups"]) for p in model["profiles"])==85 and sum(len(p["excluded_structural_families"]) for p in model["profiles"])==17, "derived documented and excluded family counts")
     require(sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]!="UNRESOLVED_AUTHORITY")==5 and sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]=="UNRESOLVED_AUTHORITY")==2, "five documented and two structural unpaired Gets preserved")
     test_fixtures(model,profiles,condition_truth)
     controls = [
@@ -418,7 +429,13 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
         ("CIS V2.4 inherited convention",lambda x:x["profiles"][17].update(convention_evidence=x["profiles"][16]["convention_evidence"])),
         ("CIS V2.4 structural Get credited as documented",lambda x:x["profiles"][17]["unpaired_gets"].append({"operation":"GetAllData","retained_obligation":"UNRESOLVED","inventory_locator":None})),
     ]
-    require(len(controls)==62,"exact group negative control inventory")
+    controls += [
+        ("JIS invented independent baseline",lambda x:x["profiles"][18]["groups"][0].update(independent_get_baseline="MANDATORY")),
+        ("JIS invented List group",lambda x:x["profiles"][18]["groups"].append(dict(x["profiles"][18]["groups"][0],data_family="AllRoutes"))),
+        ("JIS cross-family operation",lambda x:x["profiles"][18]["groups"][1]["operations"].update(Subscribe="SubscribeAllData")),
+        ("JIS wrong convention publication",lambda x:x["profiles"][18].update(convention_evidence=x["profiles"][16]["convention_evidence"])),
+    ]
+    require(len(controls)==66,"exact group negative control inventory")
     for name, mutate in controls:
         trial = copy.deepcopy(model)
         mutate(trial)
@@ -428,4 +445,4 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
             print("OK  subscription model negative control rejected:",name)
         else:
             raise ValueError("subscription model negative control accepted: "+name)
-    print("PASSED: canonical subscription model; 83 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 62 rejected controls; historical rows preserved")
+    print("PASSED: canonical subscription model; 85 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 66 rejected controls; historical rows preserved")

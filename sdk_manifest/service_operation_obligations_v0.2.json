@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.2",
   "kind": "service-operation-obligation-catalog",
-  "state": "cis_v24_structural_inventory_reviewed",
+  "state": "jis_v10_reviewed_inventory_integrated",
   "policy": {
     "xsd_inventory_is_not_support_obligation": true,
     "service_presence_is_not_operation_support": true,
@@ -14,13 +14,13 @@
     "condition_false_or_unknown_cannot_fault_manufacturer": true
   },
   "counts": {
-    "profiles": 18,
-    "inventories_verified": 18,
-    "operations_recorded": 350,
+    "profiles": 19,
+    "inventories_verified": 19,
+    "operations_recorded": 377,
     "obligations_terminal": 163,
-    "obligations_unresolved": 187,
+    "obligations_unresolved": 214,
     "automatic_probes_allowed": 0,
-    "obligations_reviewed": 307
+    "obligations_reviewed": 334
   },
   "modules": [
     {
@@ -143,6 +143,15 @@
       "validator": "tools/validate_service_operation_obligations_cis_v24_v0_1.py",
       "profile_ids": [
         "xsd:CustomerInformationService@2.4:candidate"
+      ]
+    },
+    {
+      "service": "JourneyInformationService",
+      "manifest": "sdk_manifest/service_operation_obligations_jis_v10_v0.1.json",
+      "schema": "sdk_manifest/service_operation_obligations_jis_v10_v0.1.schema.json",
+      "validator": "tools/validate_service_operation_obligations_jis_v10_v0_1.py",
+      "profile_ids": [
+        "xsd:JourneyInformationService@1.0:official"
       ]
     }
   ],
