@@ -9,9 +9,9 @@
   },
   "active_sdk_consumption": false,
   "counts": {
-    "supplemental_records": 5,
+    "supplemental_records": 6,
     "executable_confirmed": 5,
-    "context_verified": 0,
+    "context_verified": 1,
     "implemented": 0
   },
   "entries": [
@@ -998,6 +998,142 @@
       "reports": [
         "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_CANDIDATE_E_EVIDENCE_PREPARATION_2026-12-10.md",
         "docs/pdf_xsd_semantic_audit/PHASE_C_JIS_V10_CANDIDATE_E_DISPOSITION_2026-12-10.md"
+      ]
+    },
+    {
+      "finding_id": "DRCOM10-008",
+      "service": "Common",
+      "operation": "TripInformation.TimetableDelay",
+      "state": "context_verified",
+      "defect_assessment": "cross_artifact_mismatch",
+      "normative_authority": "selected_xsd",
+      "primary_issue_kind": "unit_description_conflict",
+      "version_scope": [
+        {
+          "version": "V1.0",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_common_V1.0.xsd + IBIS-IP_Enumerations_V1.0.xsd"
+        }
+      ],
+      "claim": {
+        "component": "TripInformationStructure.TimetableDelay",
+        "pdf_unit": "minutes",
+        "xsd_annotation_unit": "seconds",
+        "type": "IBIS-IP.int",
+        "cardinality": "0:1",
+        "source_attribution": "unresolved; likely editorial alignment by V2.0 but intentional semantic change not disproven",
+        "unit_executable": false
+      },
+      "source_locators": [
+        {
+          "source_id": "VDV301-2_V1.0_EN",
+          "language": "en",
+          "url": "https://www.vdv.de/301-2ses.pdfx",
+          "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+          "printed_page": 108,
+          "section": "10.54 TripInformation",
+          "tables": [
+            178
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 48472026868,
+          "artifact_id": 16366821088,
+          "archive_sha256": "915dd238d7f872ef2c7a28e3d3a9647e82681417b1ba7bff122d82a3138b536d",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_COMMON_TIMETABLEDELAY_PINNED_BACKCHECK_2026-12-11.md"
+        },
+        {
+          "source_id": "COMMON_V1.0",
+          "language": "de",
+          "url": "https://www.vdv.de/301-2-1-sds.pdfx",
+          "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+          "printed_page": 21,
+          "section": "1.54 TripInformation",
+          "tables": [
+            54
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 48467142256,
+          "artifact_id": 16362474663,
+          "archive_sha256": "0c0868950ed08c882ae3e300cfcab422e350607c862a25d3df61284250afae58",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_COMMON_TIMETABLEDELAY_PINNED_BACKCHECK_2026-12-11.md"
+        }
+      ],
+      "xsd_locators": [
+        {
+          "file": "IBIS-IP_common_V1.0.xsd",
+          "git_blob": "194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c",
+          "ref": "VDV-301-1.0; identical VDV-301-2.0",
+          "line_hint": "610–638; 623–630",
+          "component": "TripInformationStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='TripInformationStructure']/xs:sequence/xs:element[@name='TimetableDelay']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_common_V1.0.xsd",
+          "git_blob": "194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c",
+          "ref": "VDV-301-1.0",
+          "line_hint": "801–806",
+          "component": "IBIS-IP.int",
+          "xpath": "/xs:schema/xs:complexType[@name='IBIS-IP.int']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_Enumerations_V1.0.xsd",
+          "git_blob": "a9bea5bc73003ed91ded8519db06c32c4067831d",
+          "ref": "VDV-301-1.0",
+          "line_hint": "ErrorCodeEnumeration",
+          "component": "ErrorCodeEnumeration",
+          "xpath": "/xs:schema/xs:simpleType[@name='ErrorCodeEnumeration']",
+          "selected": true
+        }
+      ],
+      "boundary": {
+        "state": "verified",
+        "predecessor": "No earlier comparable source established in checked catalogue; contemporary German January2014 original unavailable, no universal absence claim.",
+        "first": "EN January2014 aggregate V1.0 p108 T178",
+        "last": "May2017 Common document revision1.1 p21 T54 compared with exact official V1.0 XSD; German July2016 basis is split, not comparable definition.",
+        "successor": "Common V2.0 February2018 p29 T57 seconds; V2.1–V2.4 pinned visible seconds as detailed in successor report. V2.4 candidate authority only.",
+        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_COMMON_TIMETABLEDELAY_SUCCESSOR_BOUNDARY_2026-12-11.md"
+      },
+      "deduplication": "Frozen192 and supplemental5 IDs checked; canonical semantic, locator, boundary, revalidation, provenance, runtime and body screening no equivalent unit issue. CE-005 AdditionalTextMessage and DRCOM10-001 revision-only fields distinct. Bounded screening, not exhaustive historical paraphrase search.",
+      "disproof": "Both historical visible rows active, same type/cardinality, exact historical XSD annotation seconds; German July2016 scope split. All five successor unit descriptions seconds. Neither May2017 nor V2.0 history explicitly explains unit change; original author intent not established. Integer XML does not encode unit, no executable distinction.",
+      "diagnostic": {
+        "de": {
+          "title": "Common V1.0: widersprüchliche TimetableDelay-Einheit",
+          "short": "Historische PDF-Tabellen nennen Minuten, die exakte V1.0-XSD-Annotation Sekunden.",
+          "long": "Die englische Gesamtschrift von Januar 2014 und die Common-Schrift von Mai 2017 beschreiben TimetableDelay in Minuten. Die exakte Common-V1.0-XSD dokumentiert Sekunden und negative Werte bei Verfrühung. Ab Common V2.0 stimmt die PDF-Einheit mit der Annotation überein. Die ursprüngliche Absicht ist nicht belegt; aus dem ganzzahligen XML-Wert allein lässt sich die verwendete Einheit nicht ermitteln.",
+          "recommendation": "Historischen Quellenkonflikt dokumentieren und bei betroffenen Implementierungen die tatsächlich verwendete Einheit mit unabhängiger fachlicher Evidenz klären. Keine automatische Umrechnung, keine XML-Ablehnung oder Laufzeitdiagnose allein aufgrund des Werts."
+        },
+        "en": {
+          "title": "Common V1.0: conflicting TimetableDelay unit descriptions",
+          "short": "Historical PDF tables specify minutes; the exact V1.0 XSD annotation specifies seconds.",
+          "long": "The January 2014 English aggregate and May 2017 Common publication describe TimetableDelay in minutes. The exact Common V1.0 XSD documents seconds and negative values for early times. From Common V2.0 onward the PDF unit agrees with the annotation. Original intent is unproven; an integer XML value alone cannot identify its unit.",
+          "recommendation": "Document the historical source conflict and clarify the actual unit in affected implementations using independent domain evidence. Do not automatically convert, reject XML or issue a runtime diagnostic based on the value alone."
+        }
+      },
+      "sdk_disposition": {
+        "state": "not_applicable",
+        "activation_class": "no_runtime_diagnostic",
+        "required_precondition": "none",
+        "result_effect": "none",
+        "profile_scope": [
+          {
+            "version": "V1.0",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_common_V1.0.xsd + IBIS-IP_Enumerations_V1.0.xsd"
+          }
+        ],
+        "triggers": [],
+        "nontriggers": [
+          "All XML values, including otherwise valid or invalid instances; unit not inferable from numeric content."
+        ],
+        "active_sdk_consumption": false
+      },
+      "reports": [
+        "docs/pdf_xsd_semantic_audit/PHASE_C_COMMON_TIMETABLEDELAY_UNIT_REVIEW_2026-12-10.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_COMMON_TIMETABLEDELAY_PINNED_BACKCHECK_2026-12-11.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_COMMON_TIMETABLEDELAY_SUCCESSOR_BOUNDARY_2026-12-11.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_COMMON_TIMETABLEDELAY_DISPOSITION_2026-12-11.md"
       ]
     }
   ]
