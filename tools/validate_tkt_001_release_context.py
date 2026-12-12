@@ -773,6 +773,54 @@ def validate_tkt_candidates_ab(folder, later, aggregate_schema, later_schema, ol
     print("PASS candidate A/B: 10 isolated historical controls")
 
 
+def validate_tkt_candidate_c(folder, later, aggregate_schema, later_schema, old_schema):
+    """CardTicketDataBlocks is a group, not a type or serialized element."""
+    root = "TicketingService.ValidateTicketRequest"
+    typ = root + "Structure"
+    xsi = "{http://www.w3.org/2001/XMLSchema-instance}type"
+    for path in (folder / AGG, later):
+        require(parse(path).xpath("/xs:schema/xs:element[@name=$name]/@type", namespaces=NS, name=root) == [typ], "C exact request root")
+    for path in (folder / FILE, later):
+        doc = parse(path)
+        require(doc.xpath("/xs:schema/xs:complexType[@name=$name]/xs:sequence/xs:group/@ref", namespaces=NS, name=typ) == ["CardTicketDataBlocks"], "C exact group reference")
+        group = doc.xpath("/xs:schema/xs:group[@name='CardTicketDataBlocks']/xs:sequence/xs:element", namespaces=NS)
+        require([dict(e.attrib) for e in group] == [{"name": "NumberOfCardTicketDataBlocks", "type": "IBIS-IP.unsignedInt"}, {"name": "CardTicketDataBlock", "type": "CardTicketData", "maxOccurs": "unbounded"}], "C group member and type")
+    for path in (folder / "IBIS-IP_common_V1.0.xsd", later.parent / "IBIS-IP_common_V1.0.xsd"):
+        members = parse(path).xpath("/xs:schema/xs:complexType[@name='CardTicketData']/xs:sequence/xs:element", namespaces=NS)
+        require([dict(e.attrib) for e in members] == [{"name": "CardTicketDataID", "type": "IBIS-IP.unsignedLong"}, {"name": "CardTicketDataLength", "type": "IBIS-IP.unsignedInt"}, {"name": "CardTicketData", "type": "IBIS-IP.byte", "maxOccurs": "unbounded"}], "C exact Common type members")
+    for path in [folder / filename for filename in OLD] + [later, later.parent / "IBIS-IP_common_V1.0.xsd", later.parent / "IBIS-IP_Enumerations_V1.0.xsd"]:
+        require(not parse(path).xpath("/xs:schema/xs:complexType[@name='CardTicketDataBlocks'] | /xs:schema/xs:simpleType[@name='CardTicketDataBlocks'] | /xs:schema/xs:complexType[@name='CardTicketDataBlocksStructure'] | /xs:schema/xs:simpleType[@name='CardTicketDataBlocksStructure']", namespaces=NS), "C no type declaration with PDF group label")
+    card = "<CardType><CardSerialNumber><Value>SERIAL1</Value></CardSerialNumber><CardTypeID><Value>TYPE1</Value></CardTypeID></CardType>"
+    count = "<NumberOfCardTicketDataBlocks><Value>1</Value></NumberOfCardTicketDataBlocks>"
+    block = "<CardTicketDataBlock><CardTicketDataID><Value>1</Value></CardTicketDataID><CardTicketDataLength><Value>1</Value></CardTicketDataLength><CardTicketData><Value>1</Value></CardTicketData></CardTicketDataBlock>"
+    def payload(body):
+        return etree.fromstring(f"<{root}>{card}{body}</{root}>".encode())
+    def reject(schema, sample, code, name=None, path=None):
+        require(not schema.validate(sample), f"C expected INVALID {code}")
+        errors = list(schema.error_log)
+        require(any(e.type_name == code and (name is None or name in e.message) and (path is None or e.path == path) for e in errors), f"C expected specific error {errors}")
+    for profile, schema in (("original aggregate", aggregate_schema), ("later service", later_schema)):
+        sample = payload(count + block)
+        require(schema.validate(sample), "C implicit type PASS")
+        child = sample.find("CardTicketDataBlock")
+        child.set(xsi, "CardTicketData")
+        require(schema.validate(sample), "C explicit correct type PASS")
+        for name in ("CardTicketDataBlocks", "CardTicketDataBlocksStructure", "UnrelatedType"):
+            child.set(xsi, name)
+            reject(schema, sample, "SCHEMAV_CVC_ELT_4_2", name, f"/{root}/CardTicketDataBlock")
+        child.set(xsi, "CardType")
+        reject(schema, sample, "SCHEMAV_CVC_ELT_4_3", path=f"/{root}/CardTicketDataBlock")
+        reject(schema, payload(f"<CardTicketDataBlocks>{count}{block}</CardTicketDataBlocks>"), "SCHEMAV_ELEMENT_CONTENT", "CardTicketDataBlocks")
+        reject(schema, payload(count), "SCHEMAV_ELEMENT_CONTENT", "CardTicketDataBlock")
+        print(f"PASS candidate C {profile}: 2 positives, 1 exact PDF type negative, 5 context controls")
+    for name in (None, "CardTicketDataBlocks"):
+        sample = payload(count + block)
+        if name:
+            sample.find("CardTicketDataBlock").set(xsi, name)
+        reject(old_schema, sample, "SCHEMAV_CVC_ELT_1")
+    print("PASS candidate C: 2 isolated historical controls")
+
+
 def main():
     later = ROOT / FILE
     require(blob(later) == LATER, "selected later service blob")
@@ -826,6 +874,7 @@ def main():
         validate_tkt_008_card_application_spelling(folder, later, aggregate_schema, later_schema, old_schema)
         validate_tkt_009_service_spelling(folder, later, aggregate_schema, later_schema, old_schema)
         validate_tkt_candidates_ab(folder, later, aggregate_schema, later_schema, old_schema)
+        validate_tkt_candidate_c(folder, later, aggregate_schema, later_schema, old_schema)
     return 0
 
 
