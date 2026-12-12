@@ -9,8 +9,8 @@
   },
   "active_sdk_consumption": false,
   "counts": {
-    "supplemental_records": 11,
-    "executable_confirmed": 9,
+    "supplemental_records": 12,
+    "executable_confirmed": 10,
     "context_verified": 2,
     "implemented": 0
   },
@@ -1996,6 +1996,171 @@
       "reports": [
         "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_C_EVIDENCE_PREPARATION_2026-12-12.md",
         "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_C_DISPOSITION_2026-12-12.md"
+      ]
+    },
+    {
+      "finding_id": "TKT-013",
+      "service": "TicketingService",
+      "operation": "RetrieveTariffInformation",
+      "state": "executable_confirmed",
+      "defect_assessment": "confirmed_pdf_defect",
+      "normative_authority": "selected_xsd",
+      "primary_issue_kind": "wrong_type_reference",
+      "version_scope": [
+        {
+          "version": "TicketingService V1.0 in complete official VDV-301-1.0 aggregate",
+          "authority": "official_release",
+          "xsd_profile": "IBIS_IP_V1.0.xsd @ 41289eaed2674a169fdf77a10a2eff293c76d5c4 + exact original 12-file family @ f5b53785f703e898632603eec3bfa3555a79fdba"
+        },
+        {
+          "version": "TicketingService V1.0 in official VDV-301-2.0–2.3",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_TicketInformationService_V1.0.xsd @ 3fda66d872ab0d1c511247f13e715cf3ad56afe7 + Common V1.0 @ 194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c + Enumerations V1.0 @ a9bea5bc73003ed91ded8519db06c32c4067831d"
+        }
+      ],
+      "claim": {
+        "root": "TicketingService.RetrieveTariffInformationResponse",
+        "pdf_type": "TicketingService.RetrieveTariffInformationResponseStructure",
+        "xsd_type": "TicketingService.GetTariffInformationResponseStructure",
+        "shared_type_control_root": "TicketingService.GetTariffInformationResponse",
+        "affected_publication": "EN V1.0 01/2014",
+        "nonaffected_control": "DE V1.0 07/2016 Table 1 and both detail references to shared response"
+      },
+      "source_locators": [
+        {
+          "source_id": "VDV301-2_V1.0_EN",
+          "language": "en",
+          "url": "https://www.vdv.de/301-2ses.pdfx",
+          "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+          "printed_page": 92,
+          "section": "9.11.1 Operations of the TicketingService",
+          "tables": [
+            115
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 46122547204,
+          "artifact_id": 15254386230,
+          "archive_sha256": "6ff41b34a5eb259ee674e6a321ef2620d3d9f422b673c625f56e3dddbff944e3",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_D_EVIDENCE_PREPARATION_2026-12-12.md"
+        }
+      ],
+      "xsd_locators": [
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "50",
+          "component": "TicketingService.RetrieveTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.RetrieveTariffInformationResponse']",
+          "selected": true
+        },
+        {
+          "file": "IBIS_IP_V1.0.xsd",
+          "git_blob": "41289eaed2674a169fdf77a10a2eff293c76d5c4",
+          "ref": "VDV-301-1.0",
+          "line_hint": "128",
+          "component": "TicketingService.RetrieveTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.RetrieveTariffInformationResponse']",
+          "selected": false
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "28–33",
+          "component": "TicketingService.GetTariffInformationResponseStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='TicketingService.GetTariffInformationResponseStructure']/xs:choice",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "017ca64666e25d757fc0cde1f1be817f06a743fc",
+          "ref": "VDV-301-1.0",
+          "line_hint": "55–60",
+          "component": "TicketingService.GetTariffInformationResponseStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='TicketingService.GetTariffInformationResponseStructure']/xs:choice",
+          "selected": false
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "27",
+          "component": "TicketingService.GetTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.GetTariffInformationResponse']",
+          "selected": true
+        }
+      ],
+      "boundary": {
+        "state": "verified",
+        "predecessor": "No earlier independently established Ticketing publication in prior TKT-001 catalog review; original January2014 German aggregate not independently available. Not a universal absence claim.",
+        "first": "EN January 2014 aggregate V1.0 affected",
+        "last": "EN January 2014 aggregate V1.0 only verified affected publication",
+        "successor": "DE July2016 standalone V1.0 Table1 nonaffected at this row; not proof of explicit publisher correction or identity with original German aggregate. No later separate official Ticketing publication established in prior catalog review. Exact original aggregate and identical official 2.0–2.3 family; master not a release. No fresh exhaustive catalog sweep.",
+        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_D_EVIDENCE_PREPARATION_2026-12-12.md"
+      },
+      "deduplication": "TKT-006 explicitly mentions D as adjacent unadjudicated observation; its issue is data sequence. TKT-005 different GetValidationResult type, TKT-009 data wrapper and inner type misspelling, TKT-001 release packaging, TKT-010/011 other loci, TKT-012 request block type. Frozen192 and supplemental11 checked; no matching independent issue. One finding on Retrieve overview type, not on both valid roots.",
+      "disproof": "EN operation overview identifies the response datatype, not its valid XML root. EN detail §9.11.6.2 refers to the correct shared response description; DE Table1 explicitly gives correct type. Both complete roots map to same exact outer type, not interchangeable operations. Complete schema families checked for absence of literal wrong type. Both data and error branches validate with implicit or correct explicit type; literal PDF xsi:type on Retrieve produces matching unresolved-type error at root. Same wrong type on Get is a context control, not affected overview locus; unrelated type, incompatible inner type and invented type-name root are separate controls.",
+      "executable_evidence": {
+        "head": "5e87a5cbcc64ee037d00107280e450f16921c293",
+        "schema_run": 48976473377,
+        "job_id": 150638983298,
+        "handoff_run": 48976473346,
+        "artifact_id": 16617462748,
+        "validator": "tools/validate_tkt_001_release_context.py",
+        "result": "success",
+        "valid": 8,
+        "invalid": 4,
+        "errors": [
+          "SCHEMAV_CVC_ELT_4_2"
+        ]
+      },
+      "diagnostic": {
+        "de": {
+          "title": "Ticketing V1.0: falscher RetrieveTariffInformation-Antworttyp in englischer Übersicht",
+          "short": "RetrieveTariffInformationResponse ist der richtige XML-Root; sein Typ ist TicketingService.GetTariffInformationResponseStructure.",
+          "long": "Die englische Tabelle 115 nennt einen nicht vorhandenen RetrieveTariffInformationResponseStructure-Typ. Beide tatsächlichen Tarifantwort-Roots verwenden den GetTariffInformationResponseStructure-Typ. Die deutsche Übersicht stimmt mit der XSD überein. Gültige Nachrichten ohne explizites xsi:type sind nicht betroffen.",
+          "recommendation": "Den RetrieveTariffInformationResponse-Root beibehalten; xsi:type nicht allein wegen der PDF-Abweichung hinzufügen. Falls ausdrücklich angegeben, TicketingService.GetTariffInformationResponseStructure verwenden. Keine automatische Root- oder Typkorrektur; XSD-INVALID bleibt verbindlich."
+        },
+        "en": {
+          "title": "Ticketing V1.0: incorrect RetrieveTariffInformation response type in English overview",
+          "short": "RetrieveTariffInformationResponse is the correct XML root; its type is TicketingService.GetTariffInformationResponseStructure.",
+          "long": "English Table 115 names a nonexistent RetrieveTariffInformationResponseStructure type. Both actual tariff response roots use GetTariffInformationResponseStructure. The German overview agrees with the XSD. Valid messages without explicit xsi:type are unaffected.",
+          "recommendation": "Retain the RetrieveTariffInformationResponse root; do not add xsi:type merely because the PDF differs. If explicitly supplied, use TicketingService.GetTariffInformationResponseStructure. Do not automatically rewrite the root or type; XSD INVALID remains authoritative."
+        }
+      },
+      "sdk_disposition": {
+        "state": "reviewed_not_implemented",
+        "activation_class": "xsd_invalid_advisory",
+        "required_precondition": "xsd_result_invalid",
+        "result_effect": "decorate_existing_invalid",
+        "profile_scope": [
+          {
+            "version": "TicketingService V1.0 in complete official VDV-301-1.0 aggregate",
+            "authority": "official_release",
+            "xsd_profile": "IBIS_IP_V1.0.xsd @ 41289eaed2674a169fdf77a10a2eff293c76d5c4 + exact original 12-file family @ f5b53785f703e898632603eec3bfa3555a79fdba"
+          },
+          {
+            "version": "TicketingService V1.0 in official VDV-301-2.0–2.3",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_TicketInformationService_V1.0.xsd @ 3fda66d872ab0d1c511247f13e715cf3ad56afe7 + Common V1.0 @ 194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c + Enumerations V1.0 @ a9bea5bc73003ed91ded8519db06c32c4067831d"
+          }
+        ],
+        "triggers": [
+          "Exact complete official profile in version_scope selected and XSD INVALID; unqualified root TicketingService.RetrieveTariffInformationResponse, explicit xsi:type resolves to nonexistent no-namespace TicketingService.RetrieveTariffInformationResponseStructure; matching SCHEMAV_CVC_ELT_4_2 at /TicketingService.RetrieveTariffInformationResponse identifying the literal unresolved PDF type."
+        ],
+        "nontriggers": [
+          "Valid XSD response with implicit or correct explicit shared type",
+          "GetTariffInformationResponse root even with same unresolved type; different operation locus",
+          "Wrong root including invented root using type name, unrelated or incompatible inner type, unrelated validator error",
+          "Other namespace/profile or isolated historical missing-root error",
+          "PDF datatype label alone; no requirement to add xsi:type or interchange HTTP operation responses"
+        ],
+        "active_sdk_consumption": false
+      },
+      "reports": [
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_D_EVIDENCE_PREPARATION_2026-12-12.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_D_DISPOSITION_2026-12-12.md"
       ]
     }
   ]
