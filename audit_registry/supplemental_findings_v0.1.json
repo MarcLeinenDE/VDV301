@@ -9,8 +9,8 @@
   },
   "active_sdk_consumption": false,
   "counts": {
-    "supplemental_records": 10,
-    "executable_confirmed": 8,
+    "supplemental_records": 11,
+    "executable_confirmed": 9,
     "context_verified": 2,
     "implemented": 0
   },
@@ -1805,6 +1805,198 @@
         ],
         "active_sdk_consumption": false
       }
+    },
+    {
+      "finding_id": "TKT-012",
+      "service": "TicketingService",
+      "operation": "ValidateTicket",
+      "state": "executable_confirmed",
+      "defect_assessment": "confirmed_pdf_defect",
+      "normative_authority": "selected_xsd",
+      "primary_issue_kind": "wrong_type_reference",
+      "version_scope": [
+        {
+          "version": "TicketingService V1.0 in complete official VDV-301-1.0 aggregate",
+          "authority": "official_release",
+          "xsd_profile": "IBIS_IP_V1.0.xsd @ 41289eaed2674a169fdf77a10a2eff293c76d5c4 + exact original 12-file family @ f5b53785f703e898632603eec3bfa3555a79fdba"
+        },
+        {
+          "version": "TicketingService V1.0 in official VDV-301-2.0–2.3",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_TicketInformationService_V1.0.xsd @ 3fda66d872ab0d1c511247f13e715cf3ad56afe7 + Common V1.0 @ 194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c + Enumerations V1.0 @ a9bea5bc73003ed91ded8519db06c32c4067831d"
+        }
+      ],
+      "claim": {
+        "root": "TicketingService.ValidateTicketRequest",
+        "element": "CardTicketDataBlock",
+        "pdf_type": "CardTicketDataBlocks",
+        "xsd_type": "CardTicketData",
+        "group": "CardTicketDataBlocks",
+        "affected_publications": [
+          "EN V1.0 01/2014",
+          "DE V1.0 07/2016"
+        ]
+      },
+      "source_locators": [
+        {
+          "source_id": "VDV301-2_V1.0_EN",
+          "language": "en",
+          "url": "https://www.vdv.de/301-2ses.pdfx",
+          "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+          "printed_page": 94,
+          "section": "9.11.7.1 Request",
+          "tables": [
+            120
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 46143975319,
+          "artifact_id": 15263067509,
+          "archive_sha256": "5dd0b1a423fc0ad9af74af0b3b137faaf8fb9e6aa64fe25fa5b8fb941ce7719d",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_C_EVIDENCE_PREPARATION_2026-12-12.md"
+        },
+        {
+          "source_id": "TICKETING_V1.0",
+          "language": "de",
+          "url": "https://www.vdv.de/301-2-9sds-v1-0.pdfx",
+          "sha256": "96241226c7a25b0384527dd3de5fcd9448c8e75f38bfb4ffd7b607680bfc6b43",
+          "printed_page": 10,
+          "section": "1.8.1 Request",
+          "tables": [
+            6
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 34813527845,
+          "artifact_id": 10336185560,
+          "archive_sha256": "ba5ee246787f58d4cf690421fda683fb1dd072106d5c4e7eb6376c218b717870",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_C_EVIDENCE_PREPARATION_2026-12-12.md"
+        }
+      ],
+      "xsd_locators": [
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "111–116",
+          "component": "CardTicketDataBlocks",
+          "xpath": "/xs:schema/xs:group[@name='CardTicketDataBlocks']/xs:sequence/xs:element[@name='CardTicketDataBlock']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "017ca64666e25d757fc0cde1f1be817f06a743fc",
+          "ref": "VDV-301-1.0",
+          "line_hint": "27–32",
+          "component": "CardTicketDataBlocks",
+          "xpath": "/xs:schema/xs:group[@name='CardTicketDataBlocks']/xs:sequence/xs:element[@name='CardTicketDataBlock']",
+          "selected": false
+        },
+        {
+          "file": "IBIS-IP_common_V1.0.xsd",
+          "git_blob": "194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c",
+          "ref": "VDV-301-2.0",
+          "line_hint": "125–138",
+          "component": "CardTicketData",
+          "xpath": "/xs:schema/xs:complexType[@name='CardTicketData']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_common_V1.0.xsd",
+          "git_blob": "194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c",
+          "ref": "VDV-301-1.0",
+          "line_hint": "125–138",
+          "component": "CardTicketData",
+          "xpath": "/xs:schema/xs:complexType[@name='CardTicketData']",
+          "selected": false
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "52–59",
+          "component": "TicketingService.ValidateTicketRequest",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.ValidateTicketRequest']",
+          "selected": true
+        },
+        {
+          "file": "IBIS_IP_V1.0.xsd",
+          "git_blob": "41289eaed2674a169fdf77a10a2eff293c76d5c4",
+          "ref": "VDV-301-1.0",
+          "line_hint": "129",
+          "component": "TicketingService.ValidateTicketRequest",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.ValidateTicketRequest']",
+          "selected": false
+        }
+      ],
+      "boundary": {
+        "state": "verified",
+        "predecessor": "No earlier independently established Ticketing publication in prior TKT-001 catalog review; original January2014 German aggregate not independently available. Not a universal absence claim.",
+        "first": "EN January 2014 aggregate V1.0",
+        "last": "DE July 2016 standalone V1.0",
+        "successor": "No separately established later or corrected Ticketing publication in prior catalog review; exact selected service/Common/Enums at official 2.0–2.3 unchanged. No fresh exhaustive PDF catalog sweep, no V2.4 release inference.",
+        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_C_EVIDENCE_PREPARATION_2026-12-12.md"
+      },
+      "deduplication": "TKT-004 concerns incorrect request heading/root, only references group as context; TKT-008 response application group; TKT-009 different response type identifiers; TKT-010/011 other response loci. Frozen192 and supplemental10 checked, no matching independent issue. One finding for same datatype cell in both publications.",
+      "disproof": "Group column correctly names CardTicketDataBlocks; element column correctly names CardTicketDataBlock. Datatype column wrongly repeats group name. The plus marker and permissible omission of Structure/Type suffix do not explain plural Blocks. EN section10.6 Table130 and Common V1.0 section1.6 Table6 identify correct CardTicketData type. All complete schema files checked for absent literal and suffix-expanded type. Correct instance without xsi:type and correct explicit type both validate; only actual unresolved literal PDF type at exact block locus is targeted. Invented group element, missing block, wrong unrelated/expanded/incompatible type and isolated missing root are distinct controls.",
+      "executable_evidence": {
+        "head": "f884ac830a3db1f4f63d13e544ed2d11f08a4615",
+        "schema_run": 48971007558,
+        "job_id": 150621587454,
+        "handoff_run": 48971007472,
+        "artifact_id": 16615666183,
+        "validator": "tools/validate_tkt_001_release_context.py",
+        "result": "success",
+        "valid": 4,
+        "invalid": 2,
+        "errors": [
+          "SCHEMAV_CVC_ELT_4_2"
+        ]
+      },
+      "diagnostic": {
+        "de": {
+          "title": "Ticketing V1.0: Gruppenname statt Datentyp im ValidateTicket-Request",
+          "short": "CardTicketDataBlock ist ein Element vom Typ CardTicketData; CardTicketDataBlocks ist nur der XSD-Gruppenname.",
+          "long": "Die englische Tabelle 120 und deutsche Tabelle 6 nennen den Gruppennamen CardTicketDataBlocks als Datentyp. Die offiziellen vollständigen XSD-Profile deklarieren für CardTicketDataBlock den Typ CardTicketData. Ein ansonsten korrektes XML ohne explizites xsi:type bleibt gültig. Wird der nicht vorhandene PDF-Typ ausdrücklich angegeben, schlägt die Typauflösung fehl.",
+          "recommendation": "CardTicketDataBlock als Element beibehalten; xsi:type nicht wegen der PDF-Abweichung hinzufügen. Falls ausdrücklich angegeben, CardTicketData verwenden. Keine automatische Korrektur oder Aliasbildung; XSD-INVALID bleibt verbindlich."
+        },
+        "en": {
+          "title": "Ticketing V1.0: group name used as ValidateTicket request datatype",
+          "short": "CardTicketDataBlock is an element of type CardTicketData; CardTicketDataBlocks is only the XSD group name.",
+          "long": "English Table 120 and German Table 6 print the group name CardTicketDataBlocks as a datatype. The exact complete official XSD profiles declare CardTicketDataBlock with type CardTicketData. Otherwise correct XML without explicit xsi:type remains valid. An explicitly supplied nonexistent PDF type fails type resolution.",
+          "recommendation": "Retain CardTicketDataBlock as the element; do not add xsi:type merely because the PDF differs. If explicitly supplied, use CardTicketData. Do not normalize or create aliases; XSD INVALID remains authoritative."
+        }
+      },
+      "sdk_disposition": {
+        "state": "reviewed_not_implemented",
+        "activation_class": "xsd_invalid_advisory",
+        "required_precondition": "xsd_result_invalid",
+        "result_effect": "decorate_existing_invalid",
+        "profile_scope": [
+          {
+            "version": "TicketingService V1.0 in complete official VDV-301-1.0 aggregate",
+            "authority": "official_release",
+            "xsd_profile": "IBIS_IP_V1.0.xsd @ 41289eaed2674a169fdf77a10a2eff293c76d5c4 + exact original 12-file family @ f5b53785f703e898632603eec3bfa3555a79fdba"
+          },
+          {
+            "version": "TicketingService V1.0 in official VDV-301-2.0–2.3",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_TicketInformationService_V1.0.xsd @ 3fda66d872ab0d1c511247f13e715cf3ad56afe7 + Common V1.0 @ 194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c + Enumerations V1.0 @ a9bea5bc73003ed91ded8519db06c32c4067831d"
+          }
+        ],
+        "triggers": [
+          "Exact complete official profile in version_scope selected and XSD INVALID; unqualified TicketingService.ValidateTicketRequest root, direct CardTicketDataBlock member, explicit xsi:type resolves to nonexistent no-namespace CardTicketDataBlocks, matching SCHEMAV_CVC_ELT_4_2 at /TicketingService.ValidateTicketRequest/CardTicketDataBlock (including occurrence index if present) and error identifies literal unresolved PDF type."
+        ],
+        "nontriggers": [
+          "Valid XSD instance with implicit or correct explicit type",
+          "Invented group wrapper, missing required block, unrelated or suffix-expanded type, existing incompatible CardType",
+          "Other roots, namespaces, XSD profiles or isolated historical missing-root error",
+          "PDF datatype label alone; no requirement to add xsi:type"
+        ],
+        "active_sdk_consumption": false
+      },
+      "reports": [
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_C_EVIDENCE_PREPARATION_2026-12-12.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_C_DISPOSITION_2026-12-12.md"
+      ]
     }
   ]
 }
