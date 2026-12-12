@@ -23,6 +23,7 @@ from validate_service_operation_obligations_bls_v10_v0_1 import BLS10, BLS10_SCH
 from validate_service_operation_obligations_dls_v10_v0_1 import DLS10, DLS10_SCHEMA, DLS10_VALIDATOR, verify_dls10, test_dls10_negative_controls, test_dls10_instances
 from validate_service_operation_obligations_gnss_v10_v0_1 import GNSS10, GNSS10_SCHEMA, GNSS10_VALIDATOR, verify_gnss10, test_gnss10_negative_controls, test_gnss10_instances
 from validate_service_operation_obligations_nls_v10_v0_1 import NLS10, NLS10_SCHEMA, NLS10_VALIDATOR, verify_nls10, test_nls10_negative_controls, test_nls10_instances
+from validate_service_operation_obligations_tkt_v10_v0_1 import TKT10, TKT10_SCHEMA, TKT10_VALIDATOR, verify_tkt10, test_tkt10_negative_controls
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -58,6 +59,7 @@ DISPATCH = {
     DLS10: ("DistanceLocationService", DLS10_SCHEMA, DLS10_VALIDATOR),
     GNSS10: ("GNSSLocationService", GNSS10_SCHEMA, GNSS10_VALIDATOR),
     NLS10: ("NetworkLocationService", NLS10_SCHEMA, NLS10_VALIDATOR),
+    TKT10: ("TicketingService", TKT10_SCHEMA, TKT10_VALIDATOR),
 }
 
 def load(path):
@@ -178,7 +180,7 @@ def verify_sms(sms):
         validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
     require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
 
-def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10):
+def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10):
     validate_schema(cat, CAT_SCHEMA)
     require(cat["policy"] == dms["policy"], "preserved fail-closed policy")
     for path, digest in DMS_BLOBS.items():
@@ -201,6 +203,8 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     verify_dls10(dls10)
     verify_gnss10(gnss10)
     verify_nls10(nls10)
+    verify_tkt10(tkt10)
+    require(git_blob(TKT10)=="8135335d4b91373e1830aa154d6d1c8804d669de" and git_blob(TKT10_SCHEMA)=="797caae112fac211f31515892a981d969f32b7af" and git_blob(TKT10_VALIDATOR)=="5acbf49cc4e304b3c2ec87ec32a3373b425ed330","accepted TKT V1.0 staging bytes unchanged")
     require(git_blob(NLS10)=="1a1778f1c698650f87357e269276b007d38440f6" and git_blob(NLS10_SCHEMA)=="9cd752f5d5aaa919d26b520a5699b238d611700d" and git_blob(NLS10_VALIDATOR)=="373b04fe1948fc0040e2952016f1969fe950196e","accepted NLS V1.0 staging bytes unchanged")
     require(git_blob(GNSS10)=="ee8e422dc36b44ebb7ff99079e16586c159190a1" and git_blob(GNSS10_SCHEMA)=="c4a5b33df9a91c1d119cacce3b095a85310ba980" and git_blob(GNSS10_VALIDATOR)=="1591e4574d13c50a633dc7ebe539c3a49c139770","accepted GNSS V1.0 staging bytes unchanged")
     require(git_blob(DLS10)=="fd8fa07ee873bb7e7443221531b9fda07321207e" and git_blob(DLS10_SCHEMA)=="a3a90248c732db5ade5c3c624a076c7e0e5c86ac" and git_blob(DLS10_VALIDATOR)=="9d294e22cfca924bf016df9c5dd9d07d6df4adb1","accepted DLS V1.0 staging bytes unchanged")
@@ -218,7 +222,7 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     require(git_blob(PCS) == "07c71f26f5f3734bf3c51ede1381387db26c2316" and git_blob(PCS_SCHEMA) == "600e55e9f710ae0987dce553276f626907ed232a" and git_blob(PCS_VALIDATOR) == "5bcbf1efe403226915218265b39ec4a3978a5023", "PCS V2.1 baseline bytes unchanged")
     require(git_blob(DOOR) == "6b4eabbc63b731c788c7af33522e4d8992c6cd98" and git_blob(DOOR_SCHEMA) == "3e1385fd23fb90b9cada7fd941323f477a441b92", "Door baseline bytes unchanged")
     require(git_blob(SMS) == "90a86a55fff8ec9408b3e5ac6ab4c63622892b60" and git_blob(SMS_SCHEMA) == "76b1cf315e8cee73cb9d3e1e8102420c48bae77f", "SMS baseline bytes unchanged")
-    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23,CIS24:cis24,JIS10:jis10,BLS10:bls10,DLS10:dls10,GNSS10:gnss10,NLS10:nls10}
+    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23,CIS24:cis24,JIS10:jis10,BLS10:bls10,DLS10:dls10,GNSS10:gnss10,NLS10:nls10,TKT10:tkt10}
     require([m["manifest"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
     profile_ids = set()
     all_profiles = []
@@ -291,11 +295,11 @@ def test_sms_conditions(sms):
 
 
 def main():
-    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23),load(CIS24),load(JIS10),load(BLS10),load(DLS10),load(GNSS10),load(NLS10)
-    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10)
+    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23),load(CIS24),load(JIS10),load(BLS10),load(DLS10),load(GNSS10),load(NLS10),load(TKT10)
+    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10)
     verify_pointers(cat,dms)
     test_sms_conditions(sms)
-    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,condition_truth)
+    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,condition_truth)
     test_door_negative_controls(door)
     test_pcs_negative_controls(pcs)
     test_pcs10_negative_controls(pcs10)
@@ -318,24 +322,31 @@ def main():
     test_gnss10_instances()
     test_nls10_negative_controls(nls10)
     test_nls10_instances()
+    test_tkt10_negative_controls(tkt10)
     controls = [
+        ("TKT profile swapped", lambda a,m: a["modules"][18].update(profile_ids=a["modules"][17]["profile_ids"])),
+        ("TKT redirected", lambda a,m: a["modules"][18].update(manifest=NLS10)),
+        ("TKT missing module", lambda a,m: a["modules"].pop(18)),
+        ("TKT invented terminal credit", lambda a,m: a["counts"].update(obligations_terminal=172,obligations_unresolved=217)),
+        ("TKT missing normative review credit", lambda a,m: a["counts"].update(obligations_reviewed=337)),
+        ("TKT missing operation credit", lambda a,m: a["counts"].update(operations_recorded=380,obligations_unresolved=217)),
         ("NLS profile swapped", lambda a,m: a["modules"][17].update(profile_ids=a["modules"][16]["profile_ids"])),
         ("NLS redirected", lambda a,m: a["modules"][17].update(manifest=GNSS10)),
         ("NLS missing module", lambda a,m: a["modules"].pop(17)),
-        ("NLS fabricated addressed operation", lambda a,m: a["counts"].update(operations_recorded=381,obligations_unresolved=218)),
-        ("NLS fabricated normative operation credit", lambda a,m: a["counts"].update(obligations_reviewed=338)),
+        ("NLS fabricated addressed operation", lambda a,m: a["counts"].update(operations_recorded=390,obligations_unresolved=227)),
+        ("NLS fabricated normative operation credit", lambda a,m: a["counts"].update(obligations_reviewed=347)),
         ("NLS inventory not counted", lambda a,m: a["counts"].update(inventories_verified=22)),
         ("GNSS profile swapped", lambda a,m: a["modules"][16].update(profile_ids=a["modules"][15]["profile_ids"])),
         ("GNSS redirected", lambda a,m: a["modules"][16].update(manifest=DLS10)),
         ("GNSS missing module", lambda a,m: a["modules"].pop(16)),
-        ("GNSS fabricated addressed operation", lambda a,m: a["counts"].update(operations_recorded=381,obligations_unresolved=218)),
-        ("GNSS fabricated normative operation credit", lambda a,m: a["counts"].update(obligations_reviewed=338)),
+        ("GNSS fabricated addressed operation", lambda a,m: a["counts"].update(operations_recorded=390,obligations_unresolved=227)),
+        ("GNSS fabricated normative operation credit", lambda a,m: a["counts"].update(obligations_reviewed=347)),
         ("GNSS inventory not counted", lambda a,m: a["counts"].update(inventories_verified=21)),
         ("DLS profile swapped", lambda a,m: a["modules"][15].update(profile_ids=a["modules"][14]["profile_ids"])),
         ("DLS redirected", lambda a,m: a["modules"][15].update(manifest=BLS10)),
         ("DLS missing module", lambda a,m: a["modules"].pop(15)),
-        ("DLS fabricated addressed operation", lambda a,m: a["counts"].update(operations_recorded=381,obligations_unresolved=218)),
-        ("DLS fabricated normative operation credit", lambda a,m: a["counts"].update(obligations_reviewed=338)),
+        ("DLS fabricated addressed operation", lambda a,m: a["counts"].update(operations_recorded=390,obligations_unresolved=227)),
+        ("DLS fabricated normative operation credit", lambda a,m: a["counts"].update(obligations_reviewed=347)),
         ("DLS inventory not counted", lambda a,m: a["counts"].update(inventories_verified=20)),
         ("BLS profile swapped", lambda a,m: a["modules"][14].update(profile_ids=a["modules"][13]["profile_ids"])),
         ("BLS redirected", lambda a,m: a["modules"][14].update(manifest=JIS10)),
@@ -348,7 +359,7 @@ def main():
         ("CIS V2.4 profile promoted", lambda a,m: a["modules"][12].update(profile_ids=["xsd:CustomerInformationService@2.4:official"])),
         ("CIS V2.4 redirected", lambda a,m: a["modules"][12].update(manifest=CIS23)),
         ("CIS V2.4 hypotheses counted", lambda a,m: a["counts"].update(operations_recorded=396)),
-        ("CIS V2.4 normative credit invented", lambda a,m: a["counts"].update(obligations_reviewed=346)),
+        ("CIS V2.4 normative credit invented", lambda a,m: a["counts"].update(obligations_reviewed=a["counts"]["obligations_reviewed"]+9)),
         ("CIS V2.3 profile swapped", lambda a,m: a["modules"][11].update(profile_ids=a["modules"][10]["profile_ids"])),
         ("CIS V2.3 redirected", lambda a,m: a["modules"][11].update(manifest=CIS22)),
         ("CIS V2.2 profile swapped", lambda a,m: a["modules"][10].update(profile_ids=a["modules"][9]["profile_ids"])),
@@ -393,17 +404,17 @@ def main():
         ("waived independent baseline", lambda a,m: m["profiles"][0]["normative_scope_review"].update(independent_family_baseline="OPTIONAL")),
         ("unproven callback HTTP ACK", lambda a,m: m["profiles"][0]["operations"][1]["callback_context"].update(http_ack_requirement="MANDATORY")),
     ]
-    require(len(controls)==73, "exact catalog negative control inventory")
+    require(len(controls)==79, "exact catalog negative control inventory")
     for name, mutate in controls:
         a,m = copy.deepcopy(cat),copy.deepcopy(sms)
         mutate(a,m)
         try:
-            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10)
+            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10)
         except (ValueError, ValidationError):
             print("OK  negative control rejected: "+name)
         else:
             raise ValueError("negative control accepted: "+name)
-    print("PASSED: canonical catalog v0.2; 23 profiles / 380 operations / 337 reviewed / 163 terminal / 217 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 9 CIS V2.4 structural authority-gap rows only; 27 JIS V1.0 reviewed unresolved; 3 BLS V1.0 reviewed unresolved; DLS, GNSS and NLS V1.0 verified UDP with zero addressed operations; 73 negative controls; no probes")
+    print("PASSED: canonical catalog v0.2; 24 profiles / 389 operations / 346 reviewed / 163 terminal / 226 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 9 CIS V2.4 structural authority-gap rows only; 27 JIS V1.0 reviewed unresolved; 3 BLS V1.0 reviewed unresolved; DLS, GNSS and NLS V1.0 verified UDP with zero addressed operations; 9 TKT V1.0 reviewed unresolved; 79 negative controls; no probes")
     return 0
 
 if __name__ == "__main__":
