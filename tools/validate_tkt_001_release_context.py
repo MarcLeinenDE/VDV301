@@ -739,7 +739,7 @@ def validate_tkt_candidates_ab(folder, later, aggregate_schema, later_schema, ol
     single = f"<ShortTripStopList>{child}</ShortTripStopList>"
     double_inner = f"<ShortTripStopList>{child}{child}</ShortTripStopList>"
     def payload(root, lists):
-        return node(root, f"<{data}>{mandatory}{lists}</{data}></{root}>")
+        return node(root, f"<{data}>{mandatory}{lists}</{data}>")
     def invalid(schema, sample, actual, expected=None):
         require(not schema.validate(sample), f"expected INVALID {sample.tag}/{actual}")
         errors = list(schema.error_log)
