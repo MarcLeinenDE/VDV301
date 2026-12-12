@@ -696,6 +696,83 @@ def validate_tkt_009_service_spelling(folder, later, aggregate_schema, later_sch
     print("PASSED TKT-009: 24 positives, 4 exact PDF child negatives, 8 exact PDF type negatives, 28 context controls, 8 isolated historical controls")
 
 
+def validate_tkt_candidates_ab(folder, later, aggregate_schema, later_schema, old_schema):
+    """Independent EN error-child and outer-list observations; no SDK activation."""
+    prefix = "TicketingService."
+    tariff = (prefix + "GetTariffInformationResponse", prefix + "RetrieveTariffInformationResponse")
+    error_roots = tariff + (prefix + "ValidateTicketResponse",)
+    outer = prefix + "GetTariffInformationResponseStructure"
+    data = prefix + "GetTariffInformationResponseData"
+    for path in (folder / FILE, later):
+        doc = parse(path)
+        for name in (outer, prefix + "ValidateTicketResponseStructure"):
+            choice = doc.xpath("/xs:schema/xs:complexType[@name=$name]/xs:choice", namespaces=NS, name=name)
+            require(len(choice) == 1 and not choice[0].attrib and len(choice[0]) == 2,
+                    "TKT candidate A exact exclusive choice")
+            require(dict(choice[0][1].attrib) == {"name": "OperationErrorMessage", "type": "IBIS-IP.string"},
+                    "TKT candidate A literal error child")
+        member = doc.xpath("/xs:schema/xs:group[@name='TariffInformationGroup']/xs:sequence/xs:element[@name='ShortTripStopList']", namespaces=NS)
+        require(len(member) == 1 and dict(member[0].attrib) == {"name": "ShortTripStopList", "type": "ShortTripStopListStructure", "minOccurs": "0"},
+                "TKT candidate B outer list 0:1")
+    for path in (folder / AGG, later):
+        require(all(roots(parse(path))[root] == EXPECTED[root] for root in error_roots),
+                "TKT candidates exact complete root/type mappings")
+    for common in (folder / "IBIS-IP_common_V1.0.xsd", later.parent / "IBIS-IP_common_V1.0.xsd"):
+        member = parse(common).xpath("/xs:schema/xs:complexType[@name='ShortTripStopListStructure']/xs:sequence/xs:element", namespaces=NS)
+        require(len(member) == 1 and dict(member[0].attrib) == {"name": "ShortTripStop", "type": "ShortTripStopStructure", "maxOccurs": "unbounded"},
+                "TKT candidate B inner stop 1:unbounded")
+    def node(root, body):
+        return etree.fromstring(f"<{root}>{body}</{root}>".encode())
+    error = "<OperationErrorMessage><Value>test</Value></OperationErrorMessage>"
+    wrong = error.replace("OperationErrorMessage", "ErrorMessage")
+    stop = ("<JourneyStopInformation><StopRef><Value>S1</Value></StopRef>"
+            "<StopName><Value>Stop</Value><Language>de</Language></StopName>"
+            "<DisplayContent><LineInformation><LineRef><Value>L1</Value></LineRef></LineInformation>"
+            "<Destination><DestinationRef><Value>D1</Value></DestinationRef></Destination>"
+            "</DisplayContent></JourneyStopInformation>"
+            "<FareZoneInformation><FareZoneID><Value>Z1</Value></FareZoneID></FareZoneInformation>")
+    mandatory = ("<DefaultLanguage><Value>de</Value></DefaultLanguage>"
+                 "<TimeStamp><Value>2026-12-12T10:00:00Z</Value></TimeStamp>"
+                 "<TripRef><Value>T1</Value></TripRef><Line><LineRef><Value>L1</Value></LineRef></Line>"
+                 f"<StopPointTariffInformation>{stop}</StopPointTariffInformation>")
+    child = f"<ShortTripStop>{stop}</ShortTripStop>"
+    single = f"<ShortTripStopList>{child}</ShortTripStopList>"
+    double_inner = f"<ShortTripStopList>{child}{child}</ShortTripStopList>"
+    def payload(root, lists):
+        return node(root, f"<{data}>{mandatory}{lists}</{data}></{root}>")
+    def invalid(schema, sample, actual, expected=None):
+        require(not schema.validate(sample), f"expected INVALID {sample.tag}/{actual}")
+        errors = list(schema.error_log)
+        require(len(errors) == 1 and errors[0].type_name == "SCHEMAV_ELEMENT_CONTENT" and
+                f"Element '{actual}'" in errors[0].message and
+                (expected is None or expected in errors[0].message), f"unexpected rejection {errors}")
+        return errors[0]
+    for profile, schema in (("original aggregate", aggregate_schema), ("later service", later_schema)):
+        for root in error_roots:
+            require(schema.validate(node(root, error)), f"A {profile} canonical error PASS {root}")
+            e = invalid(schema, node(root, wrong), "ErrorMessage", "OperationErrorMessage")
+            require(e.path == f"/{root}/ErrorMessage", "A exact wrong direct child path")
+            invalid(schema, node(root, error + wrong), "ErrorMessage", "not expected")
+        control = prefix + "GetValidationResult"
+        require(schema.validate(node(control, error)), "A unrelated validation-result root control PASS")
+        invalid(schema, node(control, wrong), "ErrorMessage", "OperationErrorMessage")
+        print(f"PASS candidate A {profile}: 3 canonical and 3 exact PDF negatives, 5 context controls")
+        for root in tariff:
+            for lists in ("", single, double_inner):
+                require(schema.validate(payload(root, lists)), f"B {profile} 0/1 outer, 1/2 inner PASS")
+            e = invalid(schema, payload(root, single + single), "ShortTripStopList", "not expected")
+            require(e.path == f"/{root}/{data}/ShortTripStopList[2]", "B exact second outer list path")
+            invalid(schema, payload(root, "<ShortTripStopList/>"), "ShortTripStopList", "ShortTripStop")
+            invalid(schema, payload(root, f"<ShortTripStopList><ShortTripStopList>{stop}</ShortTripStopList></ShortTripStopList>"), "ShortTripStopList", "ShortTripStop")
+        print(f"PASS candidate B {profile}: 6 positives, 2 repeated-outer negatives, 4 inner controls")
+    for sample in ([node(root, body) for root in error_roots for body in (error, wrong)] +
+                   [payload(root, lists) for root in tariff for lists in (single, single + single)]):
+        require(not old_schema.validate(sample) and bool(old_schema.error_log) and
+                all(e.type_name == "SCHEMAV_CVC_ELT_1" for e in old_schema.error_log),
+                "A/B isolated historical missing root is not payload defect")
+    print("PASS candidate A/B: 10 isolated historical controls")
+
+
 def main():
     later = ROOT / FILE
     require(blob(later) == LATER, "selected later service blob")
@@ -748,6 +825,7 @@ def main():
         validate_tkt_007_inner_field_ownership(folder, later, aggregate_schema, later_schema, old_schema)
         validate_tkt_008_card_application_spelling(folder, later, aggregate_schema, later_schema, old_schema)
         validate_tkt_009_service_spelling(folder, later, aggregate_schema, later_schema, old_schema)
+        validate_tkt_candidates_ab(folder, later, aggregate_schema, later_schema, old_schema)
     return 0
 
 
