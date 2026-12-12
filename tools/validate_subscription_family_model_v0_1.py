@@ -51,6 +51,7 @@ CIS24 = "xsd:CustomerInformationService@2.4:candidate"
 JIS10 = "xsd:JourneyInformationService@1.0:official"
 BLS10 = "xsd:BeaconLocationService@1.0:official"
 DLS10 = "xsd:DistanceLocationService@1.0:official"
+GNSS10 = "xsd:GNSSLocationService@1.0:official"
 EXPECTED = {
     DMS+"1.0:official": BASE, DMS+"2.0:official": BASE,
     DMS+"2.1:official": BASE+ADDED, DMS+"2.2:official": NEW,
@@ -70,6 +71,7 @@ EXPECTED = {
     JIS10: ("AllData", "CurrentBlockRef"),
     BLS10: ("Data",),
     DLS10: (),
+    GNSS10: (),
 }
 UNPAIRED = {
     DMS+"2.1:official": {"GetUpdateHistory": "CONDITIONAL"},
@@ -143,15 +145,15 @@ def verify_model(model, profiles, pins, schema):
         rows = {r["operation"]:r for r in p["operations"]}
         require(len(rows) == len(p["operations"]), "unique operation keys")
         require(m["service"] == p["service"] and m["xsd_authority"] == p["xsd_authority"], "no authority/service relabel")
-        if pid == DLS10:
+        if pid in (DLS10, GNSS10):
             # Documented UDP absence of addressed operations is not an authority gap.
             inv, datagram = p["operation_inventory_review"], p["udp_datagram"]
-            require(p["inventory_state"]=="inventory_verified" and not rows and p["xsd_authority"]=="official", "DLS verified zero addressed operations")
-            require(inv["state"]=="DOCUMENTED_NO_ADDRESSED_OPERATIONS" and inv["subscription_family_applicability"]=="NOT_APPLICABLE_DOCUMENTED_UDP" and inv["authority_gap"] is False and inv["http_operations_applicable"] is False, "DLS documented UDP boundary")
-            require(datagram["transport"]=="UDP" and datagram["delivery"]=="cyclic_multicast" and datagram["consumer_behavior"]["join_is_ibis_ip_subscription"] is False, "DLS group membership not IBIS-IP subscription")
-            require(m["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_UDP" and m["groups"]==m["excluded_structural_families"]==m["unpaired_gets"]==[], "DLS no group, exclusion or unpaired Get credit")
+            require(p["inventory_state"]=="inventory_verified" and not rows and p["xsd_authority"]=="official", pid+" verified zero addressed operations")
+            require(inv["state"]=="DOCUMENTED_NO_ADDRESSED_OPERATIONS" and inv["subscription_family_applicability"]=="NOT_APPLICABLE_DOCUMENTED_UDP" and inv["authority_gap"] is False and inv["http_operations_applicable"] is False, pid+" documented UDP boundary")
+            require(datagram["transport"]=="UDP" and datagram["delivery"]=="cyclic_multicast" and datagram["consumer_behavior"]["join_is_ibis_ip_subscription"] is False, pid+" group membership not IBIS-IP subscription")
+            require(m["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_UDP" and m["groups"]==m["excluded_structural_families"]==m["unpaired_gets"]==[], pid+" no group, exclusion or unpaired Get credit")
             locs = datagram["provider_behavior"]["evidence"]
-            require(m["convention_evidence"]==locs and [(l["source_id"],l["printed_pages"]) for l in locs]==[("VDV301-2_V1.0_DE",[36]),("VDV301-2_V1.0_EN",[37])], "DLS exact bilingual UDP convention evidence")
+            require(m["convention_evidence"]==locs and [(l["source_id"],l["printed_pages"]) for l in locs]==[("VDV301-2_V1.0_DE",[36]),("VDV301-2_V1.0_EN",[37])], pid+" exact bilingual UDP convention evidence")
             for l in locs: locator(l)
             continue
         if pid == CIS24:
@@ -359,7 +361,7 @@ def test_fixtures(model, profiles, condition_truth):
     print("PASSED: CIS V2.3",cis23_no_legacy,"standalone nontrigger checks")
     print("PASSED: subscription family fixture checks",sum(counts.values()),counts,"; no provider verdict")
 
-def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, condition_truth):
+def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, condition_truth):
     require(cat["subscription_family_model"] == POINTER, "canonical group model catalog pointer")
     state, sdk = load("00_START_HERE/CURRENT_STATE.json"), load("sdk_manifest/manifest_v0.1.json")
     for section in ("audit","sdk"):
@@ -367,12 +369,12 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
     require(sdk["operation_model"]["subscription_family_model"] == POINTER, "SDK group model pointer")
     model, schema = load(MODEL), load(SCHEMA)
     Draft202012Validator.check_schema(schema)
-    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]+jis10["profiles"]+bls10["profiles"]+dls10["profiles"]
+    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]+jis10["profiles"]+bls10["profiles"]+dls10["profiles"]+gnss10["profiles"]
     pins = {x["source_id"]:x for x in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
     verify_model(model,profiles,pins,schema)
     require(sum(len(p["groups"]) for p in model["profiles"])==86 and sum(len(p["excluded_structural_families"]) for p in model["profiles"])==17, "derived documented and excluded family counts")
     require(sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]!="UNRESOLVED_AUTHORITY")==5 and sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]=="UNRESOLVED_AUTHORITY")==2, "five documented and two structural unpaired Gets preserved")
-    require([p["profile_id"] for p in model["profiles"] if p["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_UDP"]==[DLS10], "one documented UDP N/A profile, distinct from authority gap")
+    require([p["profile_id"] for p in model["profiles"] if p["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_UDP"]==[DLS10, GNSS10], "two documented UDP N/A profiles, distinct from authority gap")
     test_fixtures(model,profiles,condition_truth)
     controls = [
         ("direct Get conjunction",lambda x:x["direct_clauses"][0].update(required_any=["Subscribe"])),
@@ -455,6 +457,14 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
         ("CIS V2.4 structural Get credited as documented",lambda x:x["profiles"][17]["unpaired_gets"].append({"operation":"GetAllData","retained_obligation":"UNRESOLVED","inventory_locator":None})),
     ]
     controls += [
+        ("GNSS misclassified authority gap",lambda x:x["profiles"][21].update(scope_state="UNRESOLVED_AUTHORITY")),
+        ("GNSS invented HTTP applicability",lambda x:x["profiles"][21].update(scope_state="DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL")),
+        ("GNSS invented group",lambda x:x["profiles"][21]["groups"].append(copy.deepcopy(x["profiles"][19]["groups"][0]))),
+        ("GNSS invented exclusion",lambda x:x["profiles"][21]["excluded_structural_families"].append("Data")),
+        ("GNSS invented unpaired Get",lambda x:x["profiles"][21]["unpaired_gets"].append({"operation":"GetData","retained_obligation":"UNRESOLVED","inventory_locator":None})),
+        ("GNSS missing UDP evidence",lambda x:x["profiles"][21]["convention_evidence"].pop()),
+        ("GNSS copied HTTP convention",lambda x:x["profiles"][21].update(convention_evidence=x["profiles"][19]["convention_evidence"])),
+        ("GNSS profile aliased to DLS",lambda x:x["profiles"][21].update(profile_id=DLS10)),
         ("DLS misclassified authority gap",lambda x:x["profiles"][20].update(scope_state="UNRESOLVED_AUTHORITY")),
         ("DLS invented HTTP applicability",lambda x:x["profiles"][20].update(scope_state="DOCUMENTED_TRIPLETS_PROVIDER_APPLICATION_CONDITIONAL")),
         ("DLS invented group",lambda x:x["profiles"][20]["groups"].append(copy.deepcopy(x["profiles"][19]["groups"][0]))),
@@ -472,7 +482,7 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
         ("JIS cross-family operation",lambda x:x["profiles"][18]["groups"][1]["operations"].update(Subscribe="SubscribeAllData")),
         ("JIS wrong convention publication",lambda x:x["profiles"][18].update(convention_evidence=x["profiles"][16]["convention_evidence"])),
     ]
-    require(len(controls)==78,"exact group negative control inventory")
+    require(len(controls)==86,"exact group negative control inventory")
     for name, mutate in controls:
         trial = copy.deepcopy(model)
         mutate(trial)
@@ -482,4 +492,4 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
             print("OK  subscription model negative control rejected:",name)
         else:
             raise ValueError("subscription model negative control accepted: "+name)
-    print("PASSED: canonical subscription model; 86 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 1 documented UDP N/A profile; 78 rejected controls; historical rows preserved")
+    print("PASSED: canonical subscription model; 86 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 2 documented UDP N/A profiles; 86 rejected controls; historical rows preserved")

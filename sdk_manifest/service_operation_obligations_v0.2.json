@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.2",
   "kind": "service-operation-obligation-catalog",
-  "state": "dls_v10_reviewed_udp_inventory_integrated",
+  "state": "gnss_v10_reviewed_udp_inventory_integrated",
   "policy": {
     "xsd_inventory_is_not_support_obligation": true,
     "service_presence_is_not_operation_support": true,
@@ -14,8 +14,8 @@
     "condition_false_or_unknown_cannot_fault_manufacturer": true
   },
   "counts": {
-    "profiles": 21,
-    "inventories_verified": 21,
+    "profiles": 22,
+    "inventories_verified": 22,
     "operations_recorded": 380,
     "obligations_terminal": 163,
     "obligations_unresolved": 217,
@@ -170,6 +170,15 @@
       "validator": "tools/validate_service_operation_obligations_dls_v10_v0_1.py",
       "profile_ids": [
         "xsd:DistanceLocationService@1.0:official"
+      ]
+    },
+    {
+      "service": "GNSSLocationService",
+      "manifest": "sdk_manifest/service_operation_obligations_gnss_v10_v0.1.json",
+      "schema": "sdk_manifest/service_operation_obligations_gnss_v10_v0.1.schema.json",
+      "validator": "tools/validate_service_operation_obligations_gnss_v10_v0_1.py",
+      "profile_ids": [
+        "xsd:GNSSLocationService@1.0:official"
       ]
     }
   ],
