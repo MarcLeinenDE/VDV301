@@ -9,8 +9,8 @@
   },
   "active_sdk_consumption": false,
   "counts": {
-    "supplemental_records": 8,
-    "executable_confirmed": 6,
+    "supplemental_records": 10,
+    "executable_confirmed": 8,
     "context_verified": 2,
     "implemented": 0
   },
@@ -1389,6 +1389,422 @@
         "docs/pdf_xsd_semantic_audit/PHASE_C_NLS_V10_SOURCE_REVIEW_01_08_2026-12-12.md",
         "docs/pdf_xsd_semantic_audit/PHASE_C_NLS_V10_NEXTPOINTREF_DISPOSITION_2026-12-12.md"
       ]
+    },
+    {
+      "finding_id": "TKT-010",
+      "service": "TicketingService",
+      "operation": "GetCurrentTariffInformation / RetrieveTariffInformation / ValidateTicket",
+      "state": "executable_confirmed",
+      "defect_assessment": "confirmed_pdf_defect",
+      "normative_authority": "selected_xsd",
+      "primary_issue_kind": "identifier_typo",
+      "version_scope": [
+        {
+          "version": "TicketingService V1.0 in complete official VDV-301-1.0 aggregate",
+          "authority": "official_release",
+          "xsd_profile": "IBIS_IP_V1.0.xsd @ 41289eaed2674a169fdf77a10a2eff293c76d5c4 + exact original 12-file family @ f5b53785f703e898632603eec3bfa3555a79fdba"
+        },
+        {
+          "version": "TicketingService V1.0 in official VDV-301-2.0–2.3",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_TicketInformationService_V1.0.xsd @ 3fda66d872ab0d1c511247f13e715cf3ad56afe7 + Common V1.0 @ 194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c + Enumerations V1.0 @ a9bea5bc73003ed91ded8519db06c32c4067831d"
+        }
+      ],
+      "boundary": {
+        "state": "verified",
+        "predecessor": "No earlier independently established Ticketing publication in TKT-001 catalog review; original January 2014 German aggregate not independently available. No universal absence claim.",
+        "first": "EN January 2014 aggregate V1.0 affected",
+        "last": "EN January 2014 aggregate V1.0 only verified affected publication",
+        "successor": "DE July 2016 standalone V1.0 nonaffected at these exact rows; not proof of an explicit publisher correction or of identity with the original German aggregate. No later separate official Ticketing publication established. Exact official complete XSD routes 1.0 aggregate and 2.0–2.3 remain authoritative; master is not a release.",
+        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATES_AB_EVIDENCE_PREPARATION_2026-12-12.md"
+      },
+      "reports": [
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATES_AB_EVIDENCE_PREPARATION_2026-12-12.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATES_AB_DISPOSITION_2026-12-12.md"
+      ],
+      "claim": {
+        "roots": [
+          "TicketingService.GetTariffInformationResponse",
+          "TicketingService.RetrieveTariffInformationResponse",
+          "TicketingService.ValidateTicketResponse"
+        ],
+        "pdf_element": "ErrorMessage",
+        "xsd_element": "OperationErrorMessage",
+        "affected_publication": "EN V1.0 01/2014",
+        "nonaffected_control": "DE V1.0 07/2016 Tables 3 and 7; EN Table 123"
+      },
+      "source_locators": [
+        {
+          "source_id": "VDV301-2_V1.0_EN",
+          "language": "en",
+          "url": "https://www.vdv.de/301-2ses.pdfx",
+          "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+          "printed_page": 93,
+          "section": "9.11.3.2 Response",
+          "tables": [
+            117
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 46143975319,
+          "artifact_id": 15263067509,
+          "archive_sha256": "5dd0b1a423fc0ad9af74af0b3b137faaf8fb9e6aa64fe25fa5b8fb941ce7719d",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATES_AB_EVIDENCE_PREPARATION_2026-12-12.md"
+        },
+        {
+          "source_id": "VDV301-2_V1.0_EN",
+          "language": "en",
+          "url": "https://www.vdv.de/301-2ses.pdfx",
+          "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+          "printed_page": 94,
+          "section": "9.11.7.2 Response; 9.11.6.2 reuses tariff response",
+          "tables": [
+            121
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 46143975319,
+          "artifact_id": 15263067509,
+          "archive_sha256": "5dd0b1a423fc0ad9af74af0b3b137faaf8fb9e6aa64fe25fa5b8fb941ce7719d",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATES_AB_EVIDENCE_PREPARATION_2026-12-12.md"
+        }
+      ],
+      "xsd_locators": [
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "28–32",
+          "component": "TicketingService.GetTariffInformationResponseStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='TicketingService.GetTariffInformationResponseStructure']/xs:choice/xs:element[@name='OperationErrorMessage']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "017ca64666e25d757fc0cde1f1be817f06a743fc",
+          "ref": "VDV-301-1.0",
+          "line_hint": "exact component (verified by permanent checker)",
+          "component": "TicketingService.GetTariffInformationResponseStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='TicketingService.GetTariffInformationResponseStructure']/xs:choice/xs:element[@name='OperationErrorMessage']",
+          "selected": false
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "61–65",
+          "component": "TicketingService.ValidateTicketResponseStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='TicketingService.ValidateTicketResponseStructure']/xs:choice/xs:element[@name='OperationErrorMessage']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "017ca64666e25d757fc0cde1f1be817f06a743fc",
+          "ref": "VDV-301-1.0",
+          "line_hint": "exact component (verified by permanent checker)",
+          "component": "TicketingService.ValidateTicketResponseStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='TicketingService.ValidateTicketResponseStructure']/xs:choice/xs:element[@name='OperationErrorMessage']",
+          "selected": false
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "27",
+          "component": "TicketingService.GetTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.GetTariffInformationResponse']",
+          "selected": true
+        },
+        {
+          "file": "IBIS_IP_V1.0.xsd",
+          "git_blob": "41289eaed2674a169fdf77a10a2eff293c76d5c4",
+          "ref": "VDV-301-1.0",
+          "line_hint": "exact global root (verified by permanent checker)",
+          "component": "TicketingService.GetTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.GetTariffInformationResponse']",
+          "selected": false
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "50",
+          "component": "TicketingService.RetrieveTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.RetrieveTariffInformationResponse']",
+          "selected": true
+        },
+        {
+          "file": "IBIS_IP_V1.0.xsd",
+          "git_blob": "41289eaed2674a169fdf77a10a2eff293c76d5c4",
+          "ref": "VDV-301-1.0",
+          "line_hint": "exact global root (verified by permanent checker)",
+          "component": "TicketingService.RetrieveTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.RetrieveTariffInformationResponse']",
+          "selected": false
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "60",
+          "component": "TicketingService.ValidateTicketResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.ValidateTicketResponse']",
+          "selected": true
+        },
+        {
+          "file": "IBIS_IP_V1.0.xsd",
+          "git_blob": "41289eaed2674a169fdf77a10a2eff293c76d5c4",
+          "ref": "VDV-301-1.0",
+          "line_hint": "exact global root (verified by permanent checker)",
+          "component": "TicketingService.ValidateTicketResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.ValidateTicketResponse']",
+          "selected": false
+        }
+      ],
+      "deduplication": "TKT-009 concerns data child/type spelling, not error choice; TKT-006 order, DRS-002 different service/opposite spelling, DRCOM10-002 generic compositor. No matching frozen or supplemental ID. Same exact error child discrepancy in two response structures, three roots; one finding.",
+      "disproof": "Actual EN element column says ErrorMessage; not type suffix or prose. DE counterpart and EN Table123 use OperationErrorMessage. Correct error branch passes all three exact complete roots on both profiles; literal EN child fails at exact path with expected OperationErrorMessage. A wrong name after completed choice and same wrong name on unrelated GetValidationResult root are not this context. Isolated original missing global declaration is separate.",
+      "executable_evidence": {
+        "head": "c18d3f485e9b637820c48d0b32bddf29127b8159",
+        "schema_run": 48965649329,
+        "job_id": 150604711371,
+        "handoff_run": 48965649331,
+        "artifact_id": 16613590088,
+        "validator": "tools/validate_tkt_001_release_context.py",
+        "result": "success",
+        "valid": 6,
+        "invalid": 6,
+        "errors": [
+          "SCHEMAV_ELEMENT_CONTENT"
+        ]
+      },
+      "diagnostic": {
+        "de": {
+          "title": "Ticketing V1.0: falscher Fehlerantwortname im englischen PDF",
+          "short": "Die englischen Tabellen 117 und 121 nennen ErrorMessage; die XSD erwartet OperationErrorMessage.",
+          "long": "Bei den drei betroffenen Antwort-Roots wird der wörtliche englische Elementname ErrorMessage als Choice-Element zurückgewiesen. Die deutsche Ausgabe verwendet dort bereits OperationErrorMessage. Die exakten offiziellen vollständigen XSD-Profile behalten ihre Gültigkeitsregeln.",
+          "recommendation": "OperationErrorMessage als Fehlerzweig verwenden. Keine Aliasse oder automatische Korrektur; XSD-INVALID bleibt verbindlich."
+        },
+        "en": {
+          "title": "Ticketing V1.0: incorrect error response element in the English PDF",
+          "short": "English Tables 117 and 121 name ErrorMessage; the XSD expects OperationErrorMessage.",
+          "long": "The three affected response roots reject the literal English ErrorMessage choice member. The German publication already uses OperationErrorMessage at those loci. Exact complete official XSD profiles remain authoritative.",
+          "recommendation": "Use OperationErrorMessage for the error branch. No aliases or automatic correction; XSD INVALID remains authoritative."
+        }
+      },
+      "sdk_disposition": {
+        "state": "reviewed_not_implemented",
+        "activation_class": "xsd_invalid_advisory",
+        "required_precondition": "xsd_result_invalid",
+        "result_effect": "decorate_existing_invalid",
+        "profile_scope": [
+          {
+            "version": "TicketingService V1.0 in complete official VDV-301-1.0 aggregate",
+            "authority": "official_release",
+            "xsd_profile": "IBIS_IP_V1.0.xsd @ 41289eaed2674a169fdf77a10a2eff293c76d5c4 + exact original 12-file family @ f5b53785f703e898632603eec3bfa3555a79fdba"
+          },
+          {
+            "version": "TicketingService V1.0 in official VDV-301-2.0–2.3",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_TicketInformationService_V1.0.xsd @ 3fda66d872ab0d1c511247f13e715cf3ad56afe7 + Common V1.0 @ 194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c + Enumerations V1.0 @ a9bea5bc73003ed91ded8519db06c32c4067831d"
+          }
+        ],
+        "triggers": [
+          "Exact complete official profile in version_scope selected and XSD INVALID; unqualified direct ErrorMessage at the still-unfulfilled exclusive choice of one of the three exact roots in claim; matching SCHEMAV_ELEMENT_CONTENT at /<root>/ErrorMessage and expected choice includes OperationErrorMessage."
+        ],
+        "nontriggers": [
+          "Valid XML or canonical OperationErrorMessage",
+          "Wrong element after a completed choice, mixed branches, wrong namespace or path, unrelated error",
+          "GetValidationResult and other roots, isolated original service missing root, other profiles",
+          "PDF label alone or generic spelling rule"
+        ],
+        "active_sdk_consumption": false
+      }
+    },
+    {
+      "finding_id": "TKT-011",
+      "service": "TicketingService",
+      "operation": "GetCurrentTariffInformation / RetrieveTariffInformation",
+      "state": "executable_confirmed",
+      "defect_assessment": "confirmed_pdf_defect",
+      "normative_authority": "selected_xsd",
+      "primary_issue_kind": "cardinality_mismatch",
+      "version_scope": [
+        {
+          "version": "TicketingService V1.0 in complete official VDV-301-1.0 aggregate",
+          "authority": "official_release",
+          "xsd_profile": "IBIS_IP_V1.0.xsd @ 41289eaed2674a169fdf77a10a2eff293c76d5c4 + exact original 12-file family @ f5b53785f703e898632603eec3bfa3555a79fdba"
+        },
+        {
+          "version": "TicketingService V1.0 in official VDV-301-2.0–2.3",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_TicketInformationService_V1.0.xsd @ 3fda66d872ab0d1c511247f13e715cf3ad56afe7 + Common V1.0 @ 194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c + Enumerations V1.0 @ a9bea5bc73003ed91ded8519db06c32c4067831d"
+        }
+      ],
+      "boundary": {
+        "state": "verified",
+        "predecessor": "No earlier independently established Ticketing publication in TKT-001 catalog review; original January 2014 German aggregate not independently available. No universal absence claim.",
+        "first": "EN January 2014 aggregate V1.0 affected",
+        "last": "EN January 2014 aggregate V1.0 only verified affected publication",
+        "successor": "DE July 2016 standalone V1.0 nonaffected at these exact rows; not proof of an explicit publisher correction or of identity with the original German aggregate. No later separate official Ticketing publication established. Exact official complete XSD routes 1.0 aggregate and 2.0–2.3 remain authoritative; master is not a release.",
+        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATES_AB_EVIDENCE_PREPARATION_2026-12-12.md"
+      },
+      "reports": [
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATES_AB_EVIDENCE_PREPARATION_2026-12-12.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATES_AB_DISPOSITION_2026-12-12.md"
+      ],
+      "claim": {
+        "roots": [
+          "TicketingService.GetTariffInformationResponse",
+          "TicketingService.RetrieveTariffInformationResponse"
+        ],
+        "element": "ShortTripStopList",
+        "parent": "TicketingService.GetTariffInformationResponseData",
+        "pdf_cardinality": "0:*",
+        "xsd_cardinality": "0:1",
+        "inner_element": "ShortTripStop",
+        "inner_xsd_cardinality": "1:*",
+        "affected_publication": "EN V1.0 01/2014",
+        "nonaffected_control": "DE V1.0 07/2016 Table 4"
+      },
+      "source_locators": [
+        {
+          "source_id": "VDV301-2_V1.0_EN",
+          "language": "en",
+          "url": "https://www.vdv.de/301-2ses.pdfx",
+          "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+          "printed_page": 93,
+          "section": "9.11.3.2 Response",
+          "tables": [
+            118
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 46143975319,
+          "artifact_id": 15263067509,
+          "archive_sha256": "5dd0b1a423fc0ad9af74af0b3b137faaf8fb9e6aa64fe25fa5b8fb941ce7719d",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATES_AB_EVIDENCE_PREPARATION_2026-12-12.md"
+        }
+      ],
+      "xsd_locators": [
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "117–129",
+          "component": "TariffInformationGroup",
+          "xpath": "/xs:schema/xs:group[@name='TariffInformationGroup']/xs:sequence/xs:element[@name='ShortTripStopList']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "017ca64666e25d757fc0cde1f1be817f06a743fc",
+          "ref": "VDV-301-1.0",
+          "line_hint": "exact component (verified by permanent checker)",
+          "component": "TariffInformationGroup",
+          "xpath": "/xs:schema/xs:group[@name='TariffInformationGroup']/xs:sequence/xs:element[@name='ShortTripStopList']",
+          "selected": false
+        },
+        {
+          "file": "IBIS-IP_common_V1.0.xsd",
+          "git_blob": "194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c",
+          "ref": "VDV-301-2.0",
+          "line_hint": "509–513",
+          "component": "ShortTripStopListStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='ShortTripStopListStructure']/xs:sequence/xs:element[@name='ShortTripStop']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "27",
+          "component": "TicketingService.GetTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.GetTariffInformationResponse']",
+          "selected": true
+        },
+        {
+          "file": "IBIS_IP_V1.0.xsd",
+          "git_blob": "41289eaed2674a169fdf77a10a2eff293c76d5c4",
+          "ref": "VDV-301-1.0",
+          "line_hint": "exact global root (verified by permanent checker)",
+          "component": "TicketingService.GetTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.GetTariffInformationResponse']",
+          "selected": false
+        },
+        {
+          "file": "IBIS-IP_TicketInformationService_V1.0.xsd",
+          "git_blob": "3fda66d872ab0d1c511247f13e715cf3ad56afe7",
+          "ref": "VDV-301-2.0",
+          "line_hint": "50",
+          "component": "TicketingService.RetrieveTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.RetrieveTariffInformationResponse']",
+          "selected": true
+        },
+        {
+          "file": "IBIS_IP_V1.0.xsd",
+          "git_blob": "41289eaed2674a169fdf77a10a2eff293c76d5c4",
+          "ref": "VDV-301-1.0",
+          "line_hint": "exact global root (verified by permanent checker)",
+          "component": "TicketingService.RetrieveTariffInformationResponse",
+          "xpath": "/xs:schema/xs:element[@name='TicketingService.RetrieveTariffInformationResponse']",
+          "selected": false
+        }
+      ],
+      "deduplication": "DRCOM10-005 concerns the inner repeated child and its type, not outer list cardinality. TKT-006 sequence and TKT-009 spelling held correct in tests. No matching frozen or supplemental identity; shared response data model one finding for two roots.",
+      "disproof": "EN Table118 ordinary 0:* is not choice notation. DE Table4 0:1 agrees with both exact XSDs (implicit maxOccurs=1). Both complete roots accept omitted list and one list containing one or two correct ShortTripStop children. Two complete consecutive outer lists fail at exact second list. Empty list and wrong inner child are separate controls.",
+      "executable_evidence": {
+        "head": "c18d3f485e9b637820c48d0b32bddf29127b8159",
+        "schema_run": 48965649329,
+        "job_id": 150604711371,
+        "handoff_run": 48965649331,
+        "artifact_id": 16613590088,
+        "validator": "tools/validate_tkt_001_release_context.py",
+        "result": "success",
+        "valid": 12,
+        "invalid": 4,
+        "errors": [
+          "SCHEMAV_ELEMENT_CONTENT"
+        ]
+      },
+      "diagnostic": {
+        "de": {
+          "title": "Ticketing V1.0: äußere Kurzstreckenliste im englischen PDF mehrfach angegeben",
+          "short": "ShortTripStopList ist optional und höchstens einmal zulässig; mehrere ShortTripStop-Elemente gehören in diese eine Liste.",
+          "long": "Die englische Tabelle 118 nennt 0:*, die deutsche Tabelle 4 und die exakten offiziellen XSDs erlauben 0:1 für die äußere Liste. Die enthaltenen ShortTripStop-Elemente sind wiederholbar (1:*). Zwei äußere Listen werden bei beiden Tarifantwort-Roots zurückgewiesen.",
+          "recommendation": "Höchstens eine ShortTripStopList mit einem oder mehreren ShortTripStop-Elementen verwenden. Keine automatische Zusammenführung und keine Validierungsfreigabe für XSD-INVALID."
+        },
+        "en": {
+          "title": "Ticketing V1.0: repeated outer short-trip list in the English PDF",
+          "short": "ShortTripStopList is optional and single-occurrence; multiple ShortTripStop elements belong in that one list.",
+          "long": "English Table 118 says 0:*, whereas German Table 4 and the exact official XSDs allow 0:1 for the outer list. The contained ShortTripStop elements may repeat (1:*). Two outer lists are rejected under both tariff response roots.",
+          "recommendation": "Use at most one ShortTripStopList containing one or more ShortTripStop elements. Do not automatically merge lists or override XSD INVALID."
+        }
+      },
+      "sdk_disposition": {
+        "state": "reviewed_not_implemented",
+        "activation_class": "xsd_invalid_advisory",
+        "required_precondition": "xsd_result_invalid",
+        "result_effect": "decorate_existing_invalid",
+        "profile_scope": [
+          {
+            "version": "TicketingService V1.0 in complete official VDV-301-1.0 aggregate",
+            "authority": "official_release",
+            "xsd_profile": "IBIS_IP_V1.0.xsd @ 41289eaed2674a169fdf77a10a2eff293c76d5c4 + exact original 12-file family @ f5b53785f703e898632603eec3bfa3555a79fdba"
+          },
+          {
+            "version": "TicketingService V1.0 in official VDV-301-2.0–2.3",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_TicketInformationService_V1.0.xsd @ 3fda66d872ab0d1c511247f13e715cf3ad56afe7 + Common V1.0 @ 194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c + Enumerations V1.0 @ a9bea5bc73003ed91ded8519db06c32c4067831d"
+          }
+        ],
+        "triggers": [
+          "Exact complete official profile in version_scope selected and XSD INVALID; one of the two exact tariff response roots, canonical direct data wrapper, two consecutive otherwise well-formed unqualified outer ShortTripStopList members at the declared group position; matching SCHEMAV_ELEMENT_CONTENT at the second list, not expected after the first."
+        ],
+        "nontriggers": [
+          "Valid omitted/single list with one or multiple correct inner stops",
+          "Empty list, wrong inner child (DRCOM10-005), misplaced list or unrelated invalid result",
+          "Wrong data wrapper/sequence (TKT-009/TKT-006), isolated historical missing root, other root/profile",
+          "String count alone, PDF label alone"
+        ],
+        "active_sdk_consumption": false
+      }
     }
   ]
 }
