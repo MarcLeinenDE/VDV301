@@ -821,6 +821,66 @@ def validate_tkt_candidate_c(folder, later, aggregate_schema, later_schema, old_
     print("PASS candidate C: 2 isolated historical controls")
 
 
+def validate_tkt_candidate_d(folder, later, aggregate_schema, later_schema, old_schema):
+    """Distinct tariff response roots share one type; EN overview label is absent."""
+    prefix = "TicketingService."
+    get = prefix + "GetTariffInformationResponse"
+    retrieve = prefix + "RetrieveTariffInformationResponse"
+    outer = get + "Structure"
+    wrong = retrieve + "Structure"
+    data = prefix + "GetTariffInformationResponseData"
+    inner = data + "Structure"
+    xsi = "{http://www.w3.org/2001/XMLSchema-instance}type"
+    for path in (folder / AGG, later):
+        doc = parse(path)
+        for root in (get, retrieve):
+            require(doc.xpath("/xs:schema/xs:element[@name=$name]/@type", namespaces=NS, name=root) == [outer], "D two distinct roots, same exact type")
+    for path in (folder / FILE, later):
+        choice = parse(path).xpath("/xs:schema/xs:complexType[@name=$name]/xs:choice", namespaces=NS, name=outer)
+        require(len(choice) == 1 and not choice[0].attrib and [dict(e.attrib) for e in choice[0]] == [{"name": data, "type": inner}, {"name": "OperationErrorMessage", "type": "IBIS-IP.string"}], "D exact shared choice")
+    for path in [folder / filename for filename in OLD] + [later, later.parent / "IBIS-IP_common_V1.0.xsd", later.parent / "IBIS-IP_Enumerations_V1.0.xsd"]:
+        require(not parse(path).xpath("/xs:schema/xs:complexType[@name=$name] | /xs:schema/xs:simpleType[@name=$name]", namespaces=NS, name=wrong), "D literal overview type absent from exact family")
+    body = ("<DefaultLanguage><Value>de</Value></DefaultLanguage>"
+            "<TimeStamp><Value>2026-12-12T12:00:00Z</Value></TimeStamp>"
+            "<TripRef><Value>T1</Value></TripRef>"
+            "<Line><LineRef><Value>L1</Value></LineRef></Line>"
+            "<StopPointTariffInformation><JourneyStopInformation>"
+            "<StopRef><Value>S1</Value></StopRef>"
+            "<StopName><Value>Stop</Value><Language>de</Language></StopName>"
+            "<DisplayContent><LineInformation><LineRef><Value>L1</Value></LineRef></LineInformation>"
+            "<Destination><DestinationRef><Value>D1</Value></DestinationRef></Destination>"
+            "</DisplayContent></JourneyStopInformation>"
+            "<FareZoneInformation><FareZoneID><Value>Z1</Value></FareZoneID></FareZoneInformation>"
+            "</StopPointTariffInformation>")
+    payloads = (f"<{data}>{body}</{data}>", "<OperationErrorMessage><Value>test</Value></OperationErrorMessage>")
+    def node(root, content):
+        return etree.fromstring(f"<{root}>{content}</{root}>".encode())
+    def reject(schema, sample, code, name=None, path=None):
+        require(not schema.validate(sample), f"D expected INVALID {code}")
+        errors = list(schema.error_log)
+        require(any(e.type_name == code and (name is None or name in e.message) and (path is None or e.path == path) for e in errors), f"D specific rejection {errors}")
+    for profile, schema in (("original aggregate", aggregate_schema), ("later service", later_schema)):
+        for root in (get, retrieve):
+            for content in payloads:
+                sample = node(root, content)
+                require(schema.validate(sample), "D valid implicit shared type")
+                sample.set(xsi, outer)
+                require(schema.validate(sample), "D valid explicit shared type")
+                sample.set(xsi, wrong)
+                reject(schema, sample, "SCHEMAV_CVC_ELT_4_2", wrong, f"/{root}")
+        sample = node(retrieve, payloads[0])
+        sample.set(xsi, "UnrelatedType")
+        reject(schema, sample, "SCHEMAV_CVC_ELT_4_2", "UnrelatedType", f"/{retrieve}")
+        sample.set(xsi, inner)
+        reject(schema, sample, "SCHEMAV_CVC_ELT_4_3", path=f"/{retrieve}")
+        reject(schema, node(wrong, payloads[0]), "SCHEMAV_CVC_ELT_1")
+        print(f"PASS candidate D {profile}: 8 positives, 2 literal PDF type negatives on Retrieve, 5 context controls")
+    for root in (get, retrieve):
+        for content in payloads:
+            reject(old_schema, node(root, content), "SCHEMAV_CVC_ELT_1")
+    print("PASS candidate D: 4 isolated historical controls")
+
+
 def main():
     later = ROOT / FILE
     require(blob(later) == LATER, "selected later service blob")
@@ -875,6 +935,7 @@ def main():
         validate_tkt_009_service_spelling(folder, later, aggregate_schema, later_schema, old_schema)
         validate_tkt_candidates_ab(folder, later, aggregate_schema, later_schema, old_schema)
         validate_tkt_candidate_c(folder, later, aggregate_schema, later_schema, old_schema)
+        validate_tkt_candidate_d(folder, later, aggregate_schema, later_schema, old_schema)
     return 0
 
 
