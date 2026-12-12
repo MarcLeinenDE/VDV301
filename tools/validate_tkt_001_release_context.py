@@ -881,6 +881,51 @@ def validate_tkt_candidate_d(folder, later, aggregate_schema, later_schema, old_
     print("PASS candidate D: 4 isolated historical controls")
 
 
+def validate_tkt_candidate_e(folder, later, aggregate_schema, later_schema, old_schema):
+    """Separate structural validity from documented count/length and external code meaning."""
+    req = 'TicketingService.ValidateTicketRequest'
+    res = 'TicketingService.ValidateTicketResponse'
+    wrap = 'TicketingService.ValidationResponseData'
+    for path in (folder / FILE, later):
+        doc = parse(path)
+        group = doc.xpath("/xs:schema/xs:complexType[@name='TicketingService.ValidateTicketResponseDataStructure']/xs:sequence/xs:group[@ref='CardApplikationValidation']", namespaces=NS)
+        require(len(group) == 1 and dict(group[0].attrib) == {'ref':'CardApplikationValidation','minOccurs':'0'}, 'E optional whole application group')
+        for name, members in (('CardApplikationValidation', [('CardApplStatusCode','IBIS-IP.unsignedInt'),('CardApplikationInformation','CardApplInformations')]), ('CardDataValidation',[('CardValidationCode','IBIS-IP.unsignedInt'),('CardTicketData','CardTicketData')])):
+            actual = doc.xpath('/xs:schema/xs:group[@name=$name]/xs:sequence/xs:element', namespaces=NS, name=name)
+            require([dict(x.attrib) for x in actual] == [{'name':n,'type':t} for n,t in members], 'E ordered mandatory group members')
+    for path in (folder / 'IBIS-IP_common_V1.0.xsd', later.parent / 'IBIS-IP_common_V1.0.xsd'):
+        doc = parse(path)
+        for name, prim in (('IBIS-IP.byte','xs:byte'),('IBIS-IP.unsignedInt','xs:unsignedInt'),('IBIS-IP.unsignedLong','xs:unsignedLong')):
+            actual = doc.xpath('/xs:schema/xs:complexType[@name=$name]/xs:sequence/xs:element', namespaces=NS, name=name)
+            require([dict(x.attrib) for x in actual] == [{'name':'Value','type':prim},{'name':'ErrorCode','type':'ErrorCodeEnumeration','minOccurs':'0'}], 'E exact primitive wrappers')
+    def v(name, value): return f'<{name}><Value>{value}</Value></{name}>'
+    card = '<CardType>'+v('CardSerialNumber','S1')+v('CardTypeID','T1')+'</CardType>'
+    def app(name, length, values):
+        return f'<{name}>'+v('CardApplInformationLength',length)+''.join(v('CardApplInformationData',x) for x in values)+f'</{name}>'
+    def ticket(name, length, values):
+        return f'<{name}>'+v('CardTicketDataID',1)+v('CardTicketDataLength',length)+''.join(v('CardTicketData',x) for x in values)+f'</{name}>'
+    block = ticket('CardTicketDataBlock',1,[1])
+    count = lambda n: v('NumberOfCardTicketDataBlocks',n)
+    def request(body): return etree.fromstring(f'<{req}>{card}{body}</{req}>'.encode())
+    pre = v('TimeStamp','2026-12-12T12:00:00Z')+'<GlobalCardStatus>'+v('GlobalCardStausID',0)+'</GlobalCardStatus>'+card
+    status = v('CardApplStatusCode',0)
+    info = app('CardApplikationInformation',1,[1])
+    def response(mid='', code=0, length=1, values=(1,)):
+        return etree.fromstring(f'<{res}><{wrap}>{pre}{mid}{v("CardValidationCode",code)}{ticket("CardTicketData",length,values)}</{wrap}></{res}>'.encode())
+    good = [('request consistent',request(count(1)+block)),('request two blocks',request(count(2)+block+block)),('request optional app present',request(app('CardApplInformation',2,[-128,127])+count(1)+block)),('response group omitted',response()),('response group complete',response(status+info)),('response unsigned maximum codes',response(v('CardApplStatusCode',4294967295)+info,4294967295))]
+    mismatch = [('block count zero',request(count(0)+block)),('block count two with one block',request(count(2)+block)),('block count one with two blocks',request(count(1)+block+block)),('request app length zero',request(app('CardApplInformation',0,[1])+count(1)+block)),('request app length two with one byte',request(app('CardApplInformation',2,[1])+count(1)+block)),('request ticket length mismatch',request(count(1)+ticket('CardTicketDataBlock',2,[1]))),('response app length mismatch',response(status+app('CardApplikationInformation',2,[1]))),('response ticket length mismatch',response(length=0))]
+    bad = [('missing count',request(block),'SCHEMAV_ELEMENT_CONTENT'),('missing block',request(count(0)),'SCHEMAV_ELEMENT_CONTENT'),('negative count',request(count(-1)+block),'SCHEMAV_CVC_DATATYPE_VALID_1_2_1'),('missing app byte',request(app('CardApplInformation',0,[])+count(1)+block),'SCHEMAV_ELEMENT_CONTENT'),('missing ticket byte',request(count(1)+ticket('CardTicketDataBlock',0,[])),'SCHEMAV_ELEMENT_CONTENT'),('out of range byte',request(count(1)+ticket('CardTicketDataBlock',1,[128])),'SCHEMAV_CVC_DATATYPE_VALID_1_2_1'),('status only',response(status),'SCHEMAV_ELEMENT_CONTENT'),('info only',response(info),'SCHEMAV_ELEMENT_CONTENT'),('code overflow',response(code=4294967296),'SCHEMAV_CVC_DATATYPE_VALID_1_2_1'),('negative status',response(v('CardApplStatusCode',-1)+info),'SCHEMAV_CVC_DATATYPE_VALID_1_2_1')]
+    for profile, schema in (('original aggregate',aggregate_schema),('later service',later_schema)):
+        for label, sample in good + mismatch:
+            require(schema.validate(sample), f'E {profile} expected structural VALID {label}: {schema.error_log}')
+        for label, sample, code in bad:
+            require(not schema.validate(sample) and any(x.type_name == code for x in schema.error_log), f'E {profile} expected {code} {label}: {schema.error_log}')
+        print(f'PASS candidate E {profile}: 6 structural positives, 8 count/length mismatch VALID, 10 structural negatives')
+    for label, sample in (good[0],good[3]):
+        require(not old_schema.validate(sample) and all(x.type_name == 'SCHEMAV_CVC_ELT_1' for x in old_schema.error_log), 'E isolated missing root')
+    print('PASS candidate E: 2 isolated historical controls')
+
+
 def main():
     later = ROOT / FILE
     require(blob(later) == LATER, "selected later service blob")
@@ -936,6 +981,7 @@ def main():
         validate_tkt_candidates_ab(folder, later, aggregate_schema, later_schema, old_schema)
         validate_tkt_candidate_c(folder, later, aggregate_schema, later_schema, old_schema)
         validate_tkt_candidate_d(folder, later, aggregate_schema, later_schema, old_schema)
+        validate_tkt_candidate_e(folder, later, aggregate_schema, later_schema, old_schema)
     return 0
 
 
