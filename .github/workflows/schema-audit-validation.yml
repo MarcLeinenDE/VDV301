@@ -89,6 +89,9 @@ on:
       - 'sdk_manifest/service_operation_obligations_dls_v10_v0.1.json'
       - 'sdk_manifest/service_operation_obligations_dls_v10_v0.1.schema.json'
       - 'tools/validate_service_operation_obligations_dls_v10_v0_1.py'
+      - 'sdk_manifest/service_operation_obligations_gnss_v10_v0.1.json'
+      - 'sdk_manifest/service_operation_obligations_gnss_v10_v0.1.schema.json'
+      - 'tools/validate_service_operation_obligations_gnss_v10_v0_1.py'
       - '.github/workflows/schema-audit-validation.yml'
 
 permissions:
@@ -129,6 +132,9 @@ jobs:
 
       - name: Common unsignedInt ErrorCode exact-authority instance controls
         run: python tools/validate_common_unsignedint_errorcode.py
+
+      - name: GNSS V1.0 standalone UDP inventory and exact XSD controls
+        run: python tools/validate_service_operation_obligations_gnss_v10_v0_1.py
 
       - name: Run audit checks
         shell: bash
