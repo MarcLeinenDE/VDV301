@@ -9,9 +9,9 @@
   },
   "active_sdk_consumption": false,
   "counts": {
-    "supplemental_records": 7,
+    "supplemental_records": 8,
     "executable_confirmed": 6,
-    "context_verified": 1,
+    "context_verified": 2,
     "implemented": 0
   },
   "entries": [
@@ -1262,6 +1262,132 @@
       "reports": [
         "docs/pdf_xsd_semantic_audit/PHASE_C_COMMON_UNSIGNEDINT_ERRORCODE_EVIDENCE_PREPARATION_2026-12-11.md",
         "docs/pdf_xsd_semantic_audit/PHASE_C_COMMON_UNSIGNEDINT_ERRORCODE_DISPOSITION_2026-12-11.md"
+      ]
+    },
+    {
+      "finding_id": "LS-004",
+      "service": "NetworkLocationService",
+      "operation": "Data.NextPointRef",
+      "state": "context_verified",
+      "defect_assessment": "cross_artifact_mismatch",
+      "normative_authority": "selected_xsd",
+      "primary_issue_kind": "annotation_semantics_conflict",
+      "version_scope": [
+        {
+          "version": "V1.0",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_NetworkLocationService_V1.0.xsd + IBIS-IP_common_V1.0.xsd + IBIS-IP_Enumerations_V1.0.xsd"
+        }
+      ],
+      "claim": {
+        "component": "NetworkLocationService.DataStructure.NextPointRef",
+        "pdf_referent": "next point being approached on the route",
+        "xsd_annotation_referent": "CurrentPoint on the CurrentTrip from JourneyInformationService",
+        "type": "IBIS-IP.NMTOKEN",
+        "cardinality": "1:1",
+        "source_attribution": "unresolved; annotation wording conflict, author intent not established",
+        "referent_executable": false
+      },
+      "source_locators": [
+        {
+          "source_id": "NLS_V1.0",
+          "language": "de",
+          "url": "https://www.vdv.de/301-2-7sds-v1-0.pdfx",
+          "sha256": "fa45c9ef69635ab8615e4cf7dbd5c0417f8ea154a817ea1c54a73a141c7f4697",
+          "printed_page": 7,
+          "section": "1.2 Datenstrukturen",
+          "tables": [
+            1
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 48924543804,
+          "artifact_id": 16595955095,
+          "archive_sha256": "07dd0dcc39f7cfa336e3a45083d9cfd92bd15336e2fef276193aa9cd155f7aa1",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_NLS_V10_NEXTPOINTREF_DISPOSITION_2026-12-12.md"
+        },
+        {
+          "source_id": "VDV301-2_V1.0_EN",
+          "language": "en",
+          "url": "https://www.vdv.de/301-2ses.pdfx",
+          "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+          "printed_page": 84,
+          "section": "9.7 NetworkLocationService",
+          "tables": [
+            94
+          ],
+          "body_status": "verified_prior_visual_review",
+          "render_run": 46001420624,
+          "artifact_id": 15197719169,
+          "archive_sha256": "412306ca04310ca0278fa9d855c84a5f2bea17542f9058be50be86f096498833",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_NLS_V10_NEXTPOINTREF_DISPOSITION_2026-12-12.md"
+        }
+      ],
+      "xsd_locators": [
+        {
+          "file": "IBIS-IP_NetworkLocationService_V1.0.xsd",
+          "git_blob": "bd1f83df2dfa83f36666a3ab3df4457242b387e9",
+          "ref": "VDV-301-1.0; identical VDV-301-2.0–2.3",
+          "line_hint": "16–20; neighboring 21–29",
+          "component": "NetworkLocationService.DataStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='NetworkLocationService.DataStructure']/xs:sequence/xs:element[@name='NextPointRef']/xs:annotation/xs:documentation",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_common_V1.0.xsd",
+          "git_blob": "194f73adfb9a62dfff8ce6a7b6a0cdc9b1c6a36c",
+          "ref": "VDV-301-1.0",
+          "line_hint": "IBIS-IP.NMTOKEN; PointStructure; SpecificPointStructure; TripSequenceStructure",
+          "component": "IBIS-IP.NMTOKEN",
+          "xpath": "/xs:schema/xs:complexType[@name='IBIS-IP.NMTOKEN']",
+          "selected": true
+        }
+      ],
+      "boundary": {
+        "state": "verified",
+        "predecessor": "No earlier comparable NLS source established in checked official catalogue; no universal absence claim.",
+        "first": "EN January2014 aggregate p84 T94 against exact original VDV-301-1.0 standalone NLS declaration.",
+        "last": "DE July2016 p7 T1 against same NLS V1.0 declaration; same exact service bytes in checked official release tags2.0–2.3 and master.",
+        "successor": "No corrected NLS publication or schema identified in checked catalogue and exact selected/upstream V1.0 routes. Tags list endpoint unavailable; no exhaustive absence claim.",
+        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_NLS_V10_NEXTPOINTREF_DISPOSITION_2026-12-12.md"
+      },
+      "deduplication": "Frozen192, supplemental7, semantic/locator/body/boundary/provenance/runtime/revalidation and selected correction/evidence records screened for NLS/NextPointRef/CurrentPoint. LS-001/002/003 distinct; no equivalent checked locus. Bounded screening.",
+      "disproof": "Both visible service rows active, names/types/cardinalities identical, exact historical XSD annotation CurrentPoint versus next point in both PDF tracks. Neighboring distance and next stop rows, JIS DataContent and Common Point/SpecificPoint/TripSequence context do not define equivalence of referents. CurrentPoint may be informal shorthand; author intent not established. NMTOKEN syntax cannot identify actual referent.",
+      "diagnostic": {
+        "de": {
+          "title": "NetworkLocationService V1.0: uneindeutige Referenzbeschreibung bei NextPointRef",
+          "short": "Beide PDF-Tabellen beschreiben den nächsten anzufahrenden Punkt; die XSD-Annotation nennt CurrentPoint.",
+          "long": "Die deutsche und englische V1.0-Dienstbeschreibung bezeichnen NextPointRef als Referenz auf den nächsten angefahrenen Punkt. Die exakte XSD-Annotation nennt dagegen CurrentPoint auf der aktuellen Fahrt. Name, Typ und Kardinalität sind gleich. Die untersuchten JIS- und Common-Strukturen belegen keine allgemeine Gleichsetzung der Referenten. Die ursprüngliche Absicht ist nicht geklärt; ein lexikalisch gültiger NMTOKEN belegt nicht den tatsächlich gemeinten Punkt.",
+          "recommendation": "Quellenkonflikt dokumentieren und bei Bedarf die Referenzbedeutung mit unabhängigen Fahrwegdaten und fachlicher Evidenz klären. Keine automatische XML-Ablehnung, Umbenennung, Referenzkorrektur oder Laufzeitdiagnose aufgrund der Annotation."
+        },
+        "en": {
+          "title": "NetworkLocationService V1.0: ambiguous NextPointRef description",
+          "short": "Both PDF tables describe the next point being approached; the XSD annotation refers to CurrentPoint.",
+          "long": "The German and English V1.0 service descriptions define NextPointRef as the reference to the next point being approached. The exact XSD annotation instead refers to CurrentPoint on the current trip. Element name, type and cardinality agree. The checked JIS and Common structures do not establish a general equivalence of those referents. Original author intent is unresolved; a lexically valid NMTOKEN cannot identify its real-world referent.",
+          "recommendation": "Document the source conflict and clarify reference meaning with independent route and domain evidence when needed. Do not automatically reject XML, rename the member, repair the reference or issue a runtime diagnostic based on the annotation."
+        }
+      },
+      "sdk_disposition": {
+        "state": "not_applicable",
+        "activation_class": "no_runtime_diagnostic",
+        "required_precondition": "none",
+        "result_effect": "none",
+        "profile_scope": [
+          {
+            "version": "V1.0",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_NetworkLocationService_V1.0.xsd + IBIS-IP_common_V1.0.xsd + IBIS-IP_Enumerations_V1.0.xsd"
+          }
+        ],
+        "triggers": [],
+        "nontriggers": [
+          "All XML instances; actual point referent is not inferable from NMTOKEN lexical content or XSD acceptance alone."
+        ],
+        "active_sdk_consumption": false
+      },
+      "reports": [
+        "docs/pdf_xsd_semantic_audit/PHASE_C_NLS_V10_AUTHORITY_PREPARATION_2026-12-12.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_NLS_V10_SOURCE_REVIEW_01_08_2026-12-12.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_NLS_V10_NEXTPOINTREF_DISPOSITION_2026-12-12.md"
       ]
     }
   ]
