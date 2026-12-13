@@ -25,6 +25,7 @@ from validate_service_operation_obligations_gnss_v10_v0_1 import GNSS10, GNSS10_
 from validate_service_operation_obligations_nls_v10_v0_1 import NLS10, NLS10_SCHEMA, NLS10_VALIDATOR, verify_nls10, test_nls10_negative_controls, test_nls10_instances
 from validate_service_operation_obligations_tkt_v10_v0_1 import TKT10, TKT10_SCHEMA, TKT10_VALIDATOR, verify_tkt10, test_tkt10_negative_controls
 from validate_service_operation_obligations_tvs_v21_v0_1 import TVS21, TVS21_SCHEMA, TVS21_VALIDATOR, verify_tvs21, test_tvs21_negative_controls
+from validate_service_operation_obligations_tvs_v22_v0_1 import TVS22, TVS22_SCHEMA, TVS22_VALIDATOR, verify_tvs22, test_tvs22_negative_controls, test_tvs22_xml_controls
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -62,6 +63,7 @@ DISPATCH = {
     NLS10: ("NetworkLocationService", NLS10_SCHEMA, NLS10_VALIDATOR),
     TKT10: ("TicketingService", TKT10_SCHEMA, TKT10_VALIDATOR),
     TVS21: ("TicketValidationService", TVS21_SCHEMA, TVS21_VALIDATOR),
+    TVS22: ("TicketValidationService", TVS22_SCHEMA, TVS22_VALIDATOR),
 }
 
 def load(path):
@@ -182,7 +184,7 @@ def verify_sms(sms):
         validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
     require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
 
-def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21):
+def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21, tvs22):
     validate_schema(cat, CAT_SCHEMA)
     require(cat["policy"] == dms["policy"], "preserved fail-closed policy")
     for path, digest in DMS_BLOBS.items():
@@ -207,6 +209,8 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     verify_nls10(nls10)
     verify_tkt10(tkt10)
     verify_tvs21(tvs21)
+    verify_tvs22(tvs22)
+    require(git_blob(TVS22)=="951e6bdfd53c61d9fbd7c626cde95dcc26e5c34e" and git_blob(TVS22_SCHEMA)=="f08306010399e1cf7e99cb9640c3c7bfd6babb0d" and git_blob(TVS22_VALIDATOR)=="a0380ec4659a704af47aa4bff72ce7bd836bb88a","accepted TVS V2.2 staging bytes unchanged")
     require(git_blob(TVS21)=="264150735bfd0fa4c901214471ee430359ed1636" and git_blob(TVS21_SCHEMA)=="2e4979e205f255bde3a5219754ada8c0f09daee3" and git_blob(TVS21_VALIDATOR)=="e6953e6295898952f9f2809aa111f004d4940cbb","accepted TVS V2.1 staging bytes unchanged")
     require(git_blob(TKT10)=="8135335d4b91373e1830aa154d6d1c8804d669de" and git_blob(TKT10_SCHEMA)=="797caae112fac211f31515892a981d969f32b7af" and git_blob(TKT10_VALIDATOR)=="5acbf49cc4e304b3c2ec87ec32a3373b425ed330","accepted TKT V1.0 staging bytes unchanged")
     require(git_blob(NLS10)=="1a1778f1c698650f87357e269276b007d38440f6" and git_blob(NLS10_SCHEMA)=="9cd752f5d5aaa919d26b520a5699b238d611700d" and git_blob(NLS10_VALIDATOR)=="373b04fe1948fc0040e2952016f1969fe950196e","accepted NLS V1.0 staging bytes unchanged")
@@ -226,7 +230,7 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     require(git_blob(PCS) == "07c71f26f5f3734bf3c51ede1381387db26c2316" and git_blob(PCS_SCHEMA) == "600e55e9f710ae0987dce553276f626907ed232a" and git_blob(PCS_VALIDATOR) == "5bcbf1efe403226915218265b39ec4a3978a5023", "PCS V2.1 baseline bytes unchanged")
     require(git_blob(DOOR) == "6b4eabbc63b731c788c7af33522e4d8992c6cd98" and git_blob(DOOR_SCHEMA) == "3e1385fd23fb90b9cada7fd941323f477a441b92", "Door baseline bytes unchanged")
     require(git_blob(SMS) == "90a86a55fff8ec9408b3e5ac6ab4c63622892b60" and git_blob(SMS_SCHEMA) == "76b1cf315e8cee73cb9d3e1e8102420c48bae77f", "SMS baseline bytes unchanged")
-    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23,CIS24:cis24,JIS10:jis10,BLS10:bls10,DLS10:dls10,GNSS10:gnss10,NLS10:nls10,TKT10:tkt10,TVS21:tvs21}
+    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23,CIS24:cis24,JIS10:jis10,BLS10:bls10,DLS10:dls10,GNSS10:gnss10,NLS10:nls10,TKT10:tkt10,TVS21:tvs21,TVS22:tvs22}
     require([m["manifest"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
     profile_ids = set()
     all_profiles = []
@@ -299,11 +303,11 @@ def test_sms_conditions(sms):
 
 
 def main():
-    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23),load(CIS24),load(JIS10),load(BLS10),load(DLS10),load(GNSS10),load(NLS10),load(TKT10),load(TVS21)
-    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21)
+    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23),load(CIS24),load(JIS10),load(BLS10),load(DLS10),load(GNSS10),load(NLS10),load(TKT10),load(TVS21),load(TVS22)
+    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22)
     verify_pointers(cat,dms)
     test_sms_conditions(sms)
-    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,condition_truth)
+    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,condition_truth)
     test_door_negative_controls(door)
     test_pcs_negative_controls(pcs)
     test_pcs10_negative_controls(pcs10)
@@ -328,7 +332,15 @@ def main():
     test_nls10_instances()
     test_tkt10_negative_controls(tkt10)
     test_tvs21_negative_controls(tvs21)
+    test_tvs22_negative_controls(tvs22)
+    test_tvs22_xml_controls()
     controls = [
+        ("TVS22 profile swapped", lambda a,m: a["modules"][20].update(profile_ids=a["modules"][19]["profile_ids"])),
+        ("TVS22 redirected", lambda a,m: a["modules"][20].update(manifest=TVS21)),
+        ("TVS22 missing module", lambda a,m: a["modules"].pop(20)),
+        ("TVS22 invented terminal credit", lambda a,m: a["counts"].update(obligations_terminal=176,obligations_unresolved=239)),
+        ("TVS22 missing normative review credit", lambda a,m: a["counts"].update(obligations_reviewed=359)),
+        ("TVS22 missing operation credit", lambda a,m: a["counts"].update(operations_recorded=402,obligations_unresolved=239)),
         ("TVS profile swapped", lambda a,m: a["modules"][19].update(profile_ids=a["modules"][18]["profile_ids"])),
         ("TVS redirected", lambda a,m: a["modules"][19].update(manifest=TKT10)),
         ("TVS missing module", lambda a,m: a["modules"].pop(19)),
@@ -415,17 +427,17 @@ def main():
         ("waived independent baseline", lambda a,m: m["profiles"][0]["normative_scope_review"].update(independent_family_baseline="OPTIONAL")),
         ("unproven callback HTTP ACK", lambda a,m: m["profiles"][0]["operations"][1]["callback_context"].update(http_ack_requirement="MANDATORY")),
     ]
-    require(len(controls)==85, "exact catalog negative control inventory")
+    require(len(controls)==91, "exact catalog negative control inventory")
     for name, mutate in controls:
         a,m = copy.deepcopy(cat),copy.deepcopy(sms)
         mutate(a,m)
         try:
-            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21)
+            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22)
         except (ValueError, ValidationError):
             print("OK  negative control rejected: "+name)
         else:
             raise ValueError("negative control accepted: "+name)
-    print("PASSED: canonical catalog v0.2; 25 profiles / 402 operations / 359 reviewed / 163 terminal / 239 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 9 CIS V2.4 structural authority-gap rows only; 27 JIS V1.0 reviewed unresolved; 3 BLS V1.0 reviewed unresolved; DLS, GNSS and NLS V1.0 verified UDP with zero addressed operations; 9 TKT V1.0 reviewed unresolved; 13 TVS V2.1 reviewed unresolved; 85 negative controls; no probes")
+    print("PASSED: canonical catalog v0.2; 26 profiles / 415 operations / 372 reviewed / 163 terminal / 252 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 9 CIS V2.4 structural authority-gap rows only; 27 JIS V1.0 reviewed unresolved; 3 BLS V1.0 reviewed unresolved; DLS, GNSS and NLS V1.0 verified UDP with zero addressed operations; 9 TKT V1.0 reviewed unresolved; 13 each TVS V2.1 and V2.2 reviewed unresolved; 91 negative controls; no probes")
     return 0
 
 if __name__ == "__main__":
