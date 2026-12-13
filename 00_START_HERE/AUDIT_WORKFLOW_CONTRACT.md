@@ -262,7 +262,7 @@ Examples of reusable failure patterns:
 
 The canonical semantic inventory contains 192 findings.
 
-Post-freeze independent findings are recorded separately under the explicit [Supplemental finding policy v0.1](../docs/pdf_xsd_semantic_audit/SUPPLEMENTAL_FINDING_POLICY_V0.1_2026-12-10.md). The historical 192-ID inventory remains unchanged; supplemental evidence, counts and reviewed but inactive SDK dispositions are versioned separately, referenced by CURRENT_STATE and checked by the existing gates. No automatic SDK promotion or new historical progress credit.
+Post-freeze independent findings are recorded separately under the explicit [Supplemental finding policy v0.1](../docs/pdf_xsd_semantic_audit/SUPPLEMENTAL_FINDING_POLICY_V0.1_2026-12-10.md). The historical 192-ID inventory remains unchanged; supplemental evidence, counts and reviewed but inactive SDK dispositions are versioned separately, referenced by CURRENT_STATE and checked by the existing gates. No automatic SDK promotion or new historical progress credit. The additive [Supplemental finding policy v0.2](../docs/pdf_xsd_semantic_audit/SUPPLEMENTAL_FINDING_POLICY_V0.2_2026-12-13.md) defines the documentation-only lane, independently pinned publication scope and genuinely table-less visible body loci. Both lanes share the frozen-ID exclusion and the same full/handoff gates; combined counts in CURRENT_STATE are distinct from the original v0.1 selected-XSD lane. No executable authority, XSD locator or runtime eligibility is inferred from documentation-only evidence.
 
 Progress is credited by unique finding identity only.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 import argparse,json,subprocess
-from validate_supplemental_findings_v0_1 import check as check_supplemental_findings
+from validate_supplemental_documentation_findings_v0_2 import check as check_supplemental_findings
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 MARKER="<!-- NON_CANONICAL_CONTINUATION_DOCUMENT -->"
