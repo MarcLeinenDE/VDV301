@@ -54,6 +54,7 @@ DLS10 = "xsd:DistanceLocationService@1.0:official"
 GNSS10 = "xsd:GNSSLocationService@1.0:official"
 NLS10 = "xsd:NetworkLocationService@1.0:official"
 TKT10 = "xsd:TicketingService@1.0:official"
+TVS21 = "xsd:TicketValidationService@2.1:official"
 EXPECTED = {
     DMS+"1.0:official": BASE, DMS+"2.0:official": BASE,
     DMS+"2.1:official": BASE+ADDED, DMS+"2.2:official": NEW,
@@ -76,6 +77,7 @@ EXPECTED = {
     GNSS10: (),
     NLS10: (),
     TKT10: ("CurrentTariffInformation", "ValidationResult"),
+    TVS21: ("CurrentStopPoint", "Razzia", "CurrentLine", "VehicleData"),
 }
 UNPAIRED = {
     DMS+"2.1:official": {"GetUpdateHistory": "CONDITIONAL"},
@@ -105,6 +107,7 @@ CONVENTION = {
     JIS10: [("VDV301-2_V1.0_DE", [35,36]), ("VDV301-2_V1.0_EN", [36])],
     BLS10: [("VDV301-2_V1.0_DE", [35,36]), ("VDV301-2_V1.0_EN", [36])],
     TKT10: [("VDV301-2_V1.0_DE", [35,36]), ("VDV301-2_V1.0_EN", [36])],
+    TVS21: [("VDV301-2_BASE_V2.0", [52]), ("VDV301-2_BASE_V2.1", [53])],
 }
 CLAUSES = [
     {"trigger":"Get","required_any":["Subscribe","Unsubscribe"]},
@@ -183,12 +186,12 @@ def verify_model(model, profiles, pins, schema):
             continue
         require(m["excluded_structural_families"] == [], "no undisclosed exclusion")
         require([g["data_family"] for g in m["groups"]] == families, "no missing, duplicate or invented group")
-        locs = [l for l in rows["Subscribe"+families[0]]["obligation_evidence"] if ("Get/Subscribe/Unsubscribe" in l["section"] or (pid==TKT10 and l["section"] in ("4.1.3","6.1.3")))]
+        locs = [l for l in rows["Subscribe"+families[0]]["obligation_evidence"] if ("Get/Subscribe/Unsubscribe" in l["section"] or (pid==TKT10 and l["section"] in ("4.1.3","6.1.3")) or (pid==TVS21 and l["section"]=="4.1.3"))]
         require(m["convention_evidence"] == locs, "source-backed direct rule")
         require([(l["source_id"],l["printed_pages"]) for l in locs] == CONVENTION[pid], "exact bilingual convention pages")
         for l in locs:
             locator(l)
-        core = CORE_OLD if pid in (DMS+"1.0:official",DMS+"2.0:official",DMS+"2.1:official") else set() if pid in (SMS,DOOR,PCS,PCS10,SYSMGMT,SDS10,SDS20,CIS10,CIS20,CIS22,CIS23,JIS10,BLS10,TKT10) else CORE_NEW
+        core = CORE_OLD if pid in (DMS+"1.0:official",DMS+"2.0:official",DMS+"2.1:official") else set() if pid in (SMS,DOOR,PCS,PCS10,SYSMGMT,SDS10,SDS20,CIS10,CIS20,CIS22,CIS23,JIS10,BLS10,TKT10,TVS21) else CORE_NEW
         for g in m["groups"]:
             f = g["data_family"]
             ops = {v:rows[v+f] for v in VERBS}
@@ -202,6 +205,8 @@ def verify_model(model, profiles, pins, schema):
                 require(all(ops[v]["obligation"]=="UNRESOLVED" and ops[v]["condition"] is None for v in VERBS),"CIS no independent legacy baseline")
             if pid == JIS10:
                 require(all(ops[v]["obligation"]=="UNRESOLVED" and ops[v]["condition"] is None for v in VERBS),"JIS no independent legacy baseline")
+            if pid == TVS21:
+                require(all(ops[v]["obligation"]=="UNRESOLVED" and ops[v]["condition"] is None for v in VERBS),"TVS no independent legacy baseline")
             if pid == TKT10:
                 require(all(ops[v]["obligation"]=="UNRESOLVED" and ops[v]["condition"] is None for v in VERBS),"TKT no independent legacy baseline")
             if pid == BLS10:
@@ -261,7 +266,7 @@ def fixture_evaluate(model, group, values, applicable):
 def test_fixtures(model, profiles, condition_truth):
     counts = dict(application=0, wrong_scope=0, malformed=0, conflict=0, nonindependent=0, legacy=0)
     byid = {p["profile_id"]:p for p in profiles}
-    dms_triggers = sms_nontriggers = door_unresolved = pcs_no_legacy = pcs10_no_legacy = sysmgmt_no_legacy = sds10_no_legacy = sds20_no_legacy = cis10_no_legacy = cis20_no_legacy = cis22_no_legacy = cis23_no_legacy = jis10_no_legacy = bls10_no_legacy = tkt10_no_legacy = 0
+    dms_triggers = sms_nontriggers = door_unresolved = pcs_no_legacy = pcs10_no_legacy = sysmgmt_no_legacy = sds10_no_legacy = sds20_no_legacy = cis10_no_legacy = cis20_no_legacy = cis22_no_legacy = cis23_no_legacy = jis10_no_legacy = bls10_no_legacy = tkt10_no_legacy = tvs21_no_legacy = 0
     for p in model["profiles"]:
         rows = {r["operation"]:r for r in byid[p["profile_id"]]["operations"]}
         for group in p["groups"]:
@@ -313,6 +318,10 @@ def test_fixtures(model, profiles, condition_truth):
                     elif p["profile_id"] == CIS22: cis22_no_legacy += 1
                     else: cis23_no_legacy += 1
                     continue
+                if p["profile_id"] == TVS21:
+                    require(rows[group["operations"][v]]["condition"] is None and rows[group["operations"][v]]["obligation"]=="UNRESOLVED","TVS no standalone peer trigger")
+                    tvs21_no_legacy += 1
+                    continue
                 if p["profile_id"] == TKT10:
                     require(rows[group["operations"][v]]["condition"] is None and rows[group["operations"][v]]["obligation"]=="UNRESOLVED","TKT no standalone peer trigger")
                     tkt10_no_legacy += 1
@@ -360,11 +369,13 @@ def test_fixtures(model, profiles, condition_truth):
                     require(val is True,"historical DMS trigger")
                     dms_triggers += 1
                 counts["legacy"] += 1
-    require(counts == dict(application=7128,wrong_scope=1584,malformed=1848,conflict=264,nonindependent=1056,legacy=84), "exact coverage")
+    require(counts == dict(application=7452,wrong_scope=1656,malformed=1932,conflict=276,nonindependent=1104,legacy=84), "exact coverage")
     require((dms_triggers,sms_nontriggers,door_unresolved,pcs_no_legacy,pcs10_no_legacy,sysmgmt_no_legacy,sds10_no_legacy,sds20_no_legacy,cis10_no_legacy,cis20_no_legacy,cis22_no_legacy,cis23_no_legacy)==(80,4,4,4,2,4,2,2,16,16,16,16), "historical discrepancy retained; no standalone Door trigger")
     require(jis10_no_legacy==4,"JIS standalone nontrigger coverage")
     require(bls10_no_legacy==2,"BLS standalone nontrigger coverage")
     require(tkt10_no_legacy==4,"TKT standalone nontrigger coverage")
+    require(tvs21_no_legacy==8,"TVS standalone nontrigger coverage")
+    print("PASSED: TVS V2.1",tvs21_no_legacy,"standalone nontrigger checks")
     print("PASSED: TKT V1.0",tkt10_no_legacy,"standalone nontrigger checks")
     print("PASSED: BLS V1.0",bls10_no_legacy,"standalone nontrigger checks")
     print("PASSED: JIS V1.0",jis10_no_legacy,"standalone nontrigger checks")
@@ -374,7 +385,7 @@ def test_fixtures(model, profiles, condition_truth):
     print("PASSED: CIS V2.3",cis23_no_legacy,"standalone nontrigger checks")
     print("PASSED: subscription family fixture checks",sum(counts.values()),counts,"; no provider verdict")
 
-def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, condition_truth):
+def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21, condition_truth):
     require(cat["subscription_family_model"] == POINTER, "canonical group model catalog pointer")
     state, sdk = load("00_START_HERE/CURRENT_STATE.json"), load("sdk_manifest/manifest_v0.1.json")
     for section in ("audit","sdk"):
@@ -382,10 +393,10 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
     require(sdk["operation_model"]["subscription_family_model"] == POINTER, "SDK group model pointer")
     model, schema = load(MODEL), load(SCHEMA)
     Draft202012Validator.check_schema(schema)
-    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]+jis10["profiles"]+bls10["profiles"]+dls10["profiles"]+gnss10["profiles"]+nls10["profiles"]+tkt10["profiles"]
+    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]+jis10["profiles"]+bls10["profiles"]+dls10["profiles"]+gnss10["profiles"]+nls10["profiles"]+tkt10["profiles"]+tvs21["profiles"]
     pins = {x["source_id"]:x for x in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
     verify_model(model,profiles,pins,schema)
-    require(sum(len(p["groups"]) for p in model["profiles"])==88 and sum(len(p["excluded_structural_families"]) for p in model["profiles"])==17, "derived documented and excluded family counts")
+    require(sum(len(p["groups"]) for p in model["profiles"])==92 and sum(len(p["excluded_structural_families"]) for p in model["profiles"])==17, "derived documented and excluded family counts")
     require(sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]!="UNRESOLVED_AUTHORITY")==5 and sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]=="UNRESOLVED_AUTHORITY")==2, "five documented and two structural unpaired Gets preserved")
     require([p["profile_id"] for p in model["profiles"] if p["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_UDP"]==[DLS10, GNSS10, NLS10], "three documented UDP N/A profiles, distinct from authority gap")
     test_fixtures(model,profiles,condition_truth)
@@ -511,7 +522,15 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
         ("TKT wrong convention publication",lambda x:x["profiles"][23].update(convention_evidence=x["profiles"][16]["convention_evidence"])),
         ("TKT falsely marked UDP N/A",lambda x:x["profiles"][23].update(scope_state="NOT_APPLICABLE_DOCUMENTED_UDP")),
     ]
-    require(len(controls)==100,"exact group negative control inventory")
+    controls += [
+        ("TVS invented independent baseline",lambda x:x["profiles"][24]["groups"][0].update(independent_get_baseline="MANDATORY")),
+        ("TVS invented Retrieve group",lambda x:x["profiles"][24]["groups"].append(dict(x["profiles"][24]["groups"][0],data_family="TripData"))),
+        ("TVS cross-family operation",lambda x:x["profiles"][24]["groups"][1]["operations"].update(Subscribe="SubscribeCurrentStopPoint")),
+        ("TVS missing family",lambda x:x["profiles"][24]["groups"].pop()),
+        ("TVS wrong convention publication",lambda x:x["profiles"][24].update(convention_evidence=x["profiles"][23]["convention_evidence"])),
+        ("TVS falsely marked UDP N/A",lambda x:x["profiles"][24].update(scope_state="NOT_APPLICABLE_DOCUMENTED_UDP")),
+    ]
+    require(len(controls)==106,"exact group negative control inventory")
     for name, mutate in controls:
         trial = copy.deepcopy(model)
         mutate(trial)
@@ -521,4 +540,4 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
             print("OK  subscription model negative control rejected:",name)
         else:
             raise ValueError("subscription model negative control accepted: "+name)
-    print("PASSED: canonical subscription model; 88 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 3 documented UDP N/A profiles; 100 rejected controls; historical rows preserved")
+    print("PASSED: canonical subscription model; 92 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 3 documented UDP N/A profiles; 106 rejected controls; historical rows preserved")
