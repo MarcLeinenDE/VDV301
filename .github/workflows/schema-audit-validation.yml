@@ -114,6 +114,9 @@ on:
       - 'sdk_manifest/service_operation_obligations_tsd_v22_v0.1.json'
       - 'sdk_manifest/service_operation_obligations_tsd_v22_v0.1.schema.json'
       - 'tools/validate_service_operation_obligations_tsd_v22_v0_1.py'
+      - 'sdk_manifest/service_operation_obligations_tsi_v21_v0.1.json'
+      - 'sdk_manifest/service_operation_obligations_tsi_v21_v0.1.schema.json'
+      - 'tools/validate_service_operation_obligations_tsi_v21_v0_1.py'
       - '.github/workflows/schema-audit-validation.yml'
 
 permissions:
@@ -166,6 +169,9 @@ jobs:
 
       - name: TSD V2.2 standalone operation and parameterized family controls
         run: python tools/validate_service_operation_obligations_tsd_v22_v0_1.py
+
+      - name: TSI V2.1 standalone operation and XML controls
+        run: python tools/validate_service_operation_obligations_tsi_v21_v0_1.py
 
       - name: Run audit checks
         shell: bash
