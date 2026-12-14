@@ -10,6 +10,7 @@ REG = "audit_registry/supplemental_findings_v0.1.json"
 POLICY = "docs/pdf_xsd_semantic_audit/SUPPLEMENTAL_FINDING_POLICY_V0.1_2026-12-10.md"
 BASE = "audit_registry/finding_provenance_baseline_2026-09-14.json"
 BASE_BLOB = "5234317290e094962b9cde9662af856fe1fec6d1"
+ILLUSTRATION_POLICY = "docs/pdf_xsd_semantic_audit/SUPPLEMENTAL_FINDING_POLICY_V0.3_2026-12-14.md"
 
 def require(ok, message):
     if not ok:
@@ -51,7 +52,12 @@ def validate(root, state, reg):
     require(state["audit"]["supplemental_findings"] == {"registry": REG, "policy": POLICY, "validator": "tools/validate_supplemental_findings_v0_1.py", "counts": counts, "active_sdk_consumption": False}, "state supplemental pointer/count sync")
     pins = {e["source_id"]: e for e in load(root, "audit_registry/pdf_source_pins_v0.1.json")["sources"]}
     sources = {e["source_id"]: e for e in load(root, "audit_registry/pdf_source_registry_v0.1.json")["sources"]}
+    require(state["audit"]["supplemental_selected_xsd_locator_extension"] == {
+        "policy": ILLUSTRATION_POLICY, "validator": "tools/validate_supplemental_findings_v0_1.py",
+        "locator_kind": "schema_illustration"} and (root / ILLUSTRATION_POLICY).is_file(),
+        "selected-XSD illustration extension policy")
     loci = set()
+    illustration_loci = set()
     for e in entries:
         require(e["state"] in ("executable_confirmed", "context_verified"), "supported terminal evidence state")
         require(e["defect_assessment"] in ("confirmed_pdf_defect", "cross_artifact_mismatch"), "supported assessment")
@@ -59,11 +65,32 @@ def validate(root, state, reg):
         require(e["version_scope"] and e["sdk_disposition"]["profile_scope"] == e["version_scope"], "exact matched affected scope")
         require(all(x["authority"] == "official_release" and x["xsd_profile"] and x["version"] for x in e["version_scope"]), "v0.1 official affected profiles only")
         require(e["source_locators"] and e["xsd_locators"], "source and schema locators")
+        illustrated = any(p.get("locator_kind") == "schema_illustration" for p in e["source_locators"])
+        if illustrated:
+            require(all(p.get("locator_kind") == "schema_illustration" for p in e["source_locators"]),
+                    "illustration scope must be explicit for every affected locator")
+            require(e["state"] == "executable_confirmed", "illustration executable evidence required")
+            require(all(any(p.get("affected_profile") == profile for p in e["source_locators"])
+                        for profile in e["version_scope"]), "illustration profile coverage")
         for p in e["source_locators"]:
             require(p["source_id"] in pins and p["source_id"] in sources, "known PDF pin")
             pin, src = pins[p["source_id"]], sources[p["source_id"]]
             require(p["sha256"] == pin["expected_sha256"] and p["url"] == src["official_url"] and p["language"] == src["language"], "exact PDF source")
-            require(p["printed_page"] > 0 and p["section"] and p["tables"] and all(n > 0 for n in p["tables"]), "visible body locator")
+            require(p["printed_page"] > 0 and p["section"], "visible body locator")
+            kind = p.get("locator_kind", "table")
+            if kind == "schema_illustration":
+                # Never assign a fabricated table number to a real unnumbered diagram.
+                require(p["tables"] == [] and isinstance(p.get("body_locus"), str)
+                        and p["body_locus"].strip(), "unnumbered illustration body locator")
+                require(p.get("affected_profile") in e["version_scope"],
+                        "illustration affected profile")
+                illustration_locus = (p["source_id"], p["printed_page"], p["section"],
+                                      p["body_locus"], e["primary_issue_kind"])
+                require(illustration_locus not in illustration_loci, "duplicate illustration locus")
+                illustration_loci.add(illustration_locus)
+            else:
+                require(kind == "table" and p["tables"] and all(n > 0 for n in p["tables"]),
+                        "visible numbered table locator")
             require(p["body_status"] == "verified_prior_visual_review" and p["render_run"] > 0 and p["artifact_id"] > 0 and re.fullmatch(r"[0-9a-f]{64}", p["archive_sha256"]) and (root / p["report"]).is_file(), "visual evidence reference")
             locus = (e["service"], e["operation"], p["source_id"], p["printed_page"], tuple(p["tables"]), e["primary_issue_kind"])
             require(locus not in loci, "duplicate supplemental locus")
@@ -84,6 +111,10 @@ def validate(root, state, reg):
             require(all(e["diagnostic"][lang][k].strip() for k in ("title", "short", "long", "recommendation")), "complete bilingual diagnostic")
         d = e["sdk_disposition"]
         require(d["active_sdk_consumption"] is False, "no active supplemental SDK mapping")
+        if illustrated:
+            require(d["activation_class"] == "no_runtime_diagnostic" and d["state"] == "not_applicable"
+                    and d["required_precondition"] == "none" and d["result_effect"] == "none"
+                    and d["triggers"] == [], "illustration no-runtime disposition")
         if d["activation_class"] == "xsd_invalid_advisory":
             require(d["state"] == "reviewed_not_implemented" and d["required_precondition"] == "xsd_result_invalid" and d["result_effect"] == "decorate_existing_invalid" and d["triggers"] and d["nontriggers"], "invalid-only advisory")
         else:
@@ -115,4 +146,36 @@ def check(root, state):
             print("OK supplemental negative control rejected: " + label)
         else:
             raise ValueError("supplemental negative control accepted: " + label)
-    print(f"PASSED: supplemental findings {counts}; historical 192 unchanged; {len(mutations)} negative controls; SDK consumption disabled")
+    # Exercise the actual persisted illustration entry, not a fictional table.
+    illustration_indices = [i for i, e in enumerate(reg["entries"])
+                            if any(p.get("locator_kind") == "schema_illustration" for p in e["source_locators"])]
+    require(illustration_indices, "persisted illustration coverage")
+    i = illustration_indices[0]
+    illustration_mutations = [
+        ("missing illustration kind", lambda e: e["source_locators"][0].pop("locator_kind")),
+        ("fabricated table", lambda e: e["source_locators"][0].update(tables=[1])),
+        ("empty body locus", lambda e: e["source_locators"][0].update(body_locus="")),
+        ("out-of-scope profile", lambda e: e["source_locators"][0].update(affected_profile={})),
+        ("missing profile coverage", lambda e: e["source_locators"].pop(0)),
+        ("duplicate illustration", lambda e: e["source_locators"].append(deepcopy(e["source_locators"][0]))),
+        ("unsupported illustration kind", lambda e: e["source_locators"][0].update(locator_kind="prose")),
+        ("runtime trigger", lambda e: e["sdk_disposition"].update(triggers=["missing field"])),
+        ("lost executable evidence state", lambda e: e.update(state="context_verified")),
+    ]
+    for label, mutate in illustration_mutations:
+        broken = deepcopy(reg)
+        mutate(broken["entries"][i])
+        # Synchronize counts for the evidence-state mutation, so the state
+        # requirement is tested rather than merely the existing count guard.
+        st = deepcopy(state)
+        if label == "lost executable evidence state":
+            broken["counts"]["executable_confirmed"] -= 1
+            broken["counts"]["context_verified"] += 1
+            st["audit"]["supplemental_findings"]["counts"] = broken["counts"]
+        try:
+            validate(root, st, broken)
+        except ValueError:
+            print("OK selected-XSD illustration negative control rejected: " + label)
+        else:
+            raise ValueError("illustration negative control accepted: " + label)
+    print(f"PASSED: supplemental findings {counts}; historical 192 unchanged; {len(mutations)} legacy negative controls; {len(illustration_mutations)} illustration negative controls; SDK consumption disabled")

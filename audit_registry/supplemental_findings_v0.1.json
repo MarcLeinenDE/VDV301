@@ -9,8 +9,8 @@
   },
   "active_sdk_consumption": false,
   "counts": {
-    "supplemental_records": 12,
-    "executable_confirmed": 10,
+    "supplemental_records": 13,
+    "executable_confirmed": 11,
     "context_verified": 2,
     "implemented": 0
   },
@@ -2161,6 +2161,256 @@
       "reports": [
         "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_D_EVIDENCE_PREPARATION_2026-12-12.md",
         "docs/pdf_xsd_semantic_audit/PHASE_C_TKT_V10_CANDIDATE_D_DISPOSITION_2026-12-12.md"
+      ]
+    },
+    {
+      "finding_id": "DRTRAINSET-002",
+      "service": "TrainSetInformationService / TrainSetManagementService",
+      "operation": "GetTrainSetComposition",
+      "state": "executable_confirmed",
+      "defect_assessment": "confirmed_pdf_defect",
+      "normative_authority": "selected_xsd",
+      "primary_issue_kind": "cardinality_mismatch",
+      "version_scope": [
+        {
+          "version": "V2.1",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_TrainSetInformationService_V2.1.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd"
+        },
+        {
+          "version": "V2.1",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_TrainSetManagementService_V2.1.xsd + IBIS-IP_TrainSetInformationService_V2.1.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd"
+        },
+        {
+          "version": "V2.2",
+          "authority": "official_release",
+          "xsd_profile": "IBIS-IP_TrainSetManagementService_V2.2.xsd + IBIS-IP_TrainSetInformationService_V2.2.xsd + IBIS-IP_common_V2.2.xsd + IBIS-IP_Enumerations_V2.2.xsd"
+        }
+      ],
+      "claim": {
+        "component": "CoupledSide in shared GetTrainSetCompositionResponseStructure / SingleCoachInATrainSet",
+        "pdf_cardinality": "1:1 in affected embedded illustrations",
+        "xsd_cardinality": "0:1",
+        "affected_loci": [
+          "V2.1 TSI p25",
+          "V2.1 TSM p30",
+          "V2.2 TSM p31"
+        ],
+        "corrected_locus": "V2.2 TSI p25",
+        "distinct_from": "TSI-001 repeated coach records; TSM-003 stale flat wrapper",
+        "source_attribution": "illustration defect, not changed XSD",
+        "omission_is_xsd_valid": true
+      },
+      "source_locators": [
+        {
+          "source_id": "TRAINSET_V2.1",
+          "language": "de-en",
+          "url": "https://www.vdv.de/vdv-301-2-14-v2-1-sds-trainsetservices.pdfx",
+          "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+          "printed_page": 25,
+          "section": "4.5.1.2 Response (continuation)",
+          "locator_kind": "schema_illustration",
+          "tables": [],
+          "body_locus": "GetTrainSetComposition expanded XMLSpy schema display and lower shared response diagram: CoupledSide",
+          "affected_profile": {
+            "version": "V2.1",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_TrainSetInformationService_V2.1.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd"
+          },
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49215472736,
+          "artifact_id": 16718622907,
+          "archive_sha256": "61beb97cb75718cc7a103118c8386cc163ee9c8be017ad1e5a773227347c19b7",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COUPLEDSIDE_DISPOSITION_2026-12-14.md"
+        },
+        {
+          "source_id": "TRAINSET_V2.1",
+          "language": "de-en",
+          "url": "https://www.vdv.de/vdv-301-2-14-v2-1-sds-trainsetservices.pdfx",
+          "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+          "printed_page": 30,
+          "section": "5.5.3.2 Response",
+          "locator_kind": "schema_illustration",
+          "tables": [],
+          "body_locus": "Lower TrainSetInformationService.GetTrainSetCompositionResponseStructure diagram: CoupledSide",
+          "affected_profile": {
+            "version": "V2.1",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_TrainSetManagementService_V2.1.xsd + IBIS-IP_TrainSetInformationService_V2.1.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd"
+          },
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49215472736,
+          "artifact_id": 16718622907,
+          "archive_sha256": "61beb97cb75718cc7a103118c8386cc163ee9c8be017ad1e5a773227347c19b7",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COUPLEDSIDE_DISPOSITION_2026-12-14.md"
+        },
+        {
+          "source_id": "TRAINSET_V2.2",
+          "language": "de-en",
+          "url": "https://www.vdv.de/301-2-14-sdes-v2-2-trainsetservices.pdfx",
+          "sha256": "c1946694a1809933a9a4a23adff1c551effdb0a2fbc6a7f7f68faec0b0c7bd6e",
+          "printed_page": 31,
+          "section": "5.5.3.2 Response",
+          "locator_kind": "schema_illustration",
+          "tables": [],
+          "body_locus": "Lower TrainSetInformationService.GetTrainSetCompositionResponseStructure diagram: CoupledSide",
+          "affected_profile": {
+            "version": "V2.2",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_TrainSetManagementService_V2.2.xsd + IBIS-IP_TrainSetInformationService_V2.2.xsd + IBIS-IP_common_V2.2.xsd + IBIS-IP_Enumerations_V2.2.xsd"
+          },
+          "body_status": "verified_prior_visual_review",
+          "render_run": 45402521643,
+          "artifact_id": 14922903550,
+          "archive_sha256": "6e9fa8bbde483cb23c3548541c1a29ee4c012248980e547204d1610a6a37cf1f",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COUPLEDSIDE_DISPOSITION_2026-12-14.md"
+        }
+      ],
+      "xsd_locators": [
+        {
+          "file": "IBIS-IP_TrainSetInformationService_V2.1.xsd",
+          "git_blob": "897f373e31b76aa23d8bc206854b042524e4c102",
+          "ref": "VDV-301-2.1",
+          "line_hint": "37–59",
+          "component": "TrainSetInformationService.GetTrainSetCompositionResponseStructure",
+          "xpath": "/xs:schema/xs:complexType[@name='TrainSetInformationService.GetTrainSetCompositionResponseStructure']/xs:sequence/xs:element[@name='CoupledSide']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_common_V2.0.xsd",
+          "git_blob": "8608e3dcd665c197c34da7f6ec6af5a3758da164",
+          "ref": "VDV-301-2.1",
+          "line_hint": "IBIS-IP.string; IBIS-IP.int",
+          "component": "IBIS-IP.string",
+          "xpath": "/xs:schema/xs:complexType[@name='IBIS-IP.string']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_Enumerations_V2.0.xsd",
+          "git_blob": "27e3c183b00381d959622d13c10543123af8eef6",
+          "ref": "VDV-301-2.1",
+          "line_hint": "ErrorCodeEnumeration",
+          "component": "ErrorCodeEnumeration",
+          "xpath": "/xs:schema/xs:simpleType[@name='ErrorCodeEnumeration']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+          "git_blob": "add9d1cb37e5759ff7a77855b239108d38373206",
+          "ref": "VDV-301-2.1",
+          "line_hint": "global GetTrainSetComposition",
+          "component": "TrainSetManagementService.GetTrainSetComposition",
+          "xpath": "/xs:schema/xs:element[@name='TrainSetManagementService.GetTrainSetComposition']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_TrainSetInformationService_V2.2.xsd",
+          "git_blob": "7ab1f8f892bfcea2a8b8a055f07de92c143356f9",
+          "ref": "VDV-301-2.2; identical VDV-301-2.3",
+          "line_hint": "42–64",
+          "component": "SingleCoachInATrainSet",
+          "xpath": "/xs:schema/xs:complexType[@name='SingleCoachInATrainSet']/xs:sequence/xs:element[@name='CoupledSide']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_common_V2.2.xsd",
+          "git_blob": "468fee6d177e7185dbcd5d3f90cfb114e29e01ae",
+          "ref": "VDV-301-2.2; identical VDV-301-2.3",
+          "line_hint": "IBIS-IP.string; IBIS-IP.int",
+          "component": "IBIS-IP.string",
+          "xpath": "/xs:schema/xs:complexType[@name='IBIS-IP.string']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_Enumerations_V2.2.xsd",
+          "git_blob": "2a23b512379b18e8f122ac1272cef8229fb86283",
+          "ref": "VDV-301-2.2; identical VDV-301-2.3",
+          "line_hint": "ErrorCodeEnumeration",
+          "component": "ErrorCodeEnumeration",
+          "xpath": "/xs:schema/xs:simpleType[@name='ErrorCodeEnumeration']",
+          "selected": true
+        },
+        {
+          "file": "IBIS-IP_TrainSetManagementService_V2.2.xsd",
+          "git_blob": "da9465d6683e3f7d54a546ab4a13739fb3c3e902",
+          "ref": "VDV-301-2.2; identical VDV-301-2.3",
+          "line_hint": "global GetTrainSetCompositionResponse",
+          "component": "TrainSetManagementService.GetTrainSetCompositionResponse",
+          "xpath": "/xs:schema/xs:element[@name='TrainSetManagementService.GetTrainSetCompositionResponse']",
+          "selected": true
+        }
+      ],
+      "boundary": {
+        "state": "verified",
+        "predecessor": "Earlier official 1.0/2.0 trees and catalog previously checked; no established dedicated predecessor, no fresh exhaustive catalogue search.",
+        "first": "V2.1 (May 2018), shared EN technical body of bilingual edition, TSI p25 and TSM p30.",
+        "last": "V2.2 (August 2019) TSM p31 only; exact 2.3 four-file closure unchanged.",
+        "successor": "V2.2 TSI p25 corrected comparison; TSM p31 persists, no later dedicated TSM publication established in prior catalog. V2.2 p51 bilingual enumeration-description history is not proof of full optionality correction.",
+        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COUPLEDSIDE_DISPOSITION_2026-12-14.md"
+      },
+      "deduplication": "Frozen 192 ID and immutable provenance baseline, semantic/locators/boundaries/runtime, TSI/TSM terminal/evidence and both supplemental lanes checked. TSI-001 multi-record limitation, TSM-001 root name, TSM-002 group name, TSM-003 V2.2 stale flat wrapper; field omission is an independent property and does not share their invalid-only triggers. V2.2 p31 overlap explicitly linked to TSM-003; no additional wrapper finding or historic scope change.",
+      "disproof": "V2.1 p25 expanded schema image omits minOccurs for CoupledSide; optional CoachType explicitly minOccurs=0/dashed, mandatory CoachState solid; V2.1 TSM and V2.2 stale TSM repeat solid field. Corrected V2.2 TSI dashed and minOccurs=0. All four exact official profiles accept omission and four values, reject empty/invalid/duplicate and missing CoachState. No missing enum lexeme, no interpretation of None as required placeholder; no normative XSD change.",
+      "executable_evidence": {
+        "head": "d7f04a9ba3aa244a172a0c3cdb60eb130479b367",
+        "schema_run": 49333901898,
+        "job_id": 151810294041,
+        "handoff_run": 49333902278,
+        "artifact_id": 16782325562,
+        "validator": "tools/validate_trainset_v21_ev109.py",
+        "result": "success",
+        "valid": 20,
+        "invalid": 16,
+        "errors": [
+          "SCHEMAV_CVC_ENUMERATION_VALID",
+          "SCHEMAV_ELEMENT_CONTENT"
+        ]
+      },
+      "diagnostic": {
+        "de": {
+          "title": "TrainSet V2.1/V2.2: CoupledSide in Schemaabbildungen fälschlich als Pflichtfeld dargestellt",
+          "short": "Die betroffenen TSI-/TSM-Abbildungen stellen CoupledSide als erforderlich dar; die exakte XSD erlaubt das Weglassen.",
+          "long": "TSI V2.1 S.25 und TSM V2.1 S.30 sowie die alte TSM-V2.2-Abbildung S.31 zeigen CoupledSide mit durchgezogener Darstellung; die offizielle XSD definiert minOccurs=0. TSI V2.2 S.25 ist korrigiert, die TSM-Abbildung bleibt veraltet. Alle vier exakten Profile akzeptieren das Weglassen und die vier definierten Enumerationswerte. Der Befund betrifft die Feldoptionalität, nicht die getrennte Wrapper- oder Root-Abweichung.",
+          "recommendation": "Exakte ausgewählte XSD beibehalten; CoupledSide darf fehlen, muss bei Anwesenheit einen gültigen Wert haben und darf nicht wiederholt werden. Kein Pflichtfeld aus der Abbildung ableiten, keinen Default einsetzen und keine Laufzeitdiagnose allein wegen fehlendem CoupledSide erzeugen."
+        },
+        "en": {
+          "title": "TrainSet V2.1/V2.2: schema illustrations incorrectly depict CoupledSide as required",
+          "short": "Affected TSI/TSM illustrations depict a required CoupledSide; the exact XSD permits omission.",
+          "long": "TSI V2.1 p25, TSM V2.1 p30 and the stale TSM V2.2 p31 illustration depict a solid CoupledSide field, whereas the official XSD declares minOccurs=0. TSI V2.2 p25 is corrected; the TSM illustration persists. All four exact profiles accept omission and the four declared values. The discrepancy concerns field optionality, not the separate wrapper or root findings.",
+          "recommendation": "Retain the exact selected XSD; CoupledSide may be absent and, if present, must contain a valid enumeration value and occur at most once. Do not infer mandatory presence, insert a default or emit a runtime diagnostic solely because CoupledSide is absent."
+        }
+      },
+      "sdk_disposition": {
+        "state": "not_applicable",
+        "activation_class": "no_runtime_diagnostic",
+        "required_precondition": "none",
+        "result_effect": "none",
+        "profile_scope": [
+          {
+            "version": "V2.1",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_TrainSetInformationService_V2.1.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd"
+          },
+          {
+            "version": "V2.1",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_TrainSetManagementService_V2.1.xsd + IBIS-IP_TrainSetInformationService_V2.1.xsd + IBIS-IP_common_V2.0.xsd + IBIS-IP_Enumerations_V2.0.xsd"
+          },
+          {
+            "version": "V2.2",
+            "authority": "official_release",
+            "xsd_profile": "IBIS-IP_TrainSetManagementService_V2.2.xsd + IBIS-IP_TrainSetInformationService_V2.2.xsd + IBIS-IP_common_V2.2.xsd + IBIS-IP_Enumerations_V2.2.xsd"
+          }
+        ],
+        "triggers": [],
+        "nontriggers": [
+          "All XML instances. Missing CoupledSide is valid with otherwise valid content; independent enum/cardinality/CoachState errors remain normative XSD failures. No wrapper or root advisory derived from this entry."
+        ],
+        "active_sdk_consumption": false
+      },
+      "reports": [
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TSI_V21_OBLIGATION_AND_COUPLEDSIDE_EVIDENCE_PREPARATION_2026-12-14.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COUPLEDSIDE_DISPOSITION_2026-12-14.md"
       ]
     }
   ]

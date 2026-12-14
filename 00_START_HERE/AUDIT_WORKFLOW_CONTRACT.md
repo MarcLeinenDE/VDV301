@@ -25,6 +25,8 @@ This file defines **how the work must be done**. `CURRENT_STATE.json` defines **
 
 Every finding — new, historical or revalidated — follows the same path.
 
+Post-freeze selected-XSD findings with genuinely unnumbered embedded schema illustrations follow the additive [supplemental locator policy v0.3](../docs/pdf_xsd_semantic_audit/SUPPLEMENTAL_FINDING_POLICY_V0.3_2026-12-14.md); do not invent numbered tables or bypass executable evidence through the documentation-only lane.
+
 ### Step 1 — identify the existing finding identity
 
 - Reuse the existing `finding_id`.
