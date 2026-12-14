@@ -45,6 +45,45 @@ def members(node, typ, compositor):
     return [dict(name=e.get("name"), type=e.get("type"), min_occurs=e.get("minOccurs", "1"),
                  max_occurs=e.get("maxOccurs", "1")) for e in child.findall("xs:element", NS)]
 
+def verify_documentary_ids(reg):
+    """Check exact service membership without turning a shared finding into multiple identities."""
+    entries = reg["entries"]
+    expected = {"TSD-005": {S}, "TSD-006": {S, "TrainSetInformationService", "TrainSetManagementService"}}
+    # TSD-006 has one publication-reference identity across three services. Match
+    # whole service names, not substrings or a new ID per manifestation.
+    associated = [a for a in entries if S in a["service"].split(" / ")]
+    require(len(associated) == len(expected) and {a["finding_id"] for a in associated} == set(expected),
+            "documentary evidence IDs")
+    for a in associated:
+        services = a["service"].split(" / ")
+        require(len(services) == len(set(services)) and set(services) == expected[a["finding_id"]],
+                "exact documentary service membership")
+
+def test_documentary_id_controls():
+    reg = load("audit_registry/supplemental_documentation_findings_v0.2.json")
+    verify_documentary_ids(reg)
+    def entry(data, fid):
+        return next(a for a in data["entries"] if a["finding_id"] == fid)
+    controls = [
+        ("missing shared TSD membership", lambda a: entry(a, "TSD-006").update(service="TrainSetInformationService / TrainSetManagementService")),
+        ("lost shared TSI/TSM membership", lambda a: entry(a, "TSD-006").update(service=S)),
+        ("substring service alias", lambda a: entry(a, "TSD-005").update(service=S+"Other")),
+        ("unexpected service membership", lambda a: entry(a, "TSD-006").update(service=entry(a, "TSD-006")["service"]+" / OtherService")),
+        ("duplicate identity", lambda a: a["entries"].append(deepcopy(entry(a, "TSD-006")))),
+        ("unexpected TSD identity", lambda a: a["entries"].append(dict(entry(a, "TSD-005"), finding_id="TEST-EXTRA"))),
+        ("duplicate service label", lambda a: entry(a, "TSD-006").update(service=entry(a, "TSD-006")["service"]+" / "+S)),
+    ]
+    for name, mutate in controls:
+        trial = deepcopy(reg)
+        mutate(trial)
+        try:
+            verify_documentary_ids(trial)
+        except ValueError:
+            print("OK TSD V2.1 documentary identity control rejected:", name)
+        else:
+            raise ValueError("TSD V2.1 accepted invalid documentary identity "+name)
+    return len(controls)
+
 def verify_tsd21(data):
     schema = load(TSD21_SCHEMA)
     Draft202012Validator.check_schema(schema)
@@ -93,7 +132,7 @@ def verify_tsd21(data):
     delay = c.find("xs:complexType[@name='TripInformationStructure']/xs:sequence/xs:element[@name='TimetableDelay']",NS)
     require("Delay in seconds" in "".join(delay.itertext()), "annotation not unit validator")
     reg = load("audit_registry/supplemental_documentation_findings_v0.2.json")
-    require({a["finding_id"] for a in reg["entries"] if a["service"]==S}=={"TSD-005","TSD-006"}, "documentary evidence IDs")
+    verify_documentary_ids(reg)
     fam = p["parameterized_family_model"]
     require(fam["scope_fields"]==FIELDS and not fam["ordinary_get_clauses_apply"] and not fam["universal_all_three_equality"], "separate relation")
     require([g["operations"] for g in fam["families"]]==[{v:v+f for v in VERBS} for f in FAMILIES], "exact special families")
@@ -131,7 +170,7 @@ def test_tsd21_negative_controls(data):
         try: verify_tsd21(trial)
         except (ValueError,ValidationError): print("OK TSD V2.1 negative control rejected:",name)
         else: raise ValueError("TSD V2.1 accepted invalid "+name)
-    return len(controls)
+    return len(controls) + test_documentary_id_controls()
 
 def test_tsd21_xml_controls():
     schema = etree.XMLSchema(etree.parse(str(ROOT/SX)))
