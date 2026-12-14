@@ -564,8 +564,65 @@ def run_tsm003_structure() -> int:
     return failures
 
 
+
+def run_coupled_side_optionality_candidate() -> int:
+    """Isolate CoupledSide from root-name and repeated-record discrepancies.
+
+    The old PDF diagram depicts a mandatory CoupledSide in the shared TSI
+    structure. All four exact official profiles should accept its omission.
+    This is synthetic XML evidence only, not a provider probe or SDK matcher.
+    The preceding TSI/TSM boundary checks pin the complete closures by blob.
+    """
+    failures = 0
+    prefix = "CoupledSide-optionality-candidate"
+    print(f"\n{prefix} - exact TSI/TSM V2.1 and V2.2")
+    old_management_root = "TrainSetManagementService.GetTrainSetComposition"
+    profiles = [
+        ("TSI V2.1", "IBIS-IP_TrainSetInformationService_V2.1.xsd",
+         "TrainSetInformationService.GetTrainSetCompositionResponse", False),
+        ("TSM V2.1", "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+         old_management_root, False),
+        ("TSI V2.2", "IBIS-IP_TrainSetInformationService_V2.2.xsd",
+         "TrainSetInformationService.GetTrainSetCompositionResponse", True),
+        ("TSM V2.2", "IBIS-IP_TrainSetManagementService_V2.2.xsd",
+         old_management_root + "Response", True),
+    ]
+
+    full = coach_fields("coach-1", 1, "Master")
+    literal = "<CoupledSide>A</CoupledSide>"
+    assert full.count(literal) == 1
+    # Change just the optional field; the other controls distinguish actual
+    # enum/cardinality failures from an incorrectly inferred presence duty.
+    cases = [
+        ("omitted optional field", full.replace(literal, ""), True),
+        *[(f"valid value {value}", full.replace(
+            literal, f"<CoupledSide>{value}</CoupledSide>"), True)
+          for value in ("None", "A", "B", "A+B")],
+        ("empty enumeration", full.replace(literal, "<CoupledSide/>"), False),
+        ("invalid enumeration", full.replace(
+            literal, "<CoupledSide>INVALID</CoupledSide>"), False),
+        ("duplicate optional field", full.replace(literal, literal * 2), False),
+        ("missing required CoachState", full.replace(
+            "<CoachState>Master</CoachState>", ""), False),
+    ]
+
+    for label, filename, root, wrapped in profiles:
+        schema = compile_schema(filename)
+        for case, body, expected in cases:
+            if wrapped:
+                body = f"<SingleCoach>{body}</SingleCoach>"
+            xml = f"<{root}>{body}</{root}>"
+            failures += not validate(schema, xml, expected,
+                                     f"{prefix}: {label}: {case}")
+
+    if not failures:
+        print("PASSED: CoupledSide optionality candidate: 20 valid / 16 invalid XML controls")
+    return failures
+
+
 def main() -> int:
     failures = run_tsi001() + run_tsi001_boundary() + run_tsm001() + run_tsm001_boundary() + run_tsm003_structure() + run_tsd001() + run_tsd001_boundary()
+    failures += run_coupled_side_optionality_candidate()
     if failures:
         print(f"\nFAILED: {failures} EV-109 check(s) did not match expectation")
         return 1
