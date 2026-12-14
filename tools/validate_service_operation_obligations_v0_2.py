@@ -385,7 +385,7 @@ def main():
     test_tvs22_negative_controls(tvs22)
     test_tvs22_xml_controls()
     n, x, f = test_tsd21_negative_controls(tsd21), test_tsd21_xml_controls(), test_tsd21_scoped_controls()
-    require((n,x,f)==(24,38,20), "exact TSD control coverage")
+    require((n,x,f)==(31,38,20), "exact TSD control coverage")
     print(f"PASSED: TSD V2.1 catalog controls: {n} negative controls / {x} XML controls / {f} scoped fixtures; 2 special families")
     n, x, f = test_tsd22_negative_controls(tsd22), test_tsd22_xml_controls(), test_tsd22_scoped_controls()
     require((n,x,f)==(34,85,92), "exact TSD V2.2 control coverage")
