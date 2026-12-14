@@ -9,7 +9,8 @@
     "policy",
     "counts",
     "modules",
-    "subscription_family_model"
+    "subscription_family_model",
+    "parameterized_family_models"
   ],
   "properties": {
     "manifest_version": {
@@ -19,7 +20,7 @@
       "const": "service-operation-obligation-catalog"
     },
     "state": {
-      "const": "tvs_v22_reviewed_inventory_integrated"
+      "const": "tsd_v21_reviewed_inventory_integrated"
     },
     "policy": {
       "const": {
@@ -117,7 +118,7 @@
           }
         }
       },
-      "minItems": 21,
+      "minItems": 22,
       "uniqueItems": true
     },
     "subscription_family_model": {
@@ -127,6 +128,19 @@
         "validator": "tools/validate_subscription_family_model_v0_1.py",
         "semantics": "canonical_group_model_legacy_conditions_retained_for_provenance"
       }
+    },
+    "parameterized_family_models": {
+      "const": [
+        {
+          "manifest": "sdk_manifest/service_operation_obligations_tsd_v21_v0.1.json",
+          "schema": "sdk_manifest/service_operation_obligations_tsd_v21_v0.1.schema.json",
+          "validator": "tools/validate_service_operation_obligations_tsd_v21_v0_1.py",
+          "profile_id": "xsd:TrainSetDataService@2.1:official",
+          "model_field": "parameterized_family_model",
+          "families": 2,
+          "semantics": "separate_parameterized_retrieve_model_not_ordinary_get_closure"
+        }
+      ]
     }
   }
 }
