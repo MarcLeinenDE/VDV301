@@ -1856,7 +1856,7 @@
     },
     {
       "finding_id": "TSD-006",
-      "service": "TrainSetDataService",
+      "service": "TrainSetDataService / TrainSetInformationService / TrainSetManagementService",
       "state": "context_verified",
       "defect_assessment": "confirmed_pdf_defect",
       "normative_authority": "documentation_only",
@@ -1874,9 +1874,10 @@
         "docs/pdf_xsd_semantic_audit/PHASE_C_TSD_V21_CANDIDATE_BOUNDARY_PREPARATION_2026-12-14.md",
         "docs/pdf_xsd_semantic_audit/PHASE_C_TSD_V21_FULL_SERVICE_SOURCE_AND_REFERENCE_REVIEW_2026-12-14.md",
         "docs/pdf_xsd_semantic_audit/PHASE_C_TSD_V21_OBLIGATION_AND_SPECIAL_FAMILY_REVIEW_2026-12-14.md",
-        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_001_2026-11-28.md"
+        "docs/pdf_xsd_semantic_audit/SOURCE_LOCATOR_REVIEW_TSD_001_2026-11-28.md",
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COMMON_REFERENCE_IDENTITY_RECONCILIATION_2026-12-14.md"
       ],
-      "operation": "RetrieveTripInformation / Common reference (2)",
+      "operation": "RetrieveTripInformation / SubscribeTrainSetComposition / UnsubscribeTrainSetComposition / shared Common reference (2)",
       "primary_issue_kind": "dated_cross_document_reference_mismatch",
       "version_scope": [
         {
@@ -1892,7 +1893,7 @@
           "xsd_profile": null
         }
       ],
-      "claim": "Both dedicated TrainSet publications refer to TripInformationStructure in VDV 301-2-1 and explicitly date reference (2) to 05/2017. Their own embedded RetrieveTripInformation response diagrams describe TimetableDelay in seconds, whereas the cited Common 05/2017 p21 §1.54 Table54 specifies minutes. The conflicting dated reference and embedded explanation persist in V2.1 and V2.2. Common V2.0 p29 §2.57 Table57 documents seconds; this is comparison evidence, not proof of the intended bibliography replacement.",
+      "claim": "Both dedicated TrainSet publications refer to TripInformationStructure in VDV 301-2-1 and explicitly date reference (2) to 05/2017. Their own embedded RetrieveTripInformation response diagrams describe TimetableDelay in seconds, whereas the cited Common 05/2017 p21 §1.54 Table54 specifies minutes. The conflicting dated reference and embedded explanation persist in V2.1 and V2.2. Common V2.0 p29 §2.57 Table57 documents seconds; this is comparison evidence, not proof of the intended bibliography replacement. Additional confirmed manifestation of the same publication-level dated reference in TrainSet V2.2 only: TSI p26 §§4.5.2–4.5.3 and TSM p32 §§5.5.4–5.5.5 explicitly refer to the generic Common subscription structures. Cited 05/2017 pp20/22 T52/58 describe exclusive Active-or-OperationErrorMessage choices without Heartbeat; contemporaneous Common V2.2 pp32/34 T56/62 describe non-exclusive members and the Subscribe Heartbeat field. The selected V2.2 Common uses sequences; the mandatory Unsubscribe Active differs from even the later Common PDF (existing CE-024, separate). V2.1 TSI p25 and TSM p31 are lifecycle non-affected comparison loci: exact selected Common V2.0 retains both choices and no Heartbeat. The V2.1 publication remains affected only by the already established timetable-delay manifestation in this entry. No assertion that all uses of reference (2) are wrong, no guessed replacement edition or new identity.",
       "source_locators": [
         {
           "source_id": "TRAINSET_V2.1",
@@ -1993,30 +1994,170 @@
           "artifact_id": 16061307452,
           "archive_sha256": "89070ede92ebd9fc691b2ea60811ca89302126e0a2d4e1d52c0b9572c9bfe377",
           "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TSD_V21_CANDIDATE_DISPOSITION_2026-12-14.md"
+        },
+        {
+          "source_id": "TRAINSET_V2.2",
+          "sha256": "c1946694a1809933a9a4a23adff1c551effdb0a2fbc6a7f7f68faec0b0c7bd6e",
+          "url": "https://www.vdv.de/301-2-14-sdes-v2-2-trainsetservices.pdfx",
+          "language": "de-en",
+          "printed_page": 26,
+          "section": "4.5.2 SubscribeTrainSetComposition / 4.5.3 UnsubscribeTrainSetComposition",
+          "locator_kind": "prose",
+          "tables": [],
+          "role": "affected",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 45402521643,
+          "artifact_id": 14922903550,
+          "archive_sha256": "6e9fa8bbde483cb23c3548541c1a29ee4c012248980e547204d1610a6a37cf1f",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COMMON_REFERENCE_IDENTITY_RECONCILIATION_2026-12-14.md"
+        },
+        {
+          "source_id": "TRAINSET_V2.2",
+          "sha256": "c1946694a1809933a9a4a23adff1c551effdb0a2fbc6a7f7f68faec0b0c7bd6e",
+          "url": "https://www.vdv.de/301-2-14-sdes-v2-2-trainsetservices.pdfx",
+          "language": "de-en",
+          "printed_page": 32,
+          "section": "5.5.4 SubscribeTrainSetComposition / 5.5.5 UnsubscribeTrainSetComposition",
+          "locator_kind": "prose",
+          "tables": [],
+          "role": "affected",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49222151330,
+          "artifact_id": 16720778011,
+          "archive_sha256": "da8ba8cbcf1965492a537aca8567aa7ded0bd5c608e55b8d067e0c3725c55852",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COMMON_REFERENCE_IDENTITY_RECONCILIATION_2026-12-14.md"
+        },
+        {
+          "source_id": "TRAINSET_V2.1",
+          "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+          "url": "https://www.vdv.de/vdv-301-2-14-v2-1-sds-trainsetservices.pdfx",
+          "language": "de-en",
+          "printed_page": 25,
+          "section": "4.5.2 SubscribeTrainSetComposition / 4.5.3 UnsubscribeTrainSetComposition",
+          "locator_kind": "prose",
+          "tables": [],
+          "role": "comparison",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49215472736,
+          "artifact_id": 16718622907,
+          "archive_sha256": "61beb97cb75718cc7a103118c8386cc163ee9c8be017ad1e5a773227347c19b7",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COMMON_REFERENCE_IDENTITY_RECONCILIATION_2026-12-14.md"
+        },
+        {
+          "source_id": "TRAINSET_V2.1",
+          "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+          "url": "https://www.vdv.de/vdv-301-2-14-v2-1-sds-trainsetservices.pdfx",
+          "language": "de-en",
+          "printed_page": 31,
+          "section": "5.5.4 SubscribeTrainSetComposition / 5.5.5 UnsubscribeTrainSetComposition",
+          "locator_kind": "prose",
+          "tables": [],
+          "role": "comparison",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49215472736,
+          "artifact_id": 16718622907,
+          "archive_sha256": "61beb97cb75718cc7a103118c8386cc163ee9c8be017ad1e5a773227347c19b7",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COMMON_REFERENCE_IDENTITY_RECONCILIATION_2026-12-14.md"
+        },
+        {
+          "source_id": "COMMON_V1.0",
+          "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+          "url": "https://www.vdv.de/301-2-1-sds.pdfx",
+          "language": "de",
+          "printed_page": 20,
+          "section": "1.51 SubscribeRequest / 1.52 SubscribeResponse",
+          "locator_kind": "table",
+          "tables": [
+            51,
+            52
+          ],
+          "role": "comparison",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 48423523322,
+          "artifact_id": 16342363242,
+          "archive_sha256": "ec56f7d4c3290cb2848d7f016d2f44b25fc6fcf4286f312e222de85bc37d5f0c",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COMMON_REFERENCE_IDENTITY_RECONCILIATION_2026-12-14.md"
+        },
+        {
+          "source_id": "COMMON_V1.0",
+          "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+          "url": "https://www.vdv.de/301-2-1-sds.pdfx",
+          "language": "de",
+          "printed_page": 22,
+          "section": "1.57 UnsubscribeRequest / 1.58 UnsubscribeResponse",
+          "locator_kind": "table",
+          "tables": [
+            57,
+            58
+          ],
+          "role": "comparison",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 48467142256,
+          "artifact_id": 16362474663,
+          "archive_sha256": "0c0868950ed08c882ae3e300cfcab422e350607c862a25d3df61284250afae58",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COMMON_REFERENCE_IDENTITY_RECONCILIATION_2026-12-14.md"
+        },
+        {
+          "source_id": "COMMON_V2.2",
+          "sha256": "85168c2012e81a9a2186c98859f04f959d783b5e33b631104a1b90b29fceb203",
+          "url": "https://www.vdv.de/301-2-1-sdes-v2-2-commonstructure-enums.pdfx",
+          "language": "de-en",
+          "printed_page": 32,
+          "section": "2.55 SubscribeRequest / 2.56 SubscribeResponse",
+          "locator_kind": "table",
+          "tables": [
+            55,
+            56
+          ],
+          "role": "comparison",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 46592328474,
+          "artifact_id": 15459876490,
+          "archive_sha256": "a2ec6b33a141cb67edb25789d0e8a86c0e4bb3119ad1ae0cc5c3d4ebd01b136a",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COMMON_REFERENCE_IDENTITY_RECONCILIATION_2026-12-14.md"
+        },
+        {
+          "source_id": "COMMON_V2.2",
+          "sha256": "85168c2012e81a9a2186c98859f04f959d783b5e33b631104a1b90b29fceb203",
+          "url": "https://www.vdv.de/301-2-1-sdes-v2-2-commonstructure-enums.pdfx",
+          "language": "de-en",
+          "printed_page": 34,
+          "section": "2.61 UnsubscribeRequest / 2.62 UnsubscribeResponse",
+          "locator_kind": "table",
+          "tables": [
+            61,
+            62
+          ],
+          "role": "comparison",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 46592328474,
+          "artifact_id": 15459876490,
+          "archive_sha256": "a2ec6b33a141cb67edb25789d0e8a86c0e4bb3119ad1ae0cc5c3d4ebd01b136a",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COMMON_REFERENCE_IDENTITY_RECONCILIATION_2026-12-14.md"
         }
       ],
       "boundary": {
         "state": "verified",
         "predecessor": "No earlier dedicated TrainSet publication in registered catalogue; historical catalogue and tag check in TSD-001. Common 05/2017 is a comparison source, not a TrainSet predecessor.",
-        "first": "TrainSet V2.1 (05/2018) p37 §6.5.4.2 and p49 ref(2).",
-        "last": "TrainSet V2.2 (08/2019) p39 §6.5.6.2 and p52 ref(2), same contradiction.",
+        "first": "TrainSet V2.1 (05/2018) p37 §6.5.4.2 and p49 ref(2). Timetable-delay manifestation only; V2.1 TSI/TSM lifecycle p25/p31 aligned with the cited structure composition.",
+        "last": "TrainSet V2.2 (08/2019) p39 §6.5.6.2 and p52 ref(2), same contradiction. V2.2 p26 and p32 add the lifecycle-reference manifestation under the same p52 reference (2).",
         "successor": "No corrected dedicated successor in registered catalogue and last official index check documented in TSD-001 (2026-11-28); no fresh exhaustive catalogue search. V2.3 is not a separate verified TrainSet PDF.",
-        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_TSD_V21_CANDIDATE_DISPOSITION_2026-12-14.md"
+        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_TRAINSET_COMMON_REFERENCE_IDENTITY_RECONCILIATION_2026-12-14.md"
       },
-      "deduplication": "DRCOM10-008 documents the Common V1.0 field unit conflict; CE-005 documents text cardinality, DRCOM10-001 historical Common revision routing, CE-025 lifecycle spelling. TSD-006 records the independent TrainSet dated cross-document citation/body mismatch, not a second Common field defect or a scope extension of DRCOM10-008. TVS-004 concerns TVS chapter references, not this TrainSet locus. No matching identity in frozen192, both supplemental lanes or targeted TrainSet evidence.",
-      "disproof": "Older bibliography alone would not prove a defect: the explicit VDV 301-2-1 response reference and actual embedded seconds annotation contradict the specifically dated cited Common p21 minutes. Both TSD diagrams are visible and their exact selected XSDs use seconds; later Common V2.0 agrees on this unit only. Intentionally citing an older general source does not reconcile the inconsistent units. No claim that all references are wrong or that the later PDF agrees in all fields. Unit semantics cannot be decided by numeric XSD validation. Do not assign author intent or replace the bibliography with a guessed edition.",
+      "deduplication": "DRCOM10-008 documents the Common V1.0 field unit conflict; CE-005 documents text cardinality, DRCOM10-001 historical Common revision routing, CE-025 lifecycle spelling. TSD-006 records the independent TrainSet dated cross-document citation/body mismatch, not a second Common field defect or a scope extension of DRCOM10-008. TVS-004 concerns TVS chapter references, not this TrainSet locus. No matching identity in frozen192, both supplemental lanes or targeted TrainSet evidence. Revalidation 2026-12-14: the newly verified TSI/TSM lifecycle references share the exact same V2.2 publication, bibliography p52 reference (2), document-target mismatch and documentation-only disposition. Retain TSD-006 as the existing publication-reference identity with explicitly separate semantic manifestations and boundaries; no second reference finding or expansion of CE-024/025, no double count. TSD lifecycle-specific wire structures and any distinct parameter-selection conflict are not automatically included.",
+      "disproof": "Older bibliography alone would not prove a defect: the explicit VDV 301-2-1 response reference and actual embedded seconds annotation contradict the specifically dated cited Common p21 minutes. Both TSD diagrams are visible and their exact selected XSDs use seconds; later Common V2.0 agrees on this unit only. Intentionally citing an older general source does not reconcile the inconsistent units. No claim that all references are wrong or that the later PDF agrees in all fields. Unit semantics cannot be decided by numeric XSD validation. Do not assign author intent or replace the bibliography with a guessed edition. For lifecycle: dated citation alone is not a defect. Same unchanged clauses in V2.1 prove the relevant predecessor alignment. In V2.2 the old exclusive choice description cannot fully describe the permitted new non-exclusive ACK with optional Heartbeat. The contemporaneous PDF supplies the contrasting description but itself has CE-024. An intentionally restricted older subset is conceivable, but the service clauses explicitly delegate the structures and do not state a subset/compatibility restriction or alternate dated reference. Confirm reference incompatibility only; no author intent, invented receipt or mandatory heartbeat.",
       "diagnostic": {
         "de": {
-          "title": "TSD V2.1/V2.2: widersprüchlicher Common-Verweis zur Zeitabweichung",
-          "short": "Die eingebetteten Diagramme nennen Sekunden; die ausdrücklich referenzierte Common-Ausgabe 05/2017 nennt Minuten.",
-          "long": "Beide TrainSet-Schriften verweisen bei RetrieveTripInformation auf VDV 301-2-1 und datieren diese Quelle auf 05/2017. In den eigenen Strukturdiagrammen wird TimetableDelay dagegen in Sekunden erklärt. Die zitierte Common-Schrift beschreibt Minuten. Common V2.0 beschreibt Sekunden; dies belegt die Gegenüberstellung, nicht die beabsichtigte bibliografische Korrektur.",
-          "recommendation": "Die tatsächliche Dokumentausgabe und ausgewählte XSD getrennt prüfen. Keine automatische Umrechnung, XSD-Auswahl, Laufzeitdiagnose oder Herstellerbeanstandung aus dem Dokumentationsverweis ableiten."
+          "title": "TrainSet V2.1/V2.2: widersprüchlicher datierter Common-Verweis (TSD-006)",
+          "short": "Die eingebetteten Diagramme nennen Sekunden; die ausdrücklich referenzierte Common-Ausgabe 05/2017 nennt Minuten. In V2.2 verweist auch TSI/TSM auf die alte Subscription-Antwortstruktur.",
+          "long": "Beide TrainSet-Schriften verweisen bei RetrieveTripInformation auf VDV 301-2-1 und datieren diese Quelle auf 05/2017. In den eigenen Strukturdiagrammen wird TimetableDelay dagegen in Sekunden erklärt. Die zitierte Common-Schrift beschreibt Minuten. Common V2.0 beschreibt Sekunden; dies belegt die Gegenüberstellung, nicht die beabsichtigte bibliografische Korrektur. Die V2.2-Abschnitte 4.5.2/3 und 5.5.4/5 verweisen auf dieselben Common-Strukturen, deren 05/2017-Ausgabe exklusive Antwortzweige ohne Heartbeat beschreibt. V2.2 verwendet Sequenzen mit optionalem Subscribe-Heartbeat; die V2.1-Lifecycle-Strukturen sind in dieser Hinsicht nicht betroffen. Die eigenständige Active-Kardinalitätsabweichung CE-024 bleibt getrennt.",
+          "recommendation": "Die tatsächliche Dokumentausgabe und ausgewählte XSD getrennt prüfen. Keine automatische Umrechnung, XSD-Auswahl, Laufzeitdiagnose oder Herstellerbeanstandung aus dem Dokumentationsverweis ableiten. Keine Heartbeat-Pflicht oder Callback-Empfangspflicht aus dem Verweis ableiten; betroffene Ausprägung und Ausgabe unterscheiden."
         },
         "en": {
-          "title": "TSD V2.1/V2.2: inconsistent dated Common reference for timetable delay",
-          "short": "The embedded diagrams describe seconds; the explicitly cited Common 05/2017 describes minutes.",
-          "long": "Both TrainSet publications refer to VDV 301-2-1 for RetrieveTripInformation and date the reference to 05/2017. Their own structure diagrams describe TimetableDelay in seconds, whereas that cited Common publication specifies minutes. Common V2.0 describes seconds; this comparison does not establish the intended replacement citation.",
-          "recommendation": "Check the actual documentation edition and selected XSD separately. Do not infer unit conversion, XSD selection, a runtime diagnostic or manufacturer nonconformance from the citation."
+          "title": "TrainSet V2.1/V2.2: inconsistent dated Common reference (TSD-006)",
+          "short": "The embedded diagrams describe seconds; the explicitly cited Common 05/2017 describes minutes. In V2.2 TSI/TSM also refer to the older subscription response description.",
+          "long": "Both TrainSet publications refer to VDV 301-2-1 for RetrieveTripInformation and date the reference to 05/2017. Their own structure diagrams describe TimetableDelay in seconds, whereas that cited Common publication specifies minutes. Common V2.0 describes seconds; this comparison does not establish the intended replacement citation. V2.2 sections 4.5.2/3 and 5.5.4/5 refer to the same Common structures, whose 05/2017 publication describes exclusive response choices without Heartbeat. V2.2 uses sequences with optional Subscribe Heartbeat; V2.1 lifecycle structure composition is not affected in this respect. CE-024 remains a distinct Active-cardinality discrepancy.",
+          "recommendation": "Check the actual documentation edition and selected XSD separately. Do not infer unit conversion, XSD selection, a runtime diagnostic or manufacturer nonconformance from the citation. Do not infer mandatory heartbeat or callback receipt; distinguish the manifestation and publication."
         }
       }
     },
