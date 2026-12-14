@@ -18,6 +18,7 @@ SX, CX, EX = "IBIS-IP_TrainSetDataService_V2.2.xsd", "IBIS-IP_common_V2.2.xsd", 
 BLOBS = {"IBIS-IP_TrainSetDataService_V2.2.xsd":"7a132894c281d613e16514a6fa1bcbffe713d066","IBIS-IP_common_V2.2.xsd":"468fee6d177e7185dbcd5d3f90cfb114e29e01ae","IBIS-IP_Enumerations_V2.2.xsd":"2a23b512379b18e8f122ac1272cef8229fb86283"}
 ERRORS = ["DataEstimated","FaultData","NoScheduleDataAvailable","DeviceMissing","NoServiceResponse","ImportantDataNotAvailable","DataNotValid","OperationNotSupported"]
 PROFILE = "xsd:TrainSetDataService@2.2:official"
+ENUM_GLOBALS = ["RailSubmode","CoachSubmode","MetroSubmode","BusSubmode","TramSubmode","WaterSubmode","AirSubmode","TelecabinSubmode","FunicularSubmode","TaxiSubmode","SelfDriveSubmode"]
 
 def verify_tsd22(data):
     schema = load(TSD22_SCHEMA)
@@ -34,7 +35,12 @@ def verify_tsd22(data):
     local,glob = dict(pairs(group)),dict(pairs(x))
     expected_local,expected_global = {},{}
     require(len(pairs(group))==12 and len(pairs(x))==10, "12 local/10 global")
-    require([n for n,t in pairs(c)]==p["tsd_semantic_review"]["generic_common_roots"] and not pairs(e), "five generic globals, no Enum roots")
+    sem=p["tsd_semantic_review"]
+    require([n for n,t in pairs(c)]==sem["generic_common_roots"], "five exact generic Common globals")
+    enum_elements=[dict(name=a.get("name"),type=a.get("type"),default_value=a.get("default")) for a in e.findall("xs:element",NS)]
+    expected_enum=[dict(name=n,type=n+"Enumeration",default_value="unknown") for n in ENUM_GLOBALS]
+    require(enum_elements==expected_enum==sem["enum_global_elements"] and sem["enum_global_count"]==11, "eleven exact NetEx submode globals")
+    require(len(pairs(x))+len(pairs(c))+len(pairs(e))==sem["complete_closure_global_count"]==26 and not sem["enum_globals_are_service_operations"], "closure inventory is not service inventory")
     require([a.get("value") for a in e.findall("xs:simpleType[@name='ErrorCodeEnumeration']/xs:restriction/xs:enumeration", NS)]==ERRORS, "exact enum")
     for typ in ("string","NMTOKEN","boolean","int","duration"):
         require([(a["name"],a["type"],a["min_occurs"]) for a in members(c,"IBIS-IP."+typ,"sequence")]==[("Value","xs:"+typ,"1"),("ErrorCode","ErrorCodeEnumeration","0")], "wrapper")
@@ -76,6 +82,7 @@ def verify_tsd22(data):
             require(cb["http_ack_requirement"]==cb["xml_ack_requirement"]=="UNRESOLVED" and cb["heartbeat"]=="optional_nonzero_if_offered","conditional heartbeat only")
         else: require(o["callback_context"] is None,"no invented event")
     require(local==expected_local and glob==expected_global,"exact local/global inventories")
+    require([n for n,t in pairs(group)]==[S+"."+v+f+suffix for v in VERBS for f in FAMILIES for suffix in ("Request","Response")],"exact service group order")
     for v in VERBS[1:]:
         require(members(c,v+"RequestStructure","sequence")==p["tsd_semantic_review"]["common_callback_request_members"],"generic callback only")
         require(members(x,S+".TrainSet"+v+"RequestStructure","sequence")==members(c,v+"RequestStructure","sequence")+[dict(name="CoachNumber",type="IBIS-IP.string",min_occurs="1",max_occurs="1")],"dedicated callback plus coach")
@@ -122,6 +129,9 @@ def test_tsd22_negative_controls(data):
         ("unit conversion",lambda p:p["tsd_semantic_review"].update(unit_conversion_allowed=True)),
         ("discovery runtime rule",lambda p:p["tsd_semantic_review"]["discovery_context"].update(runtime_rule_added=True)),
         ("drop source pin",lambda p:p["operations"][0]["inventory_locator"].update(sha256="0"*64)),
+        ("omit Enum globals",lambda p:p["tsd_semantic_review"].update(enum_global_count=0,enum_global_elements=[])),
+        ("Enum globals promoted to operations",lambda p:p["tsd_semantic_review"].update(enum_globals_are_service_operations=True)),
+        ("wrong closure count",lambda p:p["tsd_semantic_review"].update(complete_closure_global_count=15)),
     ]
     for name,mutate in controls:
         trial=deepcopy(data)
@@ -173,8 +183,13 @@ def test_tsd22_xml_controls():
         return tag("TestTSD22Group","".join(result))
     for a,b,u,ok in [(active+hb,active,active,True),(bodies["TripRef"],active,active,False),(active,bodies["TripInformation"],active,False),(active,active,err,False),(err,err,active+err,True)]:
         cases.append((grouped,group_payload(a,b,u),ok))
+    # Included simple globals are valid XML roots, not TSD operation roots.
+    for n in ENUM_GLOBALS:
+        cases.extend([(schema,tag(n,"unknown"),True),(schema,tag(n,"__audit_invalid_submode__"),False)])
     for check,xml,expected in cases:
-        require(check.validate(etree.fromstring(xml.encode()))==expected,"XML control "+xml[:140])
+        instance=etree.fromstring(xml.encode())
+        result=check.validate(instance)
+        require(result==expected,"XML control expected "+str(expected)+" "+xml[:140]+" "+str(check.error_log.last_error))
     return len(cases)
 
 def test_tsd22_scoped_controls():
