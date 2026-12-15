@@ -29,6 +29,7 @@ from validate_service_operation_obligations_tvs_v22_v0_1 import TVS22, TVS22_SCH
 from validate_service_operation_obligations_tsd_v21_v0_1 import TSD21, TSD21_SCHEMA, TSD21_VALIDATOR, verify_tsd21, test_tsd21_negative_controls, test_tsd21_xml_controls, test_tsd21_scoped_controls
 from validate_service_operation_obligations_tsd_v22_v0_1 import TSD22, TSD22_SCHEMA, TSD22_VALIDATOR, verify_tsd22, test_tsd22_negative_controls, test_tsd22_xml_controls, test_tsd22_scoped_controls
 from validate_service_operation_obligations_tsi_v21_v0_1 import TSI21, TSI21_SCHEMA, TSI21_VALIDATOR, verify_tsi21, test_tsi21_negative_controls, test_tsi21_xml
+from validate_service_operation_obligations_tsi_v22_v0_1 import TSI22, TSI22_SCHEMA, TSI22_VALIDATOR, verify_tsi22, test_tsi22_negative_controls, test_tsi22_xml, test_tsi22_report_scope
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -70,6 +71,7 @@ DISPATCH = {
     TSD21: ("TrainSetDataService", TSD21_SCHEMA, TSD21_VALIDATOR),
     TSD22: ("TrainSetDataService", TSD22_SCHEMA, TSD22_VALIDATOR),
     TSI21: ("TrainSetInformationService", TSI21_SCHEMA, TSI21_VALIDATOR),
+    TSI22: ("TrainSetInformationService", TSI22_SCHEMA, TSI22_VALIDATOR),
 }
 
 def load(path):
@@ -190,7 +192,7 @@ def verify_sms(sms):
         validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
     require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
 
-def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21, tvs22, tsd21, tsd22, tsi21):
+def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21, tvs22, tsd21, tsd22, tsi21, tsi22):
     validate_schema(cat, CAT_SCHEMA)
     require(cat["policy"] == dms["policy"], "preserved fail-closed policy")
     for path, digest in DMS_BLOBS.items():
@@ -219,6 +221,8 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     verify_tsd21(tsd21)
     verify_tsd22(tsd22)
     verify_tsi21(tsi21)
+    verify_tsi22(tsi22)
+    require(git_blob(TSI22)=="41ce460c499a1f170f9e6ed8b9a4aaa65d6b1435" and git_blob(TSI22_SCHEMA)=="5726f1f8f5ca2a74d5c1dd3a826f14415112b283" and git_blob(TSI22_VALIDATOR)=="9593fdc831361ac6c6e542eca19e6db5649f5d4d", "accepted TSI V2.2 staging bytes unchanged")
     require(git_blob(TSI21)=="2a493d1c5783866e24d2542f162102a9ab77d63d" and git_blob(TSI21_SCHEMA)=="219f94d2dffc1f382036816b80bd5a069f2fc463" and git_blob(TSI21_VALIDATOR)=="f14bd9a9a5c69f0860194420239d45f646cfd227", "accepted TSI V2.1 staging bytes unchanged")
     require(git_blob(TSD22)=="7e076b93b91be91f5769774cf353ee27838e3045" and git_blob(TSD22_SCHEMA)=="56aa4a15466a00d61ee1a3c164f3cec67b28a72b" and git_blob(TSD22_VALIDATOR)=="2350a5c57707f01ad311b7b9ecec06cbf258085c", "accepted TSD V2.2 staging bytes unchanged")
     require(git_blob("sdk_manifest/subscription_family_model_v0.1.json")=="35dfd600b2f63ff9a8e284409476ad75c158a3ac" and git_blob("sdk_manifest/subscription_family_model_v0.1.schema.json")=="53495c9d8aefba7d65e32edc940f1228168036eb" and git_blob("tools/validate_subscription_family_model_v0_1.py")=="ae19af3290eaf34772c4f188bd3ef2fbff8584c2", "exact extended ordinary family model bytes")
@@ -243,7 +247,7 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     require(git_blob(PCS) == "07c71f26f5f3734bf3c51ede1381387db26c2316" and git_blob(PCS_SCHEMA) == "600e55e9f710ae0987dce553276f626907ed232a" and git_blob(PCS_VALIDATOR) == "5bcbf1efe403226915218265b39ec4a3978a5023", "PCS V2.1 baseline bytes unchanged")
     require(git_blob(DOOR) == "6b4eabbc63b731c788c7af33522e4d8992c6cd98" and git_blob(DOOR_SCHEMA) == "3e1385fd23fb90b9cada7fd941323f477a441b92", "Door baseline bytes unchanged")
     require(git_blob(SMS) == "90a86a55fff8ec9408b3e5ac6ab4c63622892b60" and git_blob(SMS_SCHEMA) == "76b1cf315e8cee73cb9d3e1e8102420c48bae77f", "SMS baseline bytes unchanged")
-    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23,CIS24:cis24,JIS10:jis10,BLS10:bls10,DLS10:dls10,GNSS10:gnss10,NLS10:nls10,TKT10:tkt10,TVS21:tvs21,TVS22:tvs22,TSD21:tsd21,TSD22:tsd22,TSI21:tsi21}
+    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23,CIS24:cis24,JIS10:jis10,BLS10:bls10,DLS10:dls10,GNSS10:gnss10,NLS10:nls10,TKT10:tkt10,TVS21:tvs21,TVS22:tvs22,TSD21:tsd21,TSD22:tsd22,TSI21:tsi21,TSI22:tsi22}
     require([m["manifest"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
     profile_ids = set()
     all_profiles = []
@@ -289,7 +293,7 @@ def verify_family_partition(cat, profiles, tsd21, tsd22):
     ordinary=load(cat["subscription_family_model"]["manifest"])
     ordinary_ids=[x["profile_id"] for x in ordinary["profiles"]]
     special_ids=[x["profile_id"] for x in expected]
-    require(len(ordinary_ids)==len(set(ordinary_ids))==27 and len(special_ids)==len(set(special_ids))==2
+    require(len(ordinary_ids)==len(set(ordinary_ids))==28 and len(special_ids)==len(set(special_ids))==2
             and not set(ordinary_ids)&set(special_ids),"no overlap or duplicate between family models")
     catalog_ids=[x["profile_id"] for x in profiles]
     require(ordinary_ids==[x for x in catalog_ids if x not in special_ids] and special_ids==[x for x in catalog_ids if x not in ordinary_ids],
@@ -353,11 +357,11 @@ def test_sms_conditions(sms):
 
 
 def main():
-    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23),load(CIS24),load(JIS10),load(BLS10),load(DLS10),load(GNSS10),load(NLS10),load(TKT10),load(TVS21),load(TVS22),load(TSD21),load(TSD22),load(TSI21)
-    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21)
+    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21,tsi22 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23),load(CIS24),load(JIS10),load(BLS10),load(DLS10),load(GNSS10),load(NLS10),load(TKT10),load(TVS21),load(TVS22),load(TSD21),load(TSD22),load(TSI21),load(TSI22)
+    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21,tsi22)
     verify_pointers(cat,dms)
     test_sms_conditions(sms)
-    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsi21,condition_truth)
+    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsi21,tsi22,condition_truth)
     test_door_negative_controls(door)
     test_pcs_negative_controls(pcs)
     test_pcs10_negative_controls(pcs10)
@@ -394,7 +398,18 @@ def main():
     v, i = test_tsi21_xml()
     require((n,v,i)==(37,14,32), "exact TSI V2.1 control coverage")
     print(f"PASSED: TSI V2.1 catalog controls: {n} negative controls / {v} valid / {i} invalid XML controls")
+    n = test_tsi22_negative_controls(tsi22)
+    v, i = test_tsi22_xml()
+    scope = test_tsi22_report_scope()
+    require((n,v,i,scope)==(42,25,42,11), "exact TSI V2.2 control coverage")
+    print(f"PASSED: TSI V2.2 catalog controls: {n} negative controls / {v} valid / {i} invalid XML controls / {scope} report scope controls")
     controls = [
+        ("TSI22 missing module", lambda a,m: a["modules"].pop(24)),
+        ("TSI22 redirected", lambda a,m: a["modules"][24].update(manifest=TSI21)),
+        ("TSI22 swapped profile", lambda a,m: a["modules"][24].update(profile_ids=a["modules"][23]["profile_ids"])),
+        ("TSI22 missing operation credit", lambda a,m: a["counts"].update(operations_recorded=430,obligations_unresolved=267)),
+        ("TSI22 missing review credit", lambda a,m: a["counts"].update(obligations_reviewed=387)),
+        ("TSI22 invented terminal duty", lambda a,m: a["counts"].update(obligations_terminal=166,obligations_unresolved=267)),
         ("TSI21 missing module", lambda a,m: a["modules"].pop(23)),
         ("TSI21 redirected", lambda a,m: a["modules"][23].update(manifest=TSD22)),
         ("TSI21 swapped profile", lambda a,m: a["modules"][23].update(profile_ids=a["modules"][22]["profile_ids"])),
@@ -513,17 +528,17 @@ def main():
         ("waived independent baseline", lambda a,m: m["profiles"][0]["normative_scope_review"].update(independent_family_baseline="OPTIONAL")),
         ("unproven callback HTTP ACK", lambda a,m: m["profiles"][0]["operations"][1]["callback_context"].update(http_ack_requirement="MANDATORY")),
     ]
-    require(len(controls)==117, "exact catalog negative control inventory")
+    require(len(controls)==123, "exact catalog negative control inventory")
     for name, mutate in controls:
         a,m = copy.deepcopy(cat),copy.deepcopy(sms)
         mutate(a,m)
         try:
-            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21)
+            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21,tsi22)
         except (ValueError, ValidationError):
             print("OK  negative control rejected: "+name)
         else:
             raise ValueError("negative control accepted: "+name)
-    print("PASSED: canonical catalog v0.2; 29 profiles / 430 operations / 387 reviewed / 163 terminal / 267 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 9 CIS V2.4 structural authority-gap rows only; 27 JIS V1.0 reviewed unresolved; 3 BLS V1.0 reviewed unresolved; DLS, GNSS and NLS V1.0 verified UDP with zero addressed operations; 9 TKT V1.0 reviewed unresolved; 13 each TVS V2.1 and V2.2 reviewed unresolved; 6 each TSD V2.1 and V2.2 reviewed unresolved; 3 TSI V2.1 reviewed unresolved; 4 separate parameterized families; 117 negative controls; no probes")
+    print("PASSED: canonical catalog v0.2; 30 profiles / 433 operations / 390 reviewed / 163 terminal / 270 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 9 CIS V2.4 structural authority-gap rows only; 27 JIS V1.0 reviewed unresolved; 3 BLS V1.0 reviewed unresolved; DLS, GNSS and NLS V1.0 verified UDP with zero addressed operations; 9 TKT V1.0 reviewed unresolved; 13 each TVS V2.1 and V2.2 reviewed unresolved; 6 each TSD V2.1 and V2.2 reviewed unresolved; 3 each TSI V2.1 and V2.2 reviewed unresolved; 4 separate parameterized families; 123 negative controls; no probes")
     return 0
 
 if __name__ == "__main__":
