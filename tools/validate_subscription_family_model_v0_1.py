@@ -15,6 +15,7 @@ from validate_service_operation_obligations_sds_v10_v0_1 import CONDITION as SDS
 from validate_service_operation_obligations_sds_v20_v0_1 import CONDITION as SDS20_CONDITION
 
 from validate_service_operation_obligations_tsm_v21_v0_1 import FACTS as TSM_FACTS, fixture_context as tsm_fixture_context
+from validate_service_operation_obligations_tsm_v22_v0_1 import FACTS as TSM22_FACTS, fixture_context as tsm22_fixture_context
 
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
@@ -61,6 +62,7 @@ TVS22 = "xsd:TicketValidationService@2.2:official"
 TSI21 = "xsd:TrainSetInformationService@2.1:official"
 TSI22 = "xsd:TrainSetInformationService@2.2:official"
 TSM21 = "xsd:TrainSetManagementService@2.1:official"
+TSM22 = "xsd:TrainSetManagementService@2.2:official"
 EXPECTED = {
     DMS+"1.0:official": BASE, DMS+"2.0:official": BASE,
     DMS+"2.1:official": BASE+ADDED, DMS+"2.2:official": NEW,
@@ -88,6 +90,7 @@ EXPECTED = {
     TSI21: ("TrainSetComposition",),
     TSI22: ("TrainSetComposition",),
     TSM21: ("TrainSetComposition",),
+    TSM22: ("TrainSetComposition",),
 }
 UNPAIRED = {
     DMS+"2.1:official": {"GetUpdateHistory": "CONDITIONAL"},
@@ -122,6 +125,7 @@ CONVENTION = {
     TSI21: [("VDV301-2_BASE_V2.0", [52,53])],
     TSI22: [("VDV301-2_BASE_V2.0", [52]), ("VDV301-2_GC_V2.2", [40,48,49])],
     TSM21: [("VDV301-2_BASE_V2.0", [52,53])],
+    TSM22: [("VDV301-2_BASE_V2.0", [52,53]), ("VDV301-2_GC_V2.2", [40,48,49])],
 }
 CLAUSES = [
     {"trigger":"Get","required_any":["Subscribe","Unsubscribe"]},
@@ -200,12 +204,12 @@ def verify_model(model, profiles, pins, schema):
             continue
         require(m["excluded_structural_families"] == [], "no undisclosed exclusion")
         require([g["data_family"] for g in m["groups"]] == families, "no missing, duplicate or invented group")
-        locs = [l for l in rows["Subscribe"+families[0]]["obligation_evidence"] if ("Get/Subscribe/Unsubscribe" in l["section"] or (pid==TKT10 and l["section"] in ("4.1.3","6.1.3")) or (pid in (TVS21,TVS22) and l["section"]=="4.1.3") or (pid in (TSI21,TSM21) and l["section"]=="4.1.3–4.1.4") or (pid==TSI22 and l["section"] in ("4.1.3","4.1.3–4.1.4")))]
+        locs = [l for l in rows["Subscribe"+families[0]]["obligation_evidence"] if ("Get/Subscribe/Unsubscribe" in l["section"] or (pid==TKT10 and l["section"] in ("4.1.3","6.1.3")) or (pid in (TVS21,TVS22) and l["section"]=="4.1.3") or (pid in (TSI21,TSM21,TSM22) and l["section"]=="4.1.3–4.1.4") or (pid==TSI22 and l["section"] in ("4.1.3","4.1.3–4.1.4")))]
         require(m["convention_evidence"] == locs, "source-backed direct rule")
         require([(l["source_id"],l["printed_pages"]) for l in locs] == CONVENTION[pid], "exact bilingual convention pages")
         for l in locs:
             locator(l)
-        core = CORE_OLD if pid in (DMS+"1.0:official",DMS+"2.0:official",DMS+"2.1:official") else set() if pid in (SMS,DOOR,PCS,PCS10,SYSMGMT,SDS10,SDS20,CIS10,CIS20,CIS22,CIS23,JIS10,BLS10,TKT10,TVS21,TVS22,TSI21,TSI22,TSM21) else CORE_NEW
+        core = CORE_OLD if pid in (DMS+"1.0:official",DMS+"2.0:official",DMS+"2.1:official") else set() if pid in (SMS,DOOR,PCS,PCS10,SYSMGMT,SDS10,SDS20,CIS10,CIS20,CIS22,CIS23,JIS10,BLS10,TKT10,TVS21,TVS22,TSI21,TSI22,TSM21,TSM22) else CORE_NEW
         for g in m["groups"]:
             f = g["data_family"]
             ops = {v:rows[v+f] for v in VERBS}
@@ -231,9 +235,9 @@ def verify_model(model, profiles, pins, schema):
             if pid in (SDS10,SDS20):
                 require(ops["Get"]["obligation"]=="CONDITIONAL" and ops["Get"]["condition"]==(SDS10_CONDITION if pid==SDS10 else SDS20_CONDITION), "independent SDS Get condition retained")
                 require(all(ops[v]["obligation"]=="UNRESOLVED" and ops[v]["condition"] is None for v in VERBS[1:]),"no SDS standalone peer trigger")
-            if pid == TSM21:
+            if pid in (TSM21,TSM22):
                 # The independent Get duty and observed operation support are distinct.
-                expected_condition = {"all":[{"fact":fact,"equals":True} for fact in TSM_FACTS[2]]}
+                expected_condition = {"all":[{"fact":fact,"equals":True} for fact in (TSM_FACTS if pid==TSM21 else TSM22_FACTS)[2]]}
                 require(set(rows)=={"SetSlaveMode","SetNeutralMode",*g["operations"].values()}, "exact TSM commands outside subscription family")
                 require(all(rows[n]["operation_kind"]=="device_control" and rows[n]["data_family"]=="RoleTransition" for n in ("SetSlaveMode","SetNeutralMode")), "TSM command role separation")
                 require(ops["Get"]["obligation"]=="CONDITIONAL" and ops["Get"]["condition"]==expected_condition, "TSM scoped Get baseline")
@@ -295,7 +299,7 @@ def fixture_evaluate(model, group, values, applicable, baseline_context=None):
 def test_fixtures(model, profiles, condition_truth):
     counts = dict(application=0, wrong_scope=0, malformed=0, conflict=0, nonindependent=0, legacy=0)
     byid = {p["profile_id"]:p for p in profiles}
-    dms_triggers = sms_nontriggers = door_unresolved = pcs_no_legacy = pcs10_no_legacy = sysmgmt_no_legacy = sds10_no_legacy = sds20_no_legacy = cis10_no_legacy = cis20_no_legacy = cis22_no_legacy = cis23_no_legacy = jis10_no_legacy = bls10_no_legacy = tkt10_no_legacy = tvs21_no_legacy = tvs22_no_legacy = tsi21_no_legacy = tsi22_no_legacy = tsm21_no_legacy = 0
+    dms_triggers = sms_nontriggers = door_unresolved = pcs_no_legacy = pcs10_no_legacy = sysmgmt_no_legacy = sds10_no_legacy = sds20_no_legacy = cis10_no_legacy = cis20_no_legacy = cis22_no_legacy = cis23_no_legacy = jis10_no_legacy = bls10_no_legacy = tkt10_no_legacy = tvs21_no_legacy = tvs22_no_legacy = tsi21_no_legacy = tsi22_no_legacy = tsm21_no_legacy = tsm22_no_legacy = 0
     for p in model["profiles"]:
         rows = {r["operation"]:r for r in byid[p["profile_id"]]["operations"]}
         for group in p["groups"]:
@@ -348,10 +352,11 @@ def test_fixtures(model, profiles, condition_truth):
                     elif p["profile_id"] == CIS22: cis22_no_legacy += 1
                     else: cis23_no_legacy += 1
                     continue
-                if p["profile_id"] == TSM21:
+                if p["profile_id"] in (TSM21,TSM22):
                     require(rows[group["operations"][v]]["condition"] is None and rows[group["operations"][v]]["obligation"]=="UNRESOLVED", "TSM no standalone peer trigger")
                     require(condition_truth(rows[group["operations"]["Get"]]["condition"],facts) is None, "Get support alone does not establish TSM baseline")
-                    tsm21_no_legacy += 1
+                    if p["profile_id"] == TSM21: tsm21_no_legacy += 1
+                    else: tsm22_no_legacy += 1
                     continue
                 if p["profile_id"] == TSI22:
                     require(rows[group["operations"][v]]["condition"] is None and rows[group["operations"][v]]["obligation"]=="UNRESOLVED","TSI V2.2 no standalone peer trigger")
@@ -416,7 +421,7 @@ def test_fixtures(model, profiles, condition_truth):
                     require(val is True,"historical DMS trigger")
                     dms_triggers += 1
                 counts["legacy"] += 1
-    require(counts == dict(application=8019,wrong_scope=1782,malformed=2079,conflict=297,nonindependent=1188,legacy=84), "exact coverage")
+    require(counts == dict(application=8100,wrong_scope=1800,malformed=2100,conflict=300,nonindependent=1200,legacy=84), "exact coverage")
     require((dms_triggers,sms_nontriggers,door_unresolved,pcs_no_legacy,pcs10_no_legacy,sysmgmt_no_legacy,sds10_no_legacy,sds20_no_legacy,cis10_no_legacy,cis20_no_legacy,cis22_no_legacy,cis23_no_legacy)==(80,4,4,4,2,4,2,2,16,16,16,16), "historical discrepancy retained; no standalone Door trigger")
     require(jis10_no_legacy==4,"JIS standalone nontrigger coverage")
     require(bls10_no_legacy==2,"BLS standalone nontrigger coverage")
@@ -425,6 +430,8 @@ def test_fixtures(model, profiles, condition_truth):
     require(tvs22_no_legacy==8,"TVS V2.2 standalone nontrigger coverage")
     require(tsi21_no_legacy==2,"TSI V2.1 standalone nontrigger coverage")
     require(tsi22_no_legacy==2,"TSI V2.2 standalone nontrigger coverage")
+    require(tsm22_no_legacy==2,"TSM V2.2 standalone nontrigger coverage")
+    print("PASSED: TSM V2.2",tsm22_no_legacy,"standalone nontrigger checks")
     require(tsm21_no_legacy==2,"TSM V2.1 standalone nontrigger coverage")
     print("PASSED: TSM V2.1",tsm21_no_legacy,"standalone nontrigger checks")
     print("PASSED: TSI V2.2",tsi22_no_legacy,"standalone nontrigger checks")
@@ -440,7 +447,7 @@ def test_fixtures(model, profiles, condition_truth):
     print("PASSED: CIS V2.3",cis23_no_legacy,"standalone nontrigger checks")
     print("PASSED: subscription family fixture checks",sum(counts.values()),counts,"; no provider verdict")
 
-def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21, tvs22, tsi21, tsi22, tsm21, condition_truth):
+def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21, tvs22, tsi21, tsi22, tsm21, tsm22, condition_truth):
     require(cat["subscription_family_model"] == POINTER, "canonical group model catalog pointer")
     state, sdk = load("00_START_HERE/CURRENT_STATE.json"), load("sdk_manifest/manifest_v0.1.json")
     for section in ("audit","sdk"):
@@ -448,31 +455,43 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
     require(sdk["operation_model"]["subscription_family_model"] == POINTER, "SDK group model pointer")
     model, schema = load(MODEL), load(SCHEMA)
     Draft202012Validator.check_schema(schema)
-    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]+jis10["profiles"]+bls10["profiles"]+dls10["profiles"]+gnss10["profiles"]+nls10["profiles"]+tkt10["profiles"]+tvs21["profiles"]+tvs22["profiles"]+tsi21["profiles"]+tsi22["profiles"]+tsm21["profiles"]
+    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]+jis10["profiles"]+bls10["profiles"]+dls10["profiles"]+gnss10["profiles"]+nls10["profiles"]+tkt10["profiles"]+tvs21["profiles"]+tvs22["profiles"]+tsi21["profiles"]+tsi22["profiles"]+tsm21["profiles"]+tsm22["profiles"]
     pins = {x["source_id"]:x for x in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
     verify_model(model,profiles,pins,schema)
-    require(sum(len(p["groups"]) for p in model["profiles"])==99 and sum(len(p["excluded_structural_families"]) for p in model["profiles"])==17, "derived documented and excluded family counts")
+    require(sum(len(p["groups"]) for p in model["profiles"])==100 and sum(len(p["excluded_structural_families"]) for p in model["profiles"])==17, "derived documented and excluded family counts")
     require(sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]!="UNRESOLVED_AUTHORITY")==5 and sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]=="UNRESOLVED_AUTHORITY")==2, "five documented and two structural unpaired Gets preserved")
     require([p["profile_id"] for p in model["profiles"] if p["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_UDP"]==[DLS10, GNSS10, NLS10], "three documented UDP N/A profiles, distinct from authority gap")
     test_fixtures(model,profiles,condition_truth)
-    # Exercise the actual scoped TSM context resolver at the family boundary.
-    group = model["profiles"][-1]["groups"][0]
-    target = dict(deployment="fixture",provider="provider",profile=TSM21,service="TrainSetManagementService",family="TrainSetComposition",role="participating_obu",publication="TRAINSET_V2.1")
-    count = 0
-    for context in product((True,False,None),repeat=2):
-        records = [dict(target,fact=f,value=v,origin="independent",evidence_id="fixture:"+f) for f,v in zip(TSM_FACTS[2],context) if v is not None]
-        truth = condition_truth(group["independent_get_condition"],tsm_fixture_context(records,target,TSM_FACTS[2]))
-        expected_truth = False if False in context else None if None in context else True
-        require(truth is expected_truth,"TSM independent scoped baseline oracle")
-        for observed, applicable in product((True,False,None),repeat=2):
-            values = dict(Get=observed,Subscribe=None,Unsubscribe=None)
-            result = fixture_evaluate(model,group,values,applicable,truth)
-            expected = ("OBSERVED" if observed is True else "OBSERVED_ABSENT" if observed is False else "UNKNOWN") if expected_truth is True else ("CONDITION_FALSE" if expected_truth is False else "CONDITION_UNRESOLVED")
-            require(result["baseline"]==expected and result["observed"]==values and result["manufacturer_verdict"] is None,"TSM baseline independent of group applicability and support")
-            require(result["closure_required"]==(list(VERBS) if applicable is True and observed is True else []),"TSM duty alone cannot trigger observed closure")
-            count+=1
-    require(count==81,"TSM scoped family baseline control count")
-    print("PASSED: TSM V2.1 independent scoped family baseline fixtures",count)
+    # Preserve both exact edition resolvers and independent baseline cases.
+    for pid,publication,edition_facts,resolver,other_pid,other_pub,other_facts in (
+            (TSM21,"TRAINSET_V2.1",TSM_FACTS,tsm_fixture_context,TSM22,"TRAINSET_V2.2",TSM22_FACTS),
+            (TSM22,"TRAINSET_V2.2",TSM22_FACTS,tsm22_fixture_context,TSM21,"TRAINSET_V2.1",TSM_FACTS)):
+        group = next(p for p in model["profiles"] if p["profile_id"]==pid)["groups"][0]
+        target = dict(deployment="fixture",provider="provider",profile=pid,service="TrainSetManagementService",family="TrainSetComposition",role="participating_obu",publication=publication)
+        count = 0
+        for context in product((True,False,None),repeat=2):
+            records = [dict(target,fact=f,value=v,origin="independent",evidence_id="fixture:"+f) for f,v in zip(edition_facts[2],context) if v is not None]
+            truth = condition_truth(group["independent_get_condition"],resolver(records,target,edition_facts[2]))
+            expected_truth = False if False in context else None if None in context else True
+            require(truth is expected_truth,"TSM independent scoped baseline oracle")
+            for observed, applicable in product((True,False,None),repeat=2):
+                values = dict(Get=observed,Subscribe=None,Unsubscribe=None)
+                result = fixture_evaluate(model,group,values,applicable,truth)
+                expected = ("OBSERVED" if observed is True else "OBSERVED_ABSENT" if observed is False else "UNKNOWN") if expected_truth is True else ("CONDITION_FALSE" if expected_truth is False else "CONDITION_UNRESOLVED")
+                require(result["baseline"]==expected and result["observed"]==values and result["manufacturer_verdict"] is None,"TSM baseline independent of group applicability and support")
+                require(result["closure_required"]==(list(VERBS) if applicable is True and observed is True else []),"TSM duty alone cannot trigger observed closure")
+                count+=1
+        require(count==81,"TSM scoped family baseline control count")
+        print("PASSED: TSM",publication.removeprefix("TRAINSET_"),"independent scoped family baseline fixtures",count)
+        records = [dict(target,fact=f,value=True,origin="independent",evidence_id="fixture:"+f) for f in edition_facts[2]]
+        for wrong in ([dict(rec,publication=other_pub) for rec in records],
+                      [dict(rec,profile=other_pid) for rec in records],
+                      [dict(rec,fact=f) for rec,f in zip(records,other_facts[2])]):
+            truth=condition_truth(group["independent_get_condition"],resolver(wrong,target,edition_facts[2]))
+            require(truth is None,"cross-edition baseline must remain unresolved")
+            result=fixture_evaluate(model,group,dict(Get=None,Subscribe=None,Unsubscribe=None),True,truth)
+            require(result["baseline"]=="CONDITION_UNRESOLVED" and not result["closure_required"] and result["manufacturer_verdict"] is None,"cross-edition evidence cannot trigger duty or verdict")
+        print("PASSED: TSM",publication.removeprefix("TRAINSET_"),"3 cross-edition baseline controls")
     controls = [
         ("direct Get conjunction",lambda x:x["direct_clauses"][0].update(required_any=["Subscribe"])),
         ("closure unconditional",lambda x:x.update(conditional_closure="unconditional")),
@@ -638,7 +657,17 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
         ("TSM wrong convention publication",lambda x:x["profiles"][28].update(convention_evidence=x["profiles"][27]["convention_evidence"])),
         ("TSM missing ordinary family",lambda x:x["profiles"][28]["groups"].pop()),
     ])
-    require(len(controls)==133,"exact group negative control inventory")
+    controls.extend([
+        ("TSM22 invented unconditional baseline",lambda x:x["profiles"][29]["groups"][0].update(independent_get_baseline="MANDATORY")),
+        ("TSM22 erased conditional baseline",lambda x:x["profiles"][29]["groups"][0].update(independent_get_baseline="NOT_ESTABLISHED_BY_THIS_MODEL")),
+        ("TSM22 missing condition",lambda x:x["profiles"][29]["groups"][0].pop("independent_get_condition")),
+        ("TSM22 wrong edition condition",lambda x:x["profiles"][29]["groups"][0].update(independent_get_condition=x["profiles"][28]["groups"][0]["independent_get_condition"])),
+        ("TSM22 wrong edition baseline evidence",lambda x:x["profiles"][29]["groups"][0].update(baseline_evidence=x["profiles"][28]["groups"][0]["baseline_evidence"])),
+        ("TSM22 command substituted for Get",lambda x:x["profiles"][29]["groups"][0]["operations"].update(Get="SetNeutralMode")),
+        ("TSM22 wrong convention publication",lambda x:x["profiles"][29].update(convention_evidence=x["profiles"][28]["convention_evidence"])),
+        ("TSM22 missing ordinary family",lambda x:x["profiles"][29]["groups"].pop()),
+    ])
+    require(len(controls)==141,"exact group negative control inventory")
     for name, mutate in controls:
         trial = copy.deepcopy(model)
         mutate(trial)
@@ -648,4 +677,4 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
             print("OK  subscription model negative control rejected:",name)
         else:
             raise ValueError("subscription model negative control accepted: "+name)
-    print("PASSED: canonical subscription model; 99 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 3 documented UDP N/A profiles; 133 rejected controls; historical rows preserved")
+    print("PASSED: canonical subscription model; 100 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 3 documented UDP N/A profiles; 141 rejected controls; historical rows preserved")
