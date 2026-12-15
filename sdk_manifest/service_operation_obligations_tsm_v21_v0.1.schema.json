@@ -1,0 +1,2305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "kind",
+    "service",
+    "counts",
+    "profiles"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "0.1"
+    },
+    "kind": {
+      "const": "service-operation-obligations"
+    },
+    "service": {
+      "const": "TrainSetManagementService"
+    },
+    "counts": {
+      "const": {
+        "profiles": 1,
+        "inventories_verified": 1,
+        "operations_recorded": 5,
+        "obligations_terminal": 3,
+        "obligations_unresolved": 2,
+        "automatic_probes_allowed": 0,
+        "obligations_reviewed": 5
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile_id",
+          "service",
+          "service_version",
+          "xsd_authority",
+          "service_xsd",
+          "service_xsd_blob",
+          "dependency_closure",
+          "document_source_ids",
+          "supplemental_source_ids",
+          "inventory_state",
+          "service_presence",
+          "normative_scope_review",
+          "operations",
+          "tsm_semantic_review"
+        ],
+        "properties": {
+          "profile_id": {
+            "const": "xsd:TrainSetManagementService@2.1:official"
+          },
+          "service": {
+            "const": "TrainSetManagementService"
+          },
+          "service_version": {
+            "const": "2.1"
+          },
+          "xsd_authority": {
+            "const": "official"
+          },
+          "service_xsd": {
+            "const": "IBIS-IP_TrainSetManagementService_V2.1.xsd"
+          },
+          "service_xsd_blob": {
+            "const": "add9d1cb37e5759ff7a77855b239108d38373206"
+          },
+          "dependency_closure": {
+            "const": {
+              "IBIS-IP_TrainSetManagementService_V2.1.xsd": "add9d1cb37e5759ff7a77855b239108d38373206",
+              "IBIS-IP_TrainSetInformationService_V2.1.xsd": "897f373e31b76aa23d8bc206854b042524e4c102",
+              "IBIS-IP_common_V2.0.xsd": "8608e3dcd665c197c34da7f6ec6af5a3758da164",
+              "IBIS-IP_Enumerations_V2.0.xsd": "27e3c183b00381d959622d13c10543123af8eef6"
+            }
+          },
+          "document_source_ids": {
+            "const": [
+              "TRAINSET_V2.1"
+            ]
+          },
+          "supplemental_source_ids": {
+            "const": [
+              "VDV301-2_BASE_V2.0",
+              "COMMON_V1.0",
+              "COMMON_V2.0"
+            ]
+          },
+          "inventory_state": {
+            "const": "inventory_verified"
+          },
+          "service_presence": {
+            "const": {
+              "obligation": "CONDITIONAL",
+              "scope": "each_independently_confirmed_participating_trainset_network_obu_exact_profile",
+              "minimum_instances": 1,
+              "maximum_instances": null,
+              "multiple_instances_explicitly_permitted": false,
+              "condition": {
+                "all": [
+                  {
+                    "fact": "same_provider.same_profile.participating_trainset_obu_confirmed",
+                    "equals": true
+                  },
+                  {
+                    "fact": "applicable_tsm_v21_publication_confirmed",
+                    "equals": true
+                  }
+                ]
+              },
+              "evidence": [
+                {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    27
+                  ],
+                  "section": "5.2",
+                  "table": null
+                },
+                {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    19,
+                    21
+                  ],
+                  "section": "3.1–3.2",
+                  "table": null
+                }
+              ]
+            }
+          },
+          "normative_scope_review": {
+            "const": {
+              "provider_scope": "same_provider_instance_exact_service_profile_family_role",
+              "independent_family_baseline": "CONDITIONAL",
+              "minimum_deployment": "CONDITIONAL",
+              "documented_family_model": "sdk_manifest/subscription_family_model_v0.1.json",
+              "group_applicability": "UNRESOLVED",
+              "condition_evidence_must_be_independent": true,
+              "false_or_unknown_condition_fault_allowed": false,
+              "selected_dependency_version": "2.0",
+              "documentary_reference_target": "Base V2.0 02/2018; Common 05/2017 (registered V1.0); Common V2.0 comparison and executable closure",
+              "documentary_reference_explicit_edition": true,
+              "partial_service_and_operation_implementation_explicitly_permitted": true,
+              "alternative_composition_solutions_explicitly_permitted": true,
+              "configured_functional_provision_documented": true,
+              "universal_per_device_presence_inferred": false,
+              "publication_network": "trainset_ip_network",
+              "discovery_publication": {
+                "protocol_label": "_ibisip_http",
+                "txt_required": [
+                  "ver"
+                ],
+                "txt_optional": [
+                  "path"
+                ],
+                "txt_not_required": [
+                  "multicast",
+                  "sntp-server"
+                ],
+                "srv_fields": [
+                  "service_name",
+                  "protocol",
+                  "port",
+                  "destination_host"
+                ],
+                "trainset_coach_suffix_required": true,
+                "evidence": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.3–5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      39
+                    ],
+                    "section": "7",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38
+                    ],
+                    "section": "3.3–3.5",
+                    "table": "Tables 3–6"
+                  }
+                ]
+              },
+              "source_review": "docs/pdf_xsd_semantic_audit/PHASE_C_TSM_V21_OPERATION_MODULE_PREPARATION_2026-12-15.md",
+              "evidence": [
+                {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    19,
+                    21
+                  ],
+                  "section": "3.1–3.2",
+                  "table": null
+                },
+                {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    20,
+                    22
+                  ],
+                  "section": "3.3",
+                  "table": null
+                },
+                {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    26,
+                    27
+                  ],
+                  "section": "5.1–5.2",
+                  "table": null
+                },
+                {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    27
+                  ],
+                  "section": "5.3–5.4",
+                  "table": null
+                },
+                {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    39
+                  ],
+                  "section": "7",
+                  "table": null
+                },
+                {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    42,
+                    43,
+                    44
+                  ],
+                  "section": "9 / 9.1.1–9.1.4",
+                  "table": null
+                },
+                {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    49
+                  ],
+                  "section": "References",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    41,
+                    42
+                  ],
+                  "section": "4.1.1",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    49,
+                    50,
+                    51
+                  ],
+                  "section": "4.1.2.2",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    52,
+                    53
+                  ],
+                  "section": "4.1.3–4.1.4",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    46,
+                    47
+                  ],
+                  "section": "4.1.2.1.3–4.1.2.1.4",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    56,
+                    57
+                  ],
+                  "section": "4.3.2–4.4",
+                  "table": null
+                },
+                {
+                  "source_id": "COMMON_V1.0",
+                  "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                  "printed_pages": [
+                    9
+                  ],
+                  "section": "1.9–1.10",
+                  "table": "Tables 9–10"
+                },
+                {
+                  "source_id": "COMMON_V2.0",
+                  "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                  "printed_pages": [
+                    16
+                  ],
+                  "section": "2.9–2.10",
+                  "table": "Tables 9–10"
+                },
+                {
+                  "source_id": "COMMON_V1.0",
+                  "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                  "printed_pages": [
+                    20,
+                    22
+                  ],
+                  "section": "1.51–1.52 / 1.57–1.58",
+                  "table": "Tables 51–52, 57–58"
+                },
+                {
+                  "source_id": "COMMON_V2.0",
+                  "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                  "printed_pages": [
+                    28,
+                    30
+                  ],
+                  "section": "2.54–2.55 / 2.60–2.61",
+                  "table": "Tables 54–55, 60–61"
+                }
+              ],
+              "alternative_role_transition_solution_documented": true,
+              "condition_fact_contract": {
+                "scope": "same_deployment_provider_exact_profile_service_family_role_publication",
+                "provenance": "independent_confirmed_evidence_required",
+                "facts": [
+                  "same_provider.same_profile.participating_trainset_obu_confirmed",
+                  "applicable_tsm_v21_publication_confirmed",
+                  "same_deployment.tsm_role_transition_procedure_selected",
+                  "same_provider.same_profile.slave_assignment_target_role_confirmed",
+                  "same_provider.same_profile.slave_to_neutral_target_role_confirmed"
+                ],
+                "unknown_or_conflicting": "nontrigger",
+                "observed_support_is_not_role_evidence": true,
+                "group_applicability_inferred": false
+              }
+            }
+          },
+          "operations": {
+            "const": [
+              {
+                "operation": "SetSlaveMode",
+                "interaction_role": "client_request_provider_immediate_response",
+                "operation_kind": "device_control",
+                "data_family": "RoleTransition",
+                "documented_inventory": "present",
+                "inventory_locator": {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    28
+                  ],
+                  "section": "5.5",
+                  "table": null
+                },
+                "detail_locator": {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    28,
+                    29
+                  ],
+                  "section": "5.5.1–5.5.1.2",
+                  "table": null
+                },
+                "inventory_optionality": "unmarked",
+                "literal_inventory_name": "SetSlaveMode",
+                "documented_request_type": "TrainSetManagementService.SetSlaveModeRequestStructure",
+                "documented_response_type": "DataAcceptedResponseStructure",
+                "transport_method": "POST",
+                "transport_locators": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      41,
+                      42
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      28,
+                      29
+                    ],
+                    "section": "5.5.1–5.5.1.2",
+                    "table": null
+                  }
+                ],
+                "request_schema_ref": {
+                  "filename": "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+                  "root": "TrainSetManagementService.SetSlaveModeRequest",
+                  "type": "TrainSetManagementService.SetSlaveModeRequestStructure",
+                  "declaration_scope": "service_global_element"
+                },
+                "immediate_response_schema_ref": {
+                  "filename": "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+                  "root": "TrainSetManagementService.SetSlaveModeResponse",
+                  "type": "DataAcceptedResponseStructure",
+                  "declaration_scope": "service_global_element"
+                },
+                "xsd_structure": {
+                  "service_group_members": [
+                    "TrainSetManagementService.SetSlaveModeRequest",
+                    "TrainSetManagementService.SetSlaveModeResponse"
+                  ],
+                  "service_global_elements": [
+                    "TrainSetManagementService.SetSlaveModeRequest",
+                    "TrainSetManagementService.SetSlaveModeResponse"
+                  ],
+                  "common_types": [
+                    "DataAcceptedResponseStructure"
+                  ],
+                  "get_request_default_anytype": false
+                },
+                "request_members": [
+                  {
+                    "name": "CoachNumberOfMaster",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  }
+                ],
+                "response_members": [
+                  {
+                    "name": "DataAcceptedResponseData",
+                    "type": "DataAcceptedResponseDataStructure",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "OperationErrorMessage",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  }
+                ],
+                "response_context": {
+                  "compositor": "choice",
+                  "operation_error_path": "OperationErrorMessage/ErrorCode",
+                  "mandatory_value_in_error_wrapper": true,
+                  "operation_not_supported_enum_allowed": false,
+                  "universal_unsupported_encoding_established": false,
+                  "data_accepted_error_path": "DataAcceptedResponseData/ErrorCode",
+                  "documented_missing_availability_code": null,
+                  "unsupported_representation_state": "UNRESOLVED"
+                },
+                "callback_context": null,
+                "selection_parameters": [],
+                "obligation": "CONDITIONAL",
+                "condition": {
+                  "all": [
+                    {
+                      "fact": "same_provider.same_profile.participating_trainset_obu_confirmed",
+                      "equals": true
+                    },
+                    {
+                      "fact": "applicable_tsm_v21_publication_confirmed",
+                      "equals": true
+                    },
+                    {
+                      "fact": "same_deployment.tsm_role_transition_procedure_selected",
+                      "equals": true
+                    },
+                    {
+                      "fact": "same_provider.same_profile.slave_assignment_target_role_confirmed",
+                      "equals": true
+                    }
+                  ]
+                },
+                "obligation_evidence": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      28
+                    ],
+                    "section": "5.5",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      28,
+                      29
+                    ],
+                    "section": "5.5.1–5.5.1.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      19,
+                      21
+                    ],
+                    "section": "3.1–3.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      20,
+                      22
+                    ],
+                    "section": "3.3",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      26,
+                      27
+                    ],
+                    "section": "5.1–5.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.3–5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      39
+                    ],
+                    "section": "7",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      42,
+                      43,
+                      44
+                    ],
+                    "section": "9 / 9.1.1–9.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      49
+                    ],
+                    "section": "References",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      41,
+                      42
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      49,
+                      50,
+                      51
+                    ],
+                    "section": "4.1.2.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      52,
+                      53
+                    ],
+                    "section": "4.1.3–4.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      46,
+                      47
+                    ],
+                    "section": "4.1.2.1.3–4.1.2.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      56,
+                      57
+                    ],
+                    "section": "4.3.2–4.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "COMMON_V1.0",
+                    "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                    "printed_pages": [
+                      9
+                    ],
+                    "section": "1.9–1.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V2.0",
+                    "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                    "printed_pages": [
+                      16
+                    ],
+                    "section": "2.9–2.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V1.0",
+                    "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                    "printed_pages": [
+                      20,
+                      22
+                    ],
+                    "section": "1.51–1.52 / 1.57–1.58",
+                    "table": "Tables 51–52, 57–58"
+                  },
+                  {
+                    "source_id": "COMMON_V2.0",
+                    "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                    "printed_pages": [
+                      28,
+                      30
+                    ],
+                    "section": "2.54–2.55 / 2.60–2.61",
+                    "table": "Tables 54–55, 60–61"
+                  }
+                ],
+                "unsupported_response": null,
+                "probe_policy": "explicit_opt_in_required",
+                "automatic_probe_allowed": false,
+                "review_state": "obligation_verified",
+                "normative_review": {
+                  "independent_baseline": "CONDITIONAL",
+                  "group_application": "not_subscription_family_member",
+                  "client_invocation_duty_established": false,
+                  "condition_false_or_unknown_fault_allowed": false,
+                  "reason": "In the independently selected TSM role-transition procedure the target OBU providing slave assignment is required; target role does not require the OBU already to be slave."
+                },
+                "invocation_effect": "role_state_change",
+                "structural_request_schema_ref": null,
+                "related_tsm_findings": [
+                  "DRCOM10-002"
+                ]
+              },
+              {
+                "operation": "SetNeutralMode",
+                "interaction_role": "client_request_provider_immediate_response",
+                "operation_kind": "device_control",
+                "data_family": "RoleTransition",
+                "documented_inventory": "present",
+                "inventory_locator": {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    28
+                  ],
+                  "section": "5.5",
+                  "table": null
+                },
+                "detail_locator": {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    29,
+                    30
+                  ],
+                  "section": "5.5.2–5.5.2.2",
+                  "table": null
+                },
+                "inventory_optionality": "unmarked",
+                "literal_inventory_name": "SetNeutralMode",
+                "documented_request_type": null,
+                "documented_response_type": "DataAcceptedResponseStructure",
+                "transport_method": "GET",
+                "transport_locators": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      41,
+                      42
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      29,
+                      30
+                    ],
+                    "section": "5.5.2–5.5.2.2",
+                    "table": null
+                  }
+                ],
+                "request_schema_ref": null,
+                "immediate_response_schema_ref": {
+                  "filename": "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+                  "root": "TrainSetManagementService.SetNeutralModeResponse",
+                  "type": "DataAcceptedResponseStructure",
+                  "declaration_scope": "service_global_element"
+                },
+                "xsd_structure": {
+                  "service_group_members": [
+                    "TrainSetManagementService.SetNeutralModeRequest",
+                    "TrainSetManagementService.SetNeutralModeResponse"
+                  ],
+                  "service_global_elements": [
+                    "TrainSetManagementService.SetNeutralModeRequest",
+                    "TrainSetManagementService.SetNeutralModeResponse"
+                  ],
+                  "common_types": [
+                    "DataAcceptedResponseStructure"
+                  ],
+                  "get_request_default_anytype": false
+                },
+                "request_members": [],
+                "response_members": [
+                  {
+                    "name": "DataAcceptedResponseData",
+                    "type": "DataAcceptedResponseDataStructure",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "OperationErrorMessage",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  }
+                ],
+                "response_context": {
+                  "compositor": "choice",
+                  "operation_error_path": "OperationErrorMessage/ErrorCode",
+                  "mandatory_value_in_error_wrapper": true,
+                  "operation_not_supported_enum_allowed": false,
+                  "universal_unsupported_encoding_established": false,
+                  "data_accepted_error_path": "DataAcceptedResponseData/ErrorCode",
+                  "documented_missing_availability_code": null,
+                  "unsupported_representation_state": "UNRESOLVED"
+                },
+                "callback_context": null,
+                "selection_parameters": [],
+                "obligation": "CONDITIONAL",
+                "condition": {
+                  "all": [
+                    {
+                      "fact": "same_provider.same_profile.participating_trainset_obu_confirmed",
+                      "equals": true
+                    },
+                    {
+                      "fact": "applicable_tsm_v21_publication_confirmed",
+                      "equals": true
+                    },
+                    {
+                      "fact": "same_deployment.tsm_role_transition_procedure_selected",
+                      "equals": true
+                    },
+                    {
+                      "fact": "same_provider.same_profile.slave_to_neutral_target_role_confirmed",
+                      "equals": true
+                    }
+                  ]
+                },
+                "obligation_evidence": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      28
+                    ],
+                    "section": "5.5",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      29,
+                      30
+                    ],
+                    "section": "5.5.2–5.5.2.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      19,
+                      21
+                    ],
+                    "section": "3.1–3.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      20,
+                      22
+                    ],
+                    "section": "3.3",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      26,
+                      27
+                    ],
+                    "section": "5.1–5.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.3–5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      39
+                    ],
+                    "section": "7",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      42,
+                      43,
+                      44
+                    ],
+                    "section": "9 / 9.1.1–9.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      49
+                    ],
+                    "section": "References",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      41,
+                      42
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      49,
+                      50,
+                      51
+                    ],
+                    "section": "4.1.2.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      52,
+                      53
+                    ],
+                    "section": "4.1.3–4.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      46,
+                      47
+                    ],
+                    "section": "4.1.2.1.3–4.1.2.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      56,
+                      57
+                    ],
+                    "section": "4.3.2–4.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "COMMON_V1.0",
+                    "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                    "printed_pages": [
+                      9
+                    ],
+                    "section": "1.9–1.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V2.0",
+                    "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                    "printed_pages": [
+                      16
+                    ],
+                    "section": "2.9–2.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V1.0",
+                    "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                    "printed_pages": [
+                      20,
+                      22
+                    ],
+                    "section": "1.51–1.52 / 1.57–1.58",
+                    "table": "Tables 51–52, 57–58"
+                  },
+                  {
+                    "source_id": "COMMON_V2.0",
+                    "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                    "printed_pages": [
+                      28,
+                      30
+                    ],
+                    "section": "2.54–2.55 / 2.60–2.61",
+                    "table": "Tables 54–55, 60–61"
+                  }
+                ],
+                "unsupported_response": null,
+                "probe_policy": "explicit_opt_in_required",
+                "automatic_probe_allowed": false,
+                "review_state": "obligation_verified",
+                "normative_review": {
+                  "independent_baseline": "CONDITIONAL",
+                  "group_application": "not_subscription_family_member",
+                  "client_invocation_duty_established": false,
+                  "condition_false_or_unknown_fault_allowed": false,
+                  "reason": "In the independently selected TSM role-transition procedure the target slave OBU must be informed of neutral transition; condition is applicable target role, not actual invocation or evidence of support."
+                },
+                "invocation_effect": "role_state_change",
+                "structural_request_schema_ref": {
+                  "filename": "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+                  "root": "TrainSetManagementService.SetNeutralModeRequest",
+                  "type": "TrainSetManagementService.SetNeutralModeRequestStructure",
+                  "declaration_scope": "service_global_element"
+                },
+                "related_tsm_findings": [
+                  "DRCOM10-002"
+                ]
+              },
+              {
+                "operation": "GetTrainSetComposition",
+                "interaction_role": "client_request_provider_immediate_response",
+                "operation_kind": "query",
+                "data_family": "TrainSetComposition",
+                "documented_inventory": "present",
+                "inventory_locator": {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    28
+                  ],
+                  "section": "5.5",
+                  "table": null
+                },
+                "detail_locator": {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    30
+                  ],
+                  "section": "5.5.3–5.5.3.2",
+                  "table": null
+                },
+                "inventory_optionality": "unmarked",
+                "literal_inventory_name": "GetTrainSetComposition",
+                "documented_request_type": null,
+                "documented_response_type": "TrainSetInformationService.GetTrainSetCompositionResponseStructure",
+                "transport_method": "GET",
+                "transport_locators": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      41,
+                      42
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      30
+                    ],
+                    "section": "5.5.3–5.5.3.2",
+                    "table": null
+                  }
+                ],
+                "request_schema_ref": null,
+                "immediate_response_schema_ref": {
+                  "filename": "IBIS-IP_TrainSetManagementService_V2.1.xsd",
+                  "root": "TrainSetManagementService.GetTrainSetComposition",
+                  "type": "TrainSetInformationService.GetTrainSetCompositionResponseStructure",
+                  "declaration_scope": "service_global_element"
+                },
+                "xsd_structure": {
+                  "service_group_members": [
+                    "TrainSetManagementService.GetTrainSetComposition"
+                  ],
+                  "service_global_elements": [
+                    "TrainSetManagementService.GetTrainSetComposition"
+                  ],
+                  "common_types": [],
+                  "get_request_default_anytype": false
+                },
+                "request_members": [],
+                "response_members": [
+                  {
+                    "name": "CoachType",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "0",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "CoachNumber",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "FrontCabin",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "RearCabin",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "CoachPositionInTrainSet",
+                    "type": "IBIS-IP.int",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "CoupledSide",
+                    "type": "CoupledSideEnumeration",
+                    "min_occurs": "0",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "CoachState",
+                    "type": "CoachStateEnumeration",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  }
+                ],
+                "response_context": {
+                  "compositor": "sequence",
+                  "operation_error_path": null,
+                  "mandatory_value_in_error_wrapper": false,
+                  "operation_not_supported_enum_allowed": false,
+                  "universal_unsupported_encoding_established": false,
+                  "data_accepted_error_path": null,
+                  "documented_missing_availability_code": null,
+                  "unsupported_representation_state": "UNRESOLVED"
+                },
+                "callback_context": null,
+                "selection_parameters": [],
+                "obligation": "CONDITIONAL",
+                "condition": {
+                  "all": [
+                    {
+                      "fact": "same_provider.same_profile.participating_trainset_obu_confirmed",
+                      "equals": true
+                    },
+                    {
+                      "fact": "applicable_tsm_v21_publication_confirmed",
+                      "equals": true
+                    }
+                  ]
+                },
+                "obligation_evidence": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      28
+                    ],
+                    "section": "5.5",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      30
+                    ],
+                    "section": "5.5.3–5.5.3.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      19,
+                      21
+                    ],
+                    "section": "3.1–3.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      20,
+                      22
+                    ],
+                    "section": "3.3",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      26,
+                      27
+                    ],
+                    "section": "5.1–5.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.3–5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      39
+                    ],
+                    "section": "7",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      42,
+                      43,
+                      44
+                    ],
+                    "section": "9 / 9.1.1–9.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      49
+                    ],
+                    "section": "References",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      41,
+                      42
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      49,
+                      50,
+                      51
+                    ],
+                    "section": "4.1.2.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      52,
+                      53
+                    ],
+                    "section": "4.1.3–4.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      46,
+                      47
+                    ],
+                    "section": "4.1.2.1.3–4.1.2.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      56,
+                      57
+                    ],
+                    "section": "4.3.2–4.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "COMMON_V1.0",
+                    "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                    "printed_pages": [
+                      9
+                    ],
+                    "section": "1.9–1.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V2.0",
+                    "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                    "printed_pages": [
+                      16
+                    ],
+                    "section": "2.9–2.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V1.0",
+                    "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                    "printed_pages": [
+                      20,
+                      22
+                    ],
+                    "section": "1.51–1.52 / 1.57–1.58",
+                    "table": "Tables 51–52, 57–58"
+                  },
+                  {
+                    "source_id": "COMMON_V2.0",
+                    "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                    "printed_pages": [
+                      28,
+                      30
+                    ],
+                    "section": "2.54–2.55 / 2.60–2.61",
+                    "table": "Tables 54–55, 60–61"
+                  }
+                ],
+                "unsupported_response": null,
+                "probe_policy": "passive_only",
+                "automatic_probe_allowed": false,
+                "review_state": "obligation_verified",
+                "normative_review": {
+                  "independent_baseline": "CONDITIONAL",
+                  "group_application": "conditional_shared_model_only",
+                  "client_invocation_duty_established": false,
+                  "condition_false_or_unknown_fault_allowed": false,
+                  "reason": "Sections 5.2 and 5.5.3 establish participating-OBU scoped provider baseline; required support is not confirmed actual support."
+                },
+                "invocation_effect": "read_only",
+                "structural_request_schema_ref": null,
+                "related_tsm_findings": [
+                  "TSM-001",
+                  "TSI-001",
+                  "DRTRAINSET-002"
+                ]
+              },
+              {
+                "operation": "SubscribeTrainSetComposition",
+                "interaction_role": "client_request_provider_immediate_response",
+                "operation_kind": "subscribe",
+                "data_family": "TrainSetComposition",
+                "documented_inventory": "present",
+                "inventory_locator": {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    28
+                  ],
+                  "section": "5.5",
+                  "table": null
+                },
+                "detail_locator": {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    31
+                  ],
+                  "section": "5.5.4",
+                  "table": null
+                },
+                "inventory_optionality": "unmarked",
+                "literal_inventory_name": "SubscribeTrainSetComposition",
+                "documented_request_type": "SubscribeRequestStructure",
+                "documented_response_type": "SubscribeResponseStructure",
+                "transport_method": "POST",
+                "transport_locators": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      41,
+                      42
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      31
+                    ],
+                    "section": "5.5.4",
+                    "table": null
+                  }
+                ],
+                "request_schema_ref": {
+                  "filename": "IBIS-IP_common_V2.0.xsd",
+                  "root": null,
+                  "type": "SubscribeRequestStructure",
+                  "declaration_scope": "common_type_only"
+                },
+                "immediate_response_schema_ref": {
+                  "filename": "IBIS-IP_common_V2.0.xsd",
+                  "root": null,
+                  "type": "SubscribeResponseStructure",
+                  "declaration_scope": "common_type_only"
+                },
+                "xsd_structure": {
+                  "service_group_members": [],
+                  "service_global_elements": [],
+                  "common_types": [
+                    "SubscribeRequestStructure",
+                    "SubscribeResponseStructure"
+                  ],
+                  "get_request_default_anytype": false
+                },
+                "request_members": [
+                  {
+                    "name": "Client-IP-Address",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "ReplyPort",
+                    "type": "IBIS-IP.int",
+                    "min_occurs": "0",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "ReplyPath",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "0",
+                    "max_occurs": "1"
+                  }
+                ],
+                "response_members": [
+                  {
+                    "name": "Active",
+                    "type": "IBIS-IP.boolean",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "OperationErrorMessage",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  }
+                ],
+                "response_context": {
+                  "compositor": "choice",
+                  "operation_error_path": "OperationErrorMessage/ErrorCode",
+                  "mandatory_value_in_error_wrapper": true,
+                  "operation_not_supported_enum_allowed": false,
+                  "universal_unsupported_encoding_established": false,
+                  "data_accepted_error_path": null,
+                  "documented_missing_availability_code": null,
+                  "unsupported_representation_state": "UNRESOLVED"
+                },
+                "callback_context": {
+                  "change_notification_documented": true,
+                  "payload_schema_ref": null,
+                  "http_ack_requirement": "UNRESOLVED",
+                  "xml_ack_requirement": "UNRESOLVED",
+                  "heartbeat_member_in_immediate_response": false,
+                  "delivery_interval": "UNRESOLVED",
+                  "evidence": [
+                    {
+                      "source_id": "VDV301-2_BASE_V2.0",
+                      "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                      "printed_pages": [
+                        46
+                      ],
+                      "section": "4.1.2.1.3",
+                      "table": null
+                    },
+                    {
+                      "source_id": "TRAINSET_V2.1",
+                      "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                      "printed_pages": [
+                        31
+                      ],
+                      "section": "5.5.4",
+                      "table": null
+                    },
+                    {
+                      "source_id": "TRAINSET_V2.1",
+                      "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                      "printed_pages": [
+                        42,
+                        43,
+                        44
+                      ],
+                      "section": "9 / 9.1.3",
+                      "table": null
+                    }
+                  ]
+                },
+                "selection_parameters": [],
+                "obligation": "UNRESOLVED",
+                "condition": null,
+                "obligation_evidence": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      28
+                    ],
+                    "section": "5.5",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      31
+                    ],
+                    "section": "5.5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      19,
+                      21
+                    ],
+                    "section": "3.1–3.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      20,
+                      22
+                    ],
+                    "section": "3.3",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      26,
+                      27
+                    ],
+                    "section": "5.1–5.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.3–5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      39
+                    ],
+                    "section": "7",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      42,
+                      43,
+                      44
+                    ],
+                    "section": "9 / 9.1.1–9.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      49
+                    ],
+                    "section": "References",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      41,
+                      42
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      49,
+                      50,
+                      51
+                    ],
+                    "section": "4.1.2.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      52,
+                      53
+                    ],
+                    "section": "4.1.3–4.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      46,
+                      47
+                    ],
+                    "section": "4.1.2.1.3–4.1.2.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      56,
+                      57
+                    ],
+                    "section": "4.3.2–4.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "COMMON_V1.0",
+                    "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                    "printed_pages": [
+                      9
+                    ],
+                    "section": "1.9–1.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V2.0",
+                    "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                    "printed_pages": [
+                      16
+                    ],
+                    "section": "2.9–2.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V1.0",
+                    "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                    "printed_pages": [
+                      20,
+                      22
+                    ],
+                    "section": "1.51–1.52 / 1.57–1.58",
+                    "table": "Tables 51–52, 57–58"
+                  },
+                  {
+                    "source_id": "COMMON_V2.0",
+                    "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                    "printed_pages": [
+                      28,
+                      30
+                    ],
+                    "section": "2.54–2.55 / 2.60–2.61",
+                    "table": "Tables 54–55, 60–61"
+                  }
+                ],
+                "unsupported_response": null,
+                "probe_policy": "explicit_opt_in_required",
+                "automatic_probe_allowed": false,
+                "review_state": "obligation_reviewed_unresolved",
+                "normative_review": {
+                  "independent_baseline": "UNRESOLVED",
+                  "group_application": "conditional_shared_model_only",
+                  "client_invocation_duty_established": false,
+                  "condition_false_or_unknown_fault_allowed": false,
+                  "reason": "Ordinary family and change notification documented; independent universal Subscribe duty not established."
+                },
+                "invocation_effect": "subscription_create",
+                "structural_request_schema_ref": null,
+                "related_tsm_findings": [
+                  "CE-025",
+                  "SUB-001",
+                  "TSD-006"
+                ]
+              },
+              {
+                "operation": "UnsubscribeTrainSetComposition",
+                "interaction_role": "client_request_provider_immediate_response",
+                "operation_kind": "unsubscribe",
+                "data_family": "TrainSetComposition",
+                "documented_inventory": "present",
+                "inventory_locator": {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    28
+                  ],
+                  "section": "5.5",
+                  "table": null
+                },
+                "detail_locator": {
+                  "source_id": "TRAINSET_V2.1",
+                  "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                  "printed_pages": [
+                    31
+                  ],
+                  "section": "5.5.5",
+                  "table": null
+                },
+                "inventory_optionality": "unmarked",
+                "literal_inventory_name": "UnsubscribeTrainSetComposition",
+                "documented_request_type": "UnsubscribeRequestStructure",
+                "documented_response_type": "UnsubscribeResponseStructure",
+                "transport_method": "POST",
+                "transport_locators": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      41,
+                      42
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      31
+                    ],
+                    "section": "5.5.5",
+                    "table": null
+                  }
+                ],
+                "request_schema_ref": {
+                  "filename": "IBIS-IP_common_V2.0.xsd",
+                  "root": null,
+                  "type": "UnsubscribeRequestStructure",
+                  "declaration_scope": "common_type_only"
+                },
+                "immediate_response_schema_ref": {
+                  "filename": "IBIS-IP_common_V2.0.xsd",
+                  "root": null,
+                  "type": "UnsubscribeResponseStructure",
+                  "declaration_scope": "common_type_only"
+                },
+                "xsd_structure": {
+                  "service_group_members": [],
+                  "service_global_elements": [],
+                  "common_types": [
+                    "UnsubscribeRequestStructure",
+                    "UnsubscribeResponseStructure"
+                  ],
+                  "get_request_default_anytype": false
+                },
+                "request_members": [
+                  {
+                    "name": "Client-IP-Address",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "ReplyPort",
+                    "type": "IBIS-IP.int",
+                    "min_occurs": "0",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "ReplyPath",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "0",
+                    "max_occurs": "1"
+                  }
+                ],
+                "response_members": [
+                  {
+                    "name": "Active",
+                    "type": "IBIS-IP.boolean",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "OperationErrorMessage",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  }
+                ],
+                "response_context": {
+                  "compositor": "choice",
+                  "operation_error_path": "OperationErrorMessage/ErrorCode",
+                  "mandatory_value_in_error_wrapper": true,
+                  "operation_not_supported_enum_allowed": false,
+                  "universal_unsupported_encoding_established": false,
+                  "data_accepted_error_path": null,
+                  "documented_missing_availability_code": null,
+                  "unsupported_representation_state": "UNRESOLVED"
+                },
+                "callback_context": null,
+                "selection_parameters": [],
+                "obligation": "UNRESOLVED",
+                "condition": null,
+                "obligation_evidence": [
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      28
+                    ],
+                    "section": "5.5",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      31
+                    ],
+                    "section": "5.5.5",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      19,
+                      21
+                    ],
+                    "section": "3.1–3.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      20,
+                      22
+                    ],
+                    "section": "3.3",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      26,
+                      27
+                    ],
+                    "section": "5.1–5.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      27
+                    ],
+                    "section": "5.3–5.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      39
+                    ],
+                    "section": "7",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      42,
+                      43,
+                      44
+                    ],
+                    "section": "9 / 9.1.1–9.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "TRAINSET_V2.1",
+                    "sha256": "8eb53f2e960d125382e22d9c58dff8685c041001cf39a87ed4d12bb266bbe12e",
+                    "printed_pages": [
+                      49
+                    ],
+                    "section": "References",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      41,
+                      42
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      49,
+                      50,
+                      51
+                    ],
+                    "section": "4.1.2.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      52,
+                      53
+                    ],
+                    "section": "4.1.3–4.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      46,
+                      47
+                    ],
+                    "section": "4.1.2.1.3–4.1.2.1.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      56,
+                      57
+                    ],
+                    "section": "4.3.2–4.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "COMMON_V1.0",
+                    "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                    "printed_pages": [
+                      9
+                    ],
+                    "section": "1.9–1.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V2.0",
+                    "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                    "printed_pages": [
+                      16
+                    ],
+                    "section": "2.9–2.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V1.0",
+                    "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                    "printed_pages": [
+                      20,
+                      22
+                    ],
+                    "section": "1.51–1.52 / 1.57–1.58",
+                    "table": "Tables 51–52, 57–58"
+                  },
+                  {
+                    "source_id": "COMMON_V2.0",
+                    "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                    "printed_pages": [
+                      28,
+                      30
+                    ],
+                    "section": "2.54–2.55 / 2.60–2.61",
+                    "table": "Tables 54–55, 60–61"
+                  }
+                ],
+                "unsupported_response": null,
+                "probe_policy": "explicit_opt_in_required",
+                "automatic_probe_allowed": false,
+                "review_state": "obligation_reviewed_unresolved",
+                "normative_review": {
+                  "independent_baseline": "UNRESOLVED",
+                  "group_application": "conditional_shared_model_only",
+                  "client_invocation_duty_established": false,
+                  "condition_false_or_unknown_fault_allowed": false,
+                  "reason": "Termination of an established corresponding subscription required; independent universal endpoint baseline not established."
+                },
+                "invocation_effect": "subscription_remove",
+                "structural_request_schema_ref": null,
+                "related_tsm_findings": [
+                  "CE-025",
+                  "SUB-001",
+                  "TSD-006"
+                ]
+              }
+            ]
+          },
+          "tsm_semantic_review": {
+            "const": {
+              "selected_service_global_pairs": [
+                [
+                  "TrainSetManagementService.SetSlaveModeRequest",
+                  "TrainSetManagementService.SetSlaveModeRequestStructure"
+                ],
+                [
+                  "TrainSetManagementService.SetSlaveModeResponse",
+                  "DataAcceptedResponseStructure"
+                ],
+                [
+                  "TrainSetManagementService.SetNeutralModeRequest",
+                  "TrainSetManagementService.SetNeutralModeRequestStructure"
+                ],
+                [
+                  "TrainSetManagementService.SetNeutralModeResponse",
+                  "DataAcceptedResponseStructure"
+                ],
+                [
+                  "TrainSetManagementService.GetTrainSetComposition",
+                  "TrainSetInformationService.GetTrainSetCompositionResponseStructure"
+                ]
+              ],
+              "selected_service_group_pairs": [
+                [
+                  "TrainSetManagementService.SetSlaveModeRequest",
+                  "TrainSetManagementService.SetSlaveModeRequestStructure"
+                ],
+                [
+                  "TrainSetManagementService.SetSlaveModeResponse",
+                  "DataAcceptedResponseStructure"
+                ],
+                [
+                  "TrainSetManagementService.SetNeutralModeRequest",
+                  "TrainSetManagementService.SetNeutralModeRequestStructure"
+                ],
+                [
+                  "TrainSetManagementService.SetNeutralModeResponse",
+                  "DataAcceptedResponseStructure"
+                ],
+                [
+                  "TrainSetManagementService.GetTrainSetComposition",
+                  "TrainSetInformationService.GetTrainSetCompositionResponseStructure"
+                ]
+              ],
+              "common_global_count": 0,
+              "enum_global_count": 0,
+              "closure_global_count": 6,
+              "documented_families": [
+                "TrainSetComposition"
+              ],
+              "generic_subscription_operations_type_only": 2,
+              "inventory_literal_get_response_root": "TrainSetInformationService.GetTrainSetCompositionResponse",
+              "inventory_lifecycle_type_cells_empty": true,
+              "coach_fields": [
+                {
+                  "name": "CoachType",
+                  "type": "IBIS-IP.string",
+                  "min_occurs": "0",
+                  "max_occurs": "1"
+                },
+                {
+                  "name": "CoachNumber",
+                  "type": "IBIS-IP.string",
+                  "min_occurs": "1",
+                  "max_occurs": "1"
+                },
+                {
+                  "name": "FrontCabin",
+                  "type": "IBIS-IP.string",
+                  "min_occurs": "1",
+                  "max_occurs": "1"
+                },
+                {
+                  "name": "RearCabin",
+                  "type": "IBIS-IP.string",
+                  "min_occurs": "1",
+                  "max_occurs": "1"
+                },
+                {
+                  "name": "CoachPositionInTrainSet",
+                  "type": "IBIS-IP.int",
+                  "min_occurs": "1",
+                  "max_occurs": "1"
+                },
+                {
+                  "name": "CoupledSide",
+                  "type": "CoupledSideEnumeration",
+                  "min_occurs": "0",
+                  "max_occurs": "1"
+                },
+                {
+                  "name": "CoachState",
+                  "type": "CoachStateEnumeration",
+                  "min_occurs": "1",
+                  "max_occurs": "1"
+                }
+              ],
+              "coach_state_values": [
+                "Master",
+                "Slave",
+                "Neutral",
+                "Unknown"
+              ],
+              "coupled_side_values": [
+                "None",
+                "A",
+                "B",
+                "A+B"
+              ],
+              "selected_error_codes": [
+                "DataEstimated",
+                "FaultData",
+                "NoScheduleDataAvailable",
+                "DeviceMissing",
+                "NoServiceResponse",
+                "ImportantDataNotAvailable",
+                "DataNotValid"
+              ],
+              "documented_multiple_coach_records": true,
+              "selected_repeatable_coach_wrapper": false,
+              "position_positive_constraint_in_xsd": false,
+              "cabin_name_enum_in_xsd": false,
+              "common_publication_is_executable_substitute": false,
+              "response_convention_attribution": "UNRESOLVED",
+              "response_convention_evidence": [
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    55,
+                    56,
+                    57
+                  ],
+                  "section": "4.3.2–4.4",
+                  "table": null
+                }
+              ],
+              "unsubscribe_duty_for_established_subscription_documented": true,
+              "callback_receipt_inferred": false,
+              "example_is_unconditional_support_or_omission_rule": false,
+              "historical_findings": [
+                "TSM-001",
+                "TSI-001",
+                "DRTRAINSET21-002",
+                "DRTRAINSET21-003",
+                "DRCOM10-002",
+                "CE-025",
+                "SUB-001"
+              ],
+              "supplemental_findings": [
+                "DRTRAINSET-001",
+                "DRTRAINSET-002",
+                "TSD-006"
+              ],
+              "supplemental_runtime_consumption": false,
+              "dependency_global_pairs": [
+                [
+                  "TrainSetInformationService.GetTrainSetCompositionResponse",
+                  "TrainSetInformationService.GetTrainSetCompositionResponseStructure"
+                ]
+              ],
+              "command_ack_members": [
+                {
+                  "name": "DataAcceptedResponseData",
+                  "type": "DataAcceptedResponseDataStructure",
+                  "min_occurs": "1",
+                  "max_occurs": "1"
+                },
+                {
+                  "name": "OperationErrorMessage",
+                  "type": "IBIS-IP.string",
+                  "min_occurs": "1",
+                  "max_occurs": "1"
+                }
+              ],
+              "command_ack_data_members": [
+                {
+                  "name": "TimeStamp",
+                  "type": "IBIS-IP.dateTime",
+                  "min_occurs": "1",
+                  "max_occurs": "1"
+                },
+                {
+                  "name": "DataAccepted",
+                  "type": "IBIS-IP.boolean",
+                  "min_occurs": "1",
+                  "max_occurs": "1"
+                },
+                {
+                  "name": "ErrorCode",
+                  "type": "ErrorCodeEnumeration",
+                  "min_occurs": "0",
+                  "max_occurs": "1"
+                },
+                {
+                  "name": "ErrorInformation",
+                  "type": "IBIS-IP.string",
+                  "min_occurs": "0",
+                  "max_occurs": "1"
+                }
+              ],
+              "neutral_empty_request_global": "TrainSetManagementService.SetNeutralModeRequest",
+              "neutral_no_data_documented": true,
+              "neutral_empty_root_not_wire_body": true,
+              "neutral_method_basis": "historical_no_data_rule_inference_with_get_query_wording_tension",
+              "role_example_transition_order_not_resolved": true,
+              "tsm_subscription_persistence_recommendation": true,
+              "callback_example_label_not_exact_qname": true,
+              "discovery_documentation_conflict": "DRTRAINSET-001"
+            }
+          }
+        }
+      }
+    }
+  }
+}
