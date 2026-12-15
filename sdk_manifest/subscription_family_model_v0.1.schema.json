@@ -78,7 +78,7 @@
     },
     "profiles": {
       "type": "array",
-      "minItems": 28,
+      "minItems": 29,
       "maxItems": 28,
       "items": {
         "type": "object",
@@ -264,7 +264,8 @@
                 "independent_get_baseline": {
                   "enum": [
                     "MANDATORY",
-                    "NOT_ESTABLISHED_BY_THIS_MODEL"
+                    "NOT_ESTABLISHED_BY_THIS_MODEL",
+                    "CONDITIONAL"
                   ]
                 },
                 "baseline_evidence": {
@@ -308,8 +309,63 @@
                       }
                     }
                   }
+                },
+                "independent_get_condition": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "all"
+                  ],
+                  "properties": {
+                    "all": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "fact",
+                          "equals"
+                        ],
+                        "properties": {
+                          "fact": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "equals": {
+                            "const": true
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
-              }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "independent_get_baseline": {
+                        "const": "CONDITIONAL"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "independent_get_condition"
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "independent_get_condition"
+                      ]
+                    }
+                  }
+                }
+              ]
             }
           },
           "excluded_structural_families": {
