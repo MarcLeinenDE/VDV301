@@ -2407,7 +2407,7 @@
     ]
   },
   "next_actions": [
-    "PHASE-C-TSI-V22-TRANSFER-41: Verify exact catalog integration full schema/handoff gates and actual archive/logs. Require 30 profiles/433 operations/390 reviewed/163 terminal/270 unresolved; 98 ordinary groups plus 4 separate parameterized families, 28 ordinary profiles and 2 special profiles, 13314 ordinary fixtures,125 ordinary negative controls,123 catalog negatives, TSI22 42 manifest/25 valid/42 invalid XML/11 report scope and 2 no-legacy checks; no automatic probes, historical192, supplemental17. If failure repair before acceptance; after success terminal_clean handoff and final gates, then reviewed AI-Memory PR."
+    "PHASE-C-TSI-V22-TRANSFER-41: Verify repaired exact integration schema/handoff gates, actual logs and archive. Expected 30/433/390/163/270, 98 ordinary groups/4 special, 28 ordinary profiles/2 special, 13314 ordinary fixtures,125 family and123 catalog negatives, TSI22 42/25/42/11 and 2 nontrigger checks. Accepted29/39 until gates; historical192, supplemental17, zero probes. Then terminal closure and reviewed ai-mem milestone PR."
   ],
   "source_locator_progress": {
     "locator_entry_count": 192,
@@ -2491,7 +2491,7 @@
     "latest_completed_full_gate_run_id": 49496245457,
     "latest_completed_full_gate_status": "success",
     "latest_handoff_check_before_finalization_run_id": 49496245455,
-    "resume_instruction": "PHASE-C-TSI-V22-TRANSFER-41: Verify exact catalog integration full schema/handoff gates and actual archive/logs. Require 30 profiles/433 operations/390 reviewed/163 terminal/270 unresolved; 98 ordinary groups plus 4 separate parameterized families, 28 ordinary profiles and 2 special profiles, 13314 ordinary fixtures,125 ordinary negative controls,123 catalog negatives, TSI22 42 manifest/25 valid/42 invalid XML/11 report scope and 2 no-legacy checks; no automatic probes, historical192, supplemental17. If failure repair before acceptance; after success terminal_clean handoff and final gates, then reviewed AI-Memory PR.",
+    "resume_instruction": "PHASE-C-TSI-V22-TRANSFER-41: Verify repaired exact integration schema/handoff gates, actual logs and archive. Expected 30/433/390/163/270, 98 ordinary groups/4 special, 28 ordinary profiles/2 special, 13314 ordinary fixtures,125 family and123 catalog negatives, TSI22 42/25/42/11 and 2 nontrigger checks. Accepted29/39 until gates; historical192, supplemental17, zero probes. Then terminal closure and reviewed ai-mem milestone PR.",
     "evidence_refs": [
       "973805fc0444be58053b9d382b5ad88c12470922 final schema49181011578/handoff49181011501 SUCCESS",
       "ai-mem PR1124 merged 138939034855a3764d5df462a09c4e12d04ada04; F-20261214-001 readback; cleanup issue1125",
@@ -2615,13 +2615,15 @@
       "tools/validate_service_operation_obligations_tsi_v22_v0_1.py",
       "docs/pdf_xsd_semantic_audit/PHASE_C_TSI_V22_OPERATION_MODULE_PREPARATION_2026-12-15.md",
       "be0bd7412fcab0770a5e4630a7447a2a2ff0265e schema49496245457/handoff49496245455 SUCCESS jobs152374903462/152374903254 actual logs; ZIP16858605155 112183 bytes SHA256 6471bbf8c175fca48a55bb4d0e5edce9765bd407b8650253874f3ba9f3ddd4c7 CRC clean 27 CSV/status zero; standalone42/25/42/11; prior catalog29/430/387/163/267 and13179 family fixtures",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_TSI_V22_CATALOG_INTEGRATION_2026-12-15.md"
+      "docs/pdf_xsd_semantic_audit/PHASE_C_TSI_V22_CATALOG_INTEGRATION_2026-12-15.md",
+      "f7eb74b8664bfe419fd60d576c250677655bb51d schema49501429376 FAILURE job152392590162 exact extended ordinary family model bytes; handoff49501429431 SUCCESS job152392590203 actual depth2; actual ZIP16858989533 size100829 SHA256 ba0e49ef00747cde30bd2f8c80fc5027761df614f6d07664ba140457643ca8cc CRC clean 26/27 status checks; operation_catalog_status=1",
+      "docs/pdf_xsd_semantic_audit/PHASE_C_TSI_V22_FAMILY_PIN_CORRECTION_2026-12-15.md"
     ],
     "pending_block": "PHASE-C-TSI-V22-TRANSFER-41",
     "active_finding": "PHASE-C-TSI-V22-TRANSFER-41",
-    "active_step": "TSI V2.2 standalone exact be0bd74 schema49496245457 and handoff49496245455 SUCCESS actual logs, actual archive16858605155 SHA/CRC and all27 CSV/statuses zero; 120/120 controls. Integrated exact module plus ordinary family into canonical catalog; pending full and handoff gates, accepted milestone remains29/39.",
-    "next_step": "PHASE-C-TSI-V22-TRANSFER-41: Verify exact catalog integration full schema/handoff gates and actual archive/logs. Require 30 profiles/433 operations/390 reviewed/163 terminal/270 unresolved; 98 ordinary groups plus 4 separate parameterized families, 28 ordinary profiles and 2 special profiles, 13314 ordinary fixtures,125 ordinary negative controls,123 catalog negatives, TSI22 42 manifest/25 valid/42 invalid XML/11 report scope and 2 no-legacy checks; no automatic probes, historical192, supplemental17. If failure repair before acceptance; after success terminal_clean handoff and final gates, then reviewed AI-Memory PR.",
-    "recovery_instruction": "Verify catalog integration full and handoff gates for exact HEAD; no profile acceptance before success. Inspect actual archive and logs, repair failures, then terminal closure."
+    "active_step": "Integration f7eb74b schema49501429376 FAILURE at stale exact ordinary-family model pin; handoff49501429431 SUCCESS. Actual archive16858989533 SHA/CRC valid, 26/27 checks successful and operation_catalog_status=1. Three family pins corrected to exact current blobs after checking unchanged prior 27 family entries and schema count-only extension; regression pending.",
+    "next_step": "PHASE-C-TSI-V22-TRANSFER-41: Verify repaired exact integration schema/handoff gates, actual logs and archive. Expected 30/433/390/163/270, 98 ordinary groups/4 special, 28 ordinary profiles/2 special, 13314 ordinary fixtures,125 family and123 catalog negatives, TSI22 42/25/42/11 and 2 nontrigger checks. Accepted29/39 until gates; historical192, supplemental17, zero probes. Then terminal closure and reviewed ai-mem milestone PR.",
+    "recovery_instruction": "PHASE-C-TSI-V22-TRANSFER-41: Verify repaired exact integration schema/handoff gates, actual logs and archive. Expected 30/433/390/163/270, 98 ordinary groups/4 special, 28 ordinary profiles/2 special, 13314 ordinary fixtures,125 family and123 catalog negatives, TSI22 42/25/42/11 and 2 nontrigger checks. Accepted29/39 until gates; historical192, supplemental17, zero probes. Then terminal closure and reviewed ai-mem milestone PR."
   },
   "scope_boundary_progress": {
     "policy": "docs/pdf_xsd_semantic_audit/VERSION_SCOPE_BOUNDARY_POLICY.md",
