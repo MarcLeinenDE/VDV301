@@ -2413,7 +2413,7 @@
     ]
   },
   "next_actions": [
-    "PHASE-C-TSM-V22-TRANSFER-43: Verify exact integration full schema and independent depth-2 handoff SUCCESS; inspect actual logs and archive with 32/443/400/169/274,100 ordinary+4 special,13584 ordinary+162 baseline fixtures+6 cross-edition,141 family/135 catalog negatives,TSM22 42/27/42/580/13 and2 nontriggers; recover failures before acceptance report and terminal closure. Historical192 supplemental17 zero probes; accepted31/39."
+    "PHASE-C-TSM-V22-TRANSFER-43: Verify exact partition recovery full schema and depth-2 handoff SUCCESS; inspect actual logs and archive with 32/443/400/169/274,100 ordinary+4 special,13584 ordinary+162 baseline fixtures+6 cross-edition,141 family/135 catalog negatives,TSM22 42/27/42/580/13 and2 nontriggers; recover further failures before acceptance report and terminal closure. Historical192 supplemental17 zero probes; accepted31/39."
   ],
   "source_locator_progress": {
     "locator_entry_count": 192,
@@ -2497,7 +2497,7 @@
     "latest_completed_full_gate_run_id": 49644291355,
     "latest_completed_full_gate_status": "success",
     "latest_handoff_check_before_finalization_run_id": 49644291542,
-    "resume_instruction": "PHASE-C-TSM-V22-TRANSFER-43: Verify exact integration full schema and independent depth-2 handoff SUCCESS; inspect actual logs and archive with 32/443/400/169/274,100 ordinary+4 special,13584 ordinary+162 baseline fixtures+6 cross-edition,141 family/135 catalog negatives,TSM22 42/27/42/580/13 and2 nontriggers; recover failures before acceptance report and terminal closure. Historical192 supplemental17 zero probes; accepted31/39.",
+    "resume_instruction": "PHASE-C-TSM-V22-TRANSFER-43: Verify exact partition recovery full schema and depth-2 handoff SUCCESS; inspect actual logs and archive with 32/443/400/169/274,100 ordinary+4 special,13584 ordinary+162 baseline fixtures+6 cross-edition,141 family/135 catalog negatives,TSM22 42/27/42/580/13 and2 nontriggers; recover further failures before acceptance report and terminal closure. Historical192 supplemental17 zero probes; accepted31/39.",
     "evidence_refs": [
       "973805fc0444be58053b9d382b5ad88c12470922 final schema49181011578/handoff49181011501 SUCCESS",
       "ai-mem PR1124 merged 138939034855a3764d5df462a09c4e12d04ada04; F-20261214-001 readback; cleanup issue1125",
@@ -2666,13 +2666,15 @@
       "3a9539b771e50fb07617e3ef4200a5589c3467b7 exact schema49644291355/handoff49644291542 SUCCESS jobs152899343468/152899336214 actual logs; ZIP16928948334 actual113896 bytes SHA256 a47c96966f63ea7d33d39920079dd0338a0a52cc9ca47bd98aee9b28ec6921d6 matches API digest, CRC clean, 56 entries including27 CSV rows exit_code0 and27 status files0. Dedicated TSM V2.2 standalone job log confirms42 manifest negatives,27 valid/42 invalid XML,580 scoped conditions,13 report controls, total704. Archive is the full existing canonical regression, not a separate archived standalone log. Canonical31/438/395/166/272,13449 ordinary fixtures,81 TSM21 baseline fixtures,133 family/129 catalog negatives unchanged.",
       "docs/pdf_xsd_semantic_audit/PHASE_C_TSM_V22_STANDALONE_ACCEPTANCE_AND_FAMILY_CONTRACT_2026-12-15.md",
       "a1c508439e42b1a8a9e9535bc8720e389e93ea11 exact acceptance handoff49649913357/job152919561883 SUCCESS actual log; canonical TSM22 transfer prepared with separate edition context and exact schema bounds/pins; full executable integration pending",
-      "docs/pdf_xsd_semantic_audit/PHASE_C_TSM_V22_CATALOG_INTEGRATION_2026-12-15.md"
+      "docs/pdf_xsd_semantic_audit/PHASE_C_TSM_V22_CATALOG_INTEGRATION_2026-12-15.md",
+      "30651073e8c3b72b5cb3952c391312fef6f8c415 schema49655894215 FAILURE/job152941046179; independent handoff49655894579 SUCCESS/job152941046021 actual logs; ZIP16932843985 downloaded actual100742 bytes SHA256 caff209c821fb8f6338d0e9c915d84cc660f96f1c4a2d0c0a3abf3a551371695 matches API digest, CRC clean; 26/27 CSV and status files zero, operation_catalog_status=1; archived traceback verify_family_partition line304 stale exact ordinary profile count29.",
+      "docs/pdf_xsd_semantic_audit/PHASE_C_TSM_V22_CATALOG_PARTITION_RECOVERY_2026-12-15.md"
     ],
     "pending_block": "PHASE-C-TSM-V22-TRANSFER-43",
     "active_finding": "PHASE-C-TSM-V22-TRANSFER-43",
-    "active_step": "TSM V2.2 canonical catalog and ordinary family integrated under gate_pending; exact edition-specific independent Get baseline and cross-edition fixture controls prepared. Accepted31/39 until integration gates and closure.",
-    "next_step": "PHASE-C-TSM-V22-TRANSFER-43: Verify exact integration full schema and independent depth-2 handoff SUCCESS; inspect actual logs and archive with 32/443/400/169/274,100 ordinary+4 special,13584 ordinary+162 baseline fixtures+6 cross-edition,141 family/135 catalog negatives,TSM22 42/27/42/580/13 and2 nontriggers; recover failures before acceptance report and terminal closure. Historical192 supplemental17 zero probes; accepted31/39.",
-    "recovery_instruction": "PHASE-C-TSM-V22-TRANSFER-43: Verify exact integration full schema and independent depth-2 handoff SUCCESS; inspect actual logs and archive with 32/443/400/169/274,100 ordinary+4 special,13584 ordinary+162 baseline fixtures+6 cross-edition,141 family/135 catalog negatives,TSM22 42/27/42/580/13 and2 nontriggers; recover failures before acceptance report and terminal closure. Historical192 supplemental17 zero probes; accepted31/39."
+    "active_step": "TSM V2.2 integration gate failed on stale fixed ordinary profile count29; actual archive verified and exact partition independently confirmed30+2 distinct. Minimal count repair prepared; full gates pending.",
+    "next_step": "PHASE-C-TSM-V22-TRANSFER-43: Verify exact partition recovery full schema and depth-2 handoff SUCCESS; inspect actual logs and archive with 32/443/400/169/274,100 ordinary+4 special,13584 ordinary+162 baseline fixtures+6 cross-edition,141 family/135 catalog negatives,TSM22 42/27/42/580/13 and2 nontriggers; recover further failures before acceptance report and terminal closure. Historical192 supplemental17 zero probes; accepted31/39.",
+    "recovery_instruction": "PHASE-C-TSM-V22-TRANSFER-43: Verify exact partition recovery full schema and depth-2 handoff SUCCESS; inspect actual logs and archive with 32/443/400/169/274,100 ordinary+4 special,13584 ordinary+162 baseline fixtures+6 cross-edition,141 family/135 catalog negatives,TSM22 42/27/42/580/13 and2 nontriggers; recover further failures before acceptance report and terminal closure. Historical192 supplemental17 zero probes; accepted31/39."
   },
   "scope_boundary_progress": {
     "policy": "docs/pdf_xsd_semantic_audit/VERSION_SCOPE_BOUNDARY_POLICY.md",

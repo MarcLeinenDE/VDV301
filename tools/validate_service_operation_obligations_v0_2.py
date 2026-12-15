@@ -301,7 +301,7 @@ def verify_family_partition(cat, profiles, tsd21, tsd22):
     ordinary=load(cat["subscription_family_model"]["manifest"])
     ordinary_ids=[x["profile_id"] for x in ordinary["profiles"]]
     special_ids=[x["profile_id"] for x in expected]
-    require(len(ordinary_ids)==len(set(ordinary_ids))==29 and len(special_ids)==len(set(special_ids))==2
+    require(len(ordinary_ids)==len(set(ordinary_ids))==30 and len(special_ids)==len(set(special_ids))==2
             and not set(ordinary_ids)&set(special_ids),"no overlap or duplicate between family models")
     catalog_ids=[x["profile_id"] for x in profiles]
     require(ordinary_ids==[x for x in catalog_ids if x not in special_ids] and special_ids==[x for x in catalog_ids if x not in ordinary_ids],
