@@ -1,0 +1,1021 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "kind",
+    "service",
+    "counts",
+    "profiles"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "0.1"
+    },
+    "kind": {
+      "const": "service-operation-obligations"
+    },
+    "service": {
+      "const": "VideoLiveService"
+    },
+    "counts": {
+      "const": {
+        "profiles": 1,
+        "inventories_verified": 1,
+        "operations_recorded": 1,
+        "obligations_terminal": 0,
+        "obligations_unresolved": 1,
+        "automatic_probes_allowed": 0,
+        "obligations_reviewed": 1
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile_id",
+          "service",
+          "service_version",
+          "xsd_authority",
+          "service_xsd",
+          "service_xsd_blob",
+          "dependency_closure",
+          "document_source_ids",
+          "supplemental_source_ids",
+          "inventory_state",
+          "service_presence",
+          "normative_scope_review",
+          "vls_semantic_review",
+          "operations"
+        ],
+        "properties": {
+          "profile_id": {
+            "const": "xsd:VideoLiveService@2.0:official"
+          },
+          "service": {
+            "const": "VideoLiveService"
+          },
+          "service_version": {
+            "const": "2.0"
+          },
+          "xsd_authority": {
+            "const": "official"
+          },
+          "service_xsd": {
+            "const": "IBIS-IP_VideoLiveService_V2.0.xsd"
+          },
+          "service_xsd_blob": {
+            "const": "d8c52f5de9ef3f5915524fef12da11eabf0ca041"
+          },
+          "dependency_closure": {
+            "const": {
+              "IBIS-IP_VideoLiveService_V2.0.xsd": "d8c52f5de9ef3f5915524fef12da11eabf0ca041",
+              "IBIS-IP_common_V2.0.xsd": "8608e3dcd665c197c34da7f6ec6af5a3758da164",
+              "IBIS-IP_Enumerations_V2.0.xsd": "27e3c183b00381d959622d13c10543123af8eef6"
+            }
+          },
+          "document_source_ids": {
+            "const": [
+              "VLS_V2.0"
+            ]
+          },
+          "supplemental_source_ids": {
+            "const": [
+              "VDV301-2_V1.0_DE",
+              "VDV301-2_V1.0_EN",
+              "VDV301-2_BASE_V2.0",
+              "COMMON_V1.0",
+              "COMMON_V2.0",
+              "VLS_V1.0"
+            ]
+          },
+          "inventory_state": {
+            "const": "inventory_verified"
+          },
+          "service_presence": {
+            "const": {
+              "obligation": "UNRESOLVED",
+              "scope": "provided_video_live_service_and_exact_version",
+              "minimum_instances": null,
+              "maximum_instances": null,
+              "multiple_instances_explicitly_permitted": false,
+              "evidence": [
+                {
+                  "source_id": "VLS_V2.0",
+                  "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                  "printed_pages": [
+                    32
+                  ],
+                  "section": "3.1 Overview",
+                  "table": null
+                },
+                {
+                  "source_id": "VLS_V2.0",
+                  "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                  "printed_pages": [
+                    33
+                  ],
+                  "section": "3.1.1 Identification of VideoLiveService",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    59,
+                    60
+                  ],
+                  "section": "5.1.1–5.1.2",
+                  "table": null
+                }
+              ]
+            }
+          },
+          "normative_scope_review": {
+            "const": {
+              "provider_scope": "same_provider_instance_exact_service_profile_role",
+              "independent_family_baseline": "UNRESOLVED",
+              "minimum_deployment": "UNRESOLVED",
+              "documented_family_model": "sdk_manifest/subscription_family_model_v0.1.json",
+              "group_applicability": "not_subscription_family_member",
+              "condition_evidence_must_be_independent": true,
+              "false_or_unknown_condition_fault_allowed": false,
+              "selected_dependency_version": "2.0",
+              "documentary_reference_target": "VLS V2.0 ref4 EN Interface Specification V1.0, DE undated; ref5 Common undated; independent Base1 DE/EN, Base2, Common1/2 review",
+              "documentary_reference_explicit_edition": true,
+              "universal_per_device_presence_inferred": false,
+              "publication_network": "vehicle_ip_network",
+              "discovery_publication": {
+                "protocol_label": "_ibisip_http",
+                "txt_required": [
+                  "ver"
+                ],
+                "txt_optional": [
+                  "path"
+                ],
+                "txt_not_required": [
+                  "multicast",
+                  "sntp-server"
+                ],
+                "srv_fields": [
+                  "service_name",
+                  "protocol",
+                  "port",
+                  "destination_host"
+                ],
+                "trainset_coach_suffix_required": false,
+                "evidence": [
+                  {
+                    "source_id": "VDV301-2_BASE_V2.0",
+                    "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                    "printed_pages": [
+                      35
+                    ],
+                    "section": "3.3.2",
+                    "table": "Table 5"
+                  },
+                  {
+                    "source_id": "VLS_V2.0",
+                    "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                    "printed_pages": [
+                      33
+                    ],
+                    "section": "3.1.1 Identification of VideoLiveService",
+                    "table": null
+                  }
+                ]
+              },
+              "source_review": "docs/pdf_xsd_semantic_audit/PHASE_C_VLS_V20_OPERATION_MODULE_PREPARATION_2026-12-16.md",
+              "evidence": [
+                {
+                  "source_id": "VLS_V2.0",
+                  "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                  "printed_pages": [
+                    36
+                  ],
+                  "section": "3.5",
+                  "table": "Table 5"
+                },
+                {
+                  "source_id": "VLS_V2.0",
+                  "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                  "printed_pages": [
+                    36
+                  ],
+                  "section": "3.5.1.1–3.5.1.2",
+                  "table": "Table 6"
+                },
+                {
+                  "source_id": "VLS_V2.0",
+                  "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                  "printed_pages": [
+                    37
+                  ],
+                  "section": "Description of data structure VideoLiveService.LiveStreamData",
+                  "table": "Table 7"
+                },
+                {
+                  "source_id": "VLS_V2.0",
+                  "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                  "printed_pages": [
+                    38
+                  ],
+                  "section": "Indication of state of video source / Indication of codec",
+                  "table": "Tables 8–9"
+                },
+                {
+                  "source_id": "VLS_V2.0",
+                  "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                  "printed_pages": [
+                    32
+                  ],
+                  "section": "3.1 Overview",
+                  "table": null
+                },
+                {
+                  "source_id": "VLS_V2.0",
+                  "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                  "printed_pages": [
+                    33
+                  ],
+                  "section": "3.1.1 Identification of VideoLiveService",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    59,
+                    60
+                  ],
+                  "section": "5.1.1–5.1.2",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_V1.0_DE",
+                  "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+                  "printed_pages": [
+                    29,
+                    30
+                  ],
+                  "section": "4.1.1",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_V1.0_EN",
+                  "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+                  "printed_pages": [
+                    31
+                  ],
+                  "section": "6.1.1",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    41
+                  ],
+                  "section": "4.1.1",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_V1.0_EN",
+                  "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+                  "printed_pages": [
+                    35
+                  ],
+                  "section": "6.1.2.1.6",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    48
+                  ],
+                  "section": "4.1.2.1.6",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_V1.0_EN",
+                  "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+                  "printed_pages": [
+                    36
+                  ],
+                  "section": "6.1.3–6.1.4",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    52
+                  ],
+                  "section": "4.1.3–4.1.4",
+                  "table": null
+                },
+                {
+                  "source_id": "VLS_V2.0",
+                  "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                  "printed_pages": [
+                    40
+                  ],
+                  "section": "4.2 Test Cases / 4.3 Expected results",
+                  "table": "Table 10"
+                },
+                {
+                  "source_id": "VLS_V1.0",
+                  "sha256": "f535673427ff8f495102e1fc7723ca157408949b981572c4342b862f6d9c2a3c",
+                  "printed_pages": [
+                    43
+                  ],
+                  "section": "4.2 Test Cases / 4.3 Expected results",
+                  "table": "Table 10"
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    56,
+                    57
+                  ],
+                  "section": "4.3.2–4.4",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_V1.0_EN",
+                  "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+                  "printed_pages": [
+                    37
+                  ],
+                  "section": "6.2",
+                  "table": null
+                },
+                {
+                  "source_id": "VDV301-2_BASE_V2.0",
+                  "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                  "printed_pages": [
+                    53
+                  ],
+                  "section": "4.2",
+                  "table": null
+                },
+                {
+                  "source_id": "VLS_V2.0",
+                  "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                  "printed_pages": [
+                    41
+                  ],
+                  "section": "References (4)–(5)",
+                  "table": ""
+                },
+                {
+                  "source_id": "COMMON_V1.0",
+                  "sha256": "a4d53163e5e3b2690887ac5e060d982c1135e1e5c2d6e753c9a151441167a0cf",
+                  "printed_pages": [
+                    20
+                  ],
+                  "section": "1.51–1.52",
+                  "table": "Tables 51–52"
+                },
+                {
+                  "source_id": "COMMON_V2.0",
+                  "sha256": "23806f025d0412c1b5f9c2ac98ee3cd0c1c08cc97aba4f0dd2eb88c485182088",
+                  "printed_pages": [
+                    28
+                  ],
+                  "section": "2.54–2.55",
+                  "table": "Tables 54–55"
+                }
+              ]
+            }
+          },
+          "vls_semantic_review": {
+            "const": {
+              "selected_service_global_pairs": [
+                [
+                  "VideoLiveService.ListAllLiveStreamsResponse",
+                  "VideoLiveService.ListAllLiveStreamsResponseStructure"
+                ]
+              ],
+              "selected_service_group_pairs": [
+                [
+                  "VideoLiveService.ListAllLiveStreamsResponse",
+                  "VideoLiveService.ListAllLiveStreamsResponseStructure"
+                ]
+              ],
+              "common_global_count": 0,
+              "enum_global_count": 0,
+              "closure_global_count": 1,
+              "documented_families": [],
+              "parameterized_families": [],
+              "unpaired_get_operations": [],
+              "operation_name_class": "List",
+              "get_method_derived_not_explicit": true,
+              "service_choices": {
+                "VideoLiveService.ListAllLiveStreamsResponseStructure": [
+                  {
+                    "name": "ListAllLiveStreamsData",
+                    "type": "VideoLiveService.LiveStreamData",
+                    "min_occurs": "1",
+                    "max_occurs": "unbounded"
+                  },
+                  {
+                    "name": "OperationErrorMessage",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "unbounded"
+                  }
+                ],
+                "VideoLiveService.LiveStreamData": [
+                  {
+                    "name": "StreamID",
+                    "type": "IBIS-IP.int",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "CameraName",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "CameraType",
+                    "type": "IBIS-IP.string",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "CameraCurrentState",
+                    "type": "VideoSourceCurrentStateEnumeration",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "rtspURI",
+                    "type": "IBIS-IP.anyURI",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "VideoWidth",
+                    "type": "IBIS-IP.int",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "VideoHeight",
+                    "type": "IBIS-IP.int",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "VideoCodec",
+                    "type": "VideoCodecEnumeration",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "FramesPerSecond",
+                    "type": "IBIS-IP.int",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "Bitrate",
+                    "type": "IBIS-IP.int",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "Mirrored",
+                    "type": "IBIS-IP.boolean",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "Flipped",
+                    "type": "IBIS-IP.boolean",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "Rotation",
+                    "type": "IBIS-IP.int",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  },
+                  {
+                    "name": "Quality",
+                    "type": "IBIS-IP.int",
+                    "min_occurs": "1",
+                    "max_occurs": "1"
+                  }
+                ]
+              },
+              "choice_group_min_occurs": "1",
+              "choice_group_max_occurs": "1",
+              "empty_response_roots": [],
+              "selected_enumerations": {
+                "VideoSourceCurrentStateEnumeration": [
+                  "Connected",
+                  "NoSync",
+                  "NoETHConnection"
+                ],
+                "VideoCodecEnumeration": [
+                  "MJPEG",
+                  "MPEG4",
+                  "H264",
+                  "H265",
+                  "unknown"
+                ],
+                "ErrorCodeEnumeration": [
+                  "DataEstimated",
+                  "FaultData",
+                  "NoScheduleDataAvailable",
+                  "DeviceMissing",
+                  "NoServiceResponse",
+                  "ImportantDataNotAvailable",
+                  "DataNotValid"
+                ]
+              },
+              "primitive_wrappers": {
+                "int": "xs:int",
+                "string": "xs:string",
+                "anyURI": "xs:anyURI",
+                "boolean": "xs:boolean"
+              },
+              "wrapper_value_required": true,
+              "wrapper_error_code_optional": true,
+              "uri_fetch_allowed": false,
+              "uri_credentials_logging_allowed": false,
+              "media_availability_inferred": false,
+              "split_record_repair_allowed": false,
+              "universal_four_camera_minimum": false,
+              "udp_only": false,
+              "callback_payload_binding": null,
+              "callback_ack_binding": null,
+              "common_publication_is_executable_substitute": false,
+              "related_findings": [
+                "VLS-001",
+                "VLS-002",
+                "VLS-003",
+                "VLS-004",
+                "VLS-005",
+                "VLS-006",
+                "VLS-007",
+                "VLS-008"
+              ],
+              "documentary_findings": [
+                "VLS-006",
+                "VLS-007",
+                "VLS-008"
+              ],
+              "supplemental_runtime_consumption": false
+            }
+          },
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "prefixItems": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "operation",
+                  "interaction_role",
+                  "operation_kind",
+                  "data_family",
+                  "documented_inventory",
+                  "inventory_locator",
+                  "detail_locator",
+                  "inventory_optionality",
+                  "literal_inventory_name",
+                  "documented_request_type",
+                  "documented_response_type",
+                  "transport_method",
+                  "transport_locators",
+                  "request_schema_ref",
+                  "immediate_response_schema_ref",
+                  "xsd_structure",
+                  "request_members",
+                  "response_members",
+                  "response_context",
+                  "callback_context",
+                  "selection_parameters",
+                  "obligation",
+                  "condition",
+                  "obligation_evidence",
+                  "unsupported_response",
+                  "probe_policy",
+                  "automatic_probe_allowed",
+                  "review_state",
+                  "normative_review",
+                  "invocation_effect",
+                  "related_vls_findings"
+                ],
+                "properties": {
+                  "operation": {
+                    "const": "ListAllLiveStreams"
+                  },
+                  "interaction_role": {
+                    "const": "client_request_provider_immediate_response"
+                  },
+                  "operation_kind": {
+                    "const": "query"
+                  },
+                  "data_family": {
+                    "const": "LiveStreams"
+                  },
+                  "documented_inventory": {
+                    "const": "present"
+                  },
+                  "inventory_locator": {
+                    "const": {
+                      "source_id": "VLS_V2.0",
+                      "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                      "printed_pages": [
+                        36
+                      ],
+                      "section": "3.5",
+                      "table": "Table 5"
+                    }
+                  },
+                  "detail_locator": {
+                    "const": {
+                      "source_id": "VLS_V2.0",
+                      "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                      "printed_pages": [
+                        36
+                      ],
+                      "section": "3.5.1.1–3.5.1.2",
+                      "table": "Table 6"
+                    }
+                  },
+                  "inventory_optionality": {
+                    "const": "unmarked"
+                  },
+                  "literal_inventory_name": {
+                    "const": "ListAllLiveStreams"
+                  },
+                  "documented_request_type": {
+                    "const": null
+                  },
+                  "documented_response_type": {
+                    "const": "VideoLiveService.ListAllLiveStreamsResponseStructure"
+                  },
+                  "transport_method": {
+                    "const": "GET"
+                  },
+                  "transport_locators": {
+                    "const": [
+                      {
+                        "source_id": "VLS_V2.0",
+                        "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                        "printed_pages": [
+                          36
+                        ],
+                        "section": "3.5.1.1–3.5.1.2",
+                        "table": "Table 6"
+                      },
+                      {
+                        "source_id": "VDV301-2_V1.0_DE",
+                        "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+                        "printed_pages": [
+                          29,
+                          30
+                        ],
+                        "section": "4.1.1",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_V1.0_EN",
+                        "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+                        "printed_pages": [
+                          31
+                        ],
+                        "section": "6.1.1",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_BASE_V2.0",
+                        "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                        "printed_pages": [
+                          41
+                        ],
+                        "section": "4.1.1",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_V1.0_EN",
+                        "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+                        "printed_pages": [
+                          35
+                        ],
+                        "section": "6.1.2.1.6",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_BASE_V2.0",
+                        "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                        "printed_pages": [
+                          48
+                        ],
+                        "section": "4.1.2.1.6",
+                        "table": null
+                      }
+                    ]
+                  },
+                  "request_schema_ref": {
+                    "const": null
+                  },
+                  "immediate_response_schema_ref": {
+                    "const": {
+                      "filename": "IBIS-IP_VideoLiveService_V2.0.xsd",
+                      "root": "VideoLiveService.ListAllLiveStreamsResponse",
+                      "type": "VideoLiveService.ListAllLiveStreamsResponseStructure",
+                      "declaration_scope": "service_global_element"
+                    }
+                  },
+                  "xsd_structure": {
+                    "const": {
+                      "service_group_members": [
+                        "VideoLiveService.ListAllLiveStreamsResponse"
+                      ],
+                      "service_global_elements": [
+                        "VideoLiveService.ListAllLiveStreamsResponse"
+                      ],
+                      "common_types": [],
+                      "get_request_default_anytype": false
+                    }
+                  },
+                  "request_members": {
+                    "const": []
+                  },
+                  "response_members": {
+                    "const": [
+                      {
+                        "name": "ListAllLiveStreamsData",
+                        "type": "VideoLiveService.LiveStreamData",
+                        "min_occurs": "1",
+                        "max_occurs": "unbounded"
+                      },
+                      {
+                        "name": "OperationErrorMessage",
+                        "type": "IBIS-IP.string",
+                        "min_occurs": "1",
+                        "max_occurs": "unbounded"
+                      }
+                    ]
+                  },
+                  "response_context": {
+                    "const": {
+                      "compositor": "choice",
+                      "operation_error_path": "OperationErrorMessage/ErrorCode",
+                      "mandatory_value_in_error_wrapper": true,
+                      "operation_not_supported_enum_allowed": false,
+                      "universal_unsupported_encoding_established": false,
+                      "data_accepted_error_path": null,
+                      "documented_missing_availability_code": null,
+                      "unsupported_representation_state": "UNRESOLVED"
+                    }
+                  },
+                  "callback_context": {
+                    "const": null
+                  },
+                  "selection_parameters": {
+                    "const": []
+                  },
+                  "obligation": {
+                    "const": "UNRESOLVED"
+                  },
+                  "condition": {
+                    "const": null
+                  },
+                  "obligation_evidence": {
+                    "const": [
+                      {
+                        "source_id": "VLS_V2.0",
+                        "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                        "printed_pages": [
+                          36
+                        ],
+                        "section": "3.5",
+                        "table": "Table 5"
+                      },
+                      {
+                        "source_id": "VLS_V2.0",
+                        "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                        "printed_pages": [
+                          36
+                        ],
+                        "section": "3.5.1.1–3.5.1.2",
+                        "table": "Table 6"
+                      },
+                      {
+                        "source_id": "VLS_V2.0",
+                        "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                        "printed_pages": [
+                          37
+                        ],
+                        "section": "Description of data structure VideoLiveService.LiveStreamData",
+                        "table": "Table 7"
+                      },
+                      {
+                        "source_id": "VLS_V2.0",
+                        "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                        "printed_pages": [
+                          38
+                        ],
+                        "section": "Indication of state of video source / Indication of codec",
+                        "table": "Tables 8–9"
+                      },
+                      {
+                        "source_id": "VLS_V2.0",
+                        "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                        "printed_pages": [
+                          32
+                        ],
+                        "section": "3.1 Overview",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VLS_V2.0",
+                        "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                        "printed_pages": [
+                          33
+                        ],
+                        "section": "3.1.1 Identification of VideoLiveService",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_BASE_V2.0",
+                        "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                        "printed_pages": [
+                          59,
+                          60
+                        ],
+                        "section": "5.1.1–5.1.2",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_V1.0_DE",
+                        "sha256": "2214b36f83cfcac7fade934fa8b2bfc866a84be85f2f8b615957972238f2ed75",
+                        "printed_pages": [
+                          29,
+                          30
+                        ],
+                        "section": "4.1.1",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_V1.0_EN",
+                        "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+                        "printed_pages": [
+                          31
+                        ],
+                        "section": "6.1.1",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_BASE_V2.0",
+                        "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                        "printed_pages": [
+                          41
+                        ],
+                        "section": "4.1.1",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_V1.0_EN",
+                        "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+                        "printed_pages": [
+                          35
+                        ],
+                        "section": "6.1.2.1.6",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_BASE_V2.0",
+                        "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                        "printed_pages": [
+                          48
+                        ],
+                        "section": "4.1.2.1.6",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_V1.0_EN",
+                        "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+                        "printed_pages": [
+                          36
+                        ],
+                        "section": "6.1.3–6.1.4",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_BASE_V2.0",
+                        "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                        "printed_pages": [
+                          52
+                        ],
+                        "section": "4.1.3–4.1.4",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VLS_V2.0",
+                        "sha256": "d75a543c138f21c4ad370925ca7f306bcde7d692ce793ddc1d51bdcf6032787b",
+                        "printed_pages": [
+                          40
+                        ],
+                        "section": "4.2 Test Cases / 4.3 Expected results",
+                        "table": "Table 10"
+                      },
+                      {
+                        "source_id": "VLS_V1.0",
+                        "sha256": "f535673427ff8f495102e1fc7723ca157408949b981572c4342b862f6d9c2a3c",
+                        "printed_pages": [
+                          43
+                        ],
+                        "section": "4.2 Test Cases / 4.3 Expected results",
+                        "table": "Table 10"
+                      },
+                      {
+                        "source_id": "VDV301-2_BASE_V2.0",
+                        "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                        "printed_pages": [
+                          56,
+                          57
+                        ],
+                        "section": "4.3.2–4.4",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_V1.0_EN",
+                        "sha256": "e3bbfa9236fbbf5cddcf18bbcfd753b2c01516436e37d9b7d96a5b7c23cf80a7",
+                        "printed_pages": [
+                          37
+                        ],
+                        "section": "6.2",
+                        "table": null
+                      },
+                      {
+                        "source_id": "VDV301-2_BASE_V2.0",
+                        "sha256": "fc67ed1c028cfc3815fbd03dd10e7027f0babbc21145da930289b93527e77f37",
+                        "printed_pages": [
+                          53
+                        ],
+                        "section": "4.2",
+                        "table": null
+                      }
+                    ]
+                  },
+                  "unsupported_response": {
+                    "const": null
+                  },
+                  "probe_policy": {
+                    "const": "passive_only"
+                  },
+                  "automatic_probe_allowed": {
+                    "const": false
+                  },
+                  "review_state": {
+                    "const": "obligation_reviewed_unresolved"
+                  },
+                  "normative_review": {
+                    "const": {
+                      "independent_baseline": "UNRESOLVED",
+                      "group_application": "not_subscription_family_member",
+                      "client_invocation_duty_established": false,
+                      "condition_false_or_unknown_fault_allowed": false,
+                      "reason": "The single-operation description and configured four-camera test establish intended information behavior, not an independently settled general provider support quantifier or client invocation duty."
+                    }
+                  },
+                  "invocation_effect": {
+                    "const": "read_only"
+                  },
+                  "related_vls_findings": {
+                    "const": [
+                      "VLS-002",
+                      "VLS-005",
+                      "VLS-006"
+                    ]
+                  }
+                }
+              }
+            ],
+            "items": false
+          }
+        }
+      }
+    }
+  }
+}
