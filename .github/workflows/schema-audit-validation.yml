@@ -138,6 +138,7 @@ on:
       - 'sdk_manifest/service_operation_obligations_vrs_v24_v0.1.json'
       - 'sdk_manifest/service_operation_obligations_vrs_v24_v0.1.schema.json'
       - 'tools/validate_service_operation_obligations_vrs_v24_v0_1.py'
+      - 'tools/validate_ara_v24_offline_boundaries.py'
       - '.github/workflows/schema-audit-validation.yml'
 
 permissions:
@@ -209,6 +210,8 @@ jobs:
         run: python tools/validate_service_operation_obligations_vrs_v20_v0_1.py
       - name: VRS V2.4 candidate standalone operation and XML controls
         run: python tools/validate_service_operation_obligations_vrs_v24_v0_1.py
+      - name: ARA V2.4 candidate offline boundaries and separate DMS route controls
+        run: python tools/validate_ara_v24_offline_boundaries.py
 
       - name: Run audit checks
         shell: bash
