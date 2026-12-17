@@ -1,0 +1,932 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "kind",
+    "service",
+    "counts",
+    "profiles"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "0.1"
+    },
+    "kind": {
+      "const": "service-operation-obligations"
+    },
+    "service": {
+      "const": "AnalogRadioService"
+    },
+    "counts": {
+      "const": {
+        "profiles": 1,
+        "inventories_verified": 1,
+        "operations_recorded": 1,
+        "obligations_terminal": 0,
+        "obligations_unresolved": 1,
+        "automatic_probes_allowed": 0,
+        "obligations_reviewed": 1
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profile_id",
+            "service",
+            "service_version",
+            "xsd_authority",
+            "service_xsd",
+            "service_xsd_blob",
+            "dependency_closure",
+            "document_source_ids",
+            "supplemental_source_ids",
+            "inventory_state",
+            "candidate_provenance",
+            "service_presence",
+            "normative_scope_review",
+            "ara_semantic_review",
+            "operations"
+          ],
+          "properties": {
+            "profile_id": {
+              "const": "xsd:AnalogRadioService@2.4:candidate"
+            },
+            "service": {
+              "const": "AnalogRadioService"
+            },
+            "service_version": {
+              "const": "2.4"
+            },
+            "xsd_authority": {
+              "const": "candidate"
+            },
+            "service_xsd": {
+              "const": "IBIS-IP_AnalogRadioService_V2.4.xsd"
+            },
+            "service_xsd_blob": {
+              "const": "48fb303b80936d2d762f0889ce0c359e04c16e5b"
+            },
+            "dependency_closure": {
+              "const": {
+                "IBIS-IP_AnalogRadioService_V2.4.xsd": "48fb303b80936d2d762f0889ce0c359e04c16e5b",
+                "IBIS-IP_common_V2.3.xsd": "0d8926c4063c12de9a5e68b6f0addaab35a55dc1",
+                "IBIS-IP_Enumerations_V2.2.xsd": "2a23b512379b18e8f122ac1272cef8229fb86283"
+              }
+            },
+            "document_source_ids": {
+              "const": [
+                "ARA_V2.4"
+              ]
+            },
+            "supplemental_source_ids": {
+              "const": [
+                "VDV301-2_GC_V2.3",
+                "COMMON_V2.3"
+              ]
+            },
+            "inventory_state": {
+              "const": "inventory_verified"
+            },
+            "candidate_provenance": {
+              "const": {
+                "upstream_pr": 27,
+                "pr_state": "open",
+                "merged": false,
+                "external_repository": "dirkweisser/VDV301",
+                "external_commit": "0aa728aab47a7f13b6f36da415581d51592c4ca7",
+                "external_closure_byte_identity": {
+                  "IBIS-IP_AnalogRadioService_V2.4.xsd": "48fb303b80936d2d762f0889ce0c359e04c16e5b",
+                  "IBIS-IP_common_V2.3.xsd": "0d8926c4063c12de9a5e68b6f0addaab35a55dc1",
+                  "IBIS-IP_Enumerations_V2.2.xsd": "2a23b512379b18e8f122ac1272cef8229fb86283"
+                },
+                "explicit_opt_in_required": true,
+                "official_promotion": false,
+                "identity_evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_ARA_V24_AUTHORITY_AND_SOURCE_PREPARATION_2026-12-17.md"
+              }
+            },
+            "service_presence": {
+              "const": {
+                "obligation": "UNRESOLVED",
+                "scope": "provided_analog_radio_service_and_exact_version",
+                "minimum_instances": null,
+                "maximum_instances": null,
+                "multiple_instances_explicitly_permitted": false,
+                "evidence": [
+                  {
+                    "source_id": "ARA_V2.4",
+                    "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                    "printed_pages": [
+                      9
+                    ],
+                    "section": "2 Funktionale Dienstbeschreibung",
+                    "table": null
+                  },
+                  {
+                    "source_id": "ARA_V2.4",
+                    "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                    "printed_pages": [
+                      10
+                    ],
+                    "section": "2 Functional service description",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_GC_V2.3",
+                    "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                    "printed_pages": [
+                      9,
+                      13
+                    ],
+                    "section": "1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_GC_V2.3",
+                    "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                    "printed_pages": [
+                      61
+                    ],
+                    "section": "5.2.3",
+                    "table": null
+                  }
+                ]
+              }
+            },
+            "normative_scope_review": {
+              "const": {
+                "provider_scope": "same_provider_instance_exact_service_profile_role",
+                "independent_family_baseline": "UNRESOLVED",
+                "minimum_deployment": "UNRESOLVED",
+                "documented_family_model": "sdk_manifest/subscription_family_model_v0.1.json",
+                "group_applicability": "not_subscription_family_member",
+                "condition_evidence_must_be_independent": true,
+                "false_or_unknown_condition_fault_allowed": false,
+                "selected_dependency_version": "2.3",
+                "documentary_reference_target": "ARA p14 ref1 Base Services V2.0, ref2 Common 05/2017 without explicit edition, ref3 General Conventions V2.3; selected exact Common2.3/Enum2.2. No latest substitution.",
+                "documentary_reference_explicit_edition": true,
+                "universal_per_device_presence_inferred": false,
+                "publication_network": "vehicle_ip_network",
+                "source_review": "docs/pdf_xsd_semantic_audit/PHASE_C_ARA_V24_OPERATION_MODULE_PREPARATION_2026-12-17.md",
+                "evidence": [
+                  {
+                    "source_id": "ARA_V2.4",
+                    "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                    "printed_pages": [
+                      10
+                    ],
+                    "section": "2.1 Operations of the AnalogRadioService",
+                    "table": null
+                  },
+                  {
+                    "source_id": "ARA_V2.4",
+                    "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                    "printed_pages": [
+                      11
+                    ],
+                    "section": "2.2 DataStructure of SendTelegram Operation / 2.2.1 Request",
+                    "table": null
+                  },
+                  {
+                    "source_id": "ARA_V2.4",
+                    "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                    "printed_pages": [
+                      9
+                    ],
+                    "section": "2 Funktionale Dienstbeschreibung",
+                    "table": null
+                  },
+                  {
+                    "source_id": "ARA_V2.4",
+                    "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                    "printed_pages": [
+                      10
+                    ],
+                    "section": "2 Functional service description",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_GC_V2.3",
+                    "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                    "printed_pages": [
+                      9,
+                      13
+                    ],
+                    "section": "1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_GC_V2.3",
+                    "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                    "printed_pages": [
+                      61
+                    ],
+                    "section": "5.2.3",
+                    "table": null
+                  },
+                  {
+                    "source_id": "ARA_V2.4",
+                    "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                    "printed_pages": [
+                      12
+                    ],
+                    "section": "2.3 DataStructure TransmitterStructure / 2.4 BitrateEnumeration",
+                    "table": null
+                  },
+                  {
+                    "source_id": "ARA_V2.4",
+                    "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                    "printed_pages": [
+                      13
+                    ],
+                    "section": "2.5.1 / 2.5.2",
+                    "table": null
+                  },
+                  {
+                    "source_id": "ARA_V2.4",
+                    "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                    "printed_pages": [
+                      14
+                    ],
+                    "section": "References (1)–(3)",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_GC_V2.3",
+                    "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                    "printed_pages": [
+                      35,
+                      36,
+                      44,
+                      45
+                    ],
+                    "section": "4.1.1",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_GC_V2.3",
+                    "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                    "printed_pages": [
+                      40,
+                      48,
+                      49
+                    ],
+                    "section": "4.1.3",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_GC_V2.3",
+                    "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                    "printed_pages": [
+                      50,
+                      51
+                    ],
+                    "section": "4.3.2–4.4",
+                    "table": null
+                  },
+                  {
+                    "source_id": "VDV301-2_GC_V2.3",
+                    "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                    "printed_pages": [
+                      63,
+                      67
+                    ],
+                    "section": "6.1.2",
+                    "table": "Table 4"
+                  },
+                  {
+                    "source_id": "VDV301-2_GC_V2.3",
+                    "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                    "printed_pages": [
+                      64,
+                      68
+                    ],
+                    "section": "6.1.3",
+                    "table": null
+                  },
+                  {
+                    "source_id": "COMMON_V2.3",
+                    "sha256": "d59620b22e7f6d3e47ad0dabdac5ce4b6e8ec5d2965fb68a95003ded8dd4986b",
+                    "printed_pages": [
+                      11,
+                      12
+                    ],
+                    "section": "1.13 / 1.15",
+                    "table": "Tables 13, 15"
+                  },
+                  {
+                    "source_id": "COMMON_V2.3",
+                    "sha256": "d59620b22e7f6d3e47ad0dabdac5ce4b6e8ec5d2965fb68a95003ded8dd4986b",
+                    "printed_pages": [
+                      18
+                    ],
+                    "section": "2.9–2.10",
+                    "table": "Tables 9–10"
+                  },
+                  {
+                    "source_id": "COMMON_V2.3",
+                    "sha256": "d59620b22e7f6d3e47ad0dabdac5ce4b6e8ec5d2965fb68a95003ded8dd4986b",
+                    "printed_pages": [
+                      39
+                    ],
+                    "section": "3.11",
+                    "table": "Table 76"
+                  }
+                ]
+              }
+            },
+            "ara_semantic_review": {
+              "const": {
+                "selected_service_global_pairs": [
+                  [
+                    "AnalogRadioService.SendTelegram",
+                    "AnalogRadioService.RadioTelegramStructure"
+                  ]
+                ],
+                "selected_service_group_pairs": [
+                  [
+                    "AnalogRadioService.SendTelegram",
+                    "AnalogRadioService.RadioTelegramStructure"
+                  ]
+                ],
+                "service_sequences": {
+                  "AnalogRadioService.RadioTelegramStructure": [
+                    {
+                      "name": "RawTelegram",
+                      "type": "IBIS-IP.string",
+                      "min_occurs": "1",
+                      "max_occurs": "1"
+                    },
+                    {
+                      "name": "AnalogChannel",
+                      "type": "IBIS-IP.unsignedInt",
+                      "min_occurs": "1",
+                      "max_occurs": "1"
+                    },
+                    {
+                      "name": "Bitrate",
+                      "type": "BitrateEnumeration",
+                      "min_occurs": "1",
+                      "max_occurs": "1"
+                    },
+                    {
+                      "name": "Repeats",
+                      "type": "IBIS-IP.unsignedInt",
+                      "min_occurs": "0",
+                      "max_occurs": "1"
+                    },
+                    {
+                      "name": "MaxRepeatInterval",
+                      "type": "IBIS-IP.unsignedInt",
+                      "min_occurs": "0",
+                      "max_occurs": "1"
+                    },
+                    {
+                      "name": "Transmitter",
+                      "type": "TransmitterStructure",
+                      "min_occurs": "0",
+                      "max_occurs": "1"
+                    }
+                  ],
+                  "TransmitterStructure": [
+                    {
+                      "name": "LeadTime",
+                      "type": "IBIS-IP.unsignedInt",
+                      "min_occurs": "0",
+                      "max_occurs": "1"
+                    },
+                    {
+                      "name": "HoldTime",
+                      "type": "IBIS-IP.unsignedInt",
+                      "min_occurs": "0",
+                      "max_occurs": "1"
+                    }
+                  ]
+                },
+                "selected_enumerations": {
+                  "BitrateEnumeration": [
+                    "1200",
+                    "2400"
+                  ],
+                  "ErrorCodeEnumeration": [
+                    "DataEstimated",
+                    "FaultData",
+                    "NoScheduleDataAvailable",
+                    "DeviceMissing",
+                    "NoServiceResponse",
+                    "ImportantDataNotAvailable",
+                    "DataNotValid",
+                    "OperationNotSupported"
+                  ]
+                },
+                "primitive_wrappers": {
+                  "string": "xs:string",
+                  "unsignedInt": "xs:unsignedInt"
+                },
+                "documented_families": [],
+                "parameterized_families": [],
+                "unpaired_get_operations": [],
+                "documented_domain_bounds": {
+                  "AnalogChannel": {
+                    "documented_min": 0,
+                    "documented_max": 31,
+                    "xsd_min": 0,
+                    "xsd_max": 4294967295,
+                    "locator": {
+                      "source_id": "ARA_V2.4",
+                      "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                      "printed_pages": [
+                        11
+                      ],
+                      "section": "2.2 DataStructure of SendTelegram Operation / 2.2.1 Request",
+                      "table": null
+                    },
+                    "disposition": "application_domain_not_xsd_facet"
+                  },
+                  "Repeats": {
+                    "documented_min": 0,
+                    "documented_max": 3,
+                    "xsd_min": 0,
+                    "xsd_max": 4294967295,
+                    "omission_and_zero_no_repetition": true,
+                    "locator": {
+                      "source_id": "ARA_V2.4",
+                      "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                      "printed_pages": [
+                        11
+                      ],
+                      "section": "2.2 DataStructure of SendTelegram Operation / 2.2.1 Request",
+                      "table": null
+                    },
+                    "disposition": "application_domain_not_xsd_facet"
+                  }
+                },
+                "raw_telegram_schema_opaque_string": true,
+                "normal_response_data_provided": false,
+                "common_generic_response_binding": null,
+                "callback_payload_binding": null,
+                "callback_ack_binding": null,
+                "transport_success_status_established": false,
+                "post_method_derived_not_explicit": true,
+                "provider_defining_capability_documented": true,
+                "universal_provider_duty_established": false,
+                "live_invocation_authorized": false,
+                "domain_bounds_runtime_enforced": false,
+                "selected_xsd_unchanged": true,
+                "related_findings": [
+                  "ARA-001",
+                  "ARA-002",
+                  "ARA-003",
+                  "ARA-004",
+                  "DRARA24-001",
+                  "DRARA24-002"
+                ],
+                "supplemental_runtime_consumption": false,
+                "separate_dms_route_observation": {
+                  "integration_2_3": "AnalogRadioService_not_in_ServiceNameEnumeration",
+                  "candidate_2_4": "AnalogRadioService_in_ServiceNameEnumeration",
+                  "dependency_substitution_allowed": false,
+                  "service_version_token_is_existence_proof": false
+                },
+                "offline_boundary_evidence": {
+                  "head_sha": "e259bceb05132518a261f231b1fbda75f1cb4ffa",
+                  "schema_run_id": 50155013576,
+                  "handoff_run_id": 50155013469,
+                  "ara_valid": 22,
+                  "ara_invalid": 41,
+                  "dms_valid": 8,
+                  "dms_invalid": 8,
+                  "validator": "tools/validate_ara_v24_offline_boundaries.py",
+                  "validator_blob": "1715552028822e3436c47f55ce9b660b1f95af0f"
+                }
+              }
+            },
+            "operations": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "operation",
+                    "interaction_role",
+                    "operation_kind",
+                    "data_family",
+                    "documented_inventory",
+                    "inventory_locator",
+                    "detail_locator",
+                    "inventory_optionality",
+                    "literal_inventory_name",
+                    "documented_request_type",
+                    "documented_response_type",
+                    "transport_method",
+                    "transport_locators",
+                    "request_schema_ref",
+                    "immediate_response_schema_ref",
+                    "xsd_structure",
+                    "request_members",
+                    "response_members",
+                    "response_context",
+                    "callback_context",
+                    "selection_parameters",
+                    "obligation",
+                    "condition",
+                    "obligation_evidence",
+                    "unsupported_response",
+                    "probe_policy",
+                    "automatic_probe_allowed",
+                    "review_state",
+                    "normative_review",
+                    "invocation_effect",
+                    "related_ara_findings"
+                  ],
+                  "properties": {
+                    "operation": {
+                      "const": "SendTelegram"
+                    },
+                    "interaction_role": {
+                      "const": "client_request_provider_immediate_response"
+                    },
+                    "operation_kind": {
+                      "const": "device_control"
+                    },
+                    "data_family": {
+                      "const": "RadioTelegram"
+                    },
+                    "documented_inventory": {
+                      "const": "present"
+                    },
+                    "inventory_locator": {
+                      "const": {
+                        "source_id": "ARA_V2.4",
+                        "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                        "printed_pages": [
+                          10
+                        ],
+                        "section": "2.1 Operations of the AnalogRadioService",
+                        "table": null
+                      }
+                    },
+                    "detail_locator": {
+                      "const": {
+                        "source_id": "ARA_V2.4",
+                        "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                        "printed_pages": [
+                          11
+                        ],
+                        "section": "2.2 DataStructure of SendTelegram Operation / 2.2.1 Request",
+                        "table": null
+                      }
+                    },
+                    "inventory_optionality": {
+                      "const": "unmarked"
+                    },
+                    "literal_inventory_name": {
+                      "const": "SendTelegram"
+                    },
+                    "documented_request_type": {
+                      "const": "AnalogRadioService.RadioTelegramStructure"
+                    },
+                    "documented_response_type": {
+                      "const": null
+                    },
+                    "transport_method": {
+                      "const": "POST"
+                    },
+                    "transport_locators": {
+                      "const": [
+                        {
+                          "source_id": "ARA_V2.4",
+                          "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                          "printed_pages": [
+                            10
+                          ],
+                          "section": "2.1 Operations of the AnalogRadioService",
+                          "table": null
+                        },
+                        {
+                          "source_id": "ARA_V2.4",
+                          "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                          "printed_pages": [
+                            11
+                          ],
+                          "section": "2.2 DataStructure of SendTelegram Operation / 2.2.1 Request",
+                          "table": null
+                        },
+                        {
+                          "source_id": "VDV301-2_GC_V2.3",
+                          "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                          "printed_pages": [
+                            35,
+                            36,
+                            44,
+                            45
+                          ],
+                          "section": "4.1.1",
+                          "table": null
+                        }
+                      ]
+                    },
+                    "request_schema_ref": {
+                      "const": {
+                        "filename": "IBIS-IP_AnalogRadioService_V2.4.xsd",
+                        "root": "AnalogRadioService.SendTelegram",
+                        "type": "AnalogRadioService.RadioTelegramStructure",
+                        "declaration_scope": "service_global_element"
+                      }
+                    },
+                    "immediate_response_schema_ref": {
+                      "const": null
+                    },
+                    "xsd_structure": {
+                      "const": {
+                        "service_group_members": [
+                          "AnalogRadioService.SendTelegram"
+                        ],
+                        "service_global_elements": [
+                          "AnalogRadioService.SendTelegram"
+                        ],
+                        "common_types": [],
+                        "get_request_default_anytype": false
+                      }
+                    },
+                    "request_members": {
+                      "const": [
+                        {
+                          "name": "RawTelegram",
+                          "type": "IBIS-IP.string",
+                          "min_occurs": "1",
+                          "max_occurs": "1"
+                        },
+                        {
+                          "name": "AnalogChannel",
+                          "type": "IBIS-IP.unsignedInt",
+                          "min_occurs": "1",
+                          "max_occurs": "1"
+                        },
+                        {
+                          "name": "Bitrate",
+                          "type": "BitrateEnumeration",
+                          "min_occurs": "1",
+                          "max_occurs": "1"
+                        },
+                        {
+                          "name": "Repeats",
+                          "type": "IBIS-IP.unsignedInt",
+                          "min_occurs": "0",
+                          "max_occurs": "1"
+                        },
+                        {
+                          "name": "MaxRepeatInterval",
+                          "type": "IBIS-IP.unsignedInt",
+                          "min_occurs": "0",
+                          "max_occurs": "1"
+                        },
+                        {
+                          "name": "Transmitter",
+                          "type": "TransmitterStructure",
+                          "min_occurs": "0",
+                          "max_occurs": "1"
+                        }
+                      ]
+                    },
+                    "response_members": {
+                      "const": []
+                    },
+                    "response_context": {
+                      "const": null
+                    },
+                    "callback_context": {
+                      "const": null
+                    },
+                    "selection_parameters": {
+                      "const": []
+                    },
+                    "obligation": {
+                      "const": "UNRESOLVED"
+                    },
+                    "condition": {
+                      "const": null
+                    },
+                    "obligation_evidence": {
+                      "const": [
+                        {
+                          "source_id": "ARA_V2.4",
+                          "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                          "printed_pages": [
+                            10
+                          ],
+                          "section": "2.1 Operations of the AnalogRadioService",
+                          "table": null
+                        },
+                        {
+                          "source_id": "ARA_V2.4",
+                          "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                          "printed_pages": [
+                            11
+                          ],
+                          "section": "2.2 DataStructure of SendTelegram Operation / 2.2.1 Request",
+                          "table": null
+                        },
+                        {
+                          "source_id": "ARA_V2.4",
+                          "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                          "printed_pages": [
+                            9
+                          ],
+                          "section": "2 Funktionale Dienstbeschreibung",
+                          "table": null
+                        },
+                        {
+                          "source_id": "ARA_V2.4",
+                          "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                          "printed_pages": [
+                            10
+                          ],
+                          "section": "2 Functional service description",
+                          "table": null
+                        },
+                        {
+                          "source_id": "VDV301-2_GC_V2.3",
+                          "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                          "printed_pages": [
+                            9,
+                            13
+                          ],
+                          "section": "1.1",
+                          "table": null
+                        },
+                        {
+                          "source_id": "VDV301-2_GC_V2.3",
+                          "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                          "printed_pages": [
+                            61
+                          ],
+                          "section": "5.2.3",
+                          "table": null
+                        },
+                        {
+                          "source_id": "ARA_V2.4",
+                          "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                          "printed_pages": [
+                            12
+                          ],
+                          "section": "2.3 DataStructure TransmitterStructure / 2.4 BitrateEnumeration",
+                          "table": null
+                        },
+                        {
+                          "source_id": "ARA_V2.4",
+                          "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                          "printed_pages": [
+                            13
+                          ],
+                          "section": "2.5.1 / 2.5.2",
+                          "table": null
+                        },
+                        {
+                          "source_id": "ARA_V2.4",
+                          "sha256": "d0c8d8a3b8719c13b09f43ec98349d2e9b22d07fec0c9267bceff0812cbbc34c",
+                          "printed_pages": [
+                            14
+                          ],
+                          "section": "References (1)–(3)",
+                          "table": null
+                        },
+                        {
+                          "source_id": "VDV301-2_GC_V2.3",
+                          "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                          "printed_pages": [
+                            35,
+                            36,
+                            44,
+                            45
+                          ],
+                          "section": "4.1.1",
+                          "table": null
+                        },
+                        {
+                          "source_id": "VDV301-2_GC_V2.3",
+                          "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                          "printed_pages": [
+                            40,
+                            48,
+                            49
+                          ],
+                          "section": "4.1.3",
+                          "table": null
+                        },
+                        {
+                          "source_id": "VDV301-2_GC_V2.3",
+                          "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                          "printed_pages": [
+                            50,
+                            51
+                          ],
+                          "section": "4.3.2–4.4",
+                          "table": null
+                        },
+                        {
+                          "source_id": "VDV301-2_GC_V2.3",
+                          "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                          "printed_pages": [
+                            63,
+                            67
+                          ],
+                          "section": "6.1.2",
+                          "table": "Table 4"
+                        },
+                        {
+                          "source_id": "VDV301-2_GC_V2.3",
+                          "sha256": "4a59cb71d9559b9c197f39eccf17f38bd2dd315246f5020be3c8d0f45b639603",
+                          "printed_pages": [
+                            64,
+                            68
+                          ],
+                          "section": "6.1.3",
+                          "table": null
+                        },
+                        {
+                          "source_id": "COMMON_V2.3",
+                          "sha256": "d59620b22e7f6d3e47ad0dabdac5ce4b6e8ec5d2965fb68a95003ded8dd4986b",
+                          "printed_pages": [
+                            11,
+                            12
+                          ],
+                          "section": "1.13 / 1.15",
+                          "table": "Tables 13, 15"
+                        },
+                        {
+                          "source_id": "COMMON_V2.3",
+                          "sha256": "d59620b22e7f6d3e47ad0dabdac5ce4b6e8ec5d2965fb68a95003ded8dd4986b",
+                          "printed_pages": [
+                            18
+                          ],
+                          "section": "2.9–2.10",
+                          "table": "Tables 9–10"
+                        },
+                        {
+                          "source_id": "COMMON_V2.3",
+                          "sha256": "d59620b22e7f6d3e47ad0dabdac5ce4b6e8ec5d2965fb68a95003ded8dd4986b",
+                          "printed_pages": [
+                            39
+                          ],
+                          "section": "3.11",
+                          "table": "Table 76"
+                        }
+                      ]
+                    },
+                    "unsupported_response": {
+                      "const": null
+                    },
+                    "probe_policy": {
+                      "const": "explicit_opt_in_required"
+                    },
+                    "automatic_probe_allowed": {
+                      "const": false
+                    },
+                    "review_state": {
+                      "const": "obligation_reviewed_unresolved"
+                    },
+                    "normative_review": {
+                      "const": {
+                        "independent_baseline": "UNRESOLVED",
+                        "group_application": "not_subscription_family_member",
+                        "client_invocation_duty_established": false,
+                        "condition_false_or_unknown_fault_allowed": false,
+                        "reason": "Positive defining service capability when offered; no independently settled universal provider support quantifier. Request changes external transmission state. No service-specific response data; general transport response is not a typed acknowledgement."
+                      }
+                    },
+                    "invocation_effect": {
+                      "const": "external_transmission"
+                    },
+                    "related_ara_findings": {
+                      "const": [
+                        "ARA-001",
+                        "ARA-002",
+                        "ARA-003",
+                        "ARA-004",
+                        "DRARA24-001",
+                        "DRARA24-002"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "items": false
+            }
+          }
+        }
+      ],
+      "items": false
+    }
+  }
+}
