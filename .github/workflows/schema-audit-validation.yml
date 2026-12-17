@@ -135,6 +135,9 @@ on:
       - 'sdk_manifest/service_operation_obligations_vrs_v20_v0.1.json'
       - 'sdk_manifest/service_operation_obligations_vrs_v20_v0.1.schema.json'
       - 'tools/validate_service_operation_obligations_vrs_v20_v0_1.py'
+      - 'sdk_manifest/service_operation_obligations_vrs_v24_v0.1.json'
+      - 'sdk_manifest/service_operation_obligations_vrs_v24_v0.1.schema.json'
+      - 'tools/validate_service_operation_obligations_vrs_v24_v0_1.py'
       - '.github/workflows/schema-audit-validation.yml'
 
 permissions:
@@ -204,6 +207,8 @@ jobs:
         run: python tools/validate_service_operation_obligations_vls_v20_v0_1.py
       - name: VRS V2.0 standalone operation and XML controls
         run: python tools/validate_service_operation_obligations_vrs_v20_v0_1.py
+      - name: VRS V2.4 candidate standalone operation and XML controls
+        run: python tools/validate_service_operation_obligations_vrs_v24_v0_1.py
 
       - name: Run audit checks
         shell: bash
