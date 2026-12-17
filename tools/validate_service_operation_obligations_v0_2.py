@@ -33,6 +33,7 @@ from validate_service_operation_obligations_tsi_v22_v0_1 import TSI22, TSI22_SCH
 from validate_service_operation_obligations_tsm_v21_v0_1 import TSM21, TSM21_SCHEMA, TSM21_VALIDATOR, verify_tsm21, test_tsm21_negative_controls, test_tsm21_xml, test_tsm21_conditions
 from validate_service_operation_obligations_tsm_v22_v0_1 import TSM22, TSM22_SCHEMA, TSM22_VALIDATOR, verify_tsm22, test_tsm22_negative_controls, test_tsm22_xml, test_tsm22_conditions, test_tsm22_report_scope
 from validate_service_operation_obligations_vds_v20_v0_1 import verify_vds20, test_vds20_negative_controls, test_vds20_xml
+from validate_service_operation_obligations_vls_v20_v0_1 import verify_vls20, test_vls20_negative_controls, test_vls20_xml
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from jsonschema import Draft202012Validator
@@ -44,6 +45,7 @@ DMS, DMS_SCHEMA = "sdk_manifest/service_operation_obligations_v0.1.json", "sdk_m
 SMS, SMS_SCHEMA = "sdk_manifest/service_operation_obligations_sms_v0.1.json", "sdk_manifest/service_operation_obligations_sms_v0.1.schema.json"
 VALIDATOR = "tools/validate_service_operation_obligations_v0_2.py"
 VDS20, VDS20_SCHEMA, VDS20_VALIDATOR = "sdk_manifest/service_operation_obligations_vds_v20_v0.1.json", "sdk_manifest/service_operation_obligations_vds_v20_v0.1.schema.json", "tools/validate_service_operation_obligations_vds_v20_v0_1.py"
+VLS20, VLS20_SCHEMA, VLS20_VALIDATOR = "sdk_manifest/service_operation_obligations_vls_v20_v0.1.json", "sdk_manifest/service_operation_obligations_vls_v20_v0.1.schema.json", "tools/validate_service_operation_obligations_vls_v20_v0_1.py"
 SX, CX, EX = "IBIS-IP_SystemMonitoringService_V2.2.xsd", "IBIS-IP_common_V2.2.xsd", "IBIS-IP_Enumerations_V2.2.xsd"
 NS = {"xs": "http://www.w3.org/2001/XMLSchema"}
 FAMILIES = ("DeviceStatus", "ServiceStatus")
@@ -79,6 +81,7 @@ DISPATCH = {
     TSM21: ("TrainSetManagementService", TSM21_SCHEMA, TSM21_VALIDATOR),
     TSM22: ("TrainSetManagementService", TSM22_SCHEMA, TSM22_VALIDATOR),
     VDS20: ("VideoDisplayService", VDS20_SCHEMA, VDS20_VALIDATOR),
+    VLS20: ("VideoLiveService", VLS20_SCHEMA, VLS20_VALIDATOR),
 }
 
 def load(path):
@@ -199,7 +202,7 @@ def verify_sms(sms):
         validate_locator(loc, {"SMS_V2.2","VDV301-2_GC_V2.2"}, pins)
     require(sms["counts"] == rows_counts(sms["profiles"]), "SMS counts derived from rows")
 
-def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21, tvs22, tsd21, tsd22, tsi21, tsi22, tsm21, tsm22, vds20):
+def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21, tvs22, tsd21, tsd22, tsi21, tsi22, tsm21, tsm22, vds20, vls20):
     validate_schema(cat, CAT_SCHEMA)
     require(cat["policy"] == dms["policy"], "preserved fail-closed policy")
     for path, digest in DMS_BLOBS.items():
@@ -232,13 +235,15 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     verify_tsm21(tsm21)
     verify_tsm22(tsm22)
     verify_vds20(vds20)
+    verify_vls20(vls20)
+    require(git_blob(VLS20)=="5e185b82166d3f69e9fad63ec55e92ca23a30082" and git_blob(VLS20_SCHEMA)=="a8308c427651db9683bee062d49100301e566797" and git_blob(VLS20_VALIDATOR)=="37f654e04d6751a988fbcdf837c10b99d3accfdc", "accepted VLS V2.0 staging bytes unchanged")
     require(git_blob(VDS20)=="8c95a7ee908180c1a30c28da979a947c382abce5" and git_blob(VDS20_SCHEMA)=="65aaeb45f057869cae3e999f2d68a5813bab3d98" and git_blob(VDS20_VALIDATOR)=="deba42d9a1ade42455f2ccf5174006cf3cb6d55d", "accepted VDS V2.0 staging bytes unchanged")
     require(git_blob(TSM22)=="38c645cea5b2c8ff32d43675322f40bd593d2e9d" and git_blob(TSM22_SCHEMA)=="ac3c9effd12e3c2a983402ba838b909a680af869" and git_blob(TSM22_VALIDATOR)=="3f9926b51af733cfbeae09b829bafc1bd662898e", "accepted TSM V2.2 staging bytes unchanged")
     require(git_blob(TSM21)=="95eb99b1b4885383f320bfd50cfa056c7027d337" and git_blob(TSM21_SCHEMA)=="84532e3731a3d7c434506a1ba991ae2ffb12803b" and git_blob(TSM21_VALIDATOR)=="0ad1f077521cf0606b9d9d8b204210a4689319a5", "accepted TSM V2.1 staging bytes unchanged")
     require(git_blob(TSI22)=="41ce460c499a1f170f9e6ed8b9a4aaa65d6b1435" and git_blob(TSI22_SCHEMA)=="5726f1f8f5ca2a74d5c1dd3a826f14415112b283" and git_blob(TSI22_VALIDATOR)=="9593fdc831361ac6c6e542eca19e6db5649f5d4d", "accepted TSI V2.2 staging bytes unchanged")
     require(git_blob(TSI21)=="2a493d1c5783866e24d2542f162102a9ab77d63d" and git_blob(TSI21_SCHEMA)=="219f94d2dffc1f382036816b80bd5a069f2fc463" and git_blob(TSI21_VALIDATOR)=="f14bd9a9a5c69f0860194420239d45f646cfd227", "accepted TSI V2.1 staging bytes unchanged")
     require(git_blob(TSD22)=="7e076b93b91be91f5769774cf353ee27838e3045" and git_blob(TSD22_SCHEMA)=="56aa4a15466a00d61ee1a3c164f3cec67b28a72b" and git_blob(TSD22_VALIDATOR)=="2350a5c57707f01ad311b7b9ecec06cbf258085c", "accepted TSD V2.2 staging bytes unchanged")
-    require(git_blob("sdk_manifest/subscription_family_model_v0.1.json")=="90d50c5bb32a02e7ca0d1a1a0888bbe2b3c445f4" and git_blob("sdk_manifest/subscription_family_model_v0.1.schema.json")=="6ee6d4171fd620a1dec0d39d15405f94170026fd" and git_blob("tools/validate_subscription_family_model_v0_1.py")=="f62b37178d76e940cb1285921b8d53e370de96d7", "exact extended ordinary family model bytes")
+    require(git_blob("sdk_manifest/subscription_family_model_v0.1.json")=="89bd5458679733195e0650c01483cb95957eec8d" and git_blob("sdk_manifest/subscription_family_model_v0.1.schema.json")=="d5cd696027475fef56ccffb0ce42a2af309bb46d" and git_blob("tools/validate_subscription_family_model_v0_1.py")=="4ad8e32633db092c16eca5bdbbdeea38d30aad1d", "exact extended ordinary family model bytes")
     require(git_blob(TSD21)=="71a9cc60cd790b2de573f28ae2bb8f1dac367ef5" and git_blob(TSD21_SCHEMA)=="11ac9472132bd02385ffb509469321bc435a93a6" and git_blob(TSD21_VALIDATOR)=="76bb50d344160e6b530baf8b3289a8138c8afabc", "accepted TSD V2.1 manifest/schema and corrected documentary-ID validator bytes")
     require(git_blob(TVS22)=="951e6bdfd53c61d9fbd7c626cde95dcc26e5c34e" and git_blob(TVS22_SCHEMA)=="f08306010399e1cf7e99cb9640c3c7bfd6babb0d" and git_blob(TVS22_VALIDATOR)=="a0380ec4659a704af47aa4bff72ce7bd836bb88a","accepted TVS V2.2 staging bytes unchanged")
     require(git_blob(TVS21)=="264150735bfd0fa4c901214471ee430359ed1636" and git_blob(TVS21_SCHEMA)=="2e4979e205f255bde3a5219754ada8c0f09daee3" and git_blob(TVS21_VALIDATOR)=="e6953e6295898952f9f2809aa111f004d4940cbb","accepted TVS V2.1 staging bytes unchanged")
@@ -260,7 +265,7 @@ def verify_catalog(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10
     require(git_blob(PCS) == "07c71f26f5f3734bf3c51ede1381387db26c2316" and git_blob(PCS_SCHEMA) == "600e55e9f710ae0987dce553276f626907ed232a" and git_blob(PCS_VALIDATOR) == "5bcbf1efe403226915218265b39ec4a3978a5023", "PCS V2.1 baseline bytes unchanged")
     require(git_blob(DOOR) == "6b4eabbc63b731c788c7af33522e4d8992c6cd98" and git_blob(DOOR_SCHEMA) == "3e1385fd23fb90b9cada7fd941323f477a441b92", "Door baseline bytes unchanged")
     require(git_blob(SMS) == "90a86a55fff8ec9408b3e5ac6ab4c63622892b60" and git_blob(SMS_SCHEMA) == "76b1cf315e8cee73cb9d3e1e8102420c48bae77f", "SMS baseline bytes unchanged")
-    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23,CIS24:cis24,JIS10:jis10,BLS10:bls10,DLS10:dls10,GNSS10:gnss10,NLS10:nls10,TKT10:tkt10,TVS21:tvs21,TVS22:tvs22,TSD21:tsd21,TSD22:tsd22,TSI21:tsi21,TSI22:tsi22,TSM21:tsm21,TSM22:tsm22,VDS20:vds20}
+    data = {DMS:dms,SMS:sms,DOOR:door,PCS:pcs,PCS10:pcs10,SYSMGMT:sysmgmt,SDS10:sds10,SDS20:sds20,CIS10:cis10,CIS20:cis20,CIS22:cis22,CIS23:cis23,CIS24:cis24,JIS10:jis10,BLS10:bls10,DLS10:dls10,GNSS10:gnss10,NLS10:nls10,TKT10:tkt10,TVS21:tvs21,TVS22:tvs22,TSD21:tsd21,TSD22:tsd22,TSI21:tsi21,TSI22:tsi22,TSM21:tsm21,TSM22:tsm22,VDS20:vds20,VLS20:vls20}
     require([m["manifest"] for m in cat["modules"]] == list(DISPATCH), "only exact registered specializations")
     profile_ids = set()
     all_profiles = []
@@ -306,7 +311,7 @@ def verify_family_partition(cat, profiles, tsd21, tsd22):
     ordinary=load(cat["subscription_family_model"]["manifest"])
     ordinary_ids=[x["profile_id"] for x in ordinary["profiles"]]
     special_ids=[x["profile_id"] for x in expected]
-    require(len(ordinary_ids)==len(set(ordinary_ids))==31 and len(special_ids)==len(set(special_ids))==2
+    require(len(ordinary_ids)==len(set(ordinary_ids))==32 and len(special_ids)==len(set(special_ids))==2
             and not set(ordinary_ids)&set(special_ids),"no overlap or duplicate between family models")
     catalog_ids=[x["profile_id"] for x in profiles]
     require(ordinary_ids==[x for x in catalog_ids if x not in special_ids] and special_ids==[x for x in catalog_ids if x not in ordinary_ids],
@@ -370,11 +375,11 @@ def test_sms_conditions(sms):
 
 
 def main():
-    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21,tsi22,tsm21,tsm22,vds20 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23),load(CIS24),load(JIS10),load(BLS10),load(DLS10),load(GNSS10),load(NLS10),load(TKT10),load(TVS21),load(TVS22),load(TSD21),load(TSD22),load(TSI21),load(TSI22),load(TSM21),load(TSM22),load(VDS20)
-    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21,tsi22,tsm21,tsm22,vds20)
+    cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21,tsi22,tsm21,tsm22,vds20,vls20 = load(CATALOG),load(DMS),load(SMS),load(DOOR),load(PCS),load(PCS10),load(SYSMGMT),load(SDS10),load(SDS20),load(CIS10),load(CIS20),load(CIS22),load(CIS23),load(CIS24),load(JIS10),load(BLS10),load(DLS10),load(GNSS10),load(NLS10),load(TKT10),load(TVS21),load(TVS22),load(TSD21),load(TSD22),load(TSI21),load(TSI22),load(TSM21),load(TSM22),load(VDS20),load(VLS20)
+    verify_catalog(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21,tsi22,tsm21,tsm22,vds20,vls20)
     verify_pointers(cat,dms)
     test_sms_conditions(sms)
-    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsi21,tsi22,tsm21,tsm22,vds20,condition_truth)
+    validate_subscription_family_model(cat,dms,sms,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsi21,tsi22,tsm21,tsm22,vds20,vls20,condition_truth)
     test_door_negative_controls(door)
     test_pcs_negative_controls(pcs)
     test_pcs10_negative_controls(pcs10)
@@ -431,7 +436,17 @@ def main():
     v, i = test_vds20_xml()
     require((n,v,i)==(32,38,81), "exact VDS V2.0 control coverage")
     print(f"PASSED: VDS V2.0 catalog controls: {n} negative controls / {v} valid / {i} invalid XML controls")
+    n = test_vls20_negative_controls(vls20)
+    v, i = test_vls20_xml()
+    require((n,v,i)==(30,50,253), "exact VLS V2.0 control coverage")
+    print(f"PASSED: VLS V2.0 catalog controls: {n} negative controls / {v} valid / {i} invalid XML controls")
     controls = [
+        ("VLS missing module", lambda a,m: a["modules"].pop(28)),
+        ("VLS redirected", lambda a,m: a["modules"][28].update(manifest=VDS20)),
+        ("VLS swapped profile", lambda a,m: a["modules"][28].update(profile_ids=a["modules"][27]["profile_ids"])),
+        ("VLS missing operation credit", lambda a,m: a["counts"].update(operations_recorded=449)),
+        ("VLS missing review credit", lambda a,m: a["counts"].update(obligations_reviewed=406)),
+        ("VLS invented terminal duty", lambda a,m: a["counts"].update(obligations_terminal=170,obligations_unresolved=280)),
         ("VDS missing module", lambda a,m: a["modules"].pop(27)),
         ("VDS redirected", lambda a,m: a["modules"][27].update(manifest=TSM22)),
         ("VDS swapped profile", lambda a,m: a["modules"][27].update(profile_ids=a["modules"][26]["profile_ids"])),
@@ -574,17 +589,17 @@ def main():
         ("waived independent baseline", lambda a,m: m["profiles"][0]["normative_scope_review"].update(independent_family_baseline="OPTIONAL")),
         ("unproven callback HTTP ACK", lambda a,m: m["profiles"][0]["operations"][1]["callback_context"].update(http_ack_requirement="MANDATORY")),
     ]
-    require(len(controls)==141, "exact catalog negative control inventory")
+    require(len(controls)==147, "exact catalog negative control inventory")
     for name, mutate in controls:
         a,m = copy.deepcopy(cat),copy.deepcopy(sms)
         mutate(a,m)
         try:
-            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21,tsi22,tsm21,tsm22,vds20)
+            verify_catalog(a,dms,m,door,pcs,pcs10,sysmgmt,sds10,sds20,cis10,cis20,cis22,cis23,cis24,jis10,bls10,dls10,gnss10,nls10,tkt10,tvs21,tvs22,tsd21,tsd22,tsi21,tsi22,tsm21,tsm22,vds20,vls20)
         except (ValueError, ValidationError):
             print("OK  negative control rejected: "+name)
         else:
             raise ValueError("negative control accepted: "+name)
-    print("PASSED: canonical catalog v0.2; 33 profiles / 449 operations / 406 reviewed / 169 terminal / 280 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 9 CIS V2.4 structural authority-gap rows only; 27 JIS V1.0 reviewed unresolved; 3 BLS V1.0 reviewed unresolved; DLS, GNSS and NLS V1.0 verified UDP with zero addressed operations; 9 TKT V1.0 reviewed unresolved; 13 each TVS V2.1 and V2.2 reviewed unresolved; 6 each TSD V2.1 and V2.2 reviewed unresolved; 3 each TSI V2.1 and V2.2 reviewed unresolved; TSM V2.1 and V2.2 each 3 conditional/2 unresolved; 6 VDS V2.0 reviewed unresolved; 4 separate parameterized families; 141 negative controls; no probes")
+    print("PASSED: canonical catalog v0.2; 34 profiles / 450 operations / 407 reviewed / 169 terminal / 281 unresolved; 6 SMS legacy conditional rows; 6 SystemManagement reviewed unresolved; SDS V1.0 and V2.0 each 1 conditional / 5 reviewed unresolved; 25 each CIS V1.0, V2.0, V2.2 and V2.3 reviewed unresolved; 9 CIS V2.4 structural authority-gap rows only; 27 JIS V1.0 reviewed unresolved; 3 BLS V1.0 reviewed unresolved; DLS, GNSS and NLS V1.0 verified UDP with zero addressed operations; 9 TKT V1.0 reviewed unresolved; 13 each TVS V2.1 and V2.2 reviewed unresolved; 6 each TSD V2.1 and V2.2 reviewed unresolved; 3 each TSI V2.1 and V2.2 reviewed unresolved; TSM V2.1 and V2.2 each 3 conditional/2 unresolved; 6 VDS V2.0 reviewed unresolved; 1 VLS V2.0 reviewed unresolved, no family; 4 separate parameterized families; 147 negative controls; no probes")
     return 0
 
 if __name__ == "__main__":
