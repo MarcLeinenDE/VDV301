@@ -67,6 +67,7 @@ VDS20 = "xsd:VideoDisplayService@2.0:official"
 VLS20 = "xsd:VideoLiveService@2.0:official"
 VRS20 = "xsd:VideoRecordingService@2.0:official"
 VRS24 = "xsd:VideoRecordingService@2.4:candidate"
+ARA24 = "xsd:AnalogRadioService@2.4:candidate"
 EXPECTED = {
     DMS+"1.0:official": BASE, DMS+"2.0:official": BASE,
     DMS+"2.1:official": BASE+ADDED, DMS+"2.2:official": NEW,
@@ -99,6 +100,7 @@ EXPECTED = {
     VLS20: (),
     VRS20: ("VideoRecordingState",),
     VRS24: ("VideoRecordingState",),
+    ARA24: (),
 }
 UNPAIRED = {
     DMS+"2.1:official": {"GetUpdateHistory": "CONDITIONAL"},
@@ -137,6 +139,7 @@ CONVENTION = {
     VDS20: [("VDV301-2_V1.0_DE", [35,36]), ("VDV301-2_V1.0_EN", [36]), ("VDV301-2_BASE_V2.0", [52,53])],
     VRS20: [("VDV301-2_V1.0_DE", [35]), ("VDV301-2_V1.0_EN", [36]), ("VDV301-2_BASE_V2.0", [52,53])],
     VRS24: [("VDV301-2_V1.0_DE", [35]), ("VDV301-2_V1.0_EN", [36]), ("VDV301-2_BASE_V2.0", [52,53])],
+    ARA24: [("VDV301-2_GC_V2.3", [35,36,44,45]), ("VDV301-2_GC_V2.3", [40,48,49])],
 }
 CLAUSES = [
     {"trigger":"Get","required_any":["Subscribe","Unsubscribe"]},
@@ -191,6 +194,25 @@ def verify_model(model, profiles, pins, schema):
             require(m["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_UDP" and m["groups"]==m["excluded_structural_families"]==m["unpaired_gets"]==[], pid+" no group, exclusion or unpaired Get credit")
             locs = datagram["provider_behavior"]["evidence"]
             require(m["convention_evidence"]==locs and [(l["source_id"],l["printed_pages"]) for l in locs]==[("VDV301-2_V1.0_DE",[36]),("VDV301-2_V1.0_EN",[37])], pid+" exact bilingual UDP convention evidence")
+            for l in locs: locator(l)
+            continue
+        if pid == ARA24:
+            require(p["inventory_state"]=="inventory_verified" and p["xsd_authority"]=="candidate"
+                    and list(rows)==["SendTelegram"], "exact ARA addressed inventory")
+            row=rows["SendTelegram"]
+            require(row["transport_method"]=="POST" and row["request_schema_ref"] is not None
+                    and row["immediate_response_schema_ref"] is None and row["response_context"] is None
+                    and row["invocation_effect"]=="external_transmission" and row["obligation"]=="UNRESOLVED"
+                    and row["condition"] is None and not row["automatic_probe_allowed"]
+                    and row["normative_review"]["group_application"]=="not_subscription_family_member",
+                    "ARA no family, duty, response or probe promotion")
+            require(m["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_NON_FAMILY"
+                    and m["groups"]==m["excluded_structural_families"]==m["unpaired_gets"]==[],
+                    "ARA documented HTTP non-family partition")
+            locs=[l for l in row["obligation_evidence"] if l["source_id"]=="VDV301-2_GC_V2.3"
+                  and l["section"] in ("4.1.1","4.1.3")]
+            require(m["convention_evidence"]==locs and [(l["source_id"],l["printed_pages"]) for l in locs]==CONVENTION[pid],
+                    "exact ARA HTTP and family convention evidence")
             for l in locs: locator(l)
             continue
         if pid == VLS20:
@@ -505,7 +527,7 @@ def test_fixtures(model, profiles, condition_truth):
     print("PASSED: CIS V2.3",cis23_no_legacy,"standalone nontrigger checks")
     print("PASSED: subscription family fixture checks",sum(counts.values()),counts,"; no provider verdict")
 
-def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21, tvs22, tsi21, tsi22, tsm21, tsm22, vds20, vls20, vrs20, vrs24, condition_truth):
+def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt, sds10, sds20, cis10, cis20, cis22, cis23, cis24, jis10, bls10, dls10, gnss10, nls10, tkt10, tvs21, tvs22, tsi21, tsi22, tsm21, tsm22, vds20, vls20, vrs20, vrs24, ara24, condition_truth):
     require(cat["subscription_family_model"] == POINTER, "canonical group model catalog pointer")
     state, sdk = load("00_START_HERE/CURRENT_STATE.json"), load("sdk_manifest/manifest_v0.1.json")
     for section in ("audit","sdk"):
@@ -513,13 +535,13 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
     require(sdk["operation_model"]["subscription_family_model"] == POINTER, "SDK group model pointer")
     model, schema = load(MODEL), load(SCHEMA)
     Draft202012Validator.check_schema(schema)
-    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]+jis10["profiles"]+bls10["profiles"]+dls10["profiles"]+gnss10["profiles"]+nls10["profiles"]+tkt10["profiles"]+tvs21["profiles"]+tvs22["profiles"]+tsi21["profiles"]+tsi22["profiles"]+tsm21["profiles"]+tsm22["profiles"]+vds20["profiles"]+vls20["profiles"]+vrs20["profiles"]+vrs24["profiles"]
+    profiles = dms["profiles"]+sms["profiles"]+door["profiles"]+pcs["profiles"]+pcs10["profiles"]+sysmgmt["profiles"]+sds10["profiles"]+sds20["profiles"]+cis10["profiles"]+cis20["profiles"]+cis22["profiles"]+cis23["profiles"]+cis24["profiles"]+jis10["profiles"]+bls10["profiles"]+dls10["profiles"]+gnss10["profiles"]+nls10["profiles"]+tkt10["profiles"]+tvs21["profiles"]+tvs22["profiles"]+tsi21["profiles"]+tsi22["profiles"]+tsm21["profiles"]+tsm22["profiles"]+vds20["profiles"]+vls20["profiles"]+vrs20["profiles"]+vrs24["profiles"]+ara24["profiles"]
     pins = {x["source_id"]:x for x in load("audit_registry/pdf_source_pins_v0.1.json")["sources"]}
     verify_model(model,profiles,pins,schema)
     require(sum(len(p["groups"]) for p in model["profiles"])==103 and sum(len(p["excluded_structural_families"]) for p in model["profiles"])==17, "derived documented and excluded family counts")
     require(sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]!="UNRESOLVED_AUTHORITY")==5 and sum(len(p["unpaired_gets"]) for p in model["profiles"] if p["scope_state"]=="UNRESOLVED_AUTHORITY")==2, "five documented and two structural unpaired Gets preserved")
     require([p["profile_id"] for p in model["profiles"] if p["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_UDP"]==[DLS10, GNSS10, NLS10], "three documented UDP N/A profiles, distinct from authority gap")
-    require([p["profile_id"] for p in model["profiles"] if p["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_NON_FAMILY"]==[VLS20], "one documented non-family HTTP profile")
+    require([p["profile_id"] for p in model["profiles"] if p["scope_state"]=="NOT_APPLICABLE_DOCUMENTED_NON_FAMILY"]==[VLS20, ARA24], "two documented non-family HTTP profiles")
     test_fixtures(model,profiles,condition_truth)
     # Identical operation names do not establish support across authority/version lanes.
     cross = 0
@@ -779,7 +801,17 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
         ("VRS24 invented baseline evidence",lambda x:x["profiles"][33]["groups"][0].update(baseline_evidence=x["profiles"][33]["convention_evidence"])),
         ("VRS24 wrong convention",lambda x:x["profiles"][33].update(convention_evidence=x["profiles"][31]["convention_evidence"])),
     ])
-    require(len(controls)==174,"exact group negative control inventory")
+    controls.extend([
+        ("ARA missing profile",lambda x:x["profiles"].pop(34)),
+        ("ARA official promotion",lambda x:x["profiles"][34].update(xsd_authority="official")),
+        ("ARA falsely marked UDP",lambda x:x["profiles"][34].update(scope_state="NOT_APPLICABLE_DOCUMENTED_UDP")),
+        ("ARA falsely marked authority gap",lambda x:x["profiles"][34].update(scope_state="UNRESOLVED_AUTHORITY")),
+        ("ARA invented family",lambda x:x["profiles"][34]["groups"].append(copy.deepcopy(x["profiles"][33]["groups"][0]))),
+        ("ARA invented exclusion",lambda x:x["profiles"][34]["excluded_structural_families"].append("RadioTelegram")),
+        ("ARA invented Get",lambda x:x["profiles"][34]["unpaired_gets"].append({"operation":"SendTelegram","retained_obligation":"UNRESOLVED","inventory_locator":None})),
+        ("ARA wrong convention",lambda x:x["profiles"][34].update(convention_evidence=x["profiles"][31]["convention_evidence"])),
+    ])
+    require(len(controls)==182,"exact group negative control inventory")
     for name, mutate in controls:
         trial = copy.deepcopy(model)
         mutate(trial)
@@ -789,4 +821,4 @@ def validate_subscription_family_model(cat, dms, sms, door, pcs, pcs10, sysmgmt,
             print("OK  subscription model negative control rejected:",name)
         else:
             raise ValueError("subscription model negative control accepted: "+name)
-    print("PASSED: canonical subscription model; 103 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 3 documented UDP N/A profiles; 1 documented HTTP non-family profile; 174 rejected controls; historical rows preserved")
+    print("PASSED: canonical subscription model; 103 documented families / 17 excluded structural families / 5 documented unpaired Gets + 2 integration-only Gets (7 total); 3 documented UDP N/A profiles; 2 documented HTTP non-family profiles; 182 rejected controls; historical rows preserved")
