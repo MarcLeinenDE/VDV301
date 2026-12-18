@@ -10,7 +10,7 @@
   },
   "active_sdk_consumption": false,
   "counts": {
-    "documentation_records": 17,
+    "documentation_records": 18,
     "implemented": 0
   },
   "entries": [
@@ -4658,6 +4658,204 @@
         "docs/pdf_xsd_semantic_audit/PHASE_C_VRS_V20_HISTORICAL_V10_TEST_BOUNDARY_REVIEW_2026-12-17.md",
         "docs/pdf_xsd_semantic_audit/PHASE_C_VRS_V20_FULL_SERVICE_SOURCE_REVIEW_2026-12-17.md",
         "docs/pdf_xsd_semantic_audit/PHASE_C_VRS_V20_HISTORICAL_V24_TEST_BOUNDARY_REVIEW_2026-12-17.md"
+      ]
+    },
+    {
+      "finding_id": "TVS-005",
+      "service": "TicketValidationService",
+      "operation": "RetrieveTripData list of tables",
+      "state": "context_verified",
+      "defect_assessment": "confirmed_pdf_defect",
+      "normative_authority": "documentation_only",
+      "primary_issue_kind": "stale_table_list",
+      "version_scope": [
+        {
+          "source_id": "TVS_V2.2",
+          "version": "2.2",
+          "authority": "documentation_only",
+          "xsd_profile": null
+        },
+        {
+          "source_id": "TVS_V2.3",
+          "version": "2.3",
+          "authority": "documentation_only",
+          "xsd_profile": null
+        }
+      ],
+      "claim": "V2.2 and V2.3 p19 list of tables ends at Table 10 and omits the existing, visibly captioned Table 11 TicketValidationService.TripData, p17 §3.13.2. V2.1 p18 lists actual Table 11, and V2.4 p19 restores it while listing new Tables 12/13. The data table itself is present in all four publications; this is a navigation-only omission, not missing data or operation support.",
+      "source_locators": [
+        {
+          "source_id": "TVS_V2.1",
+          "sha256": "676c05d7615f2f2ce95ec4eb085428cb0c970a4226809566e8968200df69988d",
+          "url": "https://www.vdv.de/301-2-16-sds-v2-1-ticketvalidation.pdfx",
+          "language": "de-en",
+          "printed_page": 17,
+          "section": "3.13.2 Response / actual Table 11 TripData",
+          "locator_kind": "table",
+          "tables": [
+            11
+          ],
+          "role": "comparison",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49123782410,
+          "artifact_id": 16679914290,
+          "archive_sha256": "112ebb9cb66b3c34e17315f5c0cae114be78ee5e68b7a8a9fcfbb6c8a823e7fe",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TVS_V23_CONVENTION_DUTY_AND_TVS_005_DISPOSITION_2026-12-18.md"
+        },
+        {
+          "source_id": "TVS_V2.1",
+          "sha256": "676c05d7615f2f2ce95ec4eb085428cb0c970a4226809566e8968200df69988d",
+          "url": "https://www.vdv.de/301-2-16-sds-v2-1-ticketvalidation.pdfx",
+          "language": "de-en",
+          "printed_page": 18,
+          "section": "Tabellenverzeichnis / List of tables",
+          "locator_kind": "prose",
+          "tables": [],
+          "role": "comparison",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49123782410,
+          "artifact_id": 16679914290,
+          "archive_sha256": "112ebb9cb66b3c34e17315f5c0cae114be78ee5e68b7a8a9fcfbb6c8a823e7fe",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TVS_V23_CONVENTION_DUTY_AND_TVS_005_DISPOSITION_2026-12-18.md"
+        },
+        {
+          "source_id": "TVS_V2.2",
+          "sha256": "1915a1b12c24386e9a8ab5638fd88af6a442b5e42586b7b2d48f03e9a4205083",
+          "url": "https://www.vdv.de/301-2-16-sdes-v2-2-ticketvalidation.pdfx",
+          "language": "de-en",
+          "printed_page": 17,
+          "section": "3.13.2 Response / actual Table 11 TripData",
+          "locator_kind": "table",
+          "tables": [
+            11
+          ],
+          "role": "affected",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49127284362,
+          "artifact_id": 16680709743,
+          "archive_sha256": "1436000e7e3823a92211050ae824ad83114bdd30e8e4812e0b8983de9c092fb8",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TVS_V23_CONVENTION_DUTY_AND_TVS_005_DISPOSITION_2026-12-18.md"
+        },
+        {
+          "source_id": "TVS_V2.2",
+          "sha256": "1915a1b12c24386e9a8ab5638fd88af6a442b5e42586b7b2d48f03e9a4205083",
+          "url": "https://www.vdv.de/301-2-16-sdes-v2-2-ticketvalidation.pdfx",
+          "language": "de-en",
+          "printed_page": 19,
+          "section": "Tabellenverzeichnis / List of tables",
+          "locator_kind": "prose",
+          "tables": [],
+          "role": "affected",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49127284362,
+          "artifact_id": 16680709743,
+          "archive_sha256": "1436000e7e3823a92211050ae824ad83114bdd30e8e4812e0b8983de9c092fb8",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TVS_V23_CONVENTION_DUTY_AND_TVS_005_DISPOSITION_2026-12-18.md"
+        },
+        {
+          "source_id": "TVS_V2.3",
+          "sha256": "74d9fd279e13f2661be24319c414ef9128b61c8fc6f30ea62b63f92f94ddbff4",
+          "url": "https://www.vdv.de/301-2-16-sdes-v2-3-ticketvalidation.pdfx",
+          "language": "de-en",
+          "printed_page": 17,
+          "section": "3.13.2 Response / actual Table 11 TripData",
+          "locator_kind": "table",
+          "tables": [
+            11
+          ],
+          "role": "affected",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49136731262,
+          "artifact_id": 16685163867,
+          "archive_sha256": "b22d9bb86f0c5c999d23458e24f2448e7ff4fe3636a53f8beae99506a0c30509",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TVS_V23_CONVENTION_DUTY_AND_TVS_005_DISPOSITION_2026-12-18.md"
+        },
+        {
+          "source_id": "TVS_V2.3",
+          "sha256": "74d9fd279e13f2661be24319c414ef9128b61c8fc6f30ea62b63f92f94ddbff4",
+          "url": "https://www.vdv.de/301-2-16-sdes-v2-3-ticketvalidation.pdfx",
+          "language": "de-en",
+          "printed_page": 19,
+          "section": "Tabellenverzeichnis / List of tables",
+          "locator_kind": "prose",
+          "tables": [],
+          "role": "affected",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49136731262,
+          "artifact_id": 16685163867,
+          "archive_sha256": "b22d9bb86f0c5c999d23458e24f2448e7ff4fe3636a53f8beae99506a0c30509",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TVS_V23_CONVENTION_DUTY_AND_TVS_005_DISPOSITION_2026-12-18.md"
+        },
+        {
+          "source_id": "TVS_V2.4",
+          "sha256": "e7caca3de444b3eca15d539572cd4b896e56e5bb608b4827211b51be0ad56c51",
+          "url": "https://www.vdv.de/301-2-16-sde-v2.4-ticketvalidationservice.pdfx",
+          "language": "de-en",
+          "printed_page": 17,
+          "section": "3.13.2 Response / actual Table 11 TripData",
+          "locator_kind": "table",
+          "tables": [
+            11
+          ],
+          "role": "comparison",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49139842454,
+          "artifact_id": 16686553635,
+          "archive_sha256": "8fe7abe3143ae9d01c7dce7f690a933ab3551fc1a518ae394f44309704b16b56",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TVS_V23_CONVENTION_DUTY_AND_TVS_005_DISPOSITION_2026-12-18.md"
+        },
+        {
+          "source_id": "TVS_V2.4",
+          "sha256": "e7caca3de444b3eca15d539572cd4b896e56e5bb608b4827211b51be0ad56c51",
+          "url": "https://www.vdv.de/301-2-16-sde-v2.4-ticketvalidationservice.pdfx",
+          "language": "de-en",
+          "printed_page": 19,
+          "section": "Tabellenverzeichnis / List of tables",
+          "locator_kind": "prose",
+          "tables": [],
+          "role": "comparison",
+          "body_status": "verified_prior_visual_review",
+          "render_run": 49139842454,
+          "artifact_id": 16686553635,
+          "archive_sha256": "8fe7abe3143ae9d01c7dce7f690a933ab3551fc1a518ae394f44309704b16b56",
+          "report": "docs/pdf_xsd_semantic_audit/PHASE_C_TVS_V23_CONVENTION_DUTY_AND_TVS_005_DISPOSITION_2026-12-18.md"
+        }
+      ],
+      "boundary": {
+        "state": "verified",
+        "predecessor": "V2.1 p17 actual Table 11 and p18 list expressly include it; not affected.",
+        "first": "V2.2 p17 Table 11 exists but p19 bilingual list omits it.",
+        "last": "V2.3 p17 Table 11 exists but p19 bilingual list omits it.",
+        "successor": "V2.4 p17 Table 11 and p19 list expressly include it (and Tables 12/13); corrected. Registered dedicated TVS publication scope V2.1–V2.4; no fresh exhaustive catalogue search.",
+        "evidence": "docs/pdf_xsd_semantic_audit/PHASE_C_TVS_V23_CONVENTION_DUTY_AND_TVS_005_DISPOSITION_2026-12-18.md"
+      },
+      "deduplication": "Reopened frozen 192 provenance/inventory, semantic, locator, revalidation and boundary registers, 77 runtime mappings, 13 selected-XSD and 17 documentation-only supplemental entries; no duplicate identity. TVS-003 names stale tariff-stop identifiers, DRTVS21-004 concerns four prose/caption residues, TVS-004 concerns dated Common chapter references, and TVS-001 concerns V2.4 XSD operation-group inventory. None asserts omission of the independent TripData table from the navigation list. Earlier V2.2/V2.3 reports explicitly left this observation open.",
+      "disproof": "The actual body Table 11 follows Table 10 with explicit label/caption, not a continuation or inferred number. Both affected lists visibly end at Table 10, with no deleted Table 11 entry; predecessor and successor explicitly include Table 11. The shared bilingual directory and shared technical body have no separate language variant to rescue the omission. Scope limited to missing list entry, not other stale captions or XSD duty.",
+      "diagnostic": {
+        "de": {
+          "title": "TVS V2.2/V2.3: Tabelle 11 fehlt im Tabellenverzeichnis",
+          "short": "Die vorhandene TripData-Tabelle 11 auf Seite 17 ist auf Seite 19 nicht aufgeführt.",
+          "long": "Im Tabellenverzeichnis der beiden Ausgaben endet die Auflistung bei Tabelle 10. Die Datenstruktur in Abschnitt 3.13.2 ist dennoch vorhanden. V2.1 und V2.4 führen Tabelle 11 auf.",
+          "recommendation": "Bei der Dokumentauswertung die tatsächliche Tabelle 11 in Abschnitt 3.13.2 verwenden. Keine Abweichung der XML-Validierung oder Herstellerbeanstandung daraus ableiten."
+        },
+        "en": {
+          "title": "TVS V2.2/V2.3: Table 11 missing from list of tables",
+          "short": "Existing TripData Table 11 on p17 is not listed on p19.",
+          "long": "The table list in both editions ends at Table 10, although the data structure in section 3.13.2 exists. V2.1 and V2.4 list Table 11.",
+          "recommendation": "Use the actual Table 11 in section 3.13.2 when interpreting the document. Do not infer an XML validation deviation or manufacturer verdict."
+        }
+      },
+      "sdk_disposition": {
+        "state": "not_applicable",
+        "activation_class": "no_runtime_diagnostic",
+        "required_precondition": "none",
+        "result_effect": "none",
+        "profile_scope": [],
+        "triggers": [],
+        "active_sdk_consumption": false
+      },
+      "reports": [
+        "docs/pdf_xsd_semantic_audit/PHASE_C_TVS_V23_CONVENTION_DUTY_AND_TVS_005_DISPOSITION_2026-12-18.md"
       ]
     }
   ]
